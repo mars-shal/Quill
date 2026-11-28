@@ -390,6 +390,13 @@ _PLACEHOLDER_QUERY = re.compile(
 )
 
 
+# Operators the dork lane owns. A planner query may already carry one, and
+# stacking `filetype:pdf filetype:pdf` narrows the engine to nothing.
+_DORK_OPERATOR = re.compile(
+    r"\b(?:filetype|site|intitle|inurl|allintext|related):\S+", re.IGNORECASE
+)
+
+
 def _usable_query(query: object) -> bool:
     """Whether a plan query is a real search string rather than template text."""
     text = str(query or "").strip()
@@ -404,6 +411,11 @@ class ResearchEngine:
     # Extra pages the rescue rounds may add beyond the normal ceiling. Bounded
     # so a full plan can still be corrected without making the run unbounded.
     RESCUE_PAGE_BUDGET = 16
+    # A PDF is read with its own deadline and size cap. `urlopen`'s timeout is
+    # per socket operation, so a slow document server can otherwise hold a
+    # research run for minutes while the rest of the plan waits.
+    MAX_PDF_BYTES = 12 * 1024 * 1024
+    PDF_DEADLINE_SECONDS = 25
 
     def __init__(
         self,
@@ -422,6 +434,8 @@ class ResearchEngine:
         min_research_quality: float = 0.35,
         min_hit_relevance: float = 0.15,
         max_question_rounds: int = 1,
+        dork: bool | None = None,
+        dork_queries: int | None = None,
     ):
         self.agent = agent if agent is not None else Agent()
         self.embedder = embedder if embedder is not None else Embedder.get()
@@ -436,6 +450,20 @@ class ResearchEngine:
         # Prompting is bounded independently of the research loop: the loop
         # re-validates each iteration and regenerates the same questions.
         self.max_question_rounds = max_question_rounds
+        # Google-style dorks are an extra lane, not a replacement: a PDF of a
+        # report or thesis often carries data a web page summarises away. The
+        # lane is capped and can be switched off for a run or a machine.
+        if dork is None:
+            dork = os.environ.get("QUILL_DORK", "1").strip().lower() not in (
+                "0", "false", "no", "off",
+            )
+        self.dork = bool(dork)
+        try:
+            if dork_queries is None:
+                dork_queries = int(os.environ.get("QUILL_DORK_QUERIES", "2"))
+            self.dork_queries = max(0, int(dork_queries))
+        except (TypeError, ValueError):
+            self.dork_queries = 2
         self.QUESTION_DUP_THRESHOLD = 0.6
         self._asked_question_tokens: list[set[str]] = []
         self._question_rounds = 0
@@ -564,6 +592,27 @@ class ResearchEngine:
         self.last_concept = concept
         plan = self.planner(concept, prompt=prompt)
         pages = self.crawl_plan(plan)
+
+        # Dork lane: ask the search backends for documents rather than pages.
+        # `filetype:pdf` is passed through SearXNG verbatim, and the same
+        # operator works on the DuckDuckGo and Bing scrapers.
+        if self.dork and len(pages) < self.max_pages_total:
+            dork_queries = self._dork_queries(
+                [strategy.query for strategy in plan.strategies], concept
+            )
+            if dork_queries:
+                logger.info(
+                    "dork queries: {}",
+                    " | ".join(_audit_text(query, 120) for query in dork_queries),
+                )
+                remaining = max(0, self.max_pages_total - len(pages))
+                pages.extend(
+                    self._crawl_within(
+                        dork_queries,
+                        seen={page.get("url") for page in pages if page.get("url")},
+                        page_cap=min(self.dork_queries * self.pages_per_query, remaining),
+                    )
+                )
 
         # The model's plan is the main map, but a four-strategy plan often
         # returns four versions of the opening question. Fill the structural
@@ -1664,10 +1713,96 @@ Respond with JSON only:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read()
 
+    def _dork_queries(self, queries: list[str], concept: str) -> list[str]:
+        """Build capped `filetype:pdf` variants of the plan's best queries.
+
+        The longest queries are dropped first: dork operators consume characters
+        and engines truncate long strings, which turns a precise query into a
+        vague one. The first `dork_queries` distinct bases win.
+        """
+        if not self.dork or self.dork_queries <= 0:
+            return []
+        bases: list[str] = []
+        for raw in [*queries, concept]:
+            base = _DORK_OPERATOR.sub(" ", str(raw or ""))
+            base = re.sub(r"[\"()\[\]]", " ", base)
+            base = " ".join(base.split())
+            if len(base) < 8:
+                continue
+            if any(base.lower() == existing.lower() for existing in bases):
+                continue
+            bases.append(base[:120])
+            if len(bases) >= self.dork_queries:
+                break
+        return [f"{base} filetype:pdf" for base in bases][: self.dork_queries]
+
+    def _http_get_pdf(self, url: str, deadline: float | None = None) -> bytes:
+        """Fetch a PDF with a total deadline and a hard byte cap."""
+        from utilis.safety import is_blocked_url
+
+        blocked, reason = is_blocked_url(url)
+        if blocked:
+            logger.info("BLOCKED url={} reason={}", (url or "")[:120], reason)
+            raise ValueError(f"blocked url ({reason}): {url!r}")
+        if not url or not url.lower().startswith(("http://", "https://")):
+            raise ValueError(f"unusable url: {url!r}")
+        request = urllib.request.Request(url, headers=dict(self._HTTP_DEFAULT_HEADERS))
+        limit = time.monotonic() + (deadline or self.PDF_DEADLINE_SECONDS)
+        chunks: list[bytes] = []
+        total = 0
+        # A shorter socket timeout than the HTML path: a stalled document server
+        # should fail this page, not hold the run. The outer deadline still
+        # bounds the whole read because `read` can block for one timeout period.
+        with urllib.request.urlopen(request, timeout=6) as response:
+            try:
+                while total < self.MAX_PDF_BYTES and time.monotonic() < limit:
+                    chunk = response.read(min(65536, self.MAX_PDF_BYTES - total))
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                    total += len(chunk)
+            except (TimeoutError, OSError) as exc:
+                # Keep what arrived: a PDF cut in the middle fails in the
+                # parser, but the caller can decide to retry with more time.
+                logger.debug("pdf read stopped after {} bytes: {}", total, exc)
+        return b"".join(chunks)
+
+    def _pdf_text(self, data: bytes) -> str:
+        """Extract readable text from a PDF, or '' when it cannot be read."""
+        if not data.startswith(b"%PDF"):
+            return ""
+        try:
+            import io
+
+            from markitdown import MarkItDown
+
+            result = MarkItDown().convert_stream(io.BytesIO(data), file_extension=".pdf")
+            return re.sub(r"\s+", " ", str(getattr(result, "text_content", "") or "")).strip()
+        except Exception as exc:  # a bad PDF must not fail the research run
+            logger.debug("pdf extraction failed: {}: {}", type(exc).__name__, exc)
+            return ""
+
     @timed("ResearchEngine._fetch")
     def _fetch(self, url: str, max_chars: int = 8000) -> str:
         try:
+            # A `.pdf` path gets the bounded reader up front; anything else is
+            # read normally and still checked for the magic bytes, because a PDF
+            # can sit at a URL with no extension.
+            if urllib.parse.urlparse(url).path.lower().endswith(".pdf"):
+                data = self._http_get_pdf(url)
+                text = self._pdf_text(data)
+                # A PDF's xref usually sits at the end, so a body cut by the
+                # deadline cannot be read even when most of it arrived. One
+                # slower retry recovers those documents; a scan with no text
+                # layer still returns nothing.
+                if not text and not data.rstrip().endswith(b"%%EOF"):
+                    logger.debug("pdf was truncated at {} bytes; retrying slower", len(data))
+                    data = self._http_get_pdf(url, deadline=self.PDF_DEADLINE_SECONDS * 3)
+                    text = self._pdf_text(data)
+                return text[:max_chars]
             data = self._http_get(url)
+            if data.startswith(b"%PDF"):
+                return self._pdf_text(data)[:max_chars]
             soup = BeautifulSoup(data, "html.parser")
             for tag in soup(["script", "style", "nav", "footer", "aside", "noscript"]):
                 tag.decompose()

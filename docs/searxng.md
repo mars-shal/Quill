@@ -227,3 +227,24 @@ SearXNG is AGPL-3.0. Running an unmodified SearXNG as a separate sidecar process
 
 - **Meilisearch** is a document index over your own data, not a web metasearch engine. Wrong tool.
 - **MiroFish** (`666ghj/MiroFish`) is a multi-agent swarm prediction engine. Its GraphRAG indexes only uploaded seed material, and it exposes no query-in/web-results-out endpoint. Using it here is a category error.
+
+
+## 12. PDFs and Google-style dorks
+
+Research runs a small dork lane after the planner: up to
+`QUILL_DORK_QUERIES` variants of the best plan queries get ` filetype:pdf`
+appended, and their results are crawled like any other page.
+
+- Operators pass through verbatim: `_searxng` sends `q` as built, so
+  `filetype:pdf`, `site:` and `intitle:` reach the engines. SearXNG forwards
+  them to Google CSE, Bing and DuckDuckGo; the scraper fallbacks honour the
+  same syntax.
+- The lane strips an operator the planner already used before appending its
+  own, so `filetype:pdf filetype:pdf` cannot narrow a query to nothing.
+- `QUILL_DORK=0` disables it; `QUILL_DORK_QUERIES` caps it (default 2, each
+  query costs at most `pages_per_query` pages).
+- A response whose body starts with `%PDF` is extracted with MarkItDown, not
+  handed to the HTML parser. An HTML login page served at a `.pdf` URL falls
+  through to the normal parser instead of becoming garbage text.
+- Extraction is best-effort: a scanned PDF with no text layer yields nothing
+  and the page is dropped by the relevance filter, not turned into fake prose.
