@@ -462,6 +462,10 @@ pub struct ChatReply {
     /// notice that says so, and that notice belongs in the bubble: pasting it
     /// into the reader's draft would replace their work with a warning.
     pub wrote_document: bool,
+    /// Questions instead of a document, when research found no evidence.
+    /// Empty on an ordinary turn; the panel renders a questionnaire card.
+    #[serde(default)]
+    pub questions: Vec<serde_json::Value>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -477,6 +481,7 @@ struct SidecarReply {
     task: String,
     sources: Vec<ChatSource>,
     wrote_document: bool,
+    questions: Vec<serde_json::Value>,
 }
 
 /// Answers one assistant turn, sidecar first.
@@ -858,6 +863,7 @@ async fn chat_via_sidecar_or_direct(payload: &serde_json::Value) -> AppResult<Ch
             task: answered.task,
             sources: answered.sources,
             wrote_document: answered.wrote_document,
+            questions: answered.questions,
         }),
         Err(AppError::Offline) => {
             tracing::info!("sidecar chat unavailable; answering directly");
@@ -868,6 +874,7 @@ async fn chat_via_sidecar_or_direct(payload: &serde_json::Value) -> AppResult<Ch
                 task: String::new(),
                 sources: Vec::new(),
                 wrote_document: false,
+                questions: Vec::new(),
             })
         }
         Err(other) => Err(other),
@@ -1084,6 +1091,10 @@ async fn stream_chat(
             .or_else(|| value.get("wrote_document"))
             .and_then(|v| v.as_bool())
             .unwrap_or(false),
+        questions: serde_json::from_value(
+            value.get("questions").cloned().unwrap_or(serde_json::Value::Null),
+        )
+        .unwrap_or_default(),
     }))
 }
 
@@ -1141,11 +1152,17 @@ async fn post_chat_to_sidecar_within(
         .get("wrote_document")
         .and_then(|w| w.as_bool())
         .unwrap_or(true);
+    let questions = body
+        .get("questions")
+        .cloned()
+        .and_then(|value| serde_json::from_value(value).ok())
+        .unwrap_or_default();
     Ok(SidecarReply {
         reply,
         task,
         sources,
         wrote_document,
+        questions,
     })
 }
 

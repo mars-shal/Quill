@@ -578,7 +578,7 @@ class Task:
         concept_mode: str = "reference", token_saving: bool = False,
         natural_voice: bool = False, writing_profile: str = "",
         variant: str = "balanced", on_draft=None, document_type: str = "auto",
-        humanize: bool | None = None,
+        humanize: bool | None = None, clarify: bool = False,
     ):
         """Run a long-form write and record one generation ledger entry.
 
@@ -596,7 +596,7 @@ class Task:
                 concept_mode=concept_mode, token_saving=token_saving,
                 natural_voice=natural_voice, writing_profile=writing_profile,
                 variant=variant, on_draft=on_draft, document_type=document_type,
-                humanize=humanize,
+                humanize=humanize, clarify=clarify,
             )
         except Exception as exc:
             self._record_generation(
@@ -673,12 +673,71 @@ class Task:
         )
 
     @timed("Task.Write")
+    def _similar_topics(self, concept: str, prompt: str = "") -> list[str]:
+        """Three real subjects a reader might have meant.
+
+        One cheap call, clearly presented as suggestions. The resolver must
+        never swap the user's own subject for one of these on its own -- that
+        is how "Acuverian Drive" became "How to Write a".
+        """
+        request = (
+            f'The topic "{concept}" returned no usable web sources. It may be '
+            "fictional, misspelled, or too new.\n"
+            "Name three real, widely documented subjects a reader might have meant. "
+            "One per line as: Name - one short reason. No numbering, no other text."
+        )
+        try:
+            reply = self.agent.Quill(request, temperature=0.4) or ""
+        except Exception as exc:
+            logger.warning("similar-topic suggestions failed: {}: {}", type(exc).__name__, exc)
+            return []
+        topics: list[str] = []
+        for line in str(reply).splitlines():
+            cleaned = line.strip().lstrip("-*•0123456789.) ").strip()
+            if not cleaned:
+                continue
+            name = re.split(r"\s[—–-]\s|:\s", cleaned, maxsplit=1)[0].strip().strip('"').strip()
+            if not 1 <= len(name.split()) <= 6 or len(name) < 4:
+                continue
+            if name.lower() in {existing.lower() for existing in topics}:
+                continue
+            topics.append(name)
+            if len(topics) == 3:
+                break
+        return topics
+
+    def _clarify_questions(self, concept: str, prompt: str = "") -> list[dict]:
+        options = [
+            {
+                "label": f"Use “{topic}” instead",
+                "description": "Research this real subject and write the report.",
+            }
+            for topic in self._similar_topics(concept, prompt)[:2]
+        ]
+        options.append({
+            "label": "Keep the original subject",
+            "description": "Search again under the same name.",
+        })
+        options.append({
+            "label": "I'll type the real subject",
+            "description": "Use the box below to name a real subject or an analogue.",
+        })
+        return [{
+            "header": "Subject",
+            "question": (
+                f"I couldn't find usable sources for “{concept}”. "
+                "Which subject should I research instead?"
+            ),
+            "multiSelect": False,
+            "options": options[:4],
+        }]
+
     def _write(
         self, prompt: str, document_id: str, session_name: str = "",
         concept_mode: str = "reference", token_saving: bool = False,
         natural_voice: bool = False, writing_profile: str = "",
         variant: str = "balanced", on_draft=None, document_type: str = "auto",
-        humanize: bool | None = None,
+        humanize: bool | None = None, clarify: bool = False,
     ):
         write_started = time.monotonic()
         document = self.database.get(document_id) or {}
@@ -729,6 +788,23 @@ class Task:
         )
         research_note = _research_note(research)
         evidence = _evidence_of(research)
+
+        # No evidence is a question, not a dead end. The writer's gate would
+        # refuse every section and return a "Generation Halted" notice; the
+        # reader learns more from being asked which real subject they meant.
+        # Only the chat path asks; a library run still receives the ordinary
+        # gate notice, because it has no composer to render a card in.
+        if clarify and int(evidence.get("relevant_pages") or 0) == 0:
+            needs_input = {
+                "reason": "no_evidence",
+                "topic": concept["concept"],
+                "evidence": evidence,
+                "questions": self._clarify_questions(concept["concept"], prompt),
+            }
+            return {
+                "error": "No usable sources were found for this subject.",
+                "needs_input": needs_input,
+            }
         style_parts = []
         type_style = document_type_style(document_type, str(document.get("kind") or ""), prompt)
         if type_style:

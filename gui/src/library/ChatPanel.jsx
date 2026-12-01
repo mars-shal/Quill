@@ -1627,9 +1627,21 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
         })
       },
     })
-      .then(({ reply, transport, task, sources, wroteDocument }) => {
+      .then(({ reply, transport, task, sources, wroteDocument, questions }) => {
         if (turn !== turnSeq.current) return
         setTyping(false)
+        // Research found no evidence. The pipeline asked instead of writing, so
+        // render the questionnaire card here rather than the halt notice.
+        if (Array.isArray(questions) && questions.length) {
+          appendReply({
+            id: nextMessageId('ai'),
+            role: 'ai',
+            text: 'I could not find usable sources for that subject. Pick the closest answer, or type your own.',
+            questions,
+            status: 'Clarify',
+          })
+          return
+        }
         // A turn that produced a document belongs in the document. WRITE and
         // REWRITE both return the piece itself -- a rewrite is the draft after
         // the reader's instruction, not a comment about it -- so sending either

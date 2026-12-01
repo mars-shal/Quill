@@ -485,6 +485,23 @@ def _normalise_chat_answer(task_type: str, result) -> dict:
     if not isinstance(result, dict):
         raise RuntimeError(f"{task_type} returned {type(result).__name__}, not a result")
 
+    # The pipeline asked a question instead of writing. This is not an error and
+    # not a document: the panel renders the card and the answers come back as
+    # the next turn.
+    needs_input = result.get("needs_input")
+    if isinstance(needs_input, dict) and needs_input.get("questions"):
+        return {
+            "reply": (
+                "I couldn't find usable sources for that subject. "
+                "A few choices will change the result."
+            ),
+            "task": task_type,
+            "sources": [],
+            "questions": needs_input.get("questions") or [],
+            "needs_input": needs_input,
+            "wrote_document": False,
+        }
+
     if result.get("blocked"):
         raise RuntimeError(str(result.get("error") or result["blocked"]))
     if result.get("error"):
@@ -664,6 +681,7 @@ def _chat_dispatch(
                 writing_profile=writing_profile, variant=variant,
                 document_type=document_type,
                 on_draft=lambda text: _emit_draft(text, "WRITE"),
+                clarify=True,
             )
         elif task_type == "REWRITE":
             # ReWrite reads `written:{id}`, which a fresh draft does not have. The
@@ -676,6 +694,7 @@ def _chat_dispatch(
                 writing_profile=writing_profile, variant=variant,
                 document_type=document_type,
                 on_draft=lambda text: _emit_draft(text, "REWRITE"),
+                clarify=True,
             )
             if _chat_task_blocked(written):
                 return _normalise_chat_answer(task_type, written)
@@ -683,6 +702,7 @@ def _chat_dispatch(
                 question or task, ephemeral_id, natural_voice=natural_voice,
                 writing_profile=writing_profile, document_type=document_type,
                 on_draft=lambda text: _emit_draft(text, "REWRITE"),
+                clarify=True,
             )
         elif task_type == "CRITIQUE":
             # Same reasoning as ReWrite: there is nothing to critique until the
@@ -693,6 +713,7 @@ def _chat_dispatch(
                 writing_profile=writing_profile, variant=variant,
                 document_type=document_type,
                 on_draft=lambda text: _emit_draft(text, "CRITIQUE"),
+                clarify=True,
             )
             if _chat_task_blocked(written):
                 return _normalise_chat_answer(task_type, written)

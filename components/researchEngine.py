@@ -290,6 +290,37 @@ def _is_proper_name(entity: str) -> bool:
     return 0 < len((entity or "").split()) <= _MAX_ANCHOR_WORDS
 
 
+# Title fragments that are not entities. A search for "how to write a report"
+# returns PDFs titled "How to Write a Report"; treating that phrase as the
+# subject is how "Acuverian Drive" was once rewritten to "How to Write a".
+_GENERIC_ENTITY_WORDS = {
+    "how", "what", "why", "when", "where", "who", "which",
+    "the", "a", "an", "this", "that", "these", "those",
+    "write", "writing", "read", "reading", "guide", "handbook",
+    "report", "reports", "paper", "papers", "pdf", "download",
+    "best", "top", "free", "complete", "ultimate", "introduction",
+    "overview", "summary", "examples", "template", "tips",
+}
+
+
+def _usable_entity(text: str) -> bool:
+    """Whether a title-derived phrase can stand in as a subject.
+
+    Real entities are proper names or at least two content words. Generic
+    title furniture ("How to Write a", "Report Writing Guide") is rejected:
+    it is a description of the page, not the thing being researched.
+    """
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*", str(text or ""))
+    if len(words) < 2 or len(" ".join(words)) > 60:
+        return False
+    if words[0].lower() in _GENERIC_ENTITY_WORDS:
+        return False
+    content = [word for word in words if word.lower() not in _GENERIC_ENTITY_WORDS]
+    if len(content) < 2:
+        return False
+    return any(word[:1].isupper() for word in content)
+
+
 def _entity_in_text(entity: str, text: str) -> bool:
     """True when ``entity`` occurs in ``text`` as a standalone phrase.
 
@@ -407,7 +438,7 @@ def _usable_query(query: object) -> bool:
 
 class ResearchEngine:
     # Bump to invalidate every cached entity anchor when confirmation changes.
-    ENTITY_CACHE_VERSION = "v2"
+    ENTITY_CACHE_VERSION = "v3"
     # Extra pages the rescue rounds may add beyond the normal ceiling. Bounded
     # so a full plan can still be corrected without making the run unbounded.
     RESCUE_PAGE_BUDGET = 16
@@ -895,6 +926,12 @@ Respond with JSON only:
             return concept.strip()
 
         attested = self._attested_entity(hits)
+        if attested and not _usable_entity(attested):
+            logger.info(
+                "entity resolution: rejecting generic title phrase '{}' (not an entity)",
+                _audit_text(attested, 80),
+            )
+            attested = ""
         confirmed = _entity_confirmed(entity, hits)
 
         # Prompt-vs-anchor comparison. The provenance line can only test
@@ -934,8 +971,18 @@ Respond with JSON only:
         # rather than from the model or from the concept.
         from_titles = False
         if attested and (ambiguous or not confirmed):
-            entity = attested
-            from_titles = True
+            # A name the user typed outranks a phrase found in result titles.
+            # The previous order did the opposite, so a real prompt subject
+            # ("Acuverian Drive") was replaced by "How to Write a" from a PDF
+            # title, and every downstream query searched the wrong thing.
+            if not ambiguous and prompt.strip() and _entity_in_text(entity, prompt):
+                logger.info(
+                    "entity resolution: keeping user-named '{}' over title phrase '{}'",
+                    _audit_text(entity, 80), _audit_text(attested, 80),
+                )
+            else:
+                entity = attested
+                from_titles = True
         elif not confirmed:
             logger.info(
                 "entity resolution: {} -> FALLBACK (no result names it; top was '{}')",

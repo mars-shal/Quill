@@ -630,6 +630,44 @@ chk("humanize returns both texts and the scores",
     and "report" in inspect.getsource(_Handler._humanize))
 
 
+# --- clarification instead of a halt stub -------------------------------
+from components.researchEngine import _usable_entity
+from components.orchestrator import Task as _ClarifyTask
+from api import _normalise_chat_answer as _normalise
+
+chk("a generic title phrase is not an entity", _usable_entity("How to Write a") is False)
+chk("a report title is not an entity", _usable_entity("Report Writing Guide") is False)
+chk("a real subject survives the filter", _usable_entity("Acuverian Drive") is True)
+
+
+class _FakeClarifyAgent:
+    def Quill(self, prompt, temperature=0.0):
+        return (
+            "Suspension bridge - a comparable long-span structure\n"
+            "Cable-stayed bridge - a related design\n"
+            "Aqueduct - historical transport infrastructure\n"
+        )
+
+
+_clarify = _ClarifyTask.__new__(_ClarifyTask)
+_clarify.agent = _FakeClarifyAgent()
+_questions = _ClarifyTask._clarify_questions(_clarify, "Acuverian Drive")
+chk("a no-evidence run asks one subject question", len(_questions) == 1)
+chk("the question offers the analogous subject",
+    _questions[0]["options"][0]["label"].startswith("Use “Suspension bridge”"),
+    str(_questions[0]["options"][:2]))
+chk("the question keeps a free choice",
+    any("type the real subject" in option["label"].lower() for option in _questions[0]["options"]))
+
+_normal = _normalise("WRITE", {"needs_input": {
+    "reason": "no_evidence",
+    "topic": "Acuverian Drive",
+    "questions": _questions,
+}})
+chk("the chat reply carries the questions", bool(_normal.get("questions")))
+chk("a question is not treated as a document", _normal.get("wrote_document") is False)
+
+
 def main() -> int:
     passed = sum(1 for ok, _, _ in RESULTS if ok)
     for ok, label, extra in RESULTS:
