@@ -2079,7 +2079,7 @@ function WritingPanel({ draft, update, documents = [] }) {
         <div className="settings-profile-head">
           <div>
             <strong>Writing profile</strong>
-            <p>Studies only the documents in this library. It refreshes automatically each week and when your library changes, and is used to steer generated prose.</p>
+            <p>Studies only the documents in this library. It refreshes automatically each week and when your library changes, and is used to steer generated prose. When empty, long-form writing uses the built-in C6 readability profile.</p>
           </div>
           <button className="soft-button" type="button" onClick={studyWriting} disabled={profileState === "loading"}>
             {profileState === "loading" ? "Studying…" : "Refresh now"}
@@ -2096,7 +2096,7 @@ function WritingPanel({ draft, update, documents = [] }) {
             <button className="link-button" type="button" onClick={() => update("writingProfile", "")}>Forget profile</button>
           </div>
         ) : (
-          <p className="settings-profile-empty">No profile yet. Build one to make generated text follow your own rhythm and vocabulary.</p>
+          <p className="settings-profile-empty">No personal profile yet. Long-form writing uses the built-in C6 readability profile. Build one to replace it with your own rhythm and vocabulary.</p>
         )}
       </div>
       <div className="settings-update-card">
