@@ -1,0 +1,4106 @@
+[
+ {
+  "text": "Temperature and cooling demand reduction by green-roof types in different climates and urban densities: A co-simulation parametric study",
+  "x0": 73.8219,
+  "top": 137.129816,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Tobi Eniolu Morakinyoa,\u2217, K.W.D.Kalani.C. Dahanayakeb, Edward Nga,c, Cheuk Lun Chowb",
+  "x0": 73.8219,
+  "top": 193.47260000000006,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "aInstitute of Future Cities, Chinese University of Hong Kong, New Territories, Hong Kong bDepartment of Architecture and Civil Engineering, City University of Hong Kong, Kowloon, Hong Kong cSchool of Architecture, Chinese University of Hong Kong, New Territories, Hong Kong",
+  "x0": 73.8219,
+  "top": 226.85269300000004,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "a r t i c l e i n f o a b s t r a c t",
+  "x0": 73.8219,
+  "top": 273.99249840000004,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Article history:",
+  "x0": 73.8219,
+  "top": 296.896581,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Received 15 November 2016 Received in revised form 16 February 2017 Accepted 28 March 2017 Available online 30 March 2017",
+  "x0": 73.82205712,
+  "top": 305.46448100000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Keywords:",
+  "x0": 73.8219,
+  "top": 350.894181,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Cooling demand Green-roofs Cooling effect Urban densities",
+  "x0": 73.8219,
+  "top": 359.46218100000004,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "zones Climate Co-simulation",
+  "x0": 98.987,
+  "top": 393.733781,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "extent to be implemented.",
+  "x0": 240.53706794000004,
+  "top": 450.28944523000007,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1. Introduction",
+  "x0": 73.8219,
+  "top": 506.323621,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "As a consequence of rapid urbanization, many global cities have been transformed into congested and overpopulated concrete jungles leading to a number of environmental problems such as pollution of its various forms, urban heat island (UHI) and heat stress, among others [1]. The UHI phenomenon basically arises from the heat storage capacity of paved areas, anthropogenic heating and reduction of green spaces leading to higher urban than rural daytime and nighttime air and surface temperatures [2]. In a bid to mitigate or adapt to UHI and heat stress, several countermeasures such as urban greening (i.e. tree-planting, fac\u00b8 ade greening and",
+  "x0": 85.7771,
+  "top": 527.2452210000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "\u2217 Corresponding author.",
+  "x0": 78.8686,
+  "top": 660.8757,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "E-mail address: tobimorak@cuhk.edu.hk (T.E.",
+  "x0": 86.07604818000002,
+  "top": 672.7550806600001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Morakinyo).",
+  "x0": 223.2923,
+  "top": 672.7552810000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "http://dx.doi.org/10.1016/j.enbuild.2017.03.066 0378-7788/\u00a9 2017 Elsevier B.V. All rights reserved.",
+  "x0": 73.8219,
+  "top": 690.910281,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Energy and Buildings",
+  "x0": 266.9607,
+  "top": 57.458617000000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "journal homepage: www.elsevier.com/locate/enbuild",
+  "x0": 214.1995,
+  "top": 88.66161700000009,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "This paper presents a parametric study on the effect of four green-roof types on outdoor/indoor temper-",
+  "x0": 240.5373,
+  "top": 297.26315100000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "ature and cooling demand under four different climates and three urban densities using co-simulation",
+  "x0": 240.53730054,
+  "top": 306.82704523000007,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "approach with ENVI-met and EnergyPlus. Results reveal an outdoor nighttime warming effect of not more than 0.2\u25e6C which is most obvious with the semi-extensive while the outdoor and indoor cooling effect ranges between 0.05\u20130.6\u25e6C and 0.4\u20131.4\u25e6C, respectively depending on the green-roof type, urban",
+  "x0": 240.53689044000004,
+  "top": 316.3912452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "density and time of the day. These daytime temperature reductions also vary per prevailing climates and",
+  "x0": 240.53706364000004,
+  "top": 345.08364523000006,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "follow this order: hot-dry, hot (or warm)-humid, and temperate which can be explained by the inter-",
+  "x0": 240.53747823999998,
+  "top": 354.6478452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "play between solar intensity/air temperature and relative humidity between the regions. In a hot-humid",
+  "x0": 240.53723843999995,
+  "top": 364.2119452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "region, the evaporative cooling potential of greenery is dampened when compared to hot-dry region.",
+  "x0": 240.53719893999994,
+  "top": 373.77614523000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "This is also true for region with low solar intensity and humidity like the temperate region. In terms",
+  "x0": 240.53735574,
+  "top": 383.3403452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "of cooling demand reduction, 5.2% was observed in hot-dry climate on the hottest day of the year with",
+  "x0": 240.53695133999997,
+  "top": 392.9044452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "full-intensive green-roof while the least saving of 0.1% was found with semi-extensive green-roof in tem-",
+  "x0": 240.53727673999998,
+  "top": 402.4686452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "perate climate. In general, for both outdoor temperature and cooling demand reduction, semi-intensive",
+  "x0": 240.53720604000006,
+  "top": 412.0328452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "green-roof was found more effective than its full-extensive counterpart while the higher spatial green-",
+  "x0": 240.53697024000002,
+  "top": 421.5970452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "roof is most important for indoor temperature reduction irrespective of the leaf density of the greenery.",
+  "x0": 240.53718254000006,
+  "top": 431.1611452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Therefore, the intent of green-roof installation should be a determining factor for the type and spatial",
+  "x0": 240.53729854000005,
+  "top": 440.7253452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "\u00a9 2017 Elsevier B.V. All rights reserved.",
+  "x0": 459.80632502000003,
+  "top": 459.9533513200001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "roof greening), cool roof, water-retentive materials, modification of",
+  "x0": 343.3113,
+  "top": 506.323721,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "urban morphology, insulation of buildings, application of irrigation",
+  "x0": 343.31158450999993,
+  "top": 516.784521,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "systems [3,4] have been suggested and are being implemented by",
+  "x0": 343.3116567899999,
+  "top": 527.2452772500001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "urban planners and landscape architects. Urban greening is one of",
+  "x0": 343.3115311,
+  "top": 537.70607725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "the most effective of these countermeasures as it directly reduces",
+  "x0": 343.3114875,
+  "top": 548.166821,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "solar gains by surfaces. Of all forms of urban greening, tree-planting",
+  "x0": 343.31186948999994,
+  "top": 558.6275772500001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "is the most efficient and more advocated for ground surface tem-",
+  "x0": 343.31178298,
+  "top": 569.08837725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "perature reduction. However, the contribution of roofs\u2019 surfaces",
+  "x0": 343.31142948999997,
+  "top": 579.549121,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "cannot be overemphasized as they cover more than 20% of the",
+  "x0": 343.31130077999995,
+  "top": 590.00987725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "total urban surface [3]. Hence, cooling roof surfaces\u2019 temperature",
+  "x0": 343.31178338999996,
+  "top": 600.4706772500001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "could significantly contribute to UHI mitigation, indoor air temper-",
+  "x0": 343.31201178,
+  "top": 610.9314772500001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "ature reduction and lowered cooling energy demand [5,6]. This is",
+  "x0": 343.31143899000006,
+  "top": 621.3922210000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "even more important due to limitation of ground surface area for",
+  "x0": 343.3112715,
+  "top": 631.8529772500001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "ground level tree-planting especially in high-density cities. There-",
+  "x0": 343.31175010000004,
+  "top": 642.31377725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "fore, green-roofs though ancient practice, are becoming popular as",
+  "x0": 343.31128259,
+  "top": 652.77457725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "a potential alternative and means of re-establishing the connection",
+  "x0": 343.31188121,
+  "top": 663.2353210000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "green-roof is a roof top used for plantation with the use of a suitable growing medium. In recent years, green-roofs have been getting popular as a suitable technique of introducing greenery into congested cities [9]. Latest technological advancements have enhanced the flexibility and speed of construction of green-roofs enabling them to be integrated into most of the projects. Modern green-roofs are generally consisting with number of layers. These may include vegetation, growth substrate, filter fabric, drainage element, root barrier, insulation and water proofing membrane depending upon the location and the requirements [9\u201311]. In a broader perspective, green-roofs are classified into intensive and extensive based on the thickness of the substrate layer. Green-roofs with thin substrate layer (<15 cm) are considered as extensive green-roofs. On the other hand, if the substrate is thicker (20\u2013200 cm), they are considered as intensive green-roofs. These layers enhance the insulation capacity of a conventional roof by controlling the heat transfer into the building [12]. In addition, these layers block the solar radiation reaching the building surface. Only limited type of vegetation can be grown in extensive green-roofs such as grass. Intensive green-roofs have more flexibility in accommodating shrubs and small trees. However, they require more attention in structural support, maintenance and irrigation [13,14]. Therefore, extensive green-roofs are widely used in practice due to lower cost and maintenance compared to intensive green-roofs [9]. Solar radiation is the main heat source into the buildings. Integration of vegetation to the building surface is an effective way of controlling this heat gain [15,16] as greenery absorb the solar heat and evaporates water through biological functions and metabolism, a process known as evapotranspiration which essentially creates a cooling effect in the surrounding. The evaporative cooling potential of the vegetation layer may depend upon characteristics of vegetation such as foliage density and leaf thickness [17,18].",
+  "x0": 84.63235480999998,
+  "top": 47.53587725000011,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Green-roofs have a range of benefits: they improve the microclimate, minimize heat island, lowers the building envelope temperature and reduce energy consumption and peak cooling load of the building at both city, neighborhood and building scale [13,18,19]. Besides, they are known for reducing the risk of flooding by retaining rainwater and delaying the peak flow [20,21] and also helps to control the urban sound pollution [22]. Moreover, they are efficient in absorbing gaseous pollutants including greenhouse gas emissions and helps remove of particulate pollutants thereby contributing to improved urban air quality [23,24].",
+  "x0": 96.58651478,
+  "top": 382.28087725,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "The performance of green-roofs for urban cooling and energy reduction is dependent on several factors based on findings from previous studies. First, building height and urban density: previous studies [25,26] have shown a negligible cooling effect of extensive and intensive green-roof in medium to high density neighborhood. It has also been established that intensive green-roof provides better environmental and energy reduction benefit than their extensive counterparts mainly due to higher soil depth and leaf density implemented in the former [27]. Another important factor is the geographical location on the green-roof installation. While several studies have investigated the benefit of green-roof, most did so under singular climatic condition and as such their conclusion are restricted with the geographical scope of their study.",
+  "x0": 96.58724103,
+  "top": 486.88857725,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "In the present study, we concurrently studied the outdoor/indoor temperature and indoor electricity peak changes effected by the implementation of four types of green-roofs see Fig. 1; full-intensive (100% greenery coverage), semi-intensive (50% greenery coverage), full-extensive (100% greenery coverage), and semi-extensive (50% greenery coverage) compared to a conventional roof (with no greenery), under four different climates (i.e. hot-dry, hot-humid, warm-humid and temperate) and three urban densities (High, medium and low) using an integrated",
+  "x0": 96.58671441999999,
+  "top": 622.87857725,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "resents one of the few where energy and microclimate benefits",
+  "x0": 354.12121908999995,
+  "top": 47.53587725000011,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "was investigated concurrently for different green-roof types, urban",
+  "x0": 354.12145258,
+  "top": 57.996621000000005,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "densities and climates in a neighborhood scale. This was achieved",
+  "x0": 354.12159610000003,
+  "top": 68.45737725000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "by integrated building energy simulation, EnergyPlus and urban",
+  "x0": 354.12182249,
+  "top": 78.9181772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "climate model, ENVI-met.",
+  "x0": 354.12139908999995,
+  "top": 89.37892099999999,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "2. Methodology",
+  "x0": 354.1212,
+  "top": 121.01032100000009,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "This section presents our study\u2019s scenario development, mod-",
+  "x0": 366.0764,
+  "top": 141.931921,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "els\u2019 description and methodology of integrating the two modelling",
+  "x0": 354.12163689,
+  "top": 152.39272100000005,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "tools i.e. EnergyPlus for assessing indoor temperature/electricity",
+  "x0": 354.12172168999996,
+  "top": 162.853521,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "peak benefits and ENVI-met model for assessing the outdoor cool-",
+  "x0": 354.12184705,
+  "top": 173.31432100000006,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ing effects by the green-roof retrofit.",
+  "x0": 354.1218355,
+  "top": 183.775121,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "2.1. Description of simulation tools",
+  "x0": 354.1212,
+  "top": 214.9084210000001,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "To simulate the micro-climate of our predefined neighborhood,",
+  "x0": 366.0764,
+  "top": 235.829921,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ENVI-met V4, a three-dimensional (3D) non-hydrostatic, micro-",
+  "x0": 354.12179016999994,
+  "top": 246.29067725000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "climatological, and computational fluid dynamics model which employs the standard k \u2212 \u03b5 turbulence model in closing the Reynold",
+  "x0": 354.12148858999996,
+  "top": 256.751521,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Average Navier-Stokes (RANS) equations was employed. ENVI-met",
+  "x0": 354.12176788999994,
+  "top": 277.67312100000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "has the capability to simulate the surface-plant-atmosphere inter-",
+  "x0": 354.12158608999994,
+  "top": 288.13387725000007,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "actions within or around a complex urban geometry making it a",
+  "x0": 354.12174689999995,
+  "top": 298.5946772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "commonly used tool for modelling different urban atmospheric",
+  "x0": 354.12145780000003,
+  "top": 309.05547725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "processes including wind flow, turbulence, urban microclimate,",
+  "x0": 354.12128086999996,
+  "top": 319.51622100000003,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "pollutant dispersion, radiation fluxes, and soil temperatures. The model has fine resolution grid (0.5 \u2212 10 m) making analyses of",
+  "x0": 354.12138207,
+  "top": 329.97697725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "small-scale interactions between individual buildings, surfaces and",
+  "x0": 354.1215904899999,
+  "top": 350.89847725000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "plants possible. Previous studies have employed and validated this",
+  "x0": 354.12180971,
+  "top": 361.35927725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "model for green-roof related research, for instance, a strong correlation (R2= 0.82\u20130.96) was found between measured and simulated",
+  "x0": 354.1213333,
+  "top": 371.82007725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "air temperature on rooftops (greened and non-greened) [27,30,31] while a strong agreement (R2= 0.79\u20130.85) have also been noted",
+  "x0": 354.12128677999993,
+  "top": 392.74162100000007,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "under tree-shade and/or open-spaces at pedestrian level [32\u201334]",
+  "x0": 354.12143728,
+  "top": 413.66317725000005,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "with 20\u201325% percentage error. Based on these capabilities and",
+  "x0": 354.1212,
+  "top": 424.12392100000005,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "validity, ENVI-met can be said to be useful tool for urban plan-",
+  "x0": 354.12171569,
+  "top": 434.58467725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ners, architects and urban climatologists who want to simulate the",
+  "x0": 354.12116278,
+  "top": 445.04552100000006,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "meteorological components of the urban environment. A detailed",
+  "x0": 354.12118040000007,
+  "top": 455.50627725000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "description of this model with all equations can be found in Bruse",
+  "x0": 354.12160509,
+  "top": 465.96702100000005,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "and Fleer [35] and Huttner and Bruse [36]. The model is freely",
+  "x0": 354.12134589000004,
+  "top": 476.42777724999996,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "available at http://www.envi-met.info.",
+  "x0": 354.12144458,
+  "top": 486.88857725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "To simulate the indoor micro-climate and energy use, Energy-",
+  "x0": 366.07654492999995,
+  "top": 497.3493772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Plus, an open source simulation code was adopted. The program",
+  "x0": 354.12162498,
+  "top": 507.810121,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "enables users to model buildings with mechanical and electrical",
+  "x0": 354.12136297999996,
+  "top": 518.27087725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "systems with integrated thermal controls and perform simulations",
+  "x0": 354.12150757999996,
+  "top": 528.7316772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "based on real building descriptions. It uses a combination of pro-",
+  "x0": 354.12136977999995,
+  "top": 539.192421,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "gram modules to simulate the thermal environments of building",
+  "x0": 354.12123338999993,
+  "top": 549.65317725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "indoors, which operates based on the fundamental heat balance",
+  "x0": 354.12112737999996,
+  "top": 560.1139772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "principle [37,38]. Green-roof module in EnergyPlus based on heat",
+  "x0": 354.12186349,
+  "top": 570.5747210000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "balance equations are developed and validated by Sailor [39]. It",
+  "x0": 354.1216642999999,
+  "top": 581.03547725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "is a widely accepted design tool for assessing the likely magni-",
+  "x0": 354.1216449,
+  "top": 591.49627725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "tude of energy saving through green-roofs. The model takes into",
+  "x0": 354.12134348000006,
+  "top": 601.9570772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "account, long-wave and short-wave radiation exchange within",
+  "x0": 354.12106889,
+  "top": 612.417821,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "the plant canopy, convective heat transfers effect of the plant",
+  "x0": 354.12164339000003,
+  "top": 622.87857725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "canopy, evapotranspiration and heat conduction in the soil layer.",
+  "x0": 354.12142888000005,
+  "top": 633.3393772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "It also enables specifying various aspects of green-roof construc-",
+  "x0": 354.12123059,
+  "top": 643.80017725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "tion including growing media depth, thermal properties, plant",
+  "x0": 354.12135448000004,
+  "top": 654.26097725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "canopy density, plant height, and stomatal conductance and soil",
+  "x0": 354.12162588999996,
+  "top": 664.7217772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "moisture conditions [40\u201342]. Other studies have coupled ENVI-met",
+  "x0": 354.12183159999995,
+  "top": 675.18257725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "with EnergyPlus [27,43,44] to concurrently study the interac-",
+  "x0": 354.12178609,
+  "top": 685.643321,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "tion between outdoor micro-climate condition and indoor energy use. Specifically, Berardi [27] found \u00b15% between simulated and modelling",
+  "x0": 354.12164657999995,
+  "top": 696.10407725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "measured monthly energy use using this co-simulation technique.",
+  "x0": 73.8219,
+  "top": 404.44792100000006,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "EnergyPlus is freely available at https://energyplus.net/downloads.",
+  "x0": 73.82257988999999,
+  "top": 414.90872100000007,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2.2. Scenarios\u2019 development",
+  "x0": 73.8219,
+  "top": 437.237021,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "Sixty (60) scenarios have been developed to demonstrate the benefit of different green-roofs on outdoor cooling and indoor energy demand reduction under different climates and urban densities using integrated modelling system of EnergyPlus and ENVI-met. A 90 m \u00d7 200 m neighborhood with a row layout of buildings was modeled in ENVI-met (see Fig. 1). The buildings are of uniform height of 60 m, 30 m and 10m, representing high, medium and low density neighborhood, respectively (see Fig. 1(a)). Five rooftop types were also tested for each urban density: conventional rooftop (without greenery) was assumed as the reference condition. Others include intensive green-roof composed of 0.7 m soil thickness, 1 m canopy height of leaf area index,1LAI = 2 while the extensive roof is contained of grasses of 0.3 m of LAI = 2, soil thickness of 0.3 m (see Fig. 1(b)). Two sub-type of intensive and extensive green-roof were further tested: full-intensive (extensive) was made up of with 100% green coverage while semi-intensive (extensive) which contains somewhat realistic 50% green coverage (see Fig. 1(c)). To analyze the summer microclimate and electricity peak change effects of the green-roofs under different climatic",
+  "x0": 85.7771,
+  "top": 458.15862100000004,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "1 LAI is the ratio of total leaf surface area to total ground area for an area with vegetation cover. Note that LAI = LAD (leaf area density which is defined as \u201ctotal one- sided leaf area (m2) per unit layer volume (m3) in each horizontal layer of the plant crown) in this study since the tree/grass canopy falls in with once vertical",
+  "x0": 79.6033,
+  "top": 681.3167930000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Fig. 1. Schematic diagram of (a) ENVI-met\u2019s building/neighborhood layout, (b) green-roof types and (c) sub-green-roof types.",
+  "x0": 143.601,
+  "top": 381.54098100000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "condition, the above scenarios are implemented under four differ-",
+  "x0": 343.3113,
+  "top": 404.44792100000006,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ent summer climates and city; arid (hot-dry, Cairo), sub-tropical",
+  "x0": 343.31128918999997,
+  "top": 414.90872100000007,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(hot-humid, Hong Kong), sub-tropical (warm-humid, Tokyo), and",
+  "x0": 343.31124327,
+  "top": 425.36947725000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "oceanic (temperate, Paris) climates based on Koppens climate zone",
+  "x0": 343.31141269999995,
+  "top": 435.83027725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "classification. For the indoor energy simulation, the building at",
+  "x0": 343.3115225,
+  "top": 446.29107725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "the centre of the domain was selected (see Fig. 1(a)) while other",
+  "x0": 343.31185659999994,
+  "top": 456.75182100000006,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "scenario selection procedures remain unchanged. The settings of",
+  "x0": 343.31200499,
+  "top": 467.21257725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "EnergyPlus simulations and ENVI-met simulations are presented",
+  "x0": 343.31128749999993,
+  "top": 477.673321,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "in Tables 1 and 2, respectively.",
+  "x0": 343.31125887999997,
+  "top": 488.13407725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2.3. Models\u2019 integration framework",
+  "x0": 343.3113,
+  "top": 518.2706210000001,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "The co-simulation procedures of using ENVI-met simulation",
+  "x0": 355.2665,
+  "top": 539.192121,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "results as the boundary conditions of EnergyPlus computation and",
+  "x0": 343.31164637000006,
+  "top": 549.6528772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "vice-versa is presented in Fig. 2. The purpose is to harness the",
+  "x0": 343.31141269999995,
+  "top": 560.113721,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "strength of one to overcome the drawback of the other. Specifically,",
+  "x0": 343.31198339,
+  "top": 570.5744772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ENVI-met does not have the capability of simulating indoor energy",
+  "x0": 343.31153457999994,
+  "top": 581.03527725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "use while EnergyPlus is deficient in simulating outdoor micro-",
+  "x0": 343.31138529,
+  "top": 591.496021,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "climate. For the outdoor micro-climate simulations, each scenario",
+  "x0": 343.31139157999996,
+  "top": 601.9567772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "was initialized with weather data (e.g. wind speed, wind direction,",
+  "x0": 343.3116974899999,
+  "top": 612.41757725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ground temperature, relative humidity, radiation and sky condi-",
+  "x0": 343.31188338999993,
+  "top": 622.878321,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "tion) from the default EnergyPlus Weather (EPW) file and forced",
+  "x0": 343.3116044899999,
+  "top": 633.3390772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "at the model boundary using the model forcing function. How-",
+  "x0": 343.31179949,
+  "top": 643.79987725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ever, for the EnergyPlus simulation we did not follow the common",
+  "x0": 343.3119654899999,
+  "top": 654.2606772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "practice which is to use a city\u2019s representative weather data (EPW",
+  "x0": 343.31202049,
+  "top": 664.7214210000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "file) for the model initialization. We opined that this EPW are not",
+  "x0": 343.31145119,
+  "top": 675.18217725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "representative of the neighborhood\u2019s microclimate as it would not",
+  "x0": 343.3117947,
+  "top": 685.6429772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "contain the effect or urbanization and surface modification making",
+  "x0": 343.31149469999997,
+  "top": 696.1037210000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "them not so accurate for energy simulation. Therefore, ENVI-met grid.",
+  "x0": 343.31142558999994,
+  "top": 706.5644772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "density \u2013 20 m (L) \u00d7 10 m (W) \u00d7 60 m (H) High Medium density \u2013 20 m (L) \u00d7 10 m (W) \u00d7 30 m (H) Building design Low density \u2013 20 m (L) \u00d7 10 m (W) \u00d7 10 m (H)",
+  "x0": 177.3001,
+  "top": 47.774900000000116,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Type of building Office",
+  "x0": 90.60871667999996,
+  "top": 79.79888100000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Floor height 2.5 m",
+  "x0": 90.60894015999999,
+  "top": 88.36678100000006,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Window-wall ratio 60% of each fac\u00b8 ade",
+  "x0": 90.60878909999998,
+  "top": 96.9345810000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "summer day according to EnergyPlus Weather (EPW) file Hottest",
+  "x0": 185.3271,
+  "top": 110.48378100000014,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Cairo \u2013 7th July",
+  "x0": 167.46822295,
+  "top": 119.05134657000019,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Hong Kong \u2013 1st July Simulation period",
+  "x0": 167.46860572,
+  "top": 127.61924656999997,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Tokyo \u2013 3rd July",
+  "x0": 167.46897504,
+  "top": 136.18714656999998,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Paris \u2013 2nd July",
+  "x0": 167.46910713,
+  "top": 144.75528100000008,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Weather data Modified EPW files based on ENVI-met simulation separately for low, medium and high urban densities",
+  "x0": 90.60852328,
+  "top": 158.30448100000012,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2013 18.6 m2/person with activity level of 117 W/person People Lights \u2013 10.8 W/m2, with surface mount fluorescent lighting Internal heat gains Electrical Equipment \u2013 10.8 W/m2, with 0.5 fraction radiant",
+  "x0": 183.1785,
+  "top": 184.59939299999996,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Green-roof design",
+  "x0": 90.60823505999997,
+  "top": 216.0876935,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "of plants (m) = 1 Height",
+  "x0": 183.2613,
+  "top": 224.6555810000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "LAI = 2 Intensive Soil thickness (m) = 0.7",
+  "x0": 161.09279881999998,
+  "top": 233.2234810000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "of plants (m) = 0.3 Height",
+  "x0": 183.2613,
+  "top": 255.34048100000007,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "LAI = 2 Extensive Soil thickness (m) = 0.3",
+  "x0": 161.09279881999998,
+  "top": 263.908381,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Full 20 m (L) \u00d7 10 m (W) Semi 10 m (L) \u00d7 10 m (W)",
+  "x0": 90.60850697000001,
+  "top": 284.68660000000006,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Leaf reflectivity = 0.35",
+  "x0": 161.0929,
+  "top": 308.142581,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Leaf emissivity = 0.95",
+  "x0": 161.09287051,
+  "top": 316.71038100000004,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Minimal stomatal resistance (s/m) = 180",
+  "x0": 161.09292441000002,
+  "top": 325.278381,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Thermal Conductivity (W/m.K) = 0.90 Properties General Density (kg/m3) = 1850 [38,45,46]",
+  "x0": 161.09281325999999,
+  "top": 333.84614657000003,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Specific Heat (J/kg.K) = 850",
+  "x0": 161.09295745999998,
+  "top": 350.981981,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Thermal emissivity = 0.65",
+  "x0": 161.09257262,
+  "top": 359.549881,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Solar Absorptance = 0.35",
+  "x0": 161.09286142,
+  "top": 368.11744657,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "HVAC = heating ventilating and/or air-conditioning. VAV = Variable Air Volume. LAI = Leaf area Index.",
+  "x0": 84.6317,
+  "top": 381.14828100000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Table 2 Model configuration and initialization parameters\u2019 values.",
+  "x0": 84.63090702999995,
+  "top": 403.46463100000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Study location and climate types",
+  "x0": 90.6092,
+  "top": 439.52948100000003,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Simulation duration 24 h",
+  "x0": 90.60783400000003,
+  "top": 474.37578099999996,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Start time 6:00 a.m.",
+  "x0": 90.60820975000001,
+  "top": 482.94334657,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Spatial resolution 2 m \u00d7 2 m \u00d7 3 m Domain size 90 m \u00d7 200 m \u00d7 120 m",
+  "x0": 90.60805921999997,
+  "top": 490.1725,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Basic meteorological (wind speed, wind direction, ground temperature, relative humidity",
+  "x0": 90.60821257999999,
+  "top": 508.647281,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "radiation and sky condition) input",
+  "x0": 96.98462339999998,
+  "top": 517.215181,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Green-roof properties and dimension Similar to Table 1",
+  "x0": 90.60830307000003,
+  "top": 525.7829810000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "generated meteorological outputs from thirty-six (30) grid cells located 2 m away and at three height levels around the buildings at the centre of ENVI-met\u2019s domain were averaged to reproduce weather data (modified EPW file) for the EnergyPlus simulations following Fahmy et al. [47] and Yang et al. [48]. It is important to mention that modified EPW files are obtained separately for low, medium and high urban density for each considered city. This modification enables use to simulate the effect of urban density on local climate. We consider it as more accurate compared to use of the conventional EPW file. To illustrate this idea, Fig. 3 shows a comparison between air temperature with default and modified EPW (using ENVI-met output) under different urban densities in (a) Hong Kong and (b) Paris as an illustration. Clearly, the effect of urban density can be observed as daytime air temperature is higher with modified than default profile in Hong Kong and",
+  "x0": 84.6318,
+  "top": 551.302821,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Cairo (Hot-dry)",
+  "x0": 435.75952745999996,
+  "top": 426.55475511000003,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Hong Kong (Hot-humid);",
+  "x0": 435.75833431,
+  "top": 435.122881,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Tokyo (Warm-humid); &",
+  "x0": 435.75877103,
+  "top": 443.69068100000004,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Paris (Temperate)",
+  "x0": 435.75848236,
+  "top": 452.25858100000005,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "From EPW file for each location/climate",
+  "x0": 435.75924806,
+  "top": 508.64707782000005,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "wise in Paris. Also, the daytime value increases with lower urban",
+  "x0": 354.1212,
+  "top": 551.302821,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "density due to higher solar heat gain. The released solar heat at",
+  "x0": 354.12149908999993,
+  "top": 561.7636210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "night gets trapped in denser urban geometry resulting in higher",
+  "x0": 354.12115959000005,
+  "top": 572.2243772500001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "nighttime temperature which conforms with the observation of",
+  "x0": 354.1218177899999,
+  "top": 582.68517725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Theeuwes et.al [2]. This difference in default and modified due to",
+  "x0": 354.12148749999994,
+  "top": 593.14597725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "urban density effect exist in other climates, and parameters not",
+  "x0": 354.1215317,
+  "top": 603.6067210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "shown.",
+  "x0": 354.12129769,
+  "top": 614.06747725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "3. Results and discussion",
+  "x0": 354.1212,
+  "top": 643.799921,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "3.1. Pedestrian cooling (or warming) effect of green-roofs",
+  "x0": 354.1212,
+  "top": 664.7214210000001,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "To characterize the cooling (or warming effect) of green-roofs,",
+  "x0": 366.0764,
+  "top": 685.6430210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "we calculated the pedestrian (1.5 m) air temperature difference otherat both nighttime (00:00 h) and daytime (15:00 h) as presented",
+  "x0": 354.1216628699999,
+  "top": 696.1037210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "HVAC system details Decentralized (VAV) terminal unit in each floor and operates with: system efficiency = 70%, cooling set point = 25\u25e6C, and heating set point = 20\u25e6C Simulation period Peak summer month and day of each location/climate",
+  "x0": 90.60794489,
+  "top": 170.11290000000008,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "in Figs. 4 and 5, respectively under different climate conditions and urban densities. Considering all the grids in domain, positive (warming effect) and negative (cooling effect) air temperature difference by green-roof implementation was observed, even though the latter is more spatially pronounced. The warming effect which is more obvious with the semi-extensive is not more than 0.2\u25e6C while the cooling effect ranges between 0.05\u20130.6\u25e6C depending on the green-roof type, climate, urban density and time of the day. This slight difference should rather not be underemphasized, as it could implies reduction in extreme heat (by 1\u25e6C) which has been associated with human mortality while also reducing the period of warm spell by 50% especially in tropical regions [49], thereby improving overall human wellbeing.",
+  "x0": 73.8219,
+  "top": 520.2517210000001,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "At nighttime, higher spatial and vertical greenery coverage averagely leads to lower cooling effect as seen in Fig. 4. On the average, nighttime urban heat island (UHI) mitigation potential by green-roof types are in this order: semi-extensive, full-extensive, semi-intensive and full-intensive. This could be attributed to",
+  "x0": 85.77729843999998,
+  "top": 656.24177725,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Fig. 2. Study framework and integration of ENVI-met and EnergyPlus.",
+  "x0": 227.8894,
+  "top": 304.541081,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "daytime absorption and nighttime release of energy as green cover-",
+  "x0": 343.3113,
+  "top": 520.2517210000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "age and leaf density reduces, hence warmer air is generated which",
+  "x0": 343.3118191,
+  "top": 530.71247725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "couples with other heat releases from wall and ground surfaces",
+  "x0": 343.31148319000005,
+  "top": 541.17327725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "to increase pedestrian temperature. This is similar to observation",
+  "x0": 343.31160078,
+  "top": 551.63407725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "from a reduced-scale experiment by Rabah et.al [50] where their",
+  "x0": 343.31188507999997,
+  "top": 562.094821,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "results show that during the night the green-roof and wall release",
+  "x0": 343.31131719,
+  "top": 572.55557725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "the solar radiation absorbed in the afternoon inform of sensible heat resulting in street slightly warmer by about 0.5\u25e6C. It is important to",
+  "x0": 343.31178499,
+  "top": 583.01637725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "mention that the released warmth could be beneficial in reducing",
+  "x0": 343.3116317,
+  "top": 603.93787725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "cold stress in high-medium urban density area of temperate region",
+  "x0": 343.31137198,
+  "top": 614.39867725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "and otherwise for low density areas. In other regions, actual night-",
+  "x0": 343.31121379,
+  "top": 624.8594210000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "time UHI mitigation mainly under low urban density as observed",
+  "x0": 343.31134198999996,
+  "top": 635.32017725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "in our result. Generally, nighttime effect is not significant as temperature difference only ranges between \u22120.22 \u2212 (+0.12)\u25e6C and",
+  "x0": 343.31134577999995,
+  "top": 645.781021,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "lower than the daytime effect. This observation echoes the signifi-",
+  "x0": 343.31141868,
+  "top": 666.702521,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "cance of solar radiation for improved evaporative cooling which is",
+  "x0": 343.31147268999996,
+  "top": 677.1632772500001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "in line with findings of Sun et al. [51]. Further discussions will be",
+  "x0": 343.31196851,
+  "top": 687.62407725,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "higher focused on the daytime cooling effect or UHI mitigation as this time",
+  "x0": 300.5876,
+  "top": 698.084921,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Fig. 3. Comparison between air temperature data in default and modified EPW with different urban densities in (a) Hong Kong and (b) Paris as an illustration.",
+  "x0": 94.2024,
+  "top": 497.344881,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Low density).",
+  "x0": 84.63037460999999,
+  "top": 503.1089810000001,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "represents period of human (outdoor) activity. More importantly, the cooling effect\u2019s sensitivity to climatic condition, urban densities and green-roof types will be discussed.",
+  "x0": 84.6318,
+  "top": 526.015821,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "From Fig. 5, the performance of green roof for daytime cooling especially, varies per prevailing climatic condition, this is more apparent with the full-intensive green roof type and follows this order: hot-dry (Cairo), hot-humid (Hong Kong), warm-humid (Tokyo) and temperate (Paris). This order can be explained by the interplay between solar intensity, air temperature and relative humidity between the regions (see Fig. A1). In a hot-humid region like Hong Kong the evaporative cooling potential of greenery is dampened when compared to hot-dry region like Cairo. This is also true for region with low solar intensity and humidity like the temperate Paris. Our observation also follows the conclusion of other previous studies e.g. [50,52] where they likewise observe that the passive cooling effect of vegetation is lower on lower solar intensity and high relative humidity days and region by extension. It is important to mention that the greenery applied have",
+  "x0": 96.58699426999999,
+  "top": 557.3982772500001,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "lar soil wetness and physiological condition, as such the irrigation",
+  "x0": 354.1212,
+  "top": 526.015821,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "demand or requirement to actualize full cooling potential follows",
+  "x0": 354.12175678999995,
+  "top": 536.47667725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "the same order of observed air temperature difference i.e. hot-dry",
+  "x0": 354.12147739,
+  "top": 546.9375210000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "(Cairo), hot-humid (Hong Kong) warm-humid (Tokyo) and temper-",
+  "x0": 354.12154188999995,
+  "top": 557.3982772500001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "ate (Paris).",
+  "x0": 354.12113898999996,
+  "top": 567.8591210000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "In terms of urban density, our results reveals the pedestrian",
+  "x0": 366.07649361,
+  "top": 578.31987725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "cooling effect of green roof increases with decreasing urban den-",
+  "x0": 354.12117526,
+  "top": 588.7806210000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "sity irrespective of climatic condition and green roof type. This is",
+  "x0": 354.12120919,
+  "top": 599.24137725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "similar to the conclusion of other previous studies [25,26] where",
+  "x0": 354.12157149999996,
+  "top": 609.70217725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "installation of green roof (irrespective of type) in medium and high",
+  "x0": 354.12149119,
+  "top": 620.16297725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "density neigbourhood have negligible effect on pedestrian cooling.",
+  "x0": 354.1215075,
+  "top": 630.623821,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "In terms of the green roof type, our results follows the estab-",
+  "x0": 366.07633078999993,
+  "top": 641.08457725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "lished conclusion that intensive green roof is more effective than",
+  "x0": 354.12176658,
+  "top": 651.54537725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "extensive because of higher leaf density and canopy height [7,27].",
+  "x0": 354.12118559,
+  "top": 662.0061772500001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Further to this, our results shows that intensive is as twice effective",
+  "x0": 354.12177531,
+  "top": 672.46697725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "than extensive green roof. However, due to restrains in realis-",
+  "x0": 354.12183639,
+  "top": 682.927721,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "tic implementation of 100% greenery coverage on rooftops, we simitested the effect of each intensive and extensive green roof when",
+  "x0": 354.12140248000003,
+  "top": 693.38847725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Fig. 4. Effect of green-roof types on nighttime (00:00 h) pedestrian air temperature under different climate and urban density (H: High density; M: Medium density and L:",
+  "x0": 84.6317,
+  "top": 494.5410810000001,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Low density).",
+  "x0": 73.82053699999994,
+  "top": 502.10874657,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "50% greenery is implemented. Results shows that spatial coverage has lower effect than leaf density and canopy height as we found semi-intensive to result in higher temperature reduction than fullextensive.",
+  "x0": 73.8219,
+  "top": 525.015821,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "3.2. Effect of green-roof on roof surface temperature",
+  "x0": 73.8219,
+  "top": 581.0352210000001,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "Another effect of green-roof implementation is the reduction of roof surface temperature and consequent decrease in downward heat flux, indoor temperature and energy consumption [3,9]. As both of our simulation tools have the capacity to simulate buildings\u2019 surface temperature, we have compared the hourly roof surface temperature using data of low-density\u2019s reference case (conventional roof). The correlation between the two dataset ranges from R2= 0.92 to 0.98 (See Fig. 6). However, the absolute difference (green-roof \u2212reference case) is higher with EnergyPlus than ENVI-mets\u2019 (Figure not shown). These discrepancies cannot be disconnected from difference in implemented physics and",
+  "x0": 85.7771,
+  "top": 601.956821,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "tion techniques in the models. It should be noted that roof surface",
+  "x0": 343.3113,
+  "top": 525.015821,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "temperature in both models doesn\u2019t significantly varies with urban",
+  "x0": 343.31177139,
+  "top": 535.476621,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "density since uniform building heights was assumed hence no",
+  "x0": 343.31179610000004,
+  "top": 545.93737725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "shadow-shading effect on any of the building roof surface. Further",
+  "x0": 343.31129888999993,
+  "top": 556.39817725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "discussion will be based on ENVI-met\u2019s result (for low urban den-",
+  "x0": 343.31160399,
+  "top": 566.8589772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "sity) since it provides better visualization of this parameter than",
+  "x0": 343.3120061999999,
+  "top": 577.3197210000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "EnergyPlus.",
+  "x0": 343.31138559,
+  "top": 587.7804772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Like air temperature, the roof surface temperature reduction",
+  "x0": 355.26653559,
+  "top": 598.241221,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(at 12:00 noon when the sun is overhead) by green-roofs also",
+  "x0": 343.31139637,
+  "top": 608.70197725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "varies with climate and green-roof type (see Fig. 7). The maximum reduction was \u223c14\u25e6C, \u223c10\u25e6C, 8.5\u25e6C and 7\u25e6C in Cairo, Hong",
+  "x0": 343.31125027999997,
+  "top": 619.1627772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Kong, Tokyo and Paris, respectively with full-intensive green-roof.",
+  "x0": 343.31143886999996,
+  "top": 640.084321,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "For semi-intensive, the portion with greenery has similar reduction",
+  "x0": 343.31140358000005,
+  "top": 650.5450772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "as their \u201cfull\u201d counterpart while the greenery-free portion experi-",
+  "x0": 343.31169038999997,
+  "top": 661.00587725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "ences insignificant difference. Surface temperature reduction is two",
+  "x0": 343.31148269000005,
+  "top": 671.4666772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "times higher with intensive than extensive green-roof principally",
+  "x0": 343.31192801,
+  "top": 681.9274210000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "due to higher leaf density. These results emphasis that green-",
+  "x0": 343.31150518000004,
+  "top": 692.38817725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roof are effective in exterior surface temperature reduction of roof simula-",
+  "x0": 343.31166397999993,
+  "top": 702.848921,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Fig. 5. Effect of green-roof types on daytime (15:00 h) pedestrian air temperature under different climate and urban density (H: High density; M: Medium density and L:",
+  "x0": 73.8219,
+  "top": 493.54118100000005,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "medium densities.",
+  "x0": 84.63031769000003,
+  "top": 559.942481,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "and thereby provide thermal insulation to the building. Moreover, the degree of surface temperature reduction by the green-roof increases with the increased solar intensity, as higher reduction was observed during day time. At nighttime, the surface temperature difference is not significant, not more than 4\u25e6C was observed in any case based on our simulation results.",
+  "x0": 84.6318,
+  "top": 581.631621,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "These results are compatible with those of previous experimental studies: An empirical study by Tam et al. [12] showed that green-roof is capable of providing thermal insulation effects in hot-humid climates. Experiment studies by Karachaliou et al. [19] and Foustalieraki et al. [53] in Athens showed that green-roof can lower the surface temperature up to 15\u25e6C and 21.9\u25e6C,",
+  "x0": 96.58717148999999,
+  "top": 644.39627725,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Fig. 6. Relationship between ENVI-met and EnergyPlus simulated hourly roof surface temperature for the four climates.",
+  "x0": 162.6072,
+  "top": 240.54108100000008,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "et al. [54] found maximum temperature reduction of 30\u25e6C Wong by green-roof in Singapore. Also, a reduction of \u223c5\u201310\u25e6C was found",
+  "x0": 379.5768,
+  "top": 579.0573,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "in La Rochelle, France, [55]. Therefore, these results echo the exte-",
+  "x0": 354.12165789,
+  "top": 602.5531772500001,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "rior surface temperature reduction by green-roofs under different",
+  "x0": 354.12124549000004,
+  "top": 613.01397725,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "climates, although the magnitude also varies among climates.",
+  "x0": 354.12166299,
+  "top": 623.47477725,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "3.3. Effect of green-roof on indoor air temperature",
+  "x0": 354.1212,
+  "top": 654.260621,
+  "col": "R",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "The indoor air temperature difference (with and without green-",
+  "x0": 366.0764,
+  "top": 675.182221,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "roof) of the top floor of each building has been compared for",
+  "x0": 354.12166099,
+  "top": 685.6429772500001,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "daytime (using 15:00 h data, period of maximum temperature) and respectively.",
+  "x0": 354.12115607999993,
+  "top": 696.1037210000001,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "nighttime (using 0:00 h data) to identify the thermal impact of the",
+  "x0": 354.12121269999994,
+  "top": 706.5644772500001,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Fig. 7. Effect of green-roof types on roof surface temperature under difference climate at 12:00 noon. This plot is for low urban density and almost similar for High and",
+  "x0": 84.6317,
+  "top": 551.374581,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "green-roof. The top floor for low, medium and high \u2018density\u2019 buildings correspond 4th, 12th and 24th floor, respectively. The cooling effect during the daytime under different climates and urban densities is shown in Fig. 8. Comparatively, full-intensive green-roof has the highest ability to decrease indoor air temperature, whereas semi-extensive had the least impact. The effect of urban density is not significant as shown in Fig. 8. The maximum temperature decrease of 1.4\u25e6C was observed in Hot-dry climate of Cairo with full-intensive green-roof. The minimum temperature decrease of 0.3\u25e6C was noted in temperate Paris with semi-extensive greenroof.",
+  "x0": 73.8219,
+  "top": 197.41802100000007,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "At nighttime, the negligible effect of green-roof types on indoor air temperature at was observed (Figure not shown). For all the considered cases, the maximum decrease was found with full-intensive green-roof in Cairo, which is 0.3\u25e6C. On the other hand, in Paris, slightly increase of \u223c0.1\u25e6C was observed. It is should mentioned that the outdoor air temperature of Paris at this time was 22.2\u25e6C and 21.6\u25e6C for low, medium and high urban density, respectively. This value is lesser than the building cooling set point which is 25\u25e6C and could thereby influence the operative indoor air temperature.",
+  "x0": 85.77701397999999,
+  "top": 312.48652100000004,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "In general, our results further reveal the potential of green-roof in reduce the indoor air temperature. The effect is higher in hot climates during the day time. The degree of temperature decrease may depend upon climate condition as well as the properties of green-roof. For instance an experiment study by Yu et al. [18] in Shanghai showed that indoor air temperature at night is about 2.5\u25e6C higher for green-roof than conventional roof. Another experiment by Karachaliou et al. [19] in Athens showed with green-roof indoor temperature decreases up to 0.7\u25e6C. These results shows that green-roof is effective in providing thermal benefits (courtesy of the insulation provided by the substrate and greenery) to the building and able to reduce indoor air temperature as well.",
+  "x0": 85.77737948999999,
+  "top": 417.0942335,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "urban densities.",
+  "x0": 73.82078008000002,
+  "top": 709.379581,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Fig. 8. Indoor temperature reduction under different green-roof types, climates and urban densities.",
+  "x0": 181.462,
+  "top": 166.5409810000001,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "3.4.",
+  "x0": 343.3113,
+  "top": 197.41812100000004,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Electricity peak reduction by green-roofs",
+  "x0": 361.2513,
+  "top": 197.41812100000004,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "The effect of green-roof on electricity peak reduction has been",
+  "x0": 355.2665,
+  "top": 218.33962100000008,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "determined by comparing the cooling electricity consumption with",
+  "x0": 343.31202949000004,
+  "top": 228.8003772500001,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "and without different green-roof on the hottest day of each stud-",
+  "x0": 343.31140619999996,
+  "top": 239.261121,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "ied climate under different urban densities as depicted in Fig. 9.",
+  "x0": 343.31143919000004,
+  "top": 249.72187725000003,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "As expected during the hotter daytime period, buildings with",
+  "x0": 343.3116783,
+  "top": 260.1826772500001,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "green-roof resulted in cooling peak reduction due to solar radi-",
+  "x0": 343.31121218,
+  "top": 270.64347725000005,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "ation blockage and insulation effect created by the greenery and",
+  "x0": 343.31171919,
+  "top": 281.1042772500001,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "its sub-layers. Apparently, the cooling peak reduction decreases",
+  "x0": 343.3120127,
+  "top": 291.565021,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "with increasing urban density, regardless of the climate (or city).",
+  "x0": 343.31161497999994,
+  "top": 302.02577725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "It should be noted that building envelope coverage of green-roof",
+  "x0": 343.31153649000004,
+  "top": 312.48652100000004,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "is 20% for a low density building, whereas it is only 5% for a high",
+  "x0": 343.31189918000007,
+  "top": 322.94727725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "density building. These results are compatible with the indoor tem-",
+  "x0": 343.31191048999995,
+  "top": 333.40812100000005,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "perature reduction, where full-intensive green-roof being the most",
+  "x0": 343.3116265,
+  "top": 343.86887725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "effective type and semi-extensive green-roof being the least. The \u25e6 maximum electricity peak reduction with full-intensive green-roof",
+  "x0": 343.3115345,
+  "top": 354.32962100000003,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "22.6 C,",
+  "x0": 297.2878,
+  "top": 364.79042100000004,
+  "col": "R",
+  "page": 9,
+  "heading": true
+ },
+ {
+  "text": "was found in Cairo with 5.2%, 1.7% and 0.8% respectively for low,",
+  "x0": 343.31179619000005,
+  "top": 375.25117725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "medium and high urban densities. The highest electricity peak",
+  "x0": 343.3115705899999,
+  "top": 385.71197725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "reduction for semi-extensive green-roof found as 2% in Cairo for",
+  "x0": 343.31182549,
+  "top": 396.172721,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "low urban density and its 0.3% for Paris, which is the least. Interest-",
+  "x0": 343.3118501,
+  "top": 406.63347725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "ingly, semi-intensive shows higher electricity peak reduction than",
+  "x0": 343.31192078999993,
+  "top": 417.09427725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "full-extensive in all climates signifying the need to prioritize high",
+  "x0": 343.3116825999999,
+  "top": 427.55507725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "leaf density and vertical green coverage than lower leaf density",
+  "x0": 343.31131049,
+  "top": 438.015821,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "with high spatial coverage. Our results agree with Silva et. al [13],",
+  "x0": 343.31143288,
+  "top": 448.47657725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "which shows both intensive and extensive green-roof are capable of",
+  "x0": 343.3113082,
+  "top": 458.93737725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "providing energy benefits in hotter outdoor conditions, as the for-",
+  "x0": 343.31158450999993,
+  "top": 469.39812100000006,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "mer is more effective. Furthermore, Berardi [27][27] showed that",
+  "x0": 343.31188280000003,
+  "top": 479.85887725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "green-roof are capable of reducing building energy demand by 3%",
+  "x0": 343.3119184000001,
+  "top": 490.31967725000004,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "with full-extensive type.",
+  "x0": 343.31149889999995,
+  "top": 500.78042100000005,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Overall, Cairo showed the highest electricity peak reduction and",
+  "x0": 355.26667115,
+  "top": 511.24117724999996,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Paris showed the least. The order of effectiveness follows this: hot-",
+  "x0": 343.3120127,
+  "top": 521.70197725,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "dry (Cairo), hot (Warm)-humid, Hong Kong/Tokyo and temperate",
+  "x0": 343.31182739999997,
+  "top": 532.1627772500001,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Fig. 9. Electricity peak reduction by green-roofs on the hottest day (Cairo \u2212 7th July, Hong Kong \u2212 1 st July, Tokyo \u2212 3rd July, Paris \u2212 2nd July) under different climates and",
+  "x0": 73.8219,
+  "top": 699.4727,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "4. Conclusion",
+  "x0": 84.6317,
+  "top": 60.77312100000006,
+  "col": "L",
+  "page": 10,
+  "heading": true
+ },
+ {
+  "text": "This study has employed an integrated modelling approach using EnergyPlus and ENVI-met in studying temperature and electricity peak reduction by green-roof under different climates and urban densities. Our results show that relative humidity and solar intensity are key parameters which determines the evaporating cooling potential of green-roofs. In hot/warm-humid climate, green-roofs are less efficient for outdoor cooling and electricity demand reduction unlike in the hot-dry climate while the least efficiency was observed in the temperate climate characterized by low solar intensity and humidity. The order of efficiency of green-roof types is full-intensive, semi-intensive, full-extensive and semiextensive for outdoor cooling and indoor energy use reduction, suggesting the need to emphasis higher vertical (with high leaf density) than horizontal plant coverage for these purposes. On the other hand, the order of efficiency for indoor daytime temperature reduction is full-intensive, full-extensive, semi-intensive and semiextensive. Therefore, the intent of green-roof installation should be a determining factor for the type and spatial extent to be implemented. While full-intensive green-roofs are beneficial in any case, they seem not realistic as rooftop are used for other purposes such installation of utility gadget and rainwater harvesting, we",
+  "x0": 96.5869,
+  "top": 81.69472100000007,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "coupled with higher cost of installation and maintenance.",
+  "x0": 354.12133798,
+  "top": 47.53572100000008,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "However, our findings are not all inclusive and should be applied",
+  "x0": 366.07667291,
+  "top": 57.99647725000011,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "with findings of related studies (all cited in the bibliography",
+  "x0": 354.12177409000003,
+  "top": 68.45727725000006,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "and others). For instance, other greenery configuration parame-",
+  "x0": 354.12149385999993,
+  "top": 78.91807725000012,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ters were not tested which may influence the magnitude of our",
+  "x0": 354.12116628,
+  "top": 89.37882100000002,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "results. Previous studies [7,27] have shown that increase in leaf",
+  "x0": 354.12131099,
+  "top": 99.83957725000005,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "density could lead to higher green-roof cooling effect. Our study",
+  "x0": 354.1212611899999,
+  "top": 110.30037725000011,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "also assumed a well-watered greenery, lower water content will",
+  "x0": 354.12146349,
+  "top": 120.761121,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "reduce its evaporative cooling capacity [56]. In dry climate as Cairo,",
+  "x0": 354.12174659999994,
+  "top": 131.22187725000003,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "it is important to have efficient irrigation system for continual ben-",
+  "x0": 354.12176750000003,
+  "top": 141.68272100000002,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "efit from green-roof, a low-cost means to achieve this the use of",
+  "x0": 354.12161449999996,
+  "top": 152.14347725000005,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "harvested rainwater as irrigation source as suggested by An et al.",
+  "x0": 354.12188749999996,
+  "top": 162.6042772500001,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "[30]. Furthermore, soil thickness impacts the energy use reduc-",
+  "x0": 354.1212,
+  "top": 173.065021,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "tion i.e. the higher the soil depth, the lower the downward heat",
+  "x0": 354.12183109,
+  "top": 183.52577725000003,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "flux and consequently energy use [27]. Also, different plant species",
+  "x0": 354.12156729000003,
+  "top": 193.9865772500001,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "could produce different magnitude of climate and energy saving",
+  "x0": 354.12140229,
+  "top": 204.44737725000005,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "as observed by Jim [57] who shows that sedum than peanut plant",
+  "x0": 354.12159419000005,
+  "top": 214.90822100000003,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "for both temperature and energy use reduction. Lastly, roof surface",
+  "x0": 354.12132589000004,
+  "top": 225.36897725000006,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "only account for 20% of total urban surfaces therefore greenery of",
+  "x0": 354.12137139000004,
+  "top": 235.82982100000004,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "the other 80% is advocated for result-driven heat island, heat stress",
+  "x0": 354.12138749999997,
+  "top": 246.29057725000007,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "mitigation and energy use reduction.",
+  "x0": 354.1218592,
+  "top": 256.75142100000005,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Appendix A.",
+  "x0": 354.1212,
+  "top": 278.1711210000001,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "there-",
+  "x0": 312.5457,
+  "top": 290.910121,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Fig. A1. Hourly variation of (a) air temperature (b) Relative humidity and (c) Global radiation in different climate (source: EnergyPlus\u2019s EPW database).",
+  "x0": 115.4658,
+  "top": 660.340981,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "[1] K. Ward, S. Lauf, B. Kleinschmit, W. Endlicher, Heat waves and urban heat",
+  "x0": 76.9893,
+  "top": 47.201081000000045,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "islands in Europe: a review of relevant drivers, Sci. Total Environ. 569-570",
+  "x0": 88.89687387000001,
+  "top": 55.171281000000135,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2016) 527\u2013539, http://dx.doi.org/10.1016/j.scitotenv.2016.06.119.",
+  "x0": 88.89679245999997,
+  "top": 63.14138100000014,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[2] N.E. Theeuwes, G.J. Steeneveld, R.J. Ronda, B.G. Heusinkveld, L.W.A. van Hove,",
+  "x0": 76.98843647999996,
+  "top": 71.11148100000014,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "A.A.M. Holtslag, Seasonal dependence of the urban heat island on the street",
+  "x0": 88.89708018000002,
+  "top": 79.08158100000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "canyon aspect ratio, Q. J. R. Meteorol. Soc. 140 (2014) 2197\u20132210, http://dx.",
+  "x0": 88.89686526999998,
+  "top": 87.05170600000008,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "doi.org/10.1002/qj.2289.",
+  "x0": 88.89690896000002,
+  "top": 95.02188100000012,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[3] M. Santamouris, Cooling the cities\u2014a review of reflective and green roof",
+  "x0": 76.98898904,
+  "top": 102.99198100000012,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "mitigation technologies to fight heat island and improve comfort in urban",
+  "x0": 88.89655546000003,
+  "top": 110.96208100000013,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "environments, Sol. Energy 103 (2014) 682\u2013703, http://dx.doi.org/10.1016/j.",
+  "x0": 88.89695787000002,
+  "top": 118.93218100000013,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "solener.2012.07.003.",
+  "x0": 88.89723681999999,
+  "top": 126.90230600000018,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[4] K.W.D. Kalani, C. Dahanayake, C.L. Chow, Studying the potential of energy",
+  "x0": 76.98909794000001,
+  "top": 134.8724810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "saving through vertical greenery systems: using EnergyPlus simulation",
+  "x0": 88.89721217000002,
+  "top": 142.8425810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "program, Energy Build. 138 (2017) 47\u201359, http://dx.doi.org/10.1016/j.enbuild.",
+  "x0": 88.89689605000001,
+  "top": 150.8126810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "2016.12.002.",
+  "x0": 88.89680751000003,
+  "top": 158.78280600000016,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[5] M. Zinzi, S. Agnoli, Cool and green roofs. An energy and comfort comparison",
+  "x0": 76.98910563999999,
+  "top": 166.7529810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "between passive cooling and mitigation urban heat island techniques for",
+  "x0": 88.89708825999998,
+  "top": 174.7230810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "residential buildings in the Mediterranean region, Energy Build. 55 (2012)",
+  "x0": 88.89717908,
+  "top": 182.69328100000007,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "66\u201376, http://dx.doi.org/10.1016/j.enbuild.2011.09.024.",
+  "x0": 88.89697526999996,
+  "top": 190.66338100000007,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[6] H. Akbari, M. Pomerantz, H. Taha, Cool surfaces and shade trees to reduce",
+  "x0": 76.98877485999998,
+  "top": 198.63348100000007,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "energy use and improve air quality in urban areas, Sol. Energy 70 (2001)",
+  "x0": 88.89674495999998,
+  "top": 206.60368100000005,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "295\u2013310, http://dx.doi.org/10.1016/S0038-092X(00)00089-X.",
+  "x0": 88.89685535999999,
+  "top": 214.57378100000005,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[7] S.S. Alcazar, F. Olivieri, J. Neila, Green roofs: experimental and analytical study",
+  "x0": 76.98895827000001,
+  "top": 222.54388100000006,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "of its potential for urban microclimate regulation in",
+  "x0": 88.89702428999996,
+  "top": 230.51398100000006,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Mediterranean-continental climates, Urban Clim. 17 (2015) 304\u2013317, http://",
+  "x0": 88.89676811999999,
+  "top": 238.4838683900001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "dx.doi.org/10.1016/j.uclim.2016.02.004.",
+  "x0": 88.89662637000004,
+  "top": 246.45428100000004,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[8] C. Catalano, C. Marcen\u00f2, V.A. Laudicina, R. Guarino, Thirty years unmanaged",
+  "x0": 76.98870933999999,
+  "top": 254.42438100000004,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "green roofs: ecological research and design implications, Landsc. Urban Plan.",
+  "x0": 88.89709315999997,
+  "top": 262.394481,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "149 (2016) 11\u201319, http://dx.doi.org/10.1016/j.landurbplan.2016.01.003.",
+  "x0": 88.89684127999999,
+  "top": 270.36460600000004,
+  "col": "L",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "[9] K. Vijayaraghavan, Green roofs: a critical review on the role of components,",
+  "x0": 76.98868498999997,
+  "top": 278.3347810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "benefits, limitations and trends, Renew. Sustain. Energy Rev. 57 (2016)",
+  "x0": 88.89669295000002,
+  "top": 286.3048810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "740\u2013752, http://dx.doi.org/10.1016/j.rser.2015.12.119.",
+  "x0": 88.89694736000001,
+  "top": 294.274981,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[10] C. Lamera, G. Becciu, M.C. Rulli, R. Rosso, Green roofs effects on the urban",
+  "x0": 73.16346217,
+  "top": 302.245106,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "water cycle components, Procedia Eng. 70 (2014) 988\u2013997, http://dx.doi.org/",
+  "x0": 88.89661935999999,
+  "top": 310.215281,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "10.1016/j.proeng.2014.02.110.",
+  "x0": 88.89718015,
+  "top": 318.185381,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[11] S.S.G. Hashemi, H. Bin Mahmud, M.A. Ashraf, Performance of green roofs with",
+  "x0": 73.15042514,
+  "top": 326.155481,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "respect to water quality and reduction of energy consumption in tropics: a",
+  "x0": 88.89686108000001,
+  "top": 334.125581,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "review, Renew. Sustain. Energy Rev. 52 (2015) 669\u2013679, http://dx.doi.org/10.",
+  "x0": 88.89665687999997,
+  "top": 342.095681,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "1016/j.rser.2015.07.163.",
+  "x0": 88.89707624000002,
+  "top": 350.065781,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[12] V.W.Y. Tam, J. Wang, K.N. Le, Thermal insulation and cost effectiveness of",
+  "x0": 73.15068114000002,
+  "top": 358.035881,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "green-roof systems: an empirical study in Hong Kong, Build. Environ. 110",
+  "x0": 88.89713228000002,
+  "top": 366.006006,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2016) 46\u201354, http://dx.doi.org/10.1016/j.buildenv.2016.09.032.",
+  "x0": 88.89668226999999,
+  "top": 373.97628100000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[13] C.M. Silva, M.G. Gomes, M. Silva, Green roofs energy performance in",
+  "x0": 73.15031397999999,
+  "top": 381.94638100000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Mediterranean climate, Energy Build. 116 (2016) 318\u2013325, http://dx.doi.org/",
+  "x0": 88.89668376,
+  "top": 389.91648100000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "10.1016/j.enbuild.2016.01.012.",
+  "x0": 88.89665814000003,
+  "top": 397.88660600000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[14] M. Razzaghmanesh, S. Beecham, F. Kazemi, Impact of green roofs on",
+  "x0": 73.15040644000001,
+  "top": 405.856781,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "stormwater quality in a South Australian urban environment, Sci. Total",
+  "x0": 88.89679555999999,
+  "top": 413.82698100000005,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Environ. 470-471 (2014) 651\u2013659, http://dx.doi.org/10.1016/j.scitotenv.2013.",
+  "x0": 88.89661836000002,
+  "top": 421.79708100000005,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "10.047.",
+  "x0": 88.89737729,
+  "top": 429.76720600000004,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[15] G. Peri, G. Rizzo, G. Scaccianoce, M. La Gennusa, P. Jones, Vegetation and",
+  "x0": 73.15085844000001,
+  "top": 437.737381,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "soil??? Related parameters for computing solar radiation exchanges within",
+  "x0": 88.89695977,
+  "top": 445.70748100000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "green roofs: are the available values adequate for an easy modeling of their",
+  "x0": 88.89666247000002,
+  "top": 453.67758100000003,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "thermal behavior? Energy Build. 129 (2016) 535\u2013548, http://dx.doi.org/10.",
+  "x0": 88.89664096999999,
+  "top": 461.647706,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "1016/j.enbuild.2016.08.018.",
+  "x0": 88.89680332999998,
+  "top": 469.617881,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[16] S.W. Tsang, C.Y. Jim, Applying artificial intelligence modeling to optimize",
+  "x0": 73.15044703999999,
+  "top": 477.587981,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "green roof irrigation, Energy Build. 127 (2016) 360\u2013369, http://dx.doi.org/10.",
+  "x0": 88.89702156000001,
+  "top": 485.558081,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "1016/j.enbuild.2016.06.005.",
+  "x0": 88.89711583999997,
+  "top": 493.528181,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[17] R. Castiglia Feitosa, S. Wilkinson, Modelling green roof stormwater response",
+  "x0": 73.15049924,
+  "top": 501.49830599999996,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "for different soil depths, Landsc. Urban Plan. 153 (2016) 170\u2013179, http://dx.",
+  "x0": 88.89698087,
+  "top": 509.4684810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "doi.org/10.1016/j.landurbplan.2016.05.007.",
+  "x0": 88.89681026000002,
+  "top": 517.438581,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[18] Y. He, H. Yu, N. Dong, H. Ye, Thermal and energy performance assessment of",
+  "x0": 73.15022273999998,
+  "top": 525.408706,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "extensive green roof in summer: a case study of a lightweight building in",
+  "x0": 88.89674948000001,
+  "top": 533.3788810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Shanghai, Energy Build. 127 (2016) 762\u2013773, http://dx.doi.org/10.1016/j.",
+  "x0": 88.89659716999998,
+  "top": 541.3489810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "enbuild.2016.06.016.",
+  "x0": 88.89692421000001,
+  "top": 549.3190810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[19] P. Karachaliou, M. Santamouris, H. Pangalou, Experimental and numerical",
+  "x0": 73.15066443999999,
+  "top": 557.2891810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "analysis of the energy performance of a large scale intensive green roof",
+  "x0": 88.89700126,
+  "top": 565.2592810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "system installed on an office building in Athens, Energy Build. 114 (2016)",
+  "x0": 88.89661995999998,
+  "top": 573.229406,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "256\u2013264, http://dx.doi.org/10.1016/j.enbuild.2015.04.055.",
+  "x0": 88.89672865999998,
+  "top": 581.1995810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[20] C. Saraswat, P. Kumar, B.K. Mishra, Assessment of stormwater runoff",
+  "x0": 73.16332806999998,
+  "top": 589.1695810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "management practices and governance under climate change and",
+  "x0": 88.89655575,
+  "top": 597.139706,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "urbanization: an analysis of Bangkok, Hanoi and Tokyo, Environ. Sci. Policy 64",
+  "x0": 88.89725745999999,
+  "top": 605.1098810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2016) 101\u2013117, http://dx.doi.org/10.1016/j.envsci.2016.06.018.",
+  "x0": 88.89653098,
+  "top": 613.0799810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[21] F. Bichai, N. Ashbolt, Public health and water quality management in",
+  "x0": 73.15008128,
+  "top": 621.0500810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "low-exposure stormwater schemes: a critical review of regulatory",
+  "x0": 88.89723477000001,
+  "top": 629.020206,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "frameworks and path forward, Sustain. Cities Soc. 28 (2017) 453\u2013465. [22] T. Van Renterghem, D. Botteldooren, Numerical evaluation of sound",
+  "x0": 88.89697534000001,
+  "top": 636.9903810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "propagating over green roofs, J. Sound Vib. 317 (2008) 781\u2013799, http://dx.doi.",
+  "x0": 88.89670525,
+  "top": 652.930481,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "org/10.1016/j.jsv.2008.03.025.",
+  "x0": 88.89695557000002,
+  "top": 660.900606,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[23] J. Li, O.W.H. Wai, Y.S. Li, J. Zhan, Y.A. Ho, J. Li, E. Lam, Effect of green roof on",
+  "x0": 73.15039804000001,
+  "top": 668.8707810000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "ambient CO2 concentration, Build. Environ. 45 (2010) 2644\u20132651, http://dx.",
+  "x0": 88.89677286999998,
+  "top": 676.840981,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "doi.org/10.1016/j.buildenv.2010.05.025.",
+  "x0": 88.89662735999997,
+  "top": 684.811106,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[24] J.-J. Baik, K.-H. Kwak, S.-B. Park, Y.-H. Ryu, Effects of building roof greening on",
+  "x0": 73.15033113999999,
+  "top": 692.781281,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "air quality in street canyons, Atmos. Environ. 61 (2012) 48\u201355, http://dx.doi.",
+  "x0": 88.89663777999996,
+  "top": 700.7514060000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "org/10.1016/j.atmosenv.2012.06.076.",
+  "x0": 88.89661134999997,
+  "top": 708.7216060000001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "coupled simulation, Build. Environ. 44 (2009) 2290\u20132299, http://dx.doi.org/",
+  "x0": 358.38626576,
+  "top": 43.81378100000006,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "10.1016/j.buildenv.2009.03.012.",
+  "x0": 358.38618174,
+  "top": 51.783906000000115,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[26] E. Ng, L. Chen, Y. Wang, C. Yuan, A study on the cooling effects of greening in a",
+  "x0": 342.63983823999996,
+  "top": 59.75408100000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "high-density city: an experience from Hong Kong, Build. Environ. 47 (2012)",
+  "x0": 358.3861595899999,
+  "top": 67.72418100000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "256\u2013271, http://dx.doi.org/10.1016/j.buildenv.2011.07.014.",
+  "x0": 358.3862511699999,
+  "top": 75.69428100000005,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[27] U. Berardi, The outdoor microclimate benefits and energy saving resulting",
+  "x0": 342.63951785999996,
+  "top": 83.66438100000005,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "from green roofs retrofits, Energy Build. 121 (2016) 217\u2013229, http://dx.doi.",
+  "x0": 358.38620426,
+  "top": 91.63448100000005,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "org/10.1016/j.enbuild.2016.03.021.",
+  "x0": 358.38645434999995,
+  "top": 99.6046060000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[28] P. La Roche, U. Berardi, Comfort and energy savings with active green roofs,",
+  "x0": 342.63981584,
+  "top": 107.57478100000003,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Energy Build. 82 (2014) 492\u2013504, http://dx.doi.org/10.1016/j.enbuild.2014.",
+  "x0": 358.38623007,
+  "top": 115.54488100000003,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "07.055.",
+  "x0": 358.38650917999996,
+  "top": 123.51508100000012,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[29] V. Costanzo, G. Evola, L. Marletta, Energy savings in buildings or UHI",
+  "x0": 342.64025843999997,
+  "top": 131.48518100000013,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "mitigation? Comparison between green roofs and cool roofs, Energy Build.",
+  "x0": 358.38601545000006,
+  "top": 139.45528100000013,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "114 (2016) 247\u2013255, http://dx.doi.org/10.1016/j.enbuild.2015.04.053.",
+  "x0": 358.38621277,
+  "top": 147.42538100000013,
+  "col": "R",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "[30] K.J. An, Y.F. Lam, S. Hao, T.E. Morakinyo, H. Furumai, Multi-purpose rainwater",
+  "x0": 342.65217719,
+  "top": 155.3955810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "harvesting for water resource recovery and the cooling effect, Water Res. 86",
+  "x0": 358.38595716,
+  "top": 163.3656810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2015) 116\u2013121, http://dx.doi.org/10.1016/j.watres.2015.07.040.",
+  "x0": 358.38603548,
+  "top": 171.3357810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[31] L.L.H. Peng, C.Y. Jim, Green-roof effects on neighborhood microclimate and",
+  "x0": 342.63956508,
+  "top": 179.30590600000016,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "human thermal sensation, Energies 6 (2013) 598\u2013618, http://dx.doi.org/10.",
+  "x0": 358.38647368,
+  "top": 187.2760810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "3390/en6020598.",
+  "x0": 358.38621983,
+  "top": 195.2461810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[32] M. Srivanit, K. Hokao, Evaluating the cooling effects of greening for improving",
+  "x0": 342.64008354000003,
+  "top": 203.2162810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "the outdoor thermal environment at an institutional campus in the summer,",
+  "x0": 358.38602946,
+  "top": 211.18640600000015,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Build. Environ. 66 (2013) 158\u2013172, http://dx.doi.org/10.1016/j.buildenv.2013.",
+  "x0": 358.3858987599999,
+  "top": 219.15658100000007,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "04.012.",
+  "x0": 358.38620707999996,
+  "top": 227.12668100000008,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[33] N. M\u00fcller, W. Kuttler, A.-B. Barlag, Counteracting urban climate change:",
+  "x0": 342.64025843999997,
+  "top": 235.09678100000008,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "adaptation measures and their effect on thermal comfort, Theor. Appl.",
+  "x0": 358.38649506,
+  "top": 243.06690600000013,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Climatol. 115 (2013) 243\u2013257, http://dx.doi.org/10.1007/s00704-013-0890-4.",
+  "x0": 358.38627655999994,
+  "top": 251.03708100000006,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[34] T.E. Morakinyo, L. Kong, K.K.-L. Lau, C. Yuan, E. Ng, A study on the impact of",
+  "x0": 342.63986281999996,
+  "top": 259.00718100000006,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "shadow-cast and tree species on in-canyon and neighborhood\u2019s thermal",
+  "x0": 358.38650958,
+  "top": 266.977281,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "comfort, Build. Environ. 115 (2017) 1\u201317, http://dx.doi.org/10.1016/j.",
+  "x0": 358.38639456,
+  "top": 274.947381,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "buildenv.2017.01.005.",
+  "x0": 358.3864962,
+  "top": 282.917581,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[35] M. Bruse, H. Fleer, Simulating surface-plant-air interactions inside urban",
+  "x0": 342.63999623999996,
+  "top": 290.887681,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "environments with a three dimensional numerical model, Environ. Model.",
+  "x0": 358.38647567,
+  "top": 298.85778100000005,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Softw. 13 (1998) 373\u2013384, http://dx.doi.org/10.1016/S1364-8152(98)00042-",
+  "x0": 358.38650547000003,
+  "top": 306.82790600000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "5.",
+  "x0": 358.38640106,
+  "top": 314.798081,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[36] S. Huttner, M. Bruse, P. Dostal, A. Katzschner, J. Gutenberg-universit\u00e4t,",
+  "x0": 342.64037124,
+  "top": 322.768181,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Strategies for mitigating thermal heat stress in central european cities: the project klimes, seventh int, Conf. Urban Clim. 49 (2009) 3927089 (29 June \u2212 3",
+  "x0": 358.38614671,
+  "top": 330.73828100000003,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "July 2009).",
+  "x0": 358.38603198,
+  "top": 346.678581,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[37] D.B. Crawley, L.K. Lawrie, F.C. Winkelmann, W.F. Buhl, Y.J. Huang, C.O.",
+  "x0": 342.6403,
+  "top": 354.648681,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Pedersen, R.K. Strand, R.J. Liesen, D.E. Fisher, M.J. Witte, J. Glazer, EnergyPlus:",
+  "x0": 358.38626796000005,
+  "top": 362.618781,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "creating a new-generation building energy simulation program, Energy Build.",
+  "x0": 358.38636716,
+  "top": 370.588906,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "33 (2001) 319\u2013331, http://dx.doi.org/10.1016/S0378-7788(00)00114-6.",
+  "x0": 358.3862884800001,
+  "top": 378.55908100000005,
+  "col": "R",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "[38] DOE, EnergyPlus Energy Simulation Software, 2015, http://apps1.eere.energy.",
+  "x0": 342.63950539,
+  "top": 386.529281,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "gov/buildings/energyplus/energyplus about.cfm, (Accessed 2 February 2015).",
+  "x0": 358.38634673,
+  "top": 394.499381,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[39] D.J. Sailor, A green roof model for building energy simulation programs,",
+  "x0": 342.6397411,
+  "top": 402.46948100000003,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Energy Build. 40 (2008) 1466\u20131478, http://dx.doi.org/10.1016/j.enbuild.2008.",
+  "x0": 358.38629764999996,
+  "top": 410.439681,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "02.001.",
+  "x0": 358.38667459,
+  "top": 418.40988100000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[40] A. Scherba, D.J. Sailor, T.N. Rosenstiel, C.C. Wamser, Modeling impacts of roof",
+  "x0": 342.65296284,
+  "top": 426.37998100000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "reflectivity, integrated photovoltaic panels and green roof systems on",
+  "x0": 358.38639747999997,
+  "top": 434.35008100000005,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "sensible heat flux into the urban environment, Build. Environ. 46 (2011)",
+  "x0": 358.3864424699999,
+  "top": 442.320281,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "2542\u20132551, http://dx.doi.org/10.1016/j.buildenv.2011.06.012.",
+  "x0": 358.38623266,
+  "top": 450.290381,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[41] S.S. Moody, D.J. Sailor, Development and application of a building energy",
+  "x0": 342.63953107,
+  "top": 458.260506,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "performance metric for green roof systems, Energy Build. 60 (2013) 262\u2013269,",
+  "x0": 358.38621896,
+  "top": 466.230681,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "http://dx.doi.org/10.1016/j.enbuild.2013.02.002.",
+  "x0": 358.3868,
+  "top": 474.200781,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[42] A. Pianella, R.E. Clarke, N.S.G. Williams, Z. Chen, L. Aye, Steady-state and",
+  "x0": 342.63957894,
+  "top": 482.170881,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "transient thermal measurements of green roof substrates, Energy Build. 131",
+  "x0": 358.38591835999995,
+  "top": 490.140981,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2016) 123\u2013131, http://dx.doi.org/10.1016/j.enbuild.2016.09.024.",
+  "x0": 358.38637408,
+  "top": 498.111081,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[43] X.S. Yang, L.H. Zhao, M. Bruse, Q.L. Meng, An integrated simulation method for",
+  "x0": 342.63950998,
+  "top": 506.08120600000007,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "building energy performance assessment in urban environments, Energy",
+  "x0": 358.38588989,
+  "top": 514.051381,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Build. 54 (2012) 243\u2013251, http://dx.doi.org/10.1016/j.enbuild.2012.07.042.",
+  "x0": 358.38597935999996,
+  "top": 522.0214810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[44] T.E. Morakinyo, K.W.D. Kalani, C. Dahanayake, O.B. Adegun, A.A. Balogun,",
+  "x0": 342.6392509,
+  "top": 529.991606,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Modelling the effect of tree-shading on summer indoor and outdoor thermal",
+  "x0": 358.3864404599999,
+  "top": 537.9617810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "condition of two similar buildings in a Nigerian university, Energy Build. 130",
+  "x0": 358.38630397000003,
+  "top": 545.9318810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2016) 721\u2013732, http://dx.doi.org/10.1016/j.enbuild.2016.08.087.",
+  "x0": 358.38618058000003,
+  "top": 553.9019810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[45] D.J. Sailor, M. Hagos, An updated and expanded set of thermal property data",
+  "x0": 342.63950998,
+  "top": 561.872106,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "for green roof growing media, Energy Build. 43 (2011) 2298\u20132303, http://dx.",
+  "x0": 358.38597027,
+  "top": 569.8422810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "doi.org/10.1016/j.enbuild.2011.05.014.",
+  "x0": 358.38607656,
+  "top": 577.8122810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[46] T.R. Oke, Boundary Layer Climates, Routledge, 2002.",
+  "x0": 342.63979933999997,
+  "top": 585.782406,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[47] M. Fahmy, S. Sharples, A. Eltrapolsi, Dual stage simulations to study the",
+  "x0": 342.6403,
+  "top": 593.7525810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "microclimatic effects of trees on thermal comfort in a residential building, in:",
+  "x0": 358.38661947,
+  "top": 601.7226810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "11th Int IBPSA Conf., Cairo, Egypt, 2009, pp. 1730\u20131736 http://ibpsa.org/",
+  "x0": 358.38601127999993,
+  "top": 609.6927810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "proceedings/BS2009/BS09 1730 1736.pdf.",
+  "x0": 358.38621573,
+  "top": 617.6628810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[48] X. Yang, L. Zhao, M. Bruse, Q. Meng, Evaluation of a microclimate model for",
+  "x0": 342.63972423999996,
+  "top": 625.6329810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "predicting the thermal behavior of different ground surfaces, Build. Environ.",
+  "x0": 358.38595907,
+  "top": 633.6030810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "60 (2013) 93\u2013104, http://dx.doi.org/10.1016/j.buildenv.2012.11.008.",
+  "x0": 358.38643136999997,
+  "top": 641.573206,
+  "col": "R",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "[49] T.K. Lissner, E.M. Fischer, Differential climate impacts for policy-relevant limits to global warming: the case of 1.5\u25e6C and 2\u25e6C, Earth Syst. Dyn. 7 (2016)",
+  "x0": 342.63993339,
+  "top": 649.5433810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "327.",
+  "x0": 358.38593749999995,
+  "top": 665.483606,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[50] R. Djedjig, E. Bozonnet, R. Belarbi, Experimental study of the urban",
+  "x0": 342.653,
+  "top": 673.4536810000001,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "microclimate mitigation potential of green roofs and green walls in street",
+  "x0": 358.38646595,
+  "top": 681.423806,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Canyons, Int. J. Low-Carbon Technol. 10 (2015) 34\u201344, http://dx.doi.org/10.",
+  "x0": 358.38648107000006,
+  "top": 689.393981,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "1093/ijlct/ctt019.",
+  "x0": 358.38631033,
+  "top": 697.364106,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "[52] C.Y. Jim, L.L.H. Peng, Weather effect on thermal and energy performance of an",
+  "x0": 83.96013554000001,
+  "top": 43.81378100000006,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "extensive tropical green roof, Urban For, Urban Green 11 (2012) 73\u201385,",
+  "x0": 99.70630518000002,
+  "top": 51.783906000000115,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "http://dx.doi.org/10.1016/j.ufug.2011.10.001.",
+  "x0": 99.7071,
+  "top": 59.75408100000004,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "[53] M. Foustalieraki, M.N. Assimakopoulos, M. Santamouris, H. Pangalou, Energy",
+  "x0": 83.95996353999999,
+  "top": 67.72418100000004,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "performance of a medium scale green roof system installed on a commercial",
+  "x0": 99.70620987000001,
+  "top": 75.69428100000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "building using numerical and experimental data recorded during the cold",
+  "x0": 99.70669345999997,
+  "top": 83.66438100000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "period of the year, Energy Build 135 (2017) 33\u201338. [54] N.H. Wong, Y. Chen, C.L. Ong, A. Sia, Investigation of thermal benefits of",
+  "x0": 99.70622556999999,
+  "top": 91.63448100000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "rooftop garden in the tropical environment, Build. Environ. 38 (2003)",
+  "x0": 99.70660856999999,
+  "top": 107.57478100000003,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "261\u2013270, http://dx.doi.org/10.1016/S0360-1323(02)00066-5.",
+  "x0": 99.70625145,
+  "top": 115.54490600000008,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "inside and outside buildings, Appl. Energy 114 (2014) 273\u2013282, http://dx.doi.",
+  "x0": 369.19608786999993,
+  "top": 43.81388100000004,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "org/10.1016/j.apenergy.2013.09.073.",
+  "x0": 369.19651716,
+  "top": 51.78398100000004,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "[56] M. Razzaghmanesh, S. Beecham, C.J. Brien, Developing resilient green roofs in",
+  "x0": 353.44961194,
+  "top": 59.75408100000004,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "a dry climate, Sci. Total Environ. 490 (2014) 579\u2013589, http://dx.doi.org/10.",
+  "x0": 369.19632899,
+  "top": 67.72418100000004,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "1016/j.scitotenv.2014.05.040.",
+  "x0": 369.19629253000005,
+  "top": 75.69428100000005,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "[57] C.Y. Jim, Assessing climate-adaptation effect of extensive tropical green roofs",
+  "x0": 353.44976574,
+  "top": 83.6644060000001,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "in cities, Landsc. Urban Plan. 138 (2015) 54\u201370, http://dx.doi.org/10.1016/j.",
+  "x0": 369.19625388000003,
+  "top": 91.63458100000014,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "landurbplan.2015.02.014.",
+  "x0": 369.19615131,
+  "top": 99.60470600000019,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ }
+]

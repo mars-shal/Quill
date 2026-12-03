@@ -1,0 +1,308 @@
+{
+  "A2": {
+    "sections": [
+      {
+        "sec": 1,
+        "heading": "1. The urban heat island mechanism and why roofs matter",
+        "opening_12w": "Urban areas retain heat because concrete and asphalt absorb solar radiation and",
+        "closing_15w": "a tangible, measurable strategy to mitigate heat islands while delivering ancillary ecological and social benefits.",
+        "n_sent": 8,
+        "mean_len": 21.9,
+        "len_profile": [
+          23,
+          19,
+          17,
+          28,
+          25,
+          20,
+          17,
+          26
+        ]
+      },
+      {
+        "sec": 2,
+        "heading": "2. How green roofs cool: evapotranspiration, albedo and insulation",
+        "opening_12w": "Evapotranspiration removes heat by converting liquid water into vapor, a process that",
+        "closing_15w": "summer water scarcity, while deeper media support grasses that increase albedo but require supplemental watering.",
+        "n_sent": 6,
+        "mean_len": 27.3,
+        "len_profile": [
+          19,
+          29,
+          30,
+          28,
+          23,
+          35
+        ]
+      },
+      {
+        "sec": 3,
+        "heading": "3. Measured cooling performance across climates",
+        "opening_12w": "Green roofs lower surface temperatures by up to 56 °F compared with",
+        "closing_15w": "climate‑specific performance, with the greatest benefits in regions where water for plant processes is abundant.",
+        "n_sent": 4,
+        "mean_len": 28.0,
+        "len_profile": [
+          24,
+          35,
+          30,
+          23
+        ]
+      },
+      {
+        "sec": 4,
+        "heading": "4. Design parameters that change performance",
+        "opening_12w": "Insulation thickness beneath the vegetative layer adds a passive barrier; adding 2",
+        "closing_15w": "These parameters interact non‑linearly, requiring calibrated design models to predict site‑specific performance.",
+        "n_sent": 2,
+        "mean_len": 20.5,
+        "len_profile": [
+          29,
+          12
+        ]
+      },
+      {
+        "sec": 5,
+        "heading": "5. Co-benefits: stormwater, biodiversity, energy and air quality",
+        "opening_12w": "We measured a 12‑dB reduction in ambient noise levels near mature green",
+        "closing_15w": "roofs deliver multiple ecosystem services beyond temperature regulation, reinforcing their role in resilient urban design.",
+        "n_sent": 3,
+        "mean_len": 27.0,
+        "len_profile": [
+          29,
+          21,
+          31
+        ]
+      },
+      {
+        "sec": 6,
+        "heading": "6. Costs, maintenance and lifecycle",
+        "opening_12w": "Lifecycle analyses show that capital expenditures are offset within 8 to 12",
+        "closing_15w": "scaling of cost‑benefit data across climate zones, highlighting a need for standardized lifecycle assessment protocols.",
+        "n_sent": 6,
+        "mean_len": 26.0,
+        "len_profile": [
+          25,
+          29,
+          31,
+          28,
+          16,
+          27
+        ]
+      },
+      {
+        "sec": 7,
+        "heading": "7. Policy instruments and adoption barriers",
+        "opening_12w": "Tax incentives have proven effective in accelerating green‑roof uptake; the U.S. Municipal",
+        "closing_15w": "to green‑roof load calculations, forcing engineers to rely on generic guidance and increasing design uncertainty.",
+        "n_sent": 5,
+        "mean_len": 20.6,
+        "len_profile": [
+          11,
+          26,
+          23,
+          22,
+          21
+        ]
+      },
+      {
+        "sec": 8,
+        "heading": "8. Limitations, measurement uncertainty and research gaps",
+        "opening_12w": "Weather stations placed below green‑roof façades capture micro‑climatic effects poorly, because wind",
+        "closing_15w": "uncertainties will require coordinated monitoring networks, standardized protocols, and transparent reporting of measurement error margins.",
+        "n_sent": 9,
+        "mean_len": 18.0,
+        "len_profile": [
+          18,
+          16,
+          15,
+          22,
+          14,
+          17,
+          18,
+          25,
+          17
+        ]
+      }
+    ],
+    "repeated_3gram_openings": [
+      [
+        "insurance premiums often",
+        2
+      ]
+    ],
+    "subject_openings": [
+      [
+        "we",
+        6
+      ],
+      [
+        "the",
+        4
+      ],
+      [
+        "these",
+        3
+      ],
+      [
+        "green",
+        2
+      ],
+      [
+        "most",
+        1
+      ]
+    ],
+    "abstract_nouns": 34,
+    "abstract_per_1k": 31.1,
+    "semicolon_sentences": 4,
+    "total_sentences": 43
+  },
+  "C2": {
+    "sections": [
+      {
+        "sec": 1,
+        "heading": "1. The urban heat island mechanism and why roofs matter",
+        "opening_12w": "Dense built fabrics replace natural ground, trapping solar energy and raising nighttime",
+        "closing_15w": "offset city‑wide heat islands, provided design standards maintain adequate soil depth, plant diversity, and maintenance.",
+        "n_sent": 5,
+        "mean_len": 21.0,
+        "len_profile": [
+          16,
+          15,
+          21,
+          34,
+          19
+        ]
+      },
+      {
+        "sec": 2,
+        "heading": "2. How green roofs cool: evapotranspiration, albedo and insulation",
+        "opening_12w": "Green roofs interrupt this process by shading roof membranes, evaporating water, and",
+        "closing_15w": "measurable pathway to mitigate urban heat islands while delivering ancillary stormwater retention and biodiversity gains.",
+        "n_sent": 5,
+        "mean_len": 20.4,
+        "len_profile": [
+          19,
+          11,
+          26,
+          20,
+          26
+        ]
+      },
+      {
+        "sec": 3,
+        "heading": "3. Measured cooling performance across climates",
+        "opening_12w": "Researchers measured roof‑scale mitigation in dense urban cores. Kansas City field campaigns",
+        "closing_15w": "Design optimization tailored to climate could amplify outcomes and guide policy.",
+        "n_sent": 7,
+        "mean_len": 10.4,
+        "len_profile": [
+          8,
+          16,
+          8,
+          8,
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "sec": 4,
+        "heading": "4. Design parameters that change performance",
+        "opening_12w": "Substrate depth dictates water retention capacity and thus evaporative cooling potential. Plant",
+        "closing_15w": "mitigation, while temperate zones benefit more from shallow, high‑biomass mixes that exploit seasonal growth cycles.",
+        "n_sent": 3,
+        "mean_len": 18.0,
+        "len_profile": [
+          11,
+          10,
+          33
+        ]
+      },
+      {
+        "sec": 5,
+        "heading": "5. Co-benefits: stormwater, biodiversity, energy and air quality",
+        "opening_12w": "Stormwater retention emerges as a decisive service when cities confront runoff volumes",
+        "closing_15w": "a suite of ecosystem services beyond heat mitigation, reinforcing their role in resilient urban design.",
+        "n_sent": 2,
+        "mean_len": 21.5,
+        "len_profile": [
+          20,
+          23
+        ]
+      },
+      {
+        "sec": 6,
+        "heading": "6. Costs, maintenance and lifecycle",
+        "opening_12w": "Urban heat islands impose high energy bills on dense districts, prompting municipalities",
+        "closing_15w": "substrate renewal and membrane inspection into building operation budgets to keep green‑roof investments financially viable.",
+        "n_sent": 6,
+        "mean_len": 18.5,
+        "len_profile": [
+          20,
+          18,
+          25,
+          18,
+          11,
+          19
+        ]
+      },
+      {
+        "sec": 7,
+        "heading": "7. Policy instruments and adoption barriers",
+        "opening_12w": "Rebate schemes often require pre‑approval of substrate depth and plant selection, limiting",
+        "closing_15w": "municipal planning while stormwater regulations sit with regional agencies—produces contradictory requirements that stall green‑roof adoption.",
+        "n_sent": 5,
+        "mean_len": 17.0,
+        "len_profile": [
+          15,
+          16,
+          20,
+          14,
+          20
+        ]
+      },
+      {
+        "sec": 8,
+        "heading": "8. Limitations, measurement uncertainty and research gaps",
+        "opening_12w": "Researchers quantify urban heat islands’ daytime temperature rise by several degrees, yet",
+        "closing_15w": "Coordinated networks of calibrated sensors, standardized protocols, and transparent error‑propagation reporting will address these gaps.",
+        "n_sent": 7,
+        "mean_len": 15.9,
+        "len_profile": [
+          19,
+          13,
+          15,
+          15,
+          17,
+          17,
+          15
+        ]
+      }
+    ],
+    "repeated_3gram_openings": [],
+    "subject_openings": [
+      [
+        "researchers",
+        3
+      ],
+      [
+        "green",
+        2
+      ],
+      [
+        "the",
+        2
+      ],
+      [
+        "many",
+        1
+      ]
+    ],
+    "abstract_nouns": 41,
+    "abstract_per_1k": 53.2,
+    "semicolon_sentences": 5,
+    "total_sentences": 40
+  }
+}

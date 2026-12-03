@@ -1,0 +1,1410 @@
+[
+ {
+  "text": "Virginia Stovin, Department of Civil, Chemical and Environmental Engineering, University of Genova, Genoa, Italy",
+  "x0": 49.6062,
+  "top": 241.21373964839995,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "*CORRESPONDENCE evapotranspiration (ET). ET governs much of hydrological and microclimatic",
+  "x0": 49.6062,
+  "top": 292.6215396484,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "komal.jabeen@edu.unige.it, functioning of urban NBS, yet it remains inconsistently measured, modelled jabeen.kml@gmail.com and reported accross the literature. This review critically evaluates ET RECEIVED 19 June 2026 measurement and modelling in green roofs (GR), while positioning them REVISED 12 August 2026 within the broader urban NBS context. This structured narrative review PUBLISHED 11 September 2026 synthesizes 104 studies published between 1948 and 2026, identified through CITATION database search and complementary reference-based search, critically evaluate Jabeen K, Gnecco I and Palla A (2026) The ET modelling approaches, observational evidence, data requirements, and",
+  "x0": 56.0125,
+  "top": 307.07136464839994,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Front. Environ. Sci. 14:1914024. needs include long-term multi-site observational datasets, standardised ET doi: 10.3389/fenvs.2026.1914024 measurement protocols, and climate-adaptive modelling frameworks capable COPYRIGHT of supporting reliable NBS design and performance assessment under future",
+  "x0": 49.6062,
+  "top": 402.7113646484,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "distribution or reproduction in other actual evapotranspiration, climate change, crop coefficient, hydrologic performance,",
+  "x0": 49.6062,
+  "top": 472.35073964839995,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "which does not comply with these terms. Many cities have historically been developed on floodplains, exploiting flat terrain, fertile",
+  "x0": 49.6062,
+  "top": 535.1097396483999,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "OPEN ACCESS approaches EDITED BY Michele Turco, Department of Civil Engineering, University of Calabria, Italy",
+  "x0": 49.6062,
+  "top": 176.4707396484,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "REVIEWED BY",
+  "x0": 49.6062,
+  "top": 233.3775396484,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "The University of Sheffield, United Kingdom Rouya Hdeib, Applied Science University, Bahrain",
+  "x0": 49.6062,
+  "top": 250.17173964839992,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Komal Jabeen,",
+  "x0": 49.6062,
+  "top": 300.4577396484,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "ACCEPTED 25 August 2026",
+  "x0": 49.6062,
+  "top": 346.3227396484,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "role of evapotranspiration in green roofs: a review of modelling approaches.",
+  "x0": 49.6062,
+  "top": 386.17773964839995,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "\u00a9 2026 Jabeen, Gnecco and Palla. This is climatic conditions. an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, KEYWORDS",
+  "x0": 49.6062,
+  "top": 436.4647396484,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with 1 Introduction accepted academic practice. No use, distribution or reproduction is permitted",
+  "x0": 49.6062,
+  "top": 481.3087396484,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Vainik et al., 2022; Khan et al., 2025).",
+  "x0": 220.875,
+  "top": 691.4845872484,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "TYPE Review PUBLISHED 11 September 2026 DOI 10.3389/fenvs.2026.1914024",
+  "x0": 442.488,
+  "top": 51.916739648399925,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "The role of evapotranspiration in green roofs: a review of modelling",
+  "x0": 220.875,
+  "top": 136.69981464839998,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Komal Jabeen*, Ilaria Gnecco and Anna Palla",
+  "x0": 220.875,
+  "top": 223.8817646484,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Nature-based solutions (NBS) restore green spaces and natural hydrological cycle reducing runoff generation, promoting infiltration or exfiltration and",
+  "x0": 220.875,
+  "top": 271.1843646484,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "uncertainty implications in urban NBS. Based on this review, priority research",
+  "x0": 220.875,
+  "top": 390.7493646484,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "nature-based solutions, potential evapotranspiration, urban microclimate",
+  "x0": 220.875,
+  "top": 487.1374396484,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "soils, and river proximity for water supply, industry, and transportation (Z\u00f6lch et al., 2017; Khan et al., 2025). Rapid urbanization, characterized by expanding impervious cover, population growth, and industrial development has profoundly altered the natural hydrological cycle, replacing permeable vegetated surfaces with grey infrastructure that suppresses infiltration, eliminates evapotranspiration (ET), and accelerates surface runoff generation (Palermo et al., 2023; Fletcher et al., 2024; Sun et al., 2024). These pressures are compounded by climate change, which is intensifying storm frequency and magnitude, prolonging dry periods, and increasing heatwave occurrence, particularly in vulnerable regions such as the Mediterranean region (Kabisch et al., 2017; Noto et al., 2023a). Together, urbanisation and climate change are enhancing flood risk, degrading water quality, and challenging the resilience of urban infrastructure and ecosystems in ways that conventional grey drainage systems are increasingly unable to address alone (Shafique et al., 2018; K\u00f5iv-",
+  "x0": 220.875,
+  "top": 547.9955872483999,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "In response, nature-based solutions (NBS) are a form of eco-innovation that specifically promote nature as a means for providing solutions to climate change (mitigation and adaptation), bad air quality, loss of biodiversity, vulnerable coastlines and other threatened ecosystems. Within the urban fabric, urban NBS have gained recognition as sustainable alternatives that use or mimic natural processes to restore disrupted hydrological pathways (Z\u00f6lch et al., 2017; Palermo et al., 2023; Tafazzoli, 2023; Lalonde et al., 2024). Urban NBS can",
+  "x0": 234.82322071999997,
+  "top": 703.4463946684,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Conceptual representation of evapotranspiration processes in vegetated surface, showing the relationship between potential (PET), reference (ET0),",
+  "x0": 61.5685,
+  "top": 432.0987396484,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "operate in diverse settings, including external building greens (e.g., 2020). Peak reduction and volume reduction are performance green roofs (GR), green walls), parks and semi-natural areas, indicators for temporary storage and control of stormwater community gardens, bioretention cells (BRC) for stormwater runoff. The disconnection of stormwater from the urban capture, green infrastructure and urban forests on abandoned drainage system is primarily driven by cumulative ET losses over land. These systems are designed to control stormwater at source time, making ET the dominant long-term water balance process in through infiltration, temporary storage, and ET, while delivering co- urban NBS, particularly GR (Czemiel Berndtsson, 2010; Stovin et al., benefits including microclimate regulation, biodiversity 2013; Fletcher et al., 2024). For modelling and performance enhancement, ground water recharge and urban heat island assessment purposes, ET is commonly expressed through three mitigation (Ebrahimian et al., 2019; Feng, 2019; Lalonde et al., related but conceptually distinct frameworks: potential 2024). Despite NBS growing implementation, conventional sewer evapotranspiration (PET), representing the theoretical upper limit networks continue to dominate urban drainage in many cities, and of atmospheric evaporative demand under non-limiting water urban NBS are often deployed as supplementary rather than primary conditions; reference evapotranspiration (ET ), a standardised infrastructure (Peng and Stovin, 2017). Urban NBS can be classified estimate based on a defined reference surface; and actual as Closed systems, such as GR and lined planters, that are evapotranspiration (AET), the real water flux constrained by hydraulically isolated systems with limited storage capacity where substrate moisture availability, rooting depth, vegetation ET rapidly becomes water-limited as substrate moisture depletes condition, and system configuration (Allen et al., 1998). Figure 1 (Soulis et al., 2017; De-Ville et al., 2024; Dong et al., 2024). Whereas illustrates the hierarchical relationship between PET, ET , and AET open NBS, including BRC and swales, maintain stronger hydraulic within the context of urban NBS. Generally, AET is lower than ET ; connectivity with surrounding soils, allowing longer moisture however, exceptions may occur for certain vegetation characteristics residence times and stable ET rates that remain more closely and good water availability that result in transpiration rates",
+  "x0": 49.6062,
+  "top": 475.9955872484,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "et al., 2019). Despite its central role in governing storage recovery, soil",
+  "x0": 49.6062,
+  "top": 727.0315872484,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "From a hydrological performance perspective, urban NBS are moisture dynamics, and long-term runoff mitigation ET remains commonly evaluated through peak reduction and volume reduction an underrepresented and frequently oversimplified process in urban metrics (Peng and Stovin, 2017; Palla et al., 2018; Cristiano et al., NBS research (Ebrahimian et al., 2019; Dong et al., 2023). Several",
+  "x0": 63.553268859999996,
+  "top": 738.9933946684,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "FIGURE 1 and actual evapotranspiration (AET) under atmospheric forcing and moisture availability constraints.",
+  "x0": 61.5685,
+  "top": 425.7365396484,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "coupled to atmospheric demand (Soulis et al., 2017; Ebrahimian exceeding ET",
+  "x0": 49.6062,
+  "top": 715.0695872484,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 476.277,
+  "top": 611.1698810483999,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "0 0 0.",
+  "x0": 505.814,
+  "top": 670.9248810484,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "compounding limitations underlie this gap. Firstly, ET has been model ET, to identify gaps that limit its robust monitoring and",
+  "x0": 49.6062,
+  "top": 81.7525872484,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "methods developed in these contexts may not be directly \u2022 To critically evaluate approaches for estimating AET, including transferable to urban NBS, where system configurations differ estimation of ET and its modification to AET by crop fundamentally from the conditions under which these models coefficient and SMEF and established hydrological models were derived (Allen et al., 1998; Robineau et al., 2022). Secondly, such as HYDRUS and SWMM, with respect to their a common modelling practice involves prescribing PET or ET assumptions, data requirements, and applicability in urban NBS. derived from nearby standard meteorological stations under the \u2022 To evaluate in situ and remote sensing techniques used to implicit assumption that atmospheric demand alone controls ET measure ET in GR, assessing their relative strengths,",
+  "x0": 49.6062,
+  "top": 129.6012020884001,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "shallow substrate depth, limited soil water storage, vegetation \u2022 To synthesise empirical evidence from GR, established as the stress, and altered microclimatic conditions (Stovin et al., 2013; most instrumented urban NBS, examining ET behaviour across Kabisch et al., 2017). Thirdly, in urban NBS, AET is the most vegetation types, substrate configurations, and climatic",
+  "x0": 49.6062,
+  "top": 225.24239466840004,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "considerably more challenging than PET or ET , as water \u2022 To assess data requirements and sources of uncertainty in ET availability is frequently limited, particularly in shallow, estimation for urban NBS, including input data, model hydraulically isolated systems where moisture depletion is rapid framework, spatial scaling, and vegetation-related uncertainties. and frequent (Berretta et al., 2014; Dong et al., 2024). The AET \u2022 To evaluate the implications of climate change for ET dynamics assessment from ET or PET introduces systematic bias and and long-term hydrologic performance of urban NBS and to uncertainty that remains poorly quantified across NBS types examine how uncertainties in ET estimation propagate into (Schifman et al., 2018; Dong et al., 2024). Additionally, urban climate-change impact projections for GR hydrological",
+  "x0": 49.6062,
+  "top": 273.03439466840007,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "meteorological drivers for ET, including net radiation, wind \u2022 To define research gaps and priorities for future long-term",
+  "x0": 49.6062,
+  "top": 368.6753946684,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "developed (DiGiovanni-White et al., 2018; Robineau et al., 2022). This study adopts a structured narrative review with critical Moreover, ET studies are site and system specific, for which direct synthesis. This approach is selected because the subject integrates transfer of these methods to urban NBS especially shallow, foundational physical theory with contemporary applied modelling hydraulically isolated systems such as extensive GR introduces literature, requiring a flexible literature inclusion framework that additional sources of uncertainty related to uncorrected model accommodates both historical and recent contributions. A assumptions (Sytsma et al., 2022; Jabeen et al., 2026). structured literature search is conducted using Scopus and Furthermore, ET in urban NBS is highly sensitive to atmospheric ScienceDirect, complemented by a backward citation search of moisture demand, which is itself changing under a shifting climate, the selected studies and citation of key review papers to retrieve yet most studies continue to treat ET as a secondary or residual foundational theoretical works. Search is performed in English only, process in NBS design and hydrological modelling rather than as a using keyword clusters spanning urban NBS and hydrology; ET primary flux warranting explicit process representation (Ebrahimian modelling and urban NBS; urban microclimate and ET; GR or et al., 2019; Noto et al., 2023b). vegetated roof and ET, NBS and climate change; and urban ET",
+  "x0": 49.6062,
+  "top": 440.3925872484,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Collectively, these limitations highlight a critical gap: despite ET modelling, limitations/uncertainties of urban NBS/urban ET being the dominant control in long-term water balance process in modelling applied individually and in combination using Boolean urban NBS, no comprehensive synthesis currently exists that operators. Titles and abstracts were initially screened, followed by critically evaluates ET modelling approaches, observational full-text evaluation of potentially relevant studies. Studies were evidence, data requirements, uncertainties and climate change eligible if they examined ET measurement, estimation, modelling implications across NBS types within a unified framework. This or its hydrological role in GR or other urban NBS. Studies not review addresses that gap directly, providing an integrated critical relevant to urban NBS, lacking relevant ET or hydrological content, synthesis to support more accurate, transferable, and climate- or focused exclusively on agricultural applications without resilient ET representation in urban NBS research with a prime methodological relevance were excluded. Consistent with the focus on GR. Evidence from other urban NBS is retained where it narrative review framework, formal quality scoring was not provides relevant conceptual, process-based or methodological applied. Instead, source credibility was assessed based on context for understanding ET in GR. publication outlet, citation record, and methodological",
+  "x0": 63.55350422000001,
+  "top": 583.8813946683999,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "This review has two aims. First, to synthesize current evidence transparency. Figure 2 summarises the literature-selection on ET process in GR, and their contribution to hydrological process. From 401 database records, 84 studies were retained, performance and microclimatic regulation of urban areas. while citation searching and expert recommendations added Second, to critically evaluate the methods used to measure and 15 sources. Following the addition of 13 and removal of",
+  "x0": 63.55391409999997,
+  "top": 727.3145872484,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "extensively studied in agricultural systems characterized by deep, prediction. well-watered soils and uniform fetch, or in natural ecosystems with The specific objectives are reported below. stable vegetation cover and extensive rooting depths. However, the",
+  "x0": 49.6062,
+  "top": 93.7145872484,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 287.32,
+  "top": 181.09788104839993,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "losses from NBS surfaces, neglecting critical controls including limitations, and validation status",
+  "x0": 49.6062,
+  "top": 213.28058724840002,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "physically relevant quantity yet its accurate estimation remains conditions.",
+  "x0": 49.6062,
+  "top": 261.07258724840005,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 245.027,
+  "top": 276.7388810483999,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 128.239,
+  "top": 324.5308810483999,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "environments exhibit strong spatial heterogeneity in key functioning.",
+  "x0": 49.6062,
+  "top": 356.71358724839996,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "speed, and atmospheric humidity. Shading by buildings, complex observational and modelling studies. urban geometry, and increased surface roughness modify energy balance components and aerodynamic resistance, producing ET dynamics that differ substantially from those over open rural reference surfaces where most ET models were originally",
+  "x0": 49.6062,
+  "top": 380.6375872484,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 385.228,
+  "top": 145.21088104839998,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2 Methodology",
+  "x0": 304.724,
+  "top": 412.9558896484,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "7 sources during revision, the final corpus comprised 104 references, NBS. Early studies published before 2000 were primarily of which 58.91% explicitly focused on ET. foundational works that established the theoretical basis of ET",
+  "x0": 49.6062,
+  "top": 368.3925872484,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Selected studies were organized into three thematic clusters while recent studies integrate field observations, numerical aligned with the objectives of this review: (i) ET modelling modelling, remote sensing, and climate change analysis of",
+  "x0": 63.554713500000005,
+  "top": 392.3163946684,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "knowledge gaps and future research directions. Synthesis findings ET behaviour in urban NBS differs fundamentally from that in aligned with review objectives are then presented in specific sections natural ecosystems due to engineered substrates, limited and subsection. The reviewed corpus comprised 31 observational hydrological connectivity, and heterogeneous urban and field-based studies, 33 modelling studies, 26 review and microclimates (Kabisch et al., 2017; Cascone et al., 2019; Palermo synthesis articles, 12 methodological and foundational et al., 2023). In natural systems, ET is regulated by relatively stable contributions, and 2 books or book chapters. The review soil profiles, deeper rooting systems, and broader spatial continuity compares model structures, input requirements and ET-related that sustain vegetation water access and relatively stable assumptions; however, direct quantitative comparison of transpiration rates (Jabeen et al., 2026; Fatichi et al., 2016). In predictive performance between ET-inclusive and ET-neglecting contrast, urban NBS particularly closed systems like GR, operate studies is considered beyond its scope. with shallow substrates, restricted soil volume and storage capacity,",
+  "x0": 49.6062,
+  "top": 487.9575872484,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Figure 3 summarizes the geographical and temporal and rapid shifts between energy-limited and water-limited distribution of the 104 studies included in this review. Upper conditions (Berretta et al., 2014; Tafazzoli, 2023). panel illustrates the global distribution of research covering Following rainfall, ET may initially approach potential rates, approximately 25 countries distributed across Europe, North but as substrate moisture declines, AET rapidly decouples from America, Asia-Pacific, and the Middle East and highlighting a atmospheric demand and decreases below PET due to increasing strong development of urban NBS research in North America and vegetation stress (Voyde et al., 2010; Wadzuk et al., 2015; Feng, Europe. The evidence is geographically skewed toward North 2019). As a result when a dry period starts, ET progressively America and Europe due to the English-language restriction, depletes stored moisture and restores substrate storage capacity ET-specific search terms and greater availability of ET- for subsequent storm events (Berretta et al., 2014; Wadzuk et al., monitoring studies in modern cities. Lower panel illustrates the 2015; Stovin et al., 2013; Dong et al., 2024; De-Ville et al., 2024). temporal evolution of literature grouped into a 5-year publication Consequently, the balance between atmospheric forcing and period. The selected studies were published between 1948 and substrate water availability governs the temporal variability of 2026: more than 65% of the selected literature was published after ET (see Figure 1) and the hydrologic recovery of water holding 2015, reflecting the rapid growth of research on ET and urban capacity of urban NBS systems (Po\u00eb et al., 2015). Atmospheric",
+  "x0": 63.554155799999975,
+  "top": 607.4653946684,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "FIGURE 2 PRISMA 2020 flow diagram showing the identification, screening and selection of sources included in the review article.",
+  "x0": 61.5685,
+  "top": 318.64353964840006,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "approaches and estimation methods, (ii) empirical evidence from urban NBS and green infrastructure systems. GR as a focused NBS case study, and (iii) data requirements, uncertainties, and climate change implications. Within each cluster, studies were critically compared with respect to methodological assumptions, data requirements, climatic conditions, and reported performance to identify current",
+  "x0": 49.6062,
+  "top": 416.18458724839996,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "3 Overview of evapotranspiration in urban NBS",
+  "x0": 304.724,
+  "top": 448.5018896484,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "controls include net radiation, air temperature, vapour pressure and produce oasis-type effects where ET exceeds regional PET deficit, wind speed, and relative humidity, which collectively estimates (DiGiovanni-White et al., 2018; Robineau et al., 2022). determine the evaporative demand exerted by the atmosphere Urban geometry and NBS location further modify ET by altering (Penman, 1948; Allen et al., 1998). Net radiation provides the radiation balance, shading patterns, aerodynamic resistance, and primary energy source for latent heat exchange, while vapour turbulent vapor exchange (Oke et al., 2017; DiGiovanni-White pressure deficit regulates the vapour gradient between the surface et al., 2018). As a result, ET in urban NBS exhibits strong spatial and surrounding air. Wind speed further influences ET by variability over short distances, highlighting the limitations of controlling aerodynamic resistance and vapor transport relying solely on single-station meteorological data for ET efficiency (Walter et al., 2001). On the surface side, ET is estimation in heterogeneous urban environments (Robineau regulated by substrate moisture availability, hydraulic et al., 2022; Yan et al., 2025). Similarly, vegetation properties, rooting depth, and vegetation physiological physiological properties further distinguish ET dynamics in response. As substrate moisture declines, stomatal resistance NBS from natural ecosystems. GR commonly utilise droughtincreases, reducing canopy conductance and suppressing AET tolerant species such as Sedum, which exhibit conservative waterbelow potential rates (Jabeen et al., 2026; Fatichi et al., 2016). use behaviour and reduced transpiration under moisture stress",
+  "x0": 49.6062,
+  "top": 449.8595872484,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Urban environments modify the atmospheric drivers of ET compared to mesophyte vegetation (Szota et al., 2017; O\u2019Carroll beyond the open and homogeneous conditions assumed in et al., 2023). In addition, engineered substrates are typically standard ET formulations, introducing additional complexity characterised by high porosity, low organic content, and rapid for NBS applications. The urban heat island (UHI) effect drainage, producing water retention and ET dynamics that differ increases air and surface temperatures, enhancing atmospheric substantially from natural soils (Czemiel Berndtsson, 2010; evaporative demand and vapour pressure deficit (Oke et al., 2017; Shafique et al., 2018; Sun et al., 2024). Together, these Khan et al., 2025). However, higher atmospheric demand may also microclimatic, hydrological and biological differences highlight accelerate substrate drying, causing NBS to shift more rapidly into the altered ET frameworks which differ from natural or",
+  "x0": 63.55516229999998,
+  "top": 617.2163946684,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "elevated PET (Noto et al., 2023a; Yan et al., 2025). Additional In the following subsections, the analysis of ET modelling complexity arises from advection of warm, dry air from approaches presented in the literature is firstly discussed based surrounding impervious surfaces, which can locally generate on the applicability for urban NBS applications; secondly the horizontal sensible heat fluxes, enhancing evaporative demand main findings of current studies on ET behaviour in GR are",
+  "x0": 49.6062,
+  "top": 724.8203946684,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "FIGURE 3 Geographic and temporal distribution of evapotranspiration studies reviewed in the article.",
+  "x0": 61.5685,
+  "top": 400.3945396484,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "water-limited conditions and potentially reducing AET despite agricultural ecosystems.",
+  "x0": 49.6062,
+  "top": 712.8585872484,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "TABLE 1 Overview of potential or reference evapotranspiration modelling approaches, including data requirements, reported performance and limitations in",
+  "x0": 49.6062,
+  "top": 80.94373964839997,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Model Representative models Key inputs Reported performance Limitation in urban NBS",
+  "x0": 53.5748,
+  "top": 108.98636464840001,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Temperature Thornthwaite; Hamon; Kharrufa, Tmin, Tmax, T; day Tends to overestimate ET under urban heat Cannot represent radiation/aerodynamic based PET models Blaney Criddle length hours island conditions (Robineau et al., 2022) heterogeneity of urban NBS surfaces",
+  "x0": 53.8582,
+  "top": 139.04413474839998,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Radiation based Priestley\u2013Taylor; Makkink; Rs, Ra, Rn, T Priestley-Taylor performed best among several Fixed coefficient misses advective PET models Hargreaves\u2013Samani (HS) PET models tested on two NYC GR (Marasco conditions common on urban rooftops",
+  "x0": 53.86536657999994,
+  "top": 193.1275052784,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Combination PET Original Penman model 1998, FAO-56 Tmin, Tmax, Rn, T, Most defensible physical basis for ET in urban Assumes uniform fetch and a wellmodels Penman\u2013Monteith; ASCE VPD; P, RHmax, NBS when local meteorological data are watered References surface, frequently",
+  "x0": 53.86370309,
+  "top": 259.6285052784,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "presented; thirdly data requirements and sources of uncertainty in and particularly to GR remains an active area of research",
+  "x0": 49.6062,
+  "top": 368.3925872484,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "A wide range of ET models has been applied in urban NBS broad model families: temperature-based, radiation-based, contexts. They vary considerably in complexity, data demand, and combination, and remote-sensing/data-driven. Full formulations, physical foundation. These approaches can be broadly grouped into inputs, strengths and limitations are compared in Supplementary empirical temperature-based models, radiation-based models, Tables S1, S2; reported performance in literature is described in combination models, surface energy balance and remote sensing Table 1 and only their core assumptions and urban-specific",
+  "x0": 63.5527,
+  "top": 440.1085872484,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "techniques (Rana and Katerji, 2000; Zhao et al., 2013; Subedi and Temperature-based models estimate PET primarily from air Ch\u00e1vez, 2015). Supplementary Tables S1, S2 and Table 1, Table 2 temperature and sometimes daylight hours or daylength fraction summarize the approaches for PET/ET and AET estimation with limited data required. They assume air temperature reliably respectively. Supplementary Table S1 describes the principal PET tracks evaporative demand which is reasonable in humid and ET models based on temperature and radiation (Hamon, 1961; agricultural settings, where temperature and radiation stay Kharrufa, 1985; Makkink, 1957; Turc, 1961) while Supplementary coupled, but this assumption does not fit in urban NBS. Urban Table S2describes physically rigorous combination approaches for heat island effects raise air temperature independently of actual ET estimation. The comparison highlights substantial differences in evaporative conditions and building shading and canyon geometry theoretical assumptions, data requirements, and sensitivity to urban decouple temperature from available energy (Rana and Katerji, microclimatic modification. In NBS, PET is frequently employed 2000; Feng, 2019; Tafazzoli, 2023). These methods consequently either as a direct proxy for ET or as a reference quantity tend to overestimate ET in urban environments and cannot subsequently constrained to approximate AET through vegetation represent the heterogeneity typical of urban surfaces (Robineau function or soil moisture stress functions (Allen et al., 1998; Zhao et al., 2022; Marasco et al., 2014). Major models such as et al., 2013). However, the assumptions underlying PET Thornthwaite, Blaney and Criddle, Hamon and Kharrufa have",
+  "x0": 49.6062,
+  "top": 511.8243946684,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "of urban NBS. Table 1 describes reported performance of ET Radiation-based methods assume ET is controlled primarily by models with respect to each model category, its main strengths available energy, an assumption that holds best on humid, wellor limitations in urban NBS. Table 2summarizes the principal AET saturated surfaces and weakens under the drier, more estimation and direct measurement methods applied in urban NBS aerodynamically active conditions common on urban rooftops research. The comparison spans model-based approaches, from (Priestley and Taylor, 1972; Rana and Katerji, 2000). Marasco simple crop coefficient scaling to process-based simulation and et al. (2014) found that Priestly-Taylor performed best among direct measurement techniques. Their applicability to urban NBS several PET models evaluated on two New York City GR,",
+  "x0": 49.6062,
+  "top": 691.1445872484,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "urban nature-based solutions.",
+  "x0": 49.6062,
+  "top": 88.42673964840003,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "family",
+  "x0": 53.5748,
+  "top": 119.98436464839995,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "ET estimation are summarised pointing out the impact of climate (Ebrahimian et al., 2019; Dong et al., 2023). change in ET dynamics.",
+  "x0": 49.6062,
+  "top": 380.3545872484,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3.1 ET modelling approaches",
+  "x0": 49.6062,
+  "top": 413.7366896484,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "approaches, data-driven methods, and direct measurement limitations are summarized here.",
+  "x0": 49.6062,
+  "top": 499.86258724839996,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "0 0",
+  "x0": 202.62,
+  "top": 539.3968810484,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "0",
+  "x0": 60.1511,
+  "top": 599.2078810483999,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "formulations are often poorly aligned with the physical behaviour been compared in Supplementary Table S1. 0",
+  "x0": 49.6062,
+  "top": 679.2395872484,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Blaney Criddle underestimate ET against",
+  "x0": 289.247,
+  "top": 163.98913474839992,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "lysimeter (Zhang et al., 2023)",
+  "x0": 289.247,
+  "top": 176.40413474839988,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "et al., 2014; Zhang et al., 2023); Hargreaves (Feng, 2019)",
+  "x0": 289.247,
+  "top": 218.01713474839994,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "overestimate ET against lysimeter (Zhang",
+  "x0": 289.247,
+  "top": 230.48913474839992,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "et al., 2023)",
+  "x0": 289.247,
+  "top": 242.90513474839997,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Standardized PM RHmin available (Robineau et al., 2022; Ou\u00e9draogo violated on urban NBS (Cascone et al.,",
+  "x0": 114.803,
+  "top": 284.5181347483999,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "et al., 2023; Versini et al., 2024) 2019)",
+  "x0": 289.247,
+  "top": 296.9901347483999,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Original penman model with kc adjusted",
+  "x0": 289.247,
+  "top": 309.40613474839995,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "values performed best against lysimeter",
+  "x0": 289.247,
+  "top": 321.87813474839993,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "(Zhang et al., 2023)",
+  "x0": 289.247,
+  "top": 334.3511347484,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3.1.1 Modelling potential or reference ET",
+  "x0": 304.724,
+  "top": 402.8945646484,
+  "col": "R",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "Reference and potential ET (ET /PET) are estimated using four 0",
+  "x0": 318.671,
+  "top": 428.14658724839995,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "TABLE 2 Overview of actual evapotranspiration (AET) estimation methods applied in urban nature-based solutions, including key formulations, required",
+  "x0": 49.6062,
+  "top": 80.94373964839997,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Lysimeter ET\ufffd\u0394W \u0394W, \u03c1, A Reference-level accuracy; sub-hourly Edge effects; high cost; small modules",
+  "x0": 53.8582,
+  "top": 138.1261846484,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Eddy covariance, LEEC\ufffd\u03bb\u03c1w\u2032q\u2032 w\u2019, q\u2019, \u03c1, \u03bb,Rn, G, EC is Physically rigorous; continuous, BR has Both require well-defined fetch; footprint",
+  "x0": 56.18921382000002,
+  "top": 191.1441347483999,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Water balance ET\ufffdP+I\u2212R\u2212\u0394S P, I, R\u0394S Directly applicable to closed systems; no Sensor drift and spatial heterogeneity in",
+  "x0": 53.86528892000001,
+  "top": 233.97958064839997,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "ET chamber ET\ufffd10\u22123\u03bbV q\u2032 \u0394T, q\u2032, A, \u03bb, V High-resolution; controlled conditions; Alters natural conditions/not a",
+  "x0": 53.86436106000002,
+  "top": 300.76358064839997,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Crop coefficient/Dual ET\ufffdETo\u00b7Kc ET0, Kc, Ks (SMEF) Simple; widely used (Berretta et al., 2014; Agricultural Kc values not valid for coefficient ET\ufffdETo\u00b7Kc\u00b7Ks Dong et al., 2024) Kc = 0.65\u20132.91 across Sedum or mixed NBS species; requires",
+  "x0": 53.86486458999997,
+  "top": 342.0365806484,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Process based Richards\u2019 equation + root Substrate hydraulic Dynamic soil-plant-atmosphere simulation; Requires spatially uniform, known (HYDRUS-1D) water uptake parameters parameters, root HYDRUS accuracy improves for thicker GR substrate properties rarely measured in",
+  "x0": 53.86490676,
+  "top": 421.65774019839995,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Hydrological models Kc/Ks-scaled ET0 routed PET, soil hydraulic Suitable for continuous NBS scale evaluation Requires accurate Kc calibration; (SWMM LID, through layered surface properties with low predictive uncertainty across full- transferability breaks down across UrbanEVA) scale GR (Broekhuizen et al., 2021) dissimilar constructions Remote sensing LE\ufffdRn\u2212G\u2212H Thermal imagery or 85%\u201395% SEBAL accuracy (Bastiaanssen Mixed-pixel effects and coarse resolution",
+  "x0": 53.86349685999994,
+  "top": 488.1587401984,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "suggesting it captures the energy-dominated behaviour of well- variability reduce the representativeness of radiation inputs watered NBS substrates reasonably well. In a lysimeter-based recorded at open-site or agriculture-based weather stations (Oke",
+  "x0": 49.6062,
+  "top": 643.3525872483999,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Blaney\u2013Criddle underestimated it by 29.60%, whereas Priestley\u2013 Combination models integrate energy balance and aerodynamic Taylor provided best unadjusted PET estimate (R2\ufffd0.85) among transport processes linking ET explicitly to surface and aerodynamic five models evaluated for a BRC (Zhang et al., 2023) (Table 1). resistance rather than relying on temperature or radiation alone However, the fixed coefficient does not account for advective (Penman, 1948; Monteith et al., 1965). The most widely used ones conditions common in urban rooftop environments (Feng, 2019). are presented in Supplementary Table S2. The FAO-56 PenmanMakkink method, Turc method, Hargreaves and Samani Monteith equation formalized this into a globally standard reference formulation (described in Supplementary Table S1) more broadly ET (Allen et al., 1998). The ASCE Standardised Penman-Monteith ignore one assumption that urban shading, cloudiness, and albedo extends this by modifying reference surfaces improving cross-study",
+  "x0": 49.6062,
+  "top": 679.2393946684,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "inputs, strengths, and limitations under urban microclimatic conditions.",
+  "x0": 49.6062,
+  "top": 88.42673964840003,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Method Formulation Data required Strength and reported Limitation \u03c1A Bowen ratio LEBR\ufffdR n G;ET\ufffdL \u2212 + 1 \u03b2 \u03bb",
+  "x0": 53.5748,
+  "top": 108.98636464840001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "A\u0394T",
+  "x0": 158.853,
+  "top": 306.56096409839995,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "comparison, Hargreaves overestimated measured ET by 35.13%, et al., 2017; DiGiovanni-White et al., 2018).",
+  "x0": 49.6062,
+  "top": 667.2775872484,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "performance",
+  "x0": 292.705,
+  "top": 119.98436464839995,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "resolution; no aerodynamic assumptions, may not represent full-scale NBS",
+  "x0": 292.705,
+  "top": 151.45913474839995,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "open air lysimeter weighing cell",
+  "x0": 292.705,
+  "top": 163.9321347483999,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "outperformed SEB and ML (He et al., 2021)",
+  "x0": 292.705,
+  "top": 176.34813474839996,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "E \u0394T, \u0394e\u03b2 Lower frequency than EC but needs less typically exceeds individual element size",
+  "x0": 193.466588,
+  "top": 202.9685806484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "intensive monitoring",
+  "x0": 292.705,
+  "top": 217.9031347483999,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "aerodynamic parameterisation needed, substrate moisture introduce error",
+  "x0": 292.705,
+  "top": 247.04413474839998,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "strong correlation between calibrated-sensor",
+  "x0": 292.705,
+  "top": 259.51613474839996,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "and lysimeter ET in BRC (De-Ville et al.,",
+  "x0": 292.705,
+  "top": 271.9321347483999,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2024)",
+  "x0": 292.705,
+  "top": 284.4041347483999,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "captures vegetation and substrate effects representative of full-scale NBS",
+  "x0": 292.705,
+  "top": 313.54513474839996,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(Ou\u00e9draogo et al., 2023; Versini et al., 2024)",
+  "x0": 292.705,
+  "top": 326.01713474839994,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "bioretention treatments (De-Ville et al., local calibration (O\u2019Carroll et al., 2023),",
+  "x0": 292.705,
+  "top": 367.5731347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2024); Ks limited AET with PBIAS 2.0% moisture stress function parameters",
+  "x0": 292.705,
+  "top": 380.0451347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(spring) and \u22120.8% (summer) (Po\u00eb et al., poorly defined for engineered substrates",
+  "x0": 292.705,
+  "top": 392.5181347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "201), For GR-studies (see Table 3)",
+  "x0": 292.705,
+  "top": 404.9331347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "distribution substrate (Ou\u00e9draogo et al., 2025) strong practice (Locatelli et al., 2014; Soulis et al.,",
+  "x0": 215.15,
+  "top": 446.5461347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "probabilistic agreement with observed GR 2017)",
+  "x0": 292.705,
+  "top": 459.0191347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "runoff (Broekhuizen et al., 2021)",
+  "x0": 292.705,
+  "top": 471.43413474839997,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "AET\ufffdLE\udbff\udf0e\u03bb satellite data, Rn, LST, et al., 1998), good agreement between 3T limited use at individual NBS scale vegetation indices method and Bowen ratio (Wickham et al., Limited GR-specific validation",
+  "x0": 147.79688548000001,
+  "top": 539.8631347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2025); satellite and ground-based ET",
+  "x0": 292.705,
+  "top": 567.0751347483999,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "measurements matched well (Nouri et al.,",
+  "x0": 292.705,
+  "top": 579.5481347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2020), validated at landscape scale (Liou and",
+  "x0": 292.705,
+  "top": 592.0201347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Kar, 2014)",
+  "x0": 292.705,
+  "top": 604.4361347484,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "comparability (Walter et al., 2001). Basic assumptions of Penman conducted by Marasco et al., Dynamic-chamber measurements model such as uniform fetch, standard aerodynamics, a well-watered captured strong seasonal variation in GR ET (Marasco et al., reference surface are frequently violated in urban NBS, where 2014). Eddy covariance methods derive latent heat flux from variable albedo, heterogeneous roughness, and advective fluxes wind\u2013vapour covariance, whereas the Bowen-ratio method uses are the norm (Cascone et al., 2019; Robineau et al., 2022). temperature and humidity gradients (Dyer, 1961; Webb et al., Despite these limitations, Penman-Monteith framework remains 1980). Both integrate larger areas, but their application to small the mostly used ET estimation method (Ou\u00e9draogo et al., 2023; urban NBS is constrained by footprint, fetch and source-attribution",
+  "x0": 49.6062,
+  "top": 81.7525872484,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "models evaluated for a BRC, integration of growth-stage-specific K c The water balance method estimates AET as a residual of water substantially improved all five models; with best performance input, output and storage (Jabeen et al., 2026). They can also be achieved with Penman model (Zhang et al., 2023). defined as moisture-loss method and are mainly suitable",
+  "x0": 49.6062,
+  "top": 176.55973064839998,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Machine learning approaches including artificial neural implemented for closed or semi-closed systems such as GR and networks, random forests, and gradient boosting methods learn lined BRC with negligible lateral groundwater exchanges (Stovin empirical ET relationships from meteorological, soil, and remote et al., 2013; De-Ville et al., 2024). Although systematic errors occur sensing predictors without requiring explicit physical in soil moisture estimation due to sensor drift, substrate parameterization (Granata, 2019; Amani and Shafizadeh- heterogeneity, and substrate parametrization, for instance Moghadam, 2023). Their core assumption, that historical effective porosity assessment (Kanso et al., 2020), De-Ville et al. statistical relationships between inputs and ET remain stationary (2024)found good agreement between moisture-loss and lysimeteracross time and space (He et al., 2021), which is particularly based mass-loss ET estimates for the same BRC columns once ET",
+  "x0": 63.55444374000001,
+  "top": 213.28039466840005,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "conditions are highly variable and training data remain scarce The most widely used operational route to AET applies crop (Xue et al., 2025). For NBS-focused studies, these models are coefficient (K) to scale ET to surface-specific conditions, where K positioned as complementary tools for gap-filling, or and soil moisture stress coefficient (K) are used to reduce ET below benchmarking rather than as standalone replacements for potential ET under water-limited conditions (Allen et al., 1998). In physically based ET formulations (Ou\u00e9draogo et al., 2025; Xue several NBS studies, K has been supplemented by a soil moisture et al., 2025). Also, artificial neural network models need higher extraction function (SMEF) that more explicitly represents substrate input statistics as more input parameters and data points will make depletion dynamics in shallow systems (Zhao et al., 2013; Berretta the model more efficient (He et al., 2021). et al., 2014; Jabeen et al., 2026). This framework assumes that",
+  "x0": 49.6062,
+  "top": 320.8833946684,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "3.1.2 Modelling and measurement of AET in coefficient derived from agricultural crops. This assumption does urban NBS not support urban NBS framework as standard K values do not",
+  "x0": 49.6062,
+  "top": 427.15956464839996,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The approach for the estimation of AET in urban NBS (reported and bioretention systems (O\u2019Carroll et al., 2023; De-Ville et al., in Table 2) generally follows a hierarchical framework in which ET 2024). K approach performs best when calibrated directly from serves as a measure of atmospheric evaporative demand and is observed moisture fluctuations and validated against measured AET subsequently adjusted to account for vegetation and substrate rather than applied as fixed standard values (Czemiel Berndtsson, controls to estimate actual water loss. This section prioritises 2010; Dong et al., 2023). The fitted K c values varied across growth critical evaluation of ET measurement approaches rather than stages and PET formulations, demonstrating that K c is both quantitative synthesis of ET rates across different contexts. vegetation- and model-dependent (Zhang et al., 2023; Marasco",
+  "x0": 63.5527,
+  "top": 464.31658724839997,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Weighing lysimeters provides direct ET estimate from mass et al., 2015). Several established hydrological models implement change without the need of any radiative or aerodynamic K/K framework for evaluating GR retention performance. Stovin parameterisation (Rana and Katerji, 2000; Sherrard and Jacobs, et al. (2013) used calibrated K/K values to model long-term GR 2012). They offer high-precision and have been applied performance and reproduce observed retention across multi-year extensively in GR research (see, e.g., He et al., 2021; Voyde et al., rainfall records. A moisture-adjusted PET model reproduced daily 2010; Stovin et al., 2013). Their spatial scalability is limited by edge ET with PBIAS values of 2.0% in spring and \u22120.8% in summer (Po\u00eb effects, high cost, and difficulties in representing heterogeneous et al., 2015) whereas, incorporating antecedent moisture conditions urban conditions (Zhang et al., 2023). Together with lysimeters, ET through the API model further improved AET estimation (Marasco chambers provides direct ET estimate by measuring water vapour et al., 2014). Locatelli et al. (2014) coupled K/K-based AET fluxes within enclosed vegetation and provide high-resolution ET estimation with routing for urban drainage applications to estimation under controlled conditions (Marasco et al., 2014; simulate GR outflow at the catchment scale. In this framework Ou\u00e9draogo et al., 2023; Versini et al., 2024). ET chamber can be included also the EPA-SWMM-LID module that implements measurements may alter natural conditions by modifying low-impact development controls through a three-layer system radiation and airflow, requiring careful correction. Unlike ET (surface, soil, storage) in which a user-supplied potential ET chambers, He et al. (2021) used a simplified open-air load-cell, value is reduced by soil moisture availability in the soil layer. based on the same mass-change principle as a weighing lysimeter, to Peng and Stovin (2017) independently validated the SWMM LID derive hourly ET under water-vapour-diffusion model which module against United Kingdom GR data. Johannessen et al. (2019) generally outperformed energy-balance and Bowen-ratio subsequently assessed the transferability of its calibrated parameters approaches (He et al., 2021). Whereas, in another study across green roofs of similar construction, while Jabeen et al. (2025)",
+  "x0": 63.55439827999999,
+  "top": 547.9943946684,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Versini et al., 2024). In a lysimeter-based comparison among five requirements (Rana and Katerji, 2000). problematic in urban NBS contexts where microclimatic became the dominant water flux.",
+  "x0": 49.6062,
+  "top": 165.43158724839998,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "c 0 c s",
+  "x0": 352.687,
+  "top": 336.49288104839997,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "s",
+  "x0": 386.646,
+  "top": 372.37988104839997,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "vegetation behaviour can be adequately represented by a",
+  "x0": 304.724,
+  "top": 416.5245872484,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "c represent drought-tolerant, mixed species assemblages typical of GR",
+  "x0": 489.317,
+  "top": 444.0958810484,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "0 c",
+  "x0": 287.32,
+  "top": 479.92588104839996,
+  "col": "R",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "c s c s",
+  "x0": 310.734,
+  "top": 563.6618810484,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "c s",
+  "x0": 486.482,
+  "top": 647.3398810484,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "applied the same approach, using a different parameterization, to plots. Energy-balance estimates were up to twice as high and more 2 GR sites in Italy. SWMM-UrbanEVA (H\u00f6rnschemeyer et al., 2021) uncertain, whereas water balance was practical but less reliable extends this structure further, adding a dedicated vegetation layer immediately after rainfall (Ou\u00e9draogo et al., 2023). In another that computes ET via the FAO-56 grass reference approach, study, lysimeter validation showed that ANN predicted hourly modifies it by K, and includes a shading submodule that reduces GR ET more accurately than energy-balance models (R2 = 0.96;",
+  "x0": 49.6062,
+  "top": 81.7525872484,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "vegetation which is directly relevant to this review\u2019s interest in At a smaller scale, surface-based remote sensing, specifically the microclimatic regulation. Across these approaches, the main Three-Temperature (3T) method, estimates ET from surface, air, challenge is not selecting an appropriate ET equation, but and reference temperature combined with net radiation. It avoids reliably parameterising vegetation behaviour trough K, moisture aerodynamic-resistance and fetch requirements, making it stress trough K, and substrate hydraulic behaviour well enough for promising for heterogeneous urban vegetation (Qiu et al., 2017). the model to respond correctly under both wet and dry conditions. Qiu et al. (2017)developed and validated the method across several",
+  "x0": 49.6062,
+  "top": 153.46890760840006,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Where substrate heterogeneity and unsaturated flow require studies, including an application to urban lawns, where 3T-based ET explicit representation, HYDRUS-1D provides a process-based agreed closely with the Bowen ratio method described above. alternative. HYDRUS-1D simulate the full soil-plant-atmosphere However, Wickham et al. (2025) applied 3T methods directly to continuum by solving Richards\u2019 equation for unsaturated flow small urban surface and reported systematic overestimation relative coupled with a root water uptake and an ET sink term. This to ET (mean absolute error = 0.05\u20130.15 mm h-1) and unrealistic allows dynamic simulation of soil moisture depletion, capillary estimates when air and reference-surface temperatures converged. rise, and AET under varying atmospheric forcing (Ou\u00e9draogo Thus, 3T offers high-resolution ET assessment, but further",
+  "x0": 63.55437021999998,
+  "top": 225.24239466840004,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "vegetation characteristics is difficult to satisfy in engineered 3.2 Green roofs as a focused NBS case study",
+  "x0": 49.6062,
+  "top": 330.3976896484,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Soulis et al., 2017). MIKE SHE is a physically based, spatially A GR system is a multi-layered composition installed on a roof distributed model representing ET, unsaturated flow and runoff. structure with a planted upper surface (Palla et al., 2018; K\u00f5ivIt has been applied at green-roof and urban scales (Z\u00f6lch et al., 2017; Vainik et al., 2022). Figure 4 illustrates the principal hydrological Broekhuizen et al., 2021). However, its computational demand, and ET processes occurring within a GR system. As shown in the parameter uncertainty and limited transferability remain figure a typical extensive GR consists of four layers: a waterproofing important constraints. A multi-site comparison found SWMM membrane, a drainage layer, a filter membrane, and a growing performances with narrowest predictive uncertainty, whereas substrate supporting vegetation (Czemiel Berndtsson, 2010; HYDRUS-1D with highest probabilistic reliability, and MIKE Palermo et al., 2023). Substrate depth is the one of the most SHE the best runoff-volume performance (Broekhuizen et al., 2021). influential design parameters controlling water availability for ET.",
+  "x0": 49.6062,
+  "top": 356.71358724839996,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Remote sensing enables spatially distributed AET estimation Deeper substrates retain more water and support sustained from land-surface temperature, meteorological data and vegetation transpiration during dry periods. Shallower substrates deplete indices typically derived from Landsat, MODIS, or Sentinel imagery. rapidly, constraining AET well below PET within days of a Their accuracy depends on spatial resolution, mixed pixels, cloud rainfall event (Berretta et al., 2014; Dong et al., 2024). Drainage cover and satellite revisit frequency. Surface energy balance models layer configuration determines how quickly excess water exits the such as SEBAL and METRIC (reported in Table 2) estimate ET as system, directly influencing how long moisture remains available for the residual of a PIXEL scale land-atmosphere energy balance ET after rainfall. Many systems additionally incorporate soil suitable only for landscape scale monitoring (Bastiaanssen et al., moisture monitoring probes and subsurface storage layers. Based 1998; Allen et al., 2007). Simplified variants such as SSEBop enable on substrate depth and vegetation characteristics, GR are commonly long-term monitoring with reduced data requirements (Senay, 2018; classified as extensive or intensive. Extensive GR have shallow Xue et al., 2025) however this pixel scale estimation is poorly substrates (<150 mm) and drought-tolerant vegetation, resulting adaptable for single scale NBS installation (Liou and Kar, 2014; in lower loads and maintenance requirements, whereas intensive GR Amani and Shafizadeh-Moghadam, 2023). SEBAL achieved 85%\u2013 use deeper substrates and larger vegetation, providing greater 95% accuracy, with errors decreasing to approximately 5% after retention capacity but requiring higher maintenance (Locatelli spatial aggregation (Bastiaanssen et al., 1998). Nouri et al. (2020) et al., 2014; Palermo et al., 2019). Semi-intensive or hybrid obtained strong agreement between satellite and soil-water-balance configurations combine characteristics of both and are ET for a large urban park, with the best validation achieving R2 = increasingly reported in the literature (Czemiel Berndtsson, 2010; 0.95 and MSE = 0.01. Their work targets a broad urban park, so its Zhang et al., 2021; K\u00f5iv-Vainik et al., 2022; Palermo et al., 2023). The transfer to the small, physically bounded scale of a GR needs onsite effectiveness of a GR in stormwater management depends primarily validation. Versini et al. (2024) compared three protocols; TDR on the volume retained within the substrate and returned to the based point scale, ET chamber-based block scale and surface energy atmosphere through ET, and on the antecedent moisture condition balance based large scale AET estimation on a large GR and showed of the substrate prior to a rainfall event (Palla et al., 2018; Aleksejeva that differences among estimates reflected observation scale, roof et al., 2024). Under dry substrate conditions and low-intensity heterogeneity and method-specific limitations (Versini et al., 2024). rainfall, retention can approach 100%. Under wet conditions and Similarly, Ou\u00e9draogo et al. (2023)compared water-balance, energy- intense rainfall, outflow generation is rapid and retention efficiency balance and chamber ET estimates across five full-scale green-roof is markedly reduced (Cristiano et al., 2020; Shetty et al., 2022; Jabeen",
+  "x0": 63.554363799999976,
+  "top": 464.3163946684,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 119.112,
+  "top": 121.28688104839989,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "c ET to account for shading from surrounding buildings and RMSE = 35.3 g m-2 h-1) (He et al., 2021). 0",
+  "x0": 108.907,
+  "top": 133.24888104839988,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 229.663,
+  "top": 181.09788104839993,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 250.243,
+  "top": 193.0028810483999,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "s",
+  "x0": 103.691,
+  "top": 204.9648810483999,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "et al., 2025). However, its core assumption including uniform validation is required for urban NBS. substrate hydraulic properties, root distribution parameters, and",
+  "x0": 49.6062,
+  "top": 308.9215872484,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "substrates and is rarely observed in practice (Locatelli et al., 2014;",
+  "x0": 49.6062,
+  "top": 344.75158724839997,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 325.701,
+  "top": 276.7388810483999,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "FIGURE 4 Evapotranspiration process within a green roof system illustrating the main roles of vegetation and growing substrate.",
+  "x0": 61.5685,
+  "top": 701.0935396484,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "et al., 2025). GR are the most extensively studied NBS for ET In temperate maritime climates, ET is largely energy-limited and research due to their relatively simple and closed hydrological follows seasonal radiation patterns closely. Stovin et al. (2012) behaviour (Liu et al., 2023). Water inputs are primarily limited to reported ET accounts for approximately 46% of annual rainfall precipitation, while outputs occur through ET and drainage towards on a Sedum green roof in Sheffield, United Kingdom, with strong the downpipes (Ebrahimian et al., 2019; Aleksejeva et al., 2024). seasonal variability (Stovin et al., 2012). Berretta et al. (2014) Once post-event drainage ceases, ET becomes the dominant process demonstrated that substrate moisture declines from field capacity governing soil moisture dynamics, allowing clearer evaluation of ET to wilting point within two to 4 days during summer dry spells. In processes than in open systems such as bioretention cells or swales, humid subtropical climates, GR exhibit higher absolute ET rates. where groundwater interactions and exfiltration introduce Marasco et al. (2015)measured monthly ET ranging from 0.22 mm additional water balance complexities (Czemiel Berndtsson, 2010; in winter to 15.36 mm in summer on New York City GR, finding the Stovin et al., 2013; Dong et al., 2024). The engineered design of GR, Priestley-Taylor model best reproduced observed behaviour. Dong with well-defined substrate, drainage, and vegetation characteristics, et al. (2024), using 7 years of continuous field monitoring, found ET facilitates controlled investigation of ET responses to climatic and returned 54% of annual precipitation to the atmosphere. In Nordic hydrological drivers (Liu et al., 2023; Po\u00eb et al., 2015). GR modular climates, ET rates are substantially lower. Johannessen et al. (2018) system also enables replicated testing of different substrate depths, demonstrated marked differences in ET and retention across three vegetation types, and drainage configurations under identical Norwegian climate zones, with cold conditions suppressing ET and environmental conditions, making them valuable experimental limiting storage recovery (Johannessen et al., 2018). platforms for evaluating ET processes and models in urban Vegetation type is also an important determinant of ET environments (Sherrard and Jacobs, 2012; Johannessen et al., behaviour in GR. Sedum species exhibit conservative water-use 2018; Shetty et al., 2022; Knappe et al., 2023; Versini et al., 2024). strategies and partial stomatal closure under moisture stress, GR are generally accessible and can be instrumented with weighing limiting peak ET rates but ensuring plant survival during lysimeters, soil moisture sensors, drainage gauges, and prolonged dry periods (Szota et al., 2017). O\u2019Carroll et al. (2023) micrometeorological equipment in ways that are difficult or found vegetation type significantly affected ET rates across multiple impractical for ground-level NBS (Sherrard and Jacobs, 2012; species on a Canadian GR. Shetty et al. (2022) showed native Versini et al., 2024; Ou\u00e9draogo et al., 2025). Consequently, GR vegetation produced higher ET than Sedum in New York City, have generated the largest and most diverse body of ET though requiring supplemental irrigation (Shetty et al., 2022). measurement and modelling literature of any other urban NBS Another study in tropical climates reported native tropical type (Czemiel Berndtsson, 2010; Shafique et al., 2018; Cascone et al., species generated ET rates substantially above those for 2019; Ebrahimian et al., 2019). Of the 104 references included in temperate Sedum-dominated systems (Chow et al., 2021). the manuscript, 70 addresses urban NBS, of which 43 Reported K values for GR vegetation show substantial overlap (approximately 62%) specifically concern GR. GR were therefore between Sedum and herbaceous species. Sedum K values range the most frequently represented NBS type in the reviewed literature, from 0.35 to 1.44 across studies (Table 3). Herbaceous and native supporting their selection as the principal focus of the review. This species K values range from 0.37 to 1.67 (Table 4). At Salt Lake City, distribution should not be interpreted as evidence that GR are Sedum and grass produced nearly identical K values of 0.59 and universally the most instrumented urban NBS; rather, it reflects 0.61 respectively (Feng et al., 2018). At Legnano, Italy, herbaceous the literature retrieved through the defined search strategy and species showed a modestly higher K (0.68) than Sedum (0.57) selection criteria. (Zanin and Bortolini, 2020). In Selangor, Malaysia, Chow et al.",
+  "x0": 49.6062,
+  "top": 81.7525872484,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "3.2.1 ET behaviour across climates, vegetation (0.37); However, it should be noted that, in their study, K also types, and GR system designs reflected water availability, as it was defined as a single coefficient",
+  "x0": 49.6062,
+  "top": 534.7055646484,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "ET behaviour in GR varies substantially across climatic settings, vegetation K (1.16) more than double that of Sedum (0.5). These vegetation assemblages, and system configurations. Tables 3and 4 findings reinforce the argument that K values calibrated for one synthesise reported ET behaviour from selected studies published vegetation type, climate, or substrate configuration cannot be between 2012 and 2025 for sedum and herbariums species, assumed transferable to another (O\u2019Carroll et al., 2023; De-Ville",
+  "x0": 63.5527,
+  "top": 571.9195872483999,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "across climates. Ebrahimian et al. (2019), synthesizing multiple 3.2.2 Amplified meteorological sensitivity of GR",
+  "x0": 49.6062,
+  "top": 642.3095646483999,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "the long-term monitoring period, substantially higher than the 37% Although urban NBS are often described as mimicking natural average reported for bioretention cells (Ebrahimian et al., 2019). In hydrological processes, ET behaviour in GR differs markedly from bioretention cells, vegetated swales and permeable pavements lower natural and agricultural ecosystems. GR, are particularly sensitive to ET fractions have been observed, as water balance is governed ET drivers due to their shallow substrates, limited storage capacity, primarily by exfiltration and drainage rather than ET. GR episodic wetting, and strong exposure of rooftop position to urban therefore represent the most ET-dominated urban NBS type microclimatic conditions as radiation and wind (Po\u00eb et al., 2015; across all the other solutions (Wadzuk et al., 2015; Ebrahimian Tabares-Velasco and Srebric, 2011; Aleksejeva et al., 2024). The et al., 2019). rooftop position exposes them to enhanced radiation loads, stronger",
+  "x0": 49.6062,
+  "top": 679.5225872484,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "respectively. Figure 4 demonstrate that ET accounts for a et al., 2024). substantial and consistent fraction of the GR water balance",
+  "x0": 49.6062,
+  "top": 619.7685872484,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "GR water balance studies, reported that ET accounts for an with respect to other NBS types average of 61% and a median of 64% of total water inputs over",
+  "x0": 49.6062,
+  "top": 654.2715646484,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 347.924,
+  "top": 432.1338810484,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 493.172,
+  "top": 444.0958810484,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 337.266,
+  "top": 468.0208810484,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 472.649,
+  "top": 479.92588104839996,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 443.225,
+  "top": 503.85088104839997,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "(2021) found the opposite\u2014Sedum K (0.62) exceeded grass K c c",
+  "x0": 304.724,
+  "top": 524.1275872484,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 525.146,
+  "top": 539.7368810483999,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "multiplying ET . In New York, Shetty et al. (2022) found native 0",
+  "x0": 304.724,
+  "top": 559.9575872483999,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 350.419,
+  "top": 575.5668810484,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "c",
+  "x0": 448.668,
+  "top": 587.5288810484,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "TABLE 3 Evapotranspiration estimates for green roofs (GR) planted with sedum across experimental studies for different locations and system characteristics.",
+  "x0": 49.6062,
+  "top": 80.94373964839997,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ }
+]

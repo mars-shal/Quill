@@ -1,0 +1,212 @@
+[
+ {
+  "text": "Nature-basedsolutions(NBSs)aresolutionsthatcanrestore natural processes while also providing a variety of valuableenvironmental,economic,andsocialbenefits(European Commission, 2015). Among NBSs, green roofs are often proposed for sustainable urban adaptation. They have been widelyrecognizedtoreduceurbanstormwaterrunoff(Ayata etal.,2011;Stovinetal.,2012;Versinietal.,2020)andthe urbanheatisland(UHI)phenomenon(Casconeetal.,2018; Couttsetal.,2013;Sharmaetal.,2016;Wadzuketal.,2013) whilealsopreservingbiodiversity(Duffautetal.,2022).",
+  "x0": 54.99199999999997,
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "The UHI phenomenon is characterized by a difference in theairtemperaturebetweenurbanandruralareas,mainlyat night(Oke,1982).AccordingtoSharmaetal.(2016),several factors contribute to the UHI effect. Among them, the conversion of vegetation to impervious surfaces is highlighted, as it decreases the cooling provided by vegetational evapotranspiration (ET) process. Several studies have found that buildings\u2019roofsrepresentaround25%ofthelandsurfacein urbanareas(Casconeetal.,2018;Yangetal.,2018).Therefore, the implementation of vegetated structures, like green roofs,intonewconstructionsorretrofittedonesishighlypromotedasasolutiontomitigatetheUHIeffect.",
+  "x0": 64.95499999999997,
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Consequently, understanding the ET process is key to identifying the conditions under which green roofs provide the highest cooling benefit. ET is a combined process by whichwateristransferredtotheatmosphereviaevaporation fromsurfacesandviatranspirationfromplants.Evaporation isthephysicalprocessofchangefromliquidwatertovapour, whereastranspirationisthetransferofliquidwaterfromthe plant root system to the leaves, where water is evaporated. The transformation of liquid water to vapour requires sufficientenergytoovercomeliquid-phaseintermolecularforces.",
+  "x0": 325.74199999999996,
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Ingreenroofs,themassandheattransferofwatervapour involved in the ET process makes air become moist and reduces the surface temperature of the roofs and the adjacentenvironment.DifferentconditionscanaffecttheETefficiencyofgreenroofs.Thesecanincludeexternalconditions (e.g.localclimate,surfacealbedo,andsoilmoisture)orinternal factors (e.g. substrate and vegetation properties). External conditions, such as local climate, determine the amount of energy available for ET, whereas internal factors govern thewaterretentionandwaterlossrate.Asalargenumberof physical, meteorological, and vegetation parameters are involvedintheETprocessofgreenroofs,severalmethodsfor ETmeasurementhavebeendevelopedatdifferentscales.",
+  "x0": 64.955,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "One of the most widely applied methods to measure ET over green roofs is the weighing lysimeter, which is considered to be the only direct quantitative ET estimation technique (Rana and Katerji, 2000). This method monitors weightchangesinthegreenroofstructureduetowaterlosses fromET.Fortechnicalandfinancialreasons,thismethodis limited to small prototypes of a few square metres (Cirkel et al., 2018; DiGiovanni et al., 2013; Wadzuk et al., 2013). Laboratory experiments carried out by Ayata et al. (2011) toestimateETusingweighinglysimetersandwaterbalance methods demonstrated that the main advantage of such experimentsisthefullcontrolofenvironmentalconditions(e.g.",
+  "x0": 64.955,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "temperature, humidity, and solar radiation). Some cheaper devices (compared with lysimeters) to monitor the weight change of green roofs have also been used. For example, in New Zealand, mass changes of eight green roof trays due to water loss by ET were monitored with a weight sensor (single-beam load cells) (Voyde et al., 2010). Furthermore, examinations of the mass balance and soil moisture variations in green roof plots (laboratory scale) inside a climate chamber have been carried out in other studies (Po\u00eb et al., 2015;TabaresandSrebric,2012).",
+  "x0": 54.992,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Plant physiology approaches, such as chamber systems, have also been used on green roofs. In New York, an experiment used a portable dynamic closed chamber to surveythewatervapourconcentrationonextensivegreenroofs (Marasco et al., 2015). Likewise, measurements from a chamber on warm and sunny days in Melbourne (Coutts et al., 2013) demonstrated the link between soil moisture and ET.",
+  "x0": 64.955,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Moreover,micrometeorologicalapproachesusedtoexamineETatlargescalesinagriculturalexperimentation,suchas theeddycovariance(ECO)technique,havebeendeployedin urbanenvironments.TheECOtechniquederivesconvective fluxesfromthecovarianceoffluctuationsintheverticalwind velocityandtheatmosphericscalarsbyturbulenteddies.As a consequence, it has been recognized as a useful method to investigate green roofs and the surrounding atmospheric energy exchanges in the case of a very large surface with a sufficient fetch. A 1-year ECO experiment to characterize annual variability in the surface energy balance (SEB) parameters(Thorp,2014),conductedonagreenrooflocatedat theCaliforniaAcademyof Sciences,showedthatthesensibleheatfluxwasthedominantcomponentoftheSEBduring thedaytime;meanwhile,thelatentheat(proportionaltoET) was only higher in the first daytime hours. The ECO application by Heusinger and Weber (2017) over an unirrigated extensive8600m2 greenroofinBerlinconfirmedthedominantfractionofsensibleheatinthewarmerperiods.",
+  "x0": 64.955,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Apart from ECO, another micrometeorological approach that is frequently used in agriculture for the deduction of the latent heat flux by means of the SEB via estimation of thesensibleheatfluxisscintillometry.Thistechniqueisdeployedtomeasurefluctuationsintheairreflectiveindexthat are induced by temperature changes over a horizontal path. However,becauseofitsimplementationlimitationoversmall horizontal distances, this method has not yet been used for greenroofs.Variousauthorshaverecognizedopticalscintillometrymethodsasanaccurateandsuitabletooltoestimate turbulent fluxes, such as the latent heat flux, over homogeneousandheterogeneoussurfaces(Guyotetal.,2009;Meijninger et al., 2002; Moene, 2003; Moorhead et al., 2017; Valayamkunnathetal.,2018;Yeeetal.,2015).",
+  "x0": 325.742,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "DuetowidevariabilityinthemethodologiesandmeasurementconditionsrelatedtotheexaminationofET,misunderstandingsregardingETandthethermo-physicalperformance of green roofs persists. Moreover, despite the large number ofpreviousstudiesdedicatedtomicroclimatemitigationusingNBSs,nodataarecurrentlyavailable.Inthiscontext,the aim of this paper is to present and make available data collectedusingthreeETmeasurementmethodsandtodifferentiate them with respect to their spatial and temporal scales. Thesethreeexperimentalmethodswereconductedonanextensive wavy green roof, called Blue Green Wave (BGW). They rely on the following: (i) the surface energy balance (SEB) to deduce latent heat fluxes (from measurements of sensibleheatfluxusingthescintillometrytechnique),(ii)the variation in absolute humidity within an evapotranspiration chamber, and (iii) the analysis of the water balance during dryperiodstodeduceETbymeansofwatercontentlossin the ground. Additional hydrometeorological data characterizing the measurement campaign conditions are also made available, including the incident and reflected solar and atmosphericradiation;substrate,surface,andairtemperature; water content; and the structural parameter of the refractive indexofair.",
+  "x0": 325.742,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "The experimental campaigns were carried out on the Blue Green Wave (BGW), a 1ha non-irrigated extensive wavy green roof (see Fig. 1) located in front of \u00c9cole des Ponts (ENPC)inCit\u00e9Descartes(Champs-sur-Marne,20kmeastof Paris),theresearchandeducationcorededicatedtosustainable cities of eastern Paris. The BGW vegetation includes mainly green grass and a mix of perennial plants, grasses, and bulbs. The depth of the substrate layer varies from 20 to28cm,dependingonthevegetationtype.Thesubstrateis a composition of volcanic soil completed by organic matter (around 13% by mass). The reader is referred to Stanic et al. (2020) and Versini et al. (2020) for more details on the compositionofthedifferentBGWlayers.",
+  "x0": 315.779,
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Since2013andtheEITClimate-KIC\u201cBlueGreenDream\u201d project(Maksimovicetal.,2013),theBGWhasbecomean experimental site to study and understand the hydrological and thermal behaviour of extensive green roofs. Permanent monitoring of water balance components (e.g. rainfall, soil water content and temperature, and runoff) began in 2018 and has been presented in a previous data paper (Versini et al.,2020).Theobjectivewastobetterunderstandhowsuch NBSs can act as a stormwater management tool. To complementthisapproachandassesstheirperformancewithrespect to urban cooling, energy balance, and evapotranspiration,campaignswereconductedduringthesummermonths from 2018 to 2020. These experiments were conducted at threedifferentspatialscales,whicharepresentedinthefollowing.",
+  "x0": 64.955,
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "On green roof surfaces, most radiative energy comes from solarshortwaveradiationand,toalesserdegree,fromlongwave radiation provided by the ground, the leaves, and the sky.Thisenergycanbepartiallyabsorbedorreflectedbythe vegetation and the soil of the roof. Thus, the net radiative flux(R )isthedifferencebetweentheincidentandreflected n radiativefluxes.R representsthemaininputofthesurface n energy balance (SEB), which is exchanged with the green roof,thesurroundingatmosphere,andthebuildingstructure (seeFig.2)viathesensibleheatflux(Q )producedbyconh vection, the latent heat flux (Q ) due to evapotranspiration e from vegetation and soil, and the heat conduction into the soil substrate (Q ) (de Munck et al., 2013; Marasco et al., g 2015).Inthisway,theenergybalanceonagreenroofcanbe definedasfollows: A portable evapotranspiration chamber built by Cerema (Centre D\u2019\u00e9tudes Et D\u2019expertise Sur Les Risques, L\u2019environnement, La Mobilit\u00e9 Et L\u2019am\u00e9nagement) was installed at specific points across the BGW vegetation to measure Q . This device (see Fig. 1) consists of a 1m2 e enclosed Plexiglas chamber with a total volume of 0.3m3 (1m2\u00d70.3m). Gas exchange, specifically water vapour (absolute humidity), H O, and carbon dioxide, CO , was 2 2 monitored inside the chamber using a LI-COR LI-7500 gas analyser. The chamber was also equipped with two smallrotatingfans(tohomogenizetheairsampleinsidethe chamber), two T107 temperature sensors, and an NR Lite radiometer(Kipp&Zonen),inordertocontrolthevariation inmicroclimateparametersinsidetheventilatedchamber.",
+  "x0": 54.99199999999999,
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "The latent heat flux rate of the volume enclosed by the chamber is deduced from the rise in the absolute humidity (Couttsetal.,2013).Measurementsofabsolutehumidityare madeeachsecondovera2minperiod.Alinearregressionis thencarriedoutonthefirstminuteofmeasurement(assumed tobeshortenoughtonotgeneratemicroclimatechangesinside the chamber and to attain the saturation vapour pressure;seeFig.3).Thelatentheatfluxrateisthenobtainedby theslopeofthelinearregression(Ramieretal.,2015;Ou\u00e9draogoetal.,2023)asfollows: V dq Q =10 \u22123L ch , (3) e v A dt ch where Q is the latent heat flux (Wm\u22122), L is the latent e v heatofthevaporizationofwater,V andA correspondto ch ch the respective volume and area of the chamber (0.3m3 and 1m2, respectively), dq/dt represents the absolute humidity variationduringthefirstminuteofmeasurement(gm\u22123s\u22121), and10\u22123isaconversionfactor.",
+  "x0": 325.74200000000025,
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Inextensivegreenroofs,wherenoirrigationsystemisusually implemented (i.e. as is the case for BGW), there is no waterinfiltrationinthesubstratenorrunoffduringlongdry periods without precipitation. Therefore, during these periods, the ET flux can be estimated from the water balance equationusingthesoilwatercontentvariations: To analyse the main components that supply energy to the BGW, a CNR4 radiometer from Kipp&Zonen\u00ae (Kipp&Zonen, 2014) was installed close to the scintillometer receiver unit and 1.5m above the ground. The objective wasthemeasurementofR ,theratiobetweentheincoming n andoutgoingshort-andlongwaveradiation(seeEqs.1and 2).TheCNR4radiometerincludestwopyranometerstomeasureincident(Sw )andreflected(Sw )solarorshortwave in out radiationaswellastwopyrgeometerstoestimatelongwave Ascintillometerisaninstrumentthatconsistsofatransmitterthatemitsanelectromagneticwavesignal(withaspecific wavelength\u03bb )toareceiverwhichrecordstheintensityvaris ationsinthesignal(Yeeetal.,2015).Thevariationsinsignal intensityarecausedbythefluctuationsintherefractiveindex ofair(n)alongapropagationpath(seeFig.5),duetoeddies created by variations in temperature, humidity, or pressure in the planetary boundary layer. The magnitude of the variations in a scalar, the refraction index of air n for this case, can be described by the structure function parameter of the scalarC2. n In this experiment, a large-aperture scintillometer (LAS) MkI produced by Kipp&Zonen\u00ae (Kipp&Zonen B.V, 2015) was installed at the highest levels of the BGW. The path lengthrangeofanLASisfrom250mupto4.5km;however, shorterdistancesofbetween100mto1kmcanbemeasured if the aperture diameter (D) is reduced to 10cm using a diaphragm.AnotherspecificationoftheLASisthe\u03bb ,which s corresponds to 850nm. An LAS MkI provides spatially averagedmeasurementsofC2.Indeed,theLASMkImeasures n the variance in the intensity fluctuations\u2019 natural logarithm (\u03c32 ),whichisrelatedtothepath-averagedrefractiveindex lnI structureparameterC2asfollows: n whereD istheaperturediameterofboththetransmitterand receiverandRisthepathlengthbetweenbothLASunits. When the intensity of C2 is too elevated, the sign nal becomes saturated and the intensity fluctuations in the scintillometer \u03c32 are no longer proportional to C2. ln(I) n This phenomenon is known as the \u201csaturation effect\u201d. To avoid this, the pathlength, the aperture diameter, and the wavelength are used to evaluate the criterion of C2 for n saturation-freeconditionsusingthefollowingformula:C2< n 0.18D5/3R\u22128/3\u03bb 2/6 . s Thespatialfluctuationsinnalongthepathlengthareassociatedwithfluctuationsintemperature(T),humidity(Q), and(toalesserextent)airpressure(P).Hence,thestructure parameterC2 canberelatedtothethermodynamicstructure n parametersofairtemperatureC2,humidityC2,andthecoT Q A2 2A A A2 C2= T C2 + T Q C + Q C2, (9) TQ n \u00af2 T \u00af \u00af2 Q T T Q Q whereA andA areconstants(functionsofthebeamwaveT Q \u00af \u00af length),T isthemeanvalueofairtemperature,andQisthe meanhumidity. Nevertheless,asdemonstratebyMoene(2003),C2 canbe T consideredtobedirectlyproportionaltoC2,asthisismore n influencedbythetemperaturethanhumidity: A2 C2\u2248 T C2. (10) n T2 T From C2, it is then possible to estimate Q by applying T h theMonin\u2013Obukhovsimilaritytheory(MOST)incombination with the following additional meteorological data: air temperature,relativehumidity,windspeed,andairpressure Here,d isthezero-planedisplacementheight(theheightto which the roughness length is added to define the height at which the logarithmic wind profile is equal to zero due to obstaclessuchasbuildingsorthecanopy),z istheeffecLAS tiveheightofthescintillometerbeamabovethesurface,L MO istheMonin\u2013Obukhovlength,T\u2217 isthetemperaturescaling variable,andf correspondstotheuniversalstabilityfuncT tion.",
+  "x0": 64.955,
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "In this way, from C2 measurements, meteorological and n terrain parameters, and the application of MOST relationships, T\u2217, L , and the friction velocity u\u2217 are iteratively MO estimated.Finally,Q canbecomputedasfollows: h During the energy balance measurement campaigns, four thermocouples were placed in the BGW substrate, between the LAS receiver and the CNR4. They were vertically separated by 1\u20132cm, aiming to estimate the soil thermal gradientasadirectapplicationoftheone-dimensionalformof Fourier\u2019s law and to quantify the heat flux transfer (Q ) by g meansofEq.(14).",
+  "x0": 64.955,
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The experimental temperature data gathered by the thermocouples placed in the deepest and most superficial soil locations (z =6 and z =2cm, respectively), as shown in 1 4 Fig.6,wereusedtocalculatethetemperaturegradientinthe substrate layer profile. (Note that z =3 and z =2cm can 3 4 alsobeusedtocomputeQ closertothesurface.) g Thespace\u2013timevariabilityinthelocalwatercontentandsoil temperature (T ) was monitored on the BGW by means soil of a wireless network of 16 CWS665 sensors (produced by Campbell Scientific\u00ae) placed at different locations on the roof. The sensors use the time domain reflectometry (TDR) techniquetomeasurethepropagationtimeofanelectromagnetic (EM) pulse. This pulse is applied to a pair of 12cm metallic rods inserted into the soil. The time necessary for the incident EM to reach the end of the rods and its reflectionwilldependonthedielectricpermittivity(k )ofthesoil. a Anempiricaluniversalrelationshipbetweenk andthevolua metricwatercontent(VWC)forahomogeneousmineralsoil wasestablishedbyToppetal.(1980): spans absorption lines for CO and water vapour, and a de2 tector. Light is absorbed by CO and H O in the light path, 2 2 andthereducedintensityobservedbythedetectorisanonlinearfunctionofthemolarconcentrationofCO andH O. 2 2 TheLI-7500isanopen-pathanalyserthathasasamplecell inopenair.",
+  "x0": 64.95500000000001,
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The LAS MkI was implemented on the BGW over some average periods of 7h. Each scintillometer unit (transmitter and receiver) was situated on the highest points of the roof, and the transmitter and receiver were separated by approximately100m(seeFig.7).Diaphragmsforshort-rangeapplications were placed in front of the units, reducing the aperture diameter D from 15 to 10cm. As the path length and theheightoftheLASunitsaretheonlyvariablesthancanbe modified to maintain a C2 value below the saturation criten rion,thetransmitterandreceiverheights(z andz ,respecT R tively)wereadjustedwithrespecttoC2<1.7\u00d710\u221210m\u22122/3 n overtheBGW.",
+  "x0": 64.95499999999996,
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Additional parameters related to the terrain, such as z 0 (roughness length) and d (zero-displacement height), were adoptedfollowingtheLASMkImanual(Kipp&ZonenB.V., 2015).Forz ,theBGWwasconsideredtoberoughterrain 0 with an open landscape and obstacles separated by \u223c15h (where h is the crop height), while d was considered to be negligible because the roughness elements of the BGW are notcloselypacked.",
+  "x0": 64.9549999999999,
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "TheradiometerwasplacedclosetotheLASreceiverata height of 1.5m (Fig. 7). Additional necessary meteorologicaldata,suchaswindspeedanddirection,relativehumidity, andairpressurewerenotavailableinsitu.Asaconsequence, they were gathered from the Orly Airport weather station, from the national meteorological service of France (M\u00e9t\u00e9oFrance,https://meteofrance.com/,lastaccess:May2024),located50kmfromtheBGW.Thetimestepofthedatasetwas 3h. The authors are aware that micrometeorological phenomena (particularly wind velocity) can have some influenceonUHIcreation.Tounderstandthevariablesthatmost impact the iterative process of Q calculation (Eqs. 10, 11, h 12),asensitivityanalysiswasconductedusingLatinhypercubesampling(LHS;seeCastellanos,2022).Pearson\u2019scorrelation coefficient, used as a sensitivity index in this analysis, showed that the wind speed U was moderately correlated with Q (0.35). Moreover, for these particular cases, h the monitoring campaigns occurred under relatively wind- The energy balance measurements from the LAS MkI, CNR4, and thermocouples were collected with a CR3000 datalogger (from Campbell Scientific\u00ae). A program was created using the LoggerNet software (i.e. from the same datalogger manufacturer) to communicate with the sensors and to collect and store the data. The LAS MkI manufacturer provides the EVATION software (Kipp&Zonen B.V, 2015) to users. It performs estimations of Q using the h monitored data as well as those collected from M\u00e9t\u00e9oFrance, applying the iterative procedure presented previously. The resulting data are synthesized in a unique file (YYYY_MM_DD_Data_SEB.csv). Each line corresponds to a time step of 10min for which every piece of informationisrecorded(thevaluesareseparatedbyacomma).The differentcolumnsaredetailedinAppendixA.",
+  "x0": 64.95499999999998,
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "ThesensorsassociatedwiththeETchamber(gasanalyser, radiometer,andthermocouples)wereconnectedtoaCR800 datalogger (from Campbell Scientific\u00ae) to collect measurements every second. A Python script was written to verify adequate correspondence between the installation and removal of the chamber and the increase in the absolute humidityrate.ItdeterminesanETvalueforeachinstallationof the chamber. The resulting data are synthesized in a unique file(YYYY_MM_DD_EvapotranspirationData.csv),andthe contentsofeachcolumnaredetailedinAppendixA.",
+  "x0": 325.7419999999999,
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "As already presented in detail in Versini et al. (2020), k and T data from TDR sensors are transmitted to a a soil CWB100 wireless base, which transfers them to a CR6 datalogger (from Campbell Scientific\u00ae). The data are collected and stored every night on the HM&Co server. Here, these data have been gathered with the help of a Python script to create a 10min resolution time series for every campaign. They are stored in a specific file (YYYY_MM_DD_Data_WB.csv),inwhicheachlinecorrespondstoatimestepforwhichbothwatercontentandtemperaturedataarerecorded(seeAppendixA).",
+  "x0": 325.7419999999999,
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "these periods. The data measured by the scintillometer in 2018 were not considered, as the sensor had to be recalibrated. Moreover, the transpiration chamber was out of order in 2020. Finally, the three measurement methods (energy balance, water balance, and transpiration chamber) were only simultaneously operational in 2019. Nevertheless, all daily campaigns measurements are made available and presented below. This dataset (Versini et al., 2023)isavailablefordownloadfromthefollowingwebsite: For each campaign day, a specific folder has been constructed (e.g. YYYY_MM_DD, 2019_07_10). Every folder contains three data files (when they exist) regrouping the measured data for the three different respective methods: surface energy balance, transpiration chamber, and water balance (YYYY_MM_DD_Data_SEB.csv, YYYY_MM_DD_ETCH.csv, and YYYY_MM_DD_Data_WB.csv,respectively).",
+  "x0": 54.992,
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "For each method, a Python script has also been provided to select the monitoring campaign and the associated data, transform these data into physical variables, and carry out some initial analysis. An additional script is proposed to study and represent the soil, surface, and air temperatures computedfromthedifferentsensors.ThefourPythonscripts (developedinPython2.6)arepresentedindetailintheAppendix.",
+  "x0": 325.742,
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "sented.ThenetradiationR fluctuatesduringtheafternoon, n reaching more than 700Wm\u22122 at around 13:30LT (local time) and decreasing to 200Wm\u22122 at 16:00LT. The sensible heat flux Q also fluctuates, although within a smaller h range(between60and320Wm\u22122).TheconductionfluxQ g is the weakest flux, reaching 100Wm\u22122 at the end of the measurement campaign. It illustrates the inertia properties of the substrate, whose vertical gradient of temperature increasesduringtheday(seealsoFig.11).Theresultinglatent heatfluxQ roughlyfollowsQ andvariesbetween100and e h 600Wm\u22122.",
+  "x0": 54.99199999999999,
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "The ET estimated with the chamber also fluctuates duringthewholecampaign(seeFig.9),althoughbetweenquite a different range of values (from 60 to 140Wm\u22122). The low values occurred around 14:00LT, as for the SEB campaign. This can be explained by the presence of clouds in the sky, resulting in less radiative flux received and, therefore, less evapotranspiration. Although the order of magnitudeissimilar,thedifferencebetweentheevapotranspiration valuesestimatedusingthetwomethodsmaybequestionable.",
+  "x0": 325.7420000000001,
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Finally,theETestimatedfromthewaterbalanceassessed by the TDR sensor network is represented in Fig. 10. The order of magnitude of the ET estimates, as well as their range, is similar to the two previous ones. In this case, the fluctuation can be explained by the small difference between two consecutive water content values, which can sometimes be negative. This is due to the resolution of the sensor, which is not actually adapted to the selected time step(10min).Indeed,themeasurementaccuracyissupposed to be \u00b10.03m3m\u22123 for mineral soils, whereas the fluctuationsmeasuredontheBGWareofanorderofmagnitudeof 10\u22124m3m\u22123.",
+  "x0": 325.7420000000001,
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ofabsolutevalue.Thesedifferencesillustratetheheterogeneityofthisgranularsubstrateintermsofporesizedistribution andhydrologicalbehaviour.Itisworthnotingthatthewater contentvaluecomputedfromtheToppequation(seeEq.15) could also be negative. Indeed, this formula was developed for traditional soils, which are significantly different from granular substrates such as that present on the BGW. This differenceismorepronouncedduringdryperiods,whenvery lowwatercontentvaluesareexpected.",
+  "x0": 54.99199999999999,
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Thedifferenttemperaturesmeasuredduringthedailycampaign are represented in Fig. 11. The different locations at which these measurements were made are clearly distinguishable.Thesoiltemperatures(T_1,T_2,T_3,andT_4) followthesametrendandincreaseduringtheday.Thevertical profile is also coherent with the lowest values at depth and the highest close to the surface. The difference, which was only a few tenths of a degree at the beginning of the day,canreach1\u00b0Cattheendofthecampaign.Itillustrates thethermalinertiaofthesubstrate.Thesurfacetemperature measured by the TDR sensors is less variable, ranging between26and29\u00b0C.Intheshadeofthesensor,themeasurement does not consider direct radiation from the Sun or the atmosphere. Finally, the air temperature measurements are quite similar from one sensor to another. The most reliable ones seem to be the measurements performed by the thermocouples inside and outside of the chamber. They fluctuate together and match very well. Taker at higher elevation (1.5minsteadof20cmforthethermocouples),thetemperaturemeasurementcarriedoutbytheCNR4isalsoinaccordanceandseemsnottobeinfluencedbytheinternalheatof thesensor.",
+  "x0": 64.95499999999998,
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Thispaperpresentsthermo-hydricdatacollectedusingthree different methods to assess the evapotranspiration process at three different spatial scales: the first one is based on the surface energy balance (large scale), the second one is carried out by an evapotranspiration chamber and absolute humidity measurement (small scale), and the third one is based on the water balance evaluated during dry periods (point scale). In addition to these evapotranspiration estimates,severalhydrometeorologicaldataaremadeavailable: incident and reflected solar and atmospheric radiation; substrate, surface, and air temperature; water content; and the structureparameteroftherefractiveindexofair.Thesedata werecollectedduringdailycampaignsforthreeconsecutive summers (2018, 2019, and 2020). The presented dataset is available for download free of charge from the following website:https://doi.org/10.5281/zenodo.8064053(Versiniet al., 2023). The dataset is provided by the Laboratory of Hydrology, Meteorology & Complexity of \u00c9cole des Ponts These measurements are useful to study the ability of nature-based solutions (NBSs) like green roofs to locally coolandmitigateurbanheatislands.Evapotranspirationrepresents the key process responsible for this cooling effect. Therefore,thepresenteddatacanbeusedtoincreaseknowledge of the estimation of evapotranspiration via the quantificationofhydrometeorologicalvariables.Thesedatacould also be used to develop, calibrate, and/or validate microclimatemodels(e.g.Solene-Microclimat\u2013Malysetal.,2014; orENVI-met\u2013Liuetal.,2021)byconsideringNBSsintheir applications.",
+  "x0": 315.779,
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "TheHM&Co-ENPCisstillpursuingresearchactivitieson multiscale ecosystem services assessment of NBSs and on theuseoftheBlueGreenWaveasademonstrationalexperimentalsite.Monitoringcampaignswillcontinuewithanew scintillometer (Scintec SLS20) to study the spatio-temporal variabilityintheinvolvedprocesses,particularlythesensible heat flux,as it is ofgreat importance in the energy balance. Combinedwiththeadditionalmeasurementmethods,theobjectiveistoimprovetheassessmentoftheevapotranspiration fluxacrossscales.",
+  "x0": 64.955,
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "This paper, which focussed on urban heat islands mitigation, complements a previous data paper focussed on hydrological data and the use of NBSs to manage stormwater (Versini et al., 2019). These data contribute to the improvement of the Multi-Hydro platform (El-Tabach et al., 2008; Qiu et al., 2021). Initially developed for rainfall\u2013 runoff modelling in urban environments, a first coupling with SOLENE-Microclimat was carried out during the EVNATURBproject(https://hmco.enpc.fr/portfolio-archive/ evnaturb/,lastaccess:May2024).Itaimedtotakeadvantage of the distributed modelling approach to propose a coupled modellingofthermicandhydrologicalprocesses.Somefurther efforts are required to improve this coupling and to reproducetheevapotranspirationfluxatdifferentspatialscales (fromtheinfrastructuretothedistrictscale).",
+  "x0": 64.955,
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "(R ), conduction heat flux computed with the thermon couples (Q ), sensitive heat flux computed with the g scintillometer (Q ), and the latent heat flux deduced h fromthepreviouscomponent(Q ). e A4 Read_Temperature.py This Python script aims to read and compare the different temperature data (in the soil, on the surface, and in the air) measured during the different protocols. It is structured as follows: \u2013 Data selection. Depending on data availability, the data files corresponding to the three different methods are read. The temperature measurements are specificallyextracted.Theycorrespondtothesoiltemperature (measured from the thermocouples placed in the substratelayer),airtemperature(fromtheCNR4radiometer and from thermocouples in and outside the evapotranspiration chamber), and surface temperature (from theTDRsensors).",
+  "x0": 335.70500000000004,
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Q Relativehumidity(%) Q Latentheatflux(Wm\u22122) e Q Heatconductionintothesoilsubstrate(Wm\u22122) g Q Sensibleheatflux(Wm\u22122) h Q Runoff(mmh\u22121) r R Netradiativeflux(Wm\u22122) n S Waterstoredinthesoil(mm) Sw Incidentsolarorshortwaveradiation(Wm\u22122) in Sw Reflectedsolarorshortwaveradiation(Wm\u22122) out T Airtemperature(K) u\u2217 Frictionvelocity(ms\u22121) VWC Volumetricwatercontent(m3m\u22123)",
+  "x0": 60.97,
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Authorcontributions. PAV supervised the study, wrote a large part of the manuscript and the Python scripts, and reviewed the manuscript. LACD wrote a significant part of the manuscript and thescripts,carriedoutthemeasurementcampaignsandthecollectionofthedata,andparticipatedinthereviewofthepaper.DRand ITcollaboratedonthestudysupervisionandthereviewprocess.",
+  "x0": 54.99199999999999,
+  "page": 14,
+  "heading": false
+ }
+]

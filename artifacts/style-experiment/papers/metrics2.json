@@ -1,0 +1,1244 @@
+{
+ "papers_aggregate": {
+  "paras": 195,
+  "words": 24421,
+  "pmed": 94,
+  "p25": 59,
+  "p75": 175,
+  "sents": 871,
+  "smed": 25,
+  "smean": 27.8,
+  "pct_lt12": 14.5,
+  "pct_gt35": 23.3,
+  "num": 64.9,
+  "cite": 14.1,
+  "hedge": 13.9,
+  "firstperson": 10.1,
+  "contrast": 14.6,
+  "causal": 7.3,
+  "semi": 15.3,
+  "colon": 25.0,
+  "dash": 1.1,
+  "top_first": [
+   [
+    "The",
+    128
+   ],
+   [
+    "In",
+    59
+   ],
+   [
+    "This",
+    40
+   ],
+   [
+    "For",
+    30
+   ],
+   [
+    "Green",
+    27
+   ],
+   [
+    "However",
+    27
+   ],
+   [
+    "These",
+    20
+   ],
+   [
+    "A",
+    18
+   ],
+   [
+    "We",
+    13
+   ],
+   [
+    "It",
+    11
+   ],
+   [
+    "On",
+    11
+   ],
+   [
+    "found",
+    10
+   ]
+  ],
+  "top_last": [
+   [
+    "al",
+    92
+   ],
+   [
+    "roofs",
+    39
+   ],
+   [
+    "roof",
+    30
+   ],
+   [
+    "c",
+    20
+   ],
+   [
+    "g",
+    18
+   ],
+   [
+    "fig",
+    12
+   ],
+   [
+    "meta-data",
+    10
+   ],
+   [
+    "s",
+    10
+   ],
+   [
+    "building",
+    9
+   ],
+   [
+    "b",
+    8
+   ],
+   [
+    "roofings",
+    6
+   ],
+   [
+    "e",
+    6
+   ]
+  ],
+  "start_the": 14.7,
+  "start_this": 6.9,
+  "start_in": 14.5
+ },
+ "per_paper": {
+  "p02": {
+   "paras": 28,
+   "words": 1792,
+   "pmed": 64.0,
+   "p25": 38,
+   "p75": 81,
+   "sents": 78,
+   "smed": 19.5,
+   "smean": 22.9,
+   "pct_lt12": 9.0,
+   "pct_gt35": 14.1,
+   "num": 37.2,
+   "cite": 1.3,
+   "hedge": 7.7,
+   "firstperson": 2.6,
+   "contrast": 11.5,
+   "causal": 5.1,
+   "semi": 1.3,
+   "colon": 5.1,
+   "dash": 0.0,
+   "top_first": [
+    [
+     "The",
+     32
+    ],
+    [
+     "Green",
+     5
+    ],
+    [
+     "A",
+     4
+    ],
+    [
+     "In",
+     3
+    ],
+    [
+     "But",
+     2
+    ],
+    [
+     "Although",
+     2
+    ],
+    [
+     "Additionally",
+     2
+    ],
+    [
+     "Thanks",
+     2
+    ],
+    [
+     "Heat",
+     1
+    ],
+    [
+     "When",
+     1
+    ],
+    [
+     "Thermal",
+     1
+    ],
+    [
+     "Urban",
+     1
+    ]
+   ],
+   "top_last": [
+    [
+     "roofings",
+     6
+    ],
+    [
+     "cities",
+     3
+    ],
+    [
+     "building",
+     3
+    ],
+    [
+     "c",
+     3
+    ],
+    [
+     "roofs",
+     3
+    ],
+    [
+     "coverage",
+     3
+    ],
+    [
+     "island",
+     2
+    ],
+    [
+     "today",
+     2
+    ],
+    [
+     "roof",
+     2
+    ],
+    [
+     "g",
+     2
+    ],
+    [
+     "vienna",
+     2
+    ],
+    [
+     "july",
+     2
+    ]
+   ],
+   "start_the": 41.0,
+   "start_this": 1.3,
+   "start_in": 7.7
+  },
+  "p03": {
+   "paras": 17,
+   "words": 2534,
+   "pmed": 112,
+   "p25": 52,
+   "p75": 256,
+   "sents": 74,
+   "smed": 26.5,
+   "smean": 34.1,
+   "pct_lt12": 16.2,
+   "pct_gt35": 39.2,
+   "num": 82.4,
+   "cite": 1.4,
+   "hedge": 6.8,
+   "firstperson": 5.4,
+   "contrast": 8.1,
+   "causal": 6.8,
+   "semi": 39.2,
+   "colon": 47.3,
+   "dash": 0.0,
+   "top_first": [
+    [
+     "The",
+     20
+    ],
+    [
+     "Moreover",
+     4
+    ],
+    [
+     "This",
+     4
+    ],
+    [
+     "These",
+     3
+    ],
+    [
+     "It",
+     3
+    ],
+    [
+     "A",
+     2
+    ],
+    [
+     "In",
+     2
+    ],
+    [
+     "Additional",
+     2
+    ],
+    [
+     "and",
+     2
+    ],
+    [
+     "An",
+     2
+    ],
+    [
+     "Finally",
+     2
+    ],
+    [
+     "olutionshaveappearedasrelevantsolutionstomitigateurbanheatislands",
+     1
+    ]
+   ],
+   "top_last": [
+    [
+     "al",
+     8
+    ],
+    [
+     "ground",
+     2
+    ],
+    [
+     "bgw",
+     2
+    ],
+    [
+     "h",
+     2
+    ],
+    [
+     "in",
+     2
+    ],
+    [
+     "data",
+     2
+    ],
+    [
+     "france",
+     1
+    ],
+    [
+     "daptation",
+     1
+    ],
+    [
+     "benefit",
+     1
+    ],
+    [
+     "suffict",
+     1
+    ],
+    [
+     "et",
+     1
+    ],
+    [
+     "fetch",
+     1
+    ]
+   ],
+   "start_the": 27.0,
+   "start_this": 9.5,
+   "start_in": 4.1
+  },
+  "p04": {
+   "paras": 16,
+   "words": 3184,
+   "pmed": 175.5,
+   "p25": 103,
+   "p75": 323,
+   "sents": 108,
+   "smed": 27.0,
+   "smean": 29.4,
+   "pct_lt12": 20.4,
+   "pct_gt35": 33.3,
+   "num": 57.4,
+   "cite": 24.1,
+   "hedge": 11.1,
+   "firstperson": 17.6,
+   "contrast": 13.9,
+   "causal": 12.0,
+   "semi": 0.0,
+   "colon": 13.0,
+   "dash": 0.0,
+   "top_first": [
+    [
+     "The",
+     18
+    ],
+    [
+     "In",
+     9
+    ],
+    [
+     "These",
+     7
+    ],
+    [
+     "This",
+     7
+    ],
+    [
+     "For",
+     4
+    ],
+    [
+     "Results",
+     3
+    ],
+    [
+     "However",
+     3
+    ],
+    [
+     "On",
+     3
+    ],
+    [
+     "Therefore",
+     3
+    ],
+    [
+     "Also",
+     3
+    ],
+    [
+     "It",
+     3
+    ],
+    [
+     "Our",
+     3
+    ]
+   ],
+   "top_last": [
+    [
+     "fig",
+     7
+    ],
+    [
+     "green-roofs",
+     3
+    ],
+    [
+     "building",
+     3
+    ],
+    [
+     "c",
+     3
+    ],
+    [
+     "paris",
+     3
+    ],
+    [
+     "roof",
+     3
+    ],
+    [
+     "green-roof",
+     3
+    ],
+    [
+     "least",
+     3
+    ],
+    [
+     "region",
+     2
+    ],
+    [
+     "others",
+     2
+    ],
+    [
+     "reduction",
+     2
+    ],
+    [
+     "surface",
+     2
+    ]
+   ],
+   "start_the": 16.7,
+   "start_this": 13.0,
+   "start_in": 16.7
+  },
+  "p05": {
+   "paras": 8,
+   "words": 1902,
+   "pmed": 239.5,
+   "p25": 158,
+   "p75": 321,
+   "sents": 76,
+   "smed": 21.0,
+   "smean": 24.8,
+   "pct_lt12": 30.3,
+   "pct_gt35": 18.4,
+   "num": 60.5,
+   "cite": 3.9,
+   "hedge": 5.3,
+   "firstperson": 5.3,
+   "contrast": 11.8,
+   "causal": 5.3,
+   "semi": 9.2,
+   "colon": 5.3,
+   "dash": 0.0,
+   "top_first": [
+    [
+     "In",
+     10
+    ],
+    [
+     "Green",
+     5
+    ],
+    [
+     "But",
+     4
+    ],
+    [
+     "This",
+     3
+    ],
+    [
+     "Temperature",
+     3
+    ],
+    [
+     "The",
+     2
+    ],
+    [
+     "However",
+     2
+    ],
+    [
+     "It",
+     2
+    ],
+    [
+     "During",
+     2
+    ],
+    [
+     "Also",
+     2
+    ],
+    [
+     "Roof",
+     1
+    ],
+    [
+     "European",
+     1
+    ]
+   ],
+   "top_last": [
+    [
+     "c",
+     6
+    ],
+    [
+     "al",
+     4
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "area",
+     2
+    ],
+    [
+     "layers",
+     2
+    ],
+    [
+     "inadequate",
+     2
+    ],
+    [
+     "building",
+     2
+    ],
+    [
+     "system",
+     2
+    ],
+    [
+     "performance",
+     2
+    ],
+    [
+     "-",
+     2
+    ],
+    [
+     "g",
+     2
+    ],
+    [
+     "surfaces",
+     1
+    ]
+   ],
+   "start_the": 2.6,
+   "start_this": 3.9,
+   "start_in": 18.4
+  },
+  "p07": {
+   "paras": 16,
+   "words": 1938,
+   "pmed": 89.0,
+   "p25": 30,
+   "p75": 216,
+   "sents": 64,
+   "smed": 24.0,
+   "smean": 30.1,
+   "pct_lt12": 17.2,
+   "pct_gt35": 28.1,
+   "num": 81.2,
+   "cite": 46.9,
+   "hedge": 7.8,
+   "firstperson": 10.9,
+   "contrast": 14.1,
+   "causal": 12.5,
+   "semi": 17.2,
+   "colon": 207.8,
+   "dash": 0.0,
+   "top_first": [
+    [
+     "The",
+     11
+    ],
+    [
+     "For",
+     5
+    ],
+    [
+     "A",
+     4
+    ],
+    [
+     "cid",
+     4
+    ],
+    [
+     "In",
+     4
+    ],
+    [
+     "However",
+     3
+    ],
+    [
+     "Green",
+     2
+    ],
+    [
+     "Finally",
+     1
+    ],
+    [
+     "By",
+     1
+    ],
+    [
+     "Generally",
+     1
+    ],
+    [
+     "Hence",
+     1
+    ],
+    [
+     "It",
+     1
+    ]
+   ],
+   "top_last": [
+    [
+     "roof",
+     3
+    ],
+    [
+     "climate",
+     2
+    ],
+    [
+     "summer",
+     2
+    ],
+    [
+     "cid",
+     2
+    ],
+    [
+     "tuations",
+     2
+    ],
+    [
+     "p",
+     2
+    ],
+    [
+     "e",
+     2
+    ],
+    [
+     "strengthening",
+     1
+    ],
+    [
+     "panels",
+     1
+    ],
+    [
+     "onditions",
+     1
+    ],
+    [
+     "rainforestclimate",
+     1
+    ],
+    [
+     "demand",
+     1
+    ]
+   ],
+   "start_the": 17.2,
+   "start_this": 3.1,
+   "start_in": 20.3
+  },
+  "p09": {
+   "paras": 94,
+   "words": 10303,
+   "pmed": 92.0,
+   "p25": 60,
+   "p75": 152,
+   "sents": 393,
+   "smed": 25,
+   "smean": 26.0,
+   "pct_lt12": 8.7,
+   "pct_gt35": 17.0,
+   "num": 64.6,
+   "cite": 8.9,
+   "hedge": 19.6,
+   "firstperson": 8.4,
+   "contrast": 17.6,
+   "causal": 6.1,
+   "semi": 16.5,
+   "colon": 2.0,
+   "dash": 0.0,
+   "top_first": [
+    [
+     "The",
+     36
+    ],
+    [
+     "In",
+     28
+    ],
+    [
+     "For",
+     19
+    ],
+    [
+     "However",
+     17
+    ],
+    [
+     "This",
+     17
+    ],
+    [
+     "Green",
+     14
+    ],
+    [
+     "These",
+     9
+    ],
+    [
+     "We",
+     9
+    ],
+    [
+     "S",
+     9
+    ],
+    [
+     "found",
+     9
+    ],
+    [
+     "Among",
+     8
+    ],
+    [
+     "They",
+     6
+    ]
+   ],
+   "top_last": [
+    [
+     "al",
+     78
+    ],
+    [
+     "roofs",
+     27
+    ],
+    [
+     "roof",
+     15
+    ],
+    [
+     "g",
+     12
+    ],
+    [
+     "meta-data",
+     10
+    ],
+    [
+     "section",
+     6
+    ],
+    [
+     "c",
+     6
+    ],
+    [
+     "b",
+     5
+    ],
+    [
+     "studies",
+     5
+    ],
+    [
+     "study",
+     5
+    ],
+    [
+     "benefits",
+     4
+    ],
+    [
+     "categories",
+     4
+    ]
+   ],
+   "start_the": 9.2,
+   "start_this": 6.6,
+   "start_in": 16.5
+  },
+  "p10": {
+   "paras": 16,
+   "words": 2768,
+   "pmed": 125.0,
+   "p25": 79,
+   "p75": 268,
+   "sents": 81,
+   "smed": 27,
+   "smean": 33.7,
+   "pct_lt12": 22.2,
+   "pct_gt35": 34.6,
+   "num": 75.3,
+   "cite": 33.3,
+   "hedge": 14.8,
+   "firstperson": 23.5,
+   "contrast": 13.6,
+   "causal": 7.4,
+   "semi": 24.7,
+   "colon": 24.7,
+   "dash": 12.3,
+   "top_first": [
+    [
+     "The",
+     9
+    ],
+    [
+     "This",
+     7
+    ],
+    [
+     "We",
+     3
+    ],
+    [
+     "In",
+     3
+    ],
+    [
+     "Department",
+     3
+    ],
+    [
+     "White",
+     2
+    ],
+    [
+     "However",
+     2
+    ],
+    [
+     "Akbari",
+     2
+    ],
+    [
+     "Thus",
+     2
+    ],
+    [
+     "While",
+     2
+    ],
+    [
+     "LBNL-",
+     2
+    ],
+    [
+     "Julian",
+     1
+    ]
+   ],
+   "top_last": [
+    [
+     "s",
+     10
+    ],
+    [
+     "roofs",
+     8
+    ],
+    [
+     "years",
+     3
+    ],
+    [
+     "buildings",
+     2
+    ],
+    [
+     "roof",
+     2
+    ],
+    [
+     "ft",
+     2
+    ],
+    [
+     "cycle",
+     2
+    ],
+    [
+     "choice",
+     2
+    ],
+    [
+     "no",
+     2
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "surfaces",
+     1
+    ],
+    [
+     "lcca",
+     1
+    ]
+   ],
+   "start_the": 11.1,
+   "start_this": 8.6,
+   "start_in": 8.6
+  }
+ },
+ "C2": {
+  "paras": 8,
+  "words": 684,
+  "pmed": 93.5,
+  "p25": 59,
+  "p75": 110,
+  "sents": 40,
+  "smed": 16.5,
+  "smean": 17.1,
+  "pct_lt12": 25.0,
+  "pct_gt35": 0.0,
+  "num": 17.5,
+  "cite": 0.0,
+  "hedge": 15.0,
+  "firstperson": 0.0,
+  "contrast": 22.5,
+  "causal": 5.0,
+  "semi": 12.5,
+  "colon": 0.0,
+  "dash": 5.0,
+  "top_first": [
+   [
+    "Researchers",
+    3
+   ],
+   [
+    "Green",
+    2
+   ],
+   [
+    "The",
+    2
+   ],
+   [
+    "Substrate",
+    2
+   ],
+   [
+    "Dense",
+    1
+   ],
+   [
+    "Concrete",
+    1
+   ],
+   [
+    "Mechanisms",
+    1
+   ],
+   [
+    "Thousands",
+    1
+   ],
+   [
+    "Albedo",
+    1
+   ],
+   [
+    "Seasonal",
+    1
+   ],
+   [
+    "Overall",
+    1
+   ],
+   [
+    "Kansas",
+    1
+   ]
+  ],
+  "top_last": [
+   [
+    "spp",
+    2
+   ],
+   [
+    "degrees",
+    1
+   ],
+   [
+    "cooling",
+    1
+   ],
+   [
+    "evapotranspiration",
+    1
+   ],
+   [
+    "conditions",
+    1
+   ],
+   [
+    "maintenance",
+    1
+   ],
+   [
+    "interiors",
+    1
+   ],
+   [
+    "irrigation",
+    1
+   ],
+   [
+    "highest",
+    1
+   ],
+   [
+    "gains",
+    1
+   ],
+   [
+    "cores",
+    1
+   ],
+   [
+    "roofs",
+    1
+   ]
+  ],
+  "start_the": 5.0,
+  "start_this": 0.0,
+  "start_in": 2.5
+ },
+ "A2": {
+  "paras": 8,
+  "words": 994,
+  "pmed": 134.0,
+  "p25": 86,
+  "p75": 164,
+  "sents": 43,
+  "smed": 23,
+  "smean": 23.1,
+  "pct_lt12": 2.3,
+  "pct_gt35": 0.0,
+  "num": 39.5,
+  "cite": 0.0,
+  "hedge": 25.6,
+  "firstperson": 14.0,
+  "contrast": 27.9,
+  "causal": 7.0,
+  "semi": 9.3,
+  "colon": 2.3,
+  "dash": 0.0,
+  "top_first": [
+   [
+    "We",
+    6
+   ],
+   [
+    "The",
+    4
+   ],
+   [
+    "These",
+    3
+   ],
+   [
+    "Green",
+    2
+   ],
+   [
+    "Extensive",
+    2
+   ],
+   [
+    "Insulation",
+    2
+   ],
+   [
+    "Insurance",
+    2
+   ],
+   [
+    "Urban",
+    1
+   ],
+   [
+    "Dark",
+    1
+   ],
+   [
+    "Energy",
+    1
+   ],
+   [
+    "Evapotranspiration",
+    1
+   ],
+   [
+    "Measurements",
+    1
+   ]
+  ],
+  "top_last": [
+   [
+    "percent",
+    3
+   ],
+   [
+    "effect",
+    1
+   ],
+   [
+    "interiors",
+    1
+   ],
+   [
+    "temperatures",
+    1
+   ],
+   [
+    "biodiversity",
+    1
+   ],
+   [
+    "roof",
+    1
+   ],
+   [
+    "foot",
+    1
+   ],
+   [
+    "assembly",
+    1
+   ],
+   [
+    "benefits",
+    1
+   ],
+   [
+    "air",
+    1
+   ],
+   [
+    "transpiration",
+    1
+   ],
+   [
+    "studies",
+    1
+   ]
+  ],
+  "start_the": 9.3,
+  "start_this": 7.0,
+  "start_in": 2.3
+ }
+}

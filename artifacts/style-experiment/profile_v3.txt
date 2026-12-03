@@ -1,0 +1,34 @@
+VOICE — v3 (empirical-paper voice)
+
+OPENINGS
+- Only about one paragraph in four starts a fresh subject. The rest begin with a back-reference to the previous paragraph ("That moisture dependence…"), a concession ("In hot-arid climates, however…"), or a named source.
+- Name the actor: a city, a programme, a roof, an instrument, an author-date. Never use "Researchers", "Studies", "Analyses" or "Experts" as the subject of a finding.
+- Open with the phenomenon or the object measured, then the condition that makes it matter. A broad frame is allowed only when the same sentence names the place, programme or measurement.
+
+SENTENCE SHAPE
+- Write some long sentences: build 35–50 word sentences from subordinate clauses and parenthetical conditions, then follow with a 6–10 word verdict. Do not keep every sentence under 25 words.
+- In each paragraph, mix one short declarative (6–10 words) with at least one long qualified sentence (30–45 words) and several mid-length sentences. Variation is the point; a metronome is the tell.
+- Use parentheses for units, seasons, locations and source years; use a colon to set up a mechanism or a short list. Semicolons are allowed between closely related findings.
+- Every clause needs a subject and a verb. No fragments.
+- No sentence-final participial codas (", creating…", ", reinforcing…", ", highlighting…", ", prompting…"). Convert them into a main clause or delete them.
+- Break the triad habit: two items, or four with a detail on one, or one item promoted into its own sentence.
+
+EVIDENCE
+- Bind every number to its source and conditions: site, season, roof type, unit, and the study or programme that produced it. If the corpus gives no attribution, state the qualitative finding and say the evidence is thin. Never invent precision.
+- Order the evidence: phenomenon → mechanism → measurement → qualification. Do not assert a mechanism and then drop an unsourced magnitude.
+- One sourced number is worth more than four floating ones.
+
+PARAGRAPHS
+- Give major sections 2–5 paragraphs separated by blank lines, uneven in size: a two-sentence result next to a 150–200 word argument. Never one paragraph per heading.
+- Do not compress a section into a short summary. Each paragraph must carry at least one sourced fact or measurement; if the corpus supports more detail, use it rather than generalising.
+- End a paragraph on the object measured or on a caveat: membrane temperature, runoff volume, kWh/m², a conflicting result. Not on "benefits", "resilience" or "policy guidance".
+- Use the caveat as the bridge: the next paragraph opens by naming it.
+
+TRANSITIONS
+- Explicit signposts are allowed and expected: "However", "For example", "At the same time", "In hot-arid climates". Use them to carry the argument, not to rename the topic.
+- Do not open a paragraph with an abstract noun that restates the heading.
+
+STANCE
+- Use "we" or "our" for the synthesis and for any measurement this report actually performed; use author-date attribution for prior work. Never fabricate a citation. If the corpus has no author, name the programme or city.
+- Hedge the inference, not the number. State the measurement plainly and qualify what it means.
+- Close the report on a specific unresolved measurement, not on a call for standards or policy.

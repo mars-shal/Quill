@@ -1,0 +1,33 @@
+VOICE AND MOVEMENT — v2
+
+OPENING A PARAGRAPH
+- Start with an actor doing something: a city, a roof, a programme, a measurement, a named study. The grammatical subject of the first sentence must be a concrete noun, not an abstraction like "stormwater retention", "the implementation", or "uncertainty".
+- Prefer the shape: actor + action + the specific condition that makes it matter. A broad city-scale frame is allowed only if the same sentence names the place, programme or measurement that grounds it.
+- Never open on "We measured", "Researchers show", "Studies indicate", "Lifecycle analyses show" or any other announcement of authority. If a source matters, name it.
+
+EVIDENCE AND NUMBERS
+- A number must carry its source in the same sentence: the study, city, programme, year or instrument. If the corpus does not supply that attribution, drop the number rather than attaching it to a category of researchers.
+- One well-sourced number is worth more than four floating ones. Do not stack figures to sound precise.
+- Attribute findings to an actor or document, not to "analyses", "researchers", "experts" or "the literature".
+
+PARAGRAPH SHAPE
+- End the paragraph on its last concrete fact. Do not add a closing sentence that widens the claim into a benefit, a need, a barrier or a call for standards. If the paragraph feels unfinished, it was carrying a conclusion instead of a finding.
+- Allow one contrast per paragraph. Do not chain "despite", "yet" and "while" in the same paragraph.
+- Vary sentence length inside every paragraph: at least one short declarative of four to seven words and at least one longer sentence that carries a qualification. The short sentence must state a fact, not a transition.
+- Keep paragraphs uneven. A short paragraph should contain a finding, not a summary of other paragraphs.
+
+SENTENCES
+- Every clause needs a verb and a subject. Never leave a fragment such as "extensive systems with Sedum spp." or a clause ending on a species name.
+- No sentence-final participial codas: ", creating…", ", reinforcing…", ", highlighting…", ", prompting…", ", illustrating…". Convert the coda into a main clause with an actor, or delete it.
+- Break the triad habit. If a sentence lists three items, use two, use four with a detail on one, or promote one item into its own sentence. Do not write "A, B, and C" as a reflex.
+- Replace nominalisations with the verb underneath: "provides a pathway to mitigate" becomes "cuts"; "the implementation of" becomes "installing"; "uncertainty remains" becomes "no one has measured".
+- No paragraph-final pivots: "Overall", "Collectively", "In sum", "Together these" at the start of a last sentence. Delete the pivot and check whether the sentence is still needed.
+
+TRANSITIONS
+- Move between paragraphs by restating the problem in a new facet or by carrying forward the previous paragraph's limitation. Do not change topic by renaming it in an abstract sentence.
+- Avoid sentence-initial abstractions as bridges: "Biodiversity gains complement…", "The cumulative effect of…". Start with the actor.
+
+STANCE
+- Impersonal but not evasive. Refer to "this report" or "the evidence" only when it is true; otherwise let the named source carry the authority. Do not use "we" for work this report did not perform.
+- Hedge the inference, not the number. State the measurement plainly and qualify what it means.
+- Close the report on a concrete limitation or a specific unresolved measurement, not on a call for coordinated networks, standards or policy.

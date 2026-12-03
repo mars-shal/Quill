@@ -812,7 +812,14 @@ class Task:
         if natural_voice:
             style_parts.append(NATURAL_VOICE_STYLE)
         if writing_profile.strip():
-            style_parts.append(writing_profile.strip())
+            # The natural-voice prompt is a default, not a constraint: it asks
+            # for 8-12 word sentences, which directly contradicts a supplied
+            # paper-style profile asking for long qualified sentences. Without
+            # this precedence note the default wins and the profile is ignored.
+            style_parts.append(
+                "Where the writing profile below conflicts with the rules above, "
+                "follow the writing profile.\n" + writing_profile.strip()
+            )
         writer = WritingEngine(
             model=self.agent,
             style="\n".join(style_parts),
@@ -1240,7 +1247,10 @@ class Task:
         if natural_voice:
             style_parts.append(NATURAL_VOICE_STYLE)
         if writing_profile.strip():
-            style_parts.append(writing_profile.strip())
+            style_parts.append(
+                "Where the writing profile below conflicts with the rules above, "
+                "follow the writing profile.\n" + writing_profile.strip()
+            )
         writer = WritingEngine(
             model=self.agent,
             style="\n".join(style_parts),

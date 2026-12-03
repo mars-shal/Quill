@@ -1,0 +1,157 @@
+{
+  "doc_id": "C2",
+  "source_file": "C2_voice.md",
+  "char_count": 5829,
+  "requested_at": "2026-12-03T18:27:35+0100",
+  "endpoints": {
+    "paragraph-score": {
+      "http_status": 200,
+      "response": {
+        "paragraphs": [
+          {
+            "index": 0,
+            "text": "# 1. The urban heat island mechanism and why roofs matter",
+            "char_count": 57,
+            "score": 26.7,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 1,
+            "text": "Dense built fabrics replace natural ground, trapping solar energy and raising nighttime temperatures by several degrees. Concrete, asphalt, and metal absorb short‑wave radiation and re‑emit long‑wave heat, eliminating natural evapotranspiration cooling. Green roofs add a vegetative layer that shades the substrate, reflects part of incoming solar radiation, and releases moisture through evapotranspiration. Mechanisms hinge on growing‑medium depth, plant species selection, and irrigation regime; e",
+            "char_count": 838,
+            "score": 27.1,
+            "verdict": "clean",
+            "confidence": "medium"
+          },
+          {
+            "index": 2,
+            "text": "# 2. How green roofs cool: evapotranspiration, albedo and insulation",
+            "char_count": 68,
+            "score": 24.6,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 3,
+            "text": "Green roofs interrupt this process by shading roof membranes, evaporating water, and adding a low‑conductivity layer that insulates interiors. Albedo enhancement further reflects solar radiation; extensive systems with Sedum spp. The magnitude of cooling depends on substrate depth, plant water demand, and orientation; intensive roofs with deeper media can double evapotranspiration rates but require more irrigation. Seasonal performance varies, with peak latent cooling in July and maximal reflect",
+            "char_count": 755,
+            "score": 46.7,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 4,
+            "text": "# 3. Measured cooling performance across climates Researchers measured roof‑scale mitigation in dense urban cores. Kansas City field campaigns showed extensive green roofs kept surfaces 56 °F cooler than conventional roofs. Street‑level air nearby dropped up to 20 °F. Evaporative cooling and shading together drove that performance. Substrate depth of three inches yielded the greatest cooling per area. Deeper media held more water but didn't boost thermal benefits proportionally. Design optimizat",
+            "char_count": 564,
+            "score": 32.4,
+            "verdict": "clean",
+            "confidence": "medium"
+          },
+          {
+            "index": 5,
+            "text": "# 4. Design parameters that change performance Substrate depth dictates water retention capacity and thus evaporative cooling potential. Plant species selection modulates albedo and transpiration rates; Sedum spp. Climate zone determines optimal design; in hot‑arid regions, deeper substrates combined with drought‑tolerant succulents achieve the greatest temperature mitigation, while temperate zones benefit more from shallow, high‑biomass mixes that exploit seasonal growth cycles.",
+            "char_count": 484,
+            "score": 33.8,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 6,
+            "text": "# 5. Co-benefits: stormwater, biodiversity, energy and air quality",
+            "char_count": 66,
+            "score": 24.0,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 7,
+            "text": "Stormwater retention emerges as a decisive service when cities confront runoff volumes that exceed sewer capacity during intense summer storms. Collectively, these co‑benefits illustrate that green roofs deliver a suite of ecosystem services beyond heat mitigation, reinforcing their role in resilient urban design.",
+            "char_count": 315,
+            "score": 47.9,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 8,
+            "text": "# 6. Costs, maintenance and lifecycle Urban heat islands impose high energy bills on dense districts, prompting municipalities to assess long‑term financial implications of mitigation strategies. Replacement of waterproof membranes typically occurs after 25‑30 years, matching the expected service life of most roofing membranes. Capital costs can be offset by federal tax credits of up to 30 percent for qualifying projects, yet incentive availability varies across states and municipalities. Ongoin",
+            "char_count": 861,
+            "score": 47.6,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 9,
+            "text": "# 7. Policy instruments and adoption barriers Rebate schemes often require pre‑approval of substrate depth and plant selection, limiting architects’ design flexibility. Lack of standardized performance metrics hampers cross‑city benchmarking, discouraging investors who cannot predict long‑term energy savings. Liability concerns arise when roof failure leads to water infiltration, prompting insurers to charge premium surcharges that offset incentive benefits. Permitting processes frequently excee",
+            "char_count": 776,
+            "score": 44.9,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 10,
+            "text": "# 8. Limitations, measurement uncertainty and research gaps",
+            "char_count": 59,
+            "score": 26.4,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 11,
+            "text": "Researchers quantify urban heat islands’ daytime temperature rise by several degrees, yet vegetated roofs’ thermal inertia remains poorly measured. Campaigns often use single‑point thermocouples, which introduce spatial bias and underestimate surface heterogeneity. Instrumental drift, sensor placement, and seasonal plant phenology together generate uncertainty that hampers cross‑study comparability. Many studies omit substrate moisture dynamics, despite evidence that water‑holding capacity gover",
+            "char_count": 959,
+            "score": 32.1,
+            "verdict": "clean",
+            "confidence": "medium"
+          }
+        ],
+        "overall_score": 38.0,
+        "overall_verdict": "mixed",
+        "paragraph_count": 12,
+        "ai_paragraph_count": 0,
+        "elapsed_ms": 5231.6
+      }
+    },
+    "quick-score": {
+      "http_status": 200,
+      "response": {
+        "score": 36.6,
+        "verdict": "mixed",
+        "confidence": "low",
+        "engines": [
+          {
+            "engine": "classifier_bert_raid",
+            "score": 75.9,
+            "verdict": "slop"
+          },
+          {
+            "engine": "classifier_e5",
+            "score": 78.1,
+            "verdict": "slop"
+          },
+          {
+            "engine": "classifier_tmr",
+            "score": 98.0,
+            "verdict": "slop"
+          },
+          {
+            "engine": "classifier_fakespot",
+            "score": 83.1,
+            "verdict": "slop"
+          },
+          {
+            "engine": "linguistic",
+            "score": 26.7,
+            "verdict": "clean"
+          },
+          {
+            "engine": "formulaic",
+            "score": 0.0,
+            "verdict": "clean"
+          }
+        ],
+        "elapsed_ms": 15258.1
+      }
+    }
+  }
+}

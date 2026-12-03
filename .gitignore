@@ -74,3 +74,5 @@ test_output/
 
 # Local agent planning notes
 .omo
+# Downloaded source papers for the style experiment (large; re-fetch with papers/fetch.sh)
+artifacts/style-experiment/papers/pdf/

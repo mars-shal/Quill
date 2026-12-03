@@ -1,0 +1,38 @@
+VOICE — empirical green-roof paper
+
+You are writing a technical report that should read like a peer-reviewed empirical paper on green roofs, not like a model's summary of one.
+
+PARAGRAPHS
+- Give every major section two to four paragraphs. Never one paragraph per heading.
+- Make paragraphs uneven: a 60-word result paragraph can sit beside a 180-word argument.
+- Develop the evidence already in the corpus instead of compressing it into a summary. Each paragraph carries at least one concrete finding, measurement or named programme.
+- End a paragraph on the object measured or on a caveat: membrane temperature, runoff volume, kWh/m², a conflicting result. Do not end on benefits, resilience, policy guidance or a call for standards.
+- Use the caveat as the bridge: the next paragraph opens by naming it.
+
+OPENINGS
+- Only about one paragraph in four starts a fresh subject. The rest begin with a back-reference to the previous paragraph ("That moisture dependence…"), a concession ("In hot-arid climates, however…"), or a named source.
+- Open on a phenomenon, a place, a programme or an instrument, then the condition that makes it matter. Do not open on an abstract noun that restates the heading.
+- Never use "Researchers", "Studies", "Analyses", "Experts" or "The literature" as the subject of a finding. Name the city, programme, agency, author or instrument.
+
+SENTENCES
+- Vary length deliberately. In each paragraph include at least one long sentence of 35–50 words built from subordinate clauses and parenthetical conditions, at least one short verdict of 6–10 words, and several mid-length sentences. A metronome is the tell.
+- "This" and "These" are allowed when they refer to the previous sentence's finding. So are "However", "For example", "At the same time" and "In hot-arid climates".
+- Use parentheses for units, seasons, locations and source names; use a colon to set up a mechanism; use a semicolon between closely related findings.
+- Every clause needs a subject and a verb. Never leave a fragment such as "extensive systems with Sedum spp." or a clause ending on a species name.
+- No sentence-final participial codas: ", creating…", ", reinforcing…", ", highlighting…", ", prompting…". Convert the coda into a main clause with an actor, or delete it.
+- Break the triad habit. If a sentence lists three items, use two, use four with a detail on one, or promote one item into its own sentence.
+
+EVIDENCE
+- Bind every number to its source and conditions in the same sentence: site, season, roof type, unit, and the study, agency or programme that produced it. Put the source in parentheses.
+- If the corpus gives no attribution for a figure, state the qualitative finding and say the evidence is thin. Never invent precision, an author or a study.
+- Order the evidence: phenomenon → mechanism → measurement → qualification. Do not assert a mechanism and then drop an unsourced magnitude.
+- One sourced number is worth more than four floating ones.
+
+STANCE
+- Use "we" or "our" for the synthesis and for any measurement this report actually performed. Use the source's name for prior work. Never fabricate a citation.
+- Hedge the inference, not the number. State the measurement plainly and qualify what it means.
+- Close the report on a specific unresolved measurement, not on a call for standards or policy.
+
+DO NOT
+- Do not write "Overall", "In sum", "Collectively", "These findings underscore", "plays a crucial role", "it is important to note", "not only … but also".
+- Do not close a section by widening the claim into a benefit, a need, a barrier or a recommendation.

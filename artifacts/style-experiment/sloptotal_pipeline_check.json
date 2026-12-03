@@ -1,0 +1,32 @@
+{
+  "A2": {
+    "doc_id": "A2",
+    "pipeline_text_chars": 7762,
+    "body_only_chars": 7335,
+    "endpoints": {
+      "quick_pipeline_path": {
+        "http_status": 429,
+        "response": "exhausted retries"
+      },
+      "paragraph_body_only": {
+        "http_status": 429,
+        "response": "exhausted retries"
+      }
+    }
+  },
+  "C2": {
+    "doc_id": "C2",
+    "pipeline_text_chars": 5813,
+    "body_only_chars": 5385,
+    "endpoints": {
+      "quick_pipeline_path": {
+        "http_status": 429,
+        "response": "exhausted retries"
+      },
+      "paragraph_body_only": {
+        "http_status": 429,
+        "response": "exhausted retries"
+      }
+    }
+  }
+}

@@ -1,0 +1,2922 @@
+[
+ {
+  "text": "Economic comparison of white, green, and black flat roofs in the United States",
+  "x0": 73.8219,
+  "top": 137.1299160000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Julian Sproula, Man Pun Wanb, Benjamin H. Mandela,\u2217, Arthur H. Rosenfelda",
+  "x0": 73.8219,
+  "top": 176.23720000000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "aLawrence Berkeley National Laboratory, One Cyclotron Road, Berkeley, CA 94720, United States bSchool of Mechanical & Aerospace Engineering, Nanyang Technological University, Singapore",
+  "x0": 73.8219,
+  "top": 196.66589299999998,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "a r t i c l e i n f o a b s t r a c t",
+  "x0": 73.8219,
+  "top": 235.1839,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Article history:",
+  "x0": 73.8219,
+  "top": 258.1419810000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Received 16 December 2012 Received in revised form",
+  "x0": 73.82205712,
+  "top": 266.70988100000005,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "11 November 2013 Accepted 18 November 2013",
+  "x0": 73.82181225,
+  "top": 283.84578100000004,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "Keywords:",
+  "x0": 73.8219,
+  "top": 312.13968100000005,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "White roofs Green roofs Life-cycle cost analysis (LCCA) Urban heat island Energy efficiency Stormwater management",
+  "x0": 73.8219,
+  "top": 320.70724657000005,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "codes Building",
+  "x0": 100.989,
+  "top": 372.114881,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "health externalities.",
+  "x0": 240.53748244000008,
+  "top": 382.8425452300001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1. Introduction",
+  "x0": 73.8219,
+  "top": 440.19802100000004,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "1.1. Background",
+  "x0": 73.8219,
+  "top": 461.11962100000005,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "Rapid urbanization in the United States (U.S.) during the 20th century converted much of the nation\u2019s vegetation into urban areas, made up largely of buildings and pavements. According to the Statistical Abstract of the United States, nearly 75% of the U.S. population lives in large metropolitan areas [1]. In addition, U.S. buildings consume about 39% of total U.S. energy use, and contribute 40% of U.S. CO emissions [2]. As global warm2 ing sets in, excess urban heat will exacerbate summer urban",
+  "x0": 85.7771,
+  "top": 482.04122100000006,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Abbreviations: A/C, air-conditioning; BMP, best management practice; BUR, built-up bituminous roofing; CO2, carbon dioxide; CSO, combined sewer overflow; GHG, greenhouse gas; GSA, General Services Administration; LBNL, Lawrence Berkeley National Laboratory; LCCA, life-cycle cost analysis; LID, low-impact development; NOx, nitrogen oxides; NS, net savings; O&P, overhead & profit; SO2, sulphur dioxide; SR, solar reflectance; TPO, thermoplastic elastomers; UV, ultra-violet; VOC, volatile organic compound.",
+  "x0": 85.7771,
+  "top": 593.4485,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "\u2217 Corresponding author. Tel.: +1 516 672 2680.",
+  "x0": 78.86845349000001,
+  "top": 652.4077528400001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "E-mail addresses: julian.sproul@gmail.com (J. Sproul), mpwan@ntu.edu.sg (M.P. Wan), benjamin.h.mandel@gmail.com (B.H. Mandel), ahrosenfeld@lbl.gov (A.H.",
+  "x0": 86.07591634,
+  "top": 664.2868806600001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Rosenfeld).",
+  "x0": 90.367,
+  "top": 681.4228810000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "0378-7788/$ \u2013 see front matter \u00a9 2013 Elsevier B.V. All rights reserved. http://dx.doi.org/10.1016/j.enbuild.2013.11.058",
+  "x0": 73.8219,
+  "top": 699.4549810000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Energy and Buildings",
+  "x0": 266.9607,
+  "top": 57.458617000000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "j ourna l ho me pa g e: www.elsevier.com/locate/enbuild",
+  "x0": 214.1995,
+  "top": 88.8449293000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "White and \u201cgreen\u201d (vegetated) roofs have begun replacing conventional black (dark-colored) roofs to",
+  "x0": 240.5373,
+  "top": 258.5086510000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "mitigate the adverse effects of dark impervious urban surfaces. This paper presents an economic per-",
+  "x0": 240.53736723999998,
+  "top": 268.07274523,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "spective on roof color choice using a 50-year life-cycle cost analysis (LCCA). We find that relative to black roofs, white roofs provide a 50-year net savings (NS) of $25/m2($2.40/ft2) and green roofs have a negative NS of $71/m2($6.60/ft2). Despite lasting at least twice as long as white or black roofs, green",
+  "x0": 240.53738364000003,
+  "top": 277.63674523,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "roofs cannot compensate for their installation cost premium. However, while the 50-year NS of white roofs compared to green roofs is $96/m2($8.90/ft2), the annualized cost premium is just $3.20/m2-year ($0.30/ft2-year). This annual difference is sufficiently small that the choice between a white and green",
+  "x0": 240.53726884000008,
+  "top": 306.32934523000006,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "roof should be based on preferences of the building owner. Owners concerned with global warming",
+  "x0": 240.53716884,
+  "top": 335.0217452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "should choose white roofs, which are three times more effective than green roofs at cooling the globe.",
+  "x0": 240.53715224000007,
+  "top": 344.5860452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Owners concerned with local environmental benefits should choose green roofs, which offer built-in",
+  "x0": 240.53709524000004,
+  "top": 354.1500452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "stormwater management and a \u201cnatural\u201d urban landscape esthetic. We strongly recommend building",
+  "x0": 240.53704714000008,
+  "top": 363.7142452300001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "code policies that phase out dark-colored roofs in warm climates to protect against their adverse public",
+  "x0": 240.53724794000004,
+  "top": 373.27834523000007,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "\u00a9 2013 Elsevier B.V. All rights reserved.",
+  "x0": 459.80615992,
+  "top": 392.43325100000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "heat islands and lead to more heat-related deaths, respiratory",
+  "x0": 343.3113,
+  "top": 440.19802100000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "illness, increased peak electricity use, and other ecologically",
+  "x0": 343.31151387,
+  "top": 450.65882100000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "adverse impacts.",
+  "x0": 343.31121996,
+  "top": 461.11957725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "These detrimental impacts of urbanization on society and the",
+  "x0": 355.26642742,
+  "top": 471.58037725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "environment are partly attributable to the conventional use of black",
+  "x0": 343.31168339,
+  "top": 482.04117725000003,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "and dark-colored roofs on buildings throughout the U.S. The major-",
+  "x0": 343.31158669999996,
+  "top": 492.50192100000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "ity of the building sector in the U.S. is made up of impervious",
+  "x0": 343.31198029999996,
+  "top": 502.96267725000007,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "black or dark-colored roofs that absorb roughly 80% of incoming",
+  "x0": 343.31144845999995,
+  "top": 513.423421,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "sunlight [3]. The sunlight that is absorbed heats the roof, which",
+  "x0": 343.31162988000005,
+  "top": 523.88417725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "increases cooling costs in air-conditioned buildings, increases dis-",
+  "x0": 343.31198319000003,
+  "top": 534.3450210000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "comfort in unconditioned buildings, increases mortality during",
+  "x0": 343.3113961,
+  "top": 544.80577725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "heat waves, and pollutes local and regional air. To mitigate the public health hazards associated with dark-colored roofs [4,5],1",
+  "x0": 343.31171449,
+  "top": 555.266521,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "the construction industry has begun replacing them in recent",
+  "x0": 343.3113,
+  "top": 576.188121,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "years with two roofing alternatives\u2014white and \u201cgreen\u201d (vegetated)",
+  "x0": 343.31160348,
+  "top": 586.64887725,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "roofs\u2014that are much more beneficial to society and the urban",
+  "x0": 343.3115670799999,
+  "top": 597.1096210000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "environment.",
+  "x0": 343.31180207999995,
+  "top": 607.5703772500001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1 Excess deaths during the 2003 European heat wave were estimated to be over",
+  "x0": 349.0927,
+  "top": 663.483593,
+  "col": "R",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "50,000 [4]; analysis of the 1995 Chicago heat wave identified as a critical risk factor",
+  "x0": 343.31055555,
+  "top": 672.8548810000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "living on the top floor of a building (beneath a black roof) [5].",
+  "x0": 343.31081915999994,
+  "top": 681.422781,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1 Solar reflectance (SR) 0.55 0.20",
+  "x0": 90.6092,
+  "top": 62.264581000000135,
+  "col": "F",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "2 Ratio of SR (white/green) 2.75 (rounded to 3) 1",
+  "x0": 90.60818081999997,
+  "top": 70.83248100000003,
+  "col": "F",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "3 One-time emitted CO2offset (tons CO2e/100 m2) 10 \u223c3",
+  "x0": 90.60813302000003,
+  "top": 78.06140000000005,
+  "col": "F",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "4 Row 3 converted to an annual rate over a 20-year roof service life (tons/year) 0.5 0.15",
+  "x0": 90.60809102000002,
+  "top": 87.96794656999998,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "5 Global potential for cool roofs relative to black roofs, one-time CO2offset (Gt) 24 8",
+  "x0": 90.60818081999997,
+  "top": 96.53608100000008,
+  "col": "F",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "6 Row 5 converted to annual rate over a 20 yr. roof service life (Gt/year) 1.2 0.4 As first estimated by Akbari et al. [6], converting 100 m2of dark roof to white offsets the emission of \u223c10 tons of CO2. Therefore, according to the (2.75 \u00b1 0.5):1 ratio of the",
+  "x0": 90.60813302000003,
+  "top": 105.10388100000011,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "SR of white and green roofs, 100 m2of green roof has a one-time global warming offset potential of 3\u20134 tons of CO2equivalent.",
+  "x0": 84.63034739,
+  "top": 125.89959299999998,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "1.2. White and green roofs are displacing black roofs",
+  "x0": 84.6318,
+  "top": 161.56492100000003,
+  "col": "L",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "For flat \u201ccool roofs,\u201d white is the most effective color. A white roof reflects 55\u201380%2 of incident sunlight [3], keeping its surface cool on a clear summer day. This reduces heat transfer through the roof and makes the space below the roof more comfortable in unconditioned buildings. White roofs on air-conditioned buildings in hot climates can cut cooling energy use by 10\u201320% on the floor of the building immediately beneath the roof [6]. Cooler roof surfaces also mitigate the urban heat island effect, which improves air quality, reduces GHG emissions from power plants, and increases grid reliability during the summer (see supplementary data in the online version for more information on types of white roofs).",
+  "x0": 96.5869,
+  "top": 182.48652100000004,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Moreover, increasing the solar reflectance (SR) of roof surfaces reduces the amount of heat absorbed at earth\u2019s surface and transferred into the atmosphere. This \u201calbedo effect\u201d3 counters global warming; studies estimate that converting 100 m2(roughly",
+  "x0": 96.58714101999999,
+  "top": 308.01577725000004,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "1000 ft2) of dark roof to white offsets the emission of 10 tons of CO equivalent over the lifetime of the roof [6,7]. Akbari et al. [6] 2 also estimate the global cooling potential for cool roofs (mainly flat white roofs) in cities with hot summers to have a one-time offset potential of 24 Gt CO e.",
+  "x0": 84.63215698999997,
+  "top": 348.539796,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Assuming that the world\u2019s average car 2 emits 4 tons of CO per year, this offset is roughly equivalent to tak2 ing half of the world\u2019s approximately 600 million cars off the road for 20 years.",
+  "x0": 189.4874,
+  "top": 391.701921,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Relative to white roofs, green roofs are less reflective of incoming sunlight and therefore have lower global cooling potential. Figure 4 of Gaffin et al. [8] indicates that average July SR of an extensive green roof is 0.20. We assume that an aged white roof has an SR of 0.55, which can be rounded to three times the green roof SR owing to the uncertainty in both SR estimates. This threefold difference in solar reflectance corresponds to a threefold difference in global cooling potential, which is a distinction no studies have made to date. Applied to the above greenhouse gas offsetting estimates from Akbari et al. [6], this suggests that replacing 100 m2of dark roof with a green roof offsets the emission of 3\u20134 tons of CO equivalent over the lifetime of the roof (see Table 1 for a comparison of global cooling potentials between white and green roofs). Thus white roofs, which offset 10 tons of CO equivalent 2",
+  "x0": 96.58635861,
+  "top": 433.545021,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "100 m2 of roof area, more effectively help to cool the world and mimic high-albedo land surfaces such as disappearing glaciers or Arctic sea ice4[9\u201311].",
+  "x0": 84.63192229,
+  "top": 578.676796,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "2 Reflectance degrades as the white roof ages\u2014a solar reflectance of 0.80 is typical of a new white roof, and a solar reflectance of 0.55 is typical after 1\u20132 years.",
+  "x0": 90.4129,
+  "top": 647.085093,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "3 \u201cAlbedo\u201d is a Greek term meaning \u201cwhiteness\u201d and is used interchangeably with the term \u201csolar reflectance.\u201d",
+  "x0": 90.4129,
+  "top": 664.2008930000001,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "4 This analysis relies solely upon comparing differences in albedo, and does not consider the resulting changes in upward fluxes of sensible and latent heat [9,10]. Nor does it consider any climate feedbacks, such as cloud formation and precipitation, that can result from changes in roof albedo [11]. We take these to",
+  "x0": 90.4129,
+  "top": 681.316893,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Aged white roof Green roof",
+  "x0": 458.1811,
+  "top": 49.113881000000106,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "\u201cGreen\u201d (vegetated) roofs vary in size, weight and vegetation,",
+  "x0": 366.0764,
+  "top": 161.56492100000003,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "but they all shade the roof and protect it from water, UV damage,",
+  "x0": 354.12155407,
+  "top": 172.0257210000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "thermal cycling (expansion and contraction), and roof punctures.",
+  "x0": 354.12133137999996,
+  "top": 182.48652100000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Vegetation and soil cool the roof\u2019s surface and the nearby air in",
+  "x0": 354.12131678,
+  "top": 192.94727725000007,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "two major ways: (1) they provide additional insulation and ther-",
+  "x0": 354.12131108999995,
+  "top": 203.40807725000002,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "mal mass to the roof, which reduces the transfer of heat into the",
+  "x0": 354.12127868999994,
+  "top": 213.86887725000008,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "space below; (2) evapotranspiration transforms sensible heat into",
+  "x0": 354.12148339,
+  "top": 224.32967725000003,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "latent heat of vaporization. However, it should be noted that while",
+  "x0": 354.1214659,
+  "top": 234.79042100000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "this lowers the city air temperature, it does not influence global temperatures.5On a sunny summer day, these factors reduce elec-",
+  "x0": 354.12185320000003,
+  "top": 245.25117725000007,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "tricity use in air-conditioned buildings and improve comfort in",
+  "x0": 354.12110989,
+  "top": 266.1726772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "non-air-conditioned buildings. By reducing electricity demand in",
+  "x0": 354.1217081,
+  "top": 276.6335210000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "cities, green roofs reduce the emission of air pollutants and GHGs",
+  "x0": 354.12180511,
+  "top": 287.0942772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "from power plants, which in turn mitigates global warming and",
+  "x0": 354.12142729000004,
+  "top": 297.55502100000007,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "improves urban air quality.",
+  "x0": 354.12121569,
+  "top": 308.01577725000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Unlike white or black roofs, green roofs can be part of a build-",
+  "x0": 366.07653825,
+  "top": 318.47657725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ing stormwater management plan. In wet weather, green roofs can",
+  "x0": 354.12158948,
+  "top": 328.93737725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "reduce peak runoff by up to 65% and extend by 3 h the time it takes",
+  "x0": 354.1214306,
+  "top": 339.39812100000006,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "for water to leave a site. \u201cExtensive\u201d green roofs (described more in",
+  "x0": 354.12134848999995,
+  "top": 349.85887725000003,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Section 1.3.2 and in detail in the supplementary data in the online",
+  "x0": 354.12130809999996,
+  "top": 360.319721,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "version) intercept and retain the first 1\u20132 cm (0.5\u20130.8 in) of rain-",
+  "x0": 354.12147889,
+  "top": 370.78047725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "fall, preventing it from running off. In cities that require stormwater",
+  "x0": 354.12119327999994,
+  "top": 381.241321,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "management plans, green roofs can save building owners money on",
+  "x0": 354.12139238000003,
+  "top": 391.70207725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "both avoided stormwater fees and the costs of upgrading stormwa-",
+  "x0": 354.12169291,
+  "top": 402.16282100000006,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ter infrastructure [12]. This is particularly helpful in older cities that have undersized combined sewer systems.6 Additionally, green",
+  "x0": 354.12171599,
+  "top": 412.62357725000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "roofs can create natural habitats, limit noise pollution, and increase",
+  "x0": 354.12162829,
+  "top": 433.54512100000005,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "property values.",
+  "x0": 354.12158318999997,
+  "top": 444.00587725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Relative to black roofs that increase urban climate vulnerabil-",
+  "x0": 366.07612892,
+  "top": 454.46667725000003,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ity, white and green roofs confer social benefits that make cities",
+  "x0": 354.12149227000003,
+  "top": 464.92742100000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "more comfortable. However, because there is no standard protocol",
+  "x0": 354.12159899000005,
+  "top": 475.38817725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "for quantifying these urban heat island-related externalities, com-",
+  "x0": 354.12152839,
+  "top": 485.84897724999996,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "parisons among these three roofing strategies are limited. To date",
+  "x0": 354.1215518,
+  "top": 496.30977725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "there have been a number of published case studies that compare",
+  "x0": 354.12179319999996,
+  "top": 506.77052100000003,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "green roofs to black roofs [12\u201316] and white roofs to black roofs",
+  "x0": 354.12121848000004,
+  "top": 517.23127725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "[17\u201320]. However, we could not find a comprehensive comparison",
+  "x0": 354.1212,
+  "top": 527.692121,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "of green and white roofs.",
+  "x0": 354.12149337999995,
+  "top": 538.1528772500001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "2 This paper presents a 50-year LCCA7for white, green, and black",
+  "x0": 332.0797,
+  "top": 541.2411960000001,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "roofs using data collected from 22 flat roof projects or studies in for every the U.S. Even without accounting for important heat island-related",
+  "x0": 354.12188969,
+  "top": 559.07437725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "externalities, we investigate whether white and green roofs offer",
+  "x0": 354.12177777999995,
+  "top": 579.99597725,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "purely economic advantages over black roofs. We seek to determine",
+  "x0": 354.12115239,
+  "top": 590.456721,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "second-order effects on which no consensus currently exists, but we acknowledge",
+  "x0": 354.1212,
+  "top": 630.7727810000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "their ability to affect our results.",
+  "x0": 354.12040084,
+  "top": 639.340681,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "5 Wind transfers cool moist air away from the city, where it condenses as rain.",
+  "x0": 359.9026,
+  "top": 647.085193,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "The heat released during condensation exactly cancels the evaporative cooling, so",
+  "x0": 354.12068195,
+  "top": 656.456481,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "there is no net global cooling effect.",
+  "x0": 354.12057547,
+  "top": 665.0243810000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "6 These cities may experience CSOs (combined sewer overflow), which result in",
+  "x0": 359.9026,
+  "top": 672.768893,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "the discharge of untreated wastewater and stormwater from a combined sewer",
+  "x0": 354.12021466,
+  "top": 682.1402810000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "system directly into a river, stream, lake, or ocean. 7 We refer to our analysis as an LCCA, whereas GSA [12] refers to its analysis as a",
+  "x0": 354.12086816,
+  "top": 690.7081810000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "be cost-benefit analysis. We view these terms as interchangeable.",
+  "x0": 328.8515,
+  "top": 707.823981,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "1.3. Roof installation, maintenance, and replacement costs8",
+  "x0": 73.8219,
+  "top": 59.21629600000006,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "1.3.1. White roof installation and end-of-service-life replacement costs",
+  "x0": 73.8219,
+  "top": 81.45692100000008,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "White roofs are a cost-effective alternative to black roofs on flat roof buildings because their installation costs are comparable, and in some cases cheaper. The most expensive TPO membrane is only $20/m2 ($1.88/ft2) including O&P, which is $7.40/m2 ($0.69/ft2) cheaper than installing the cheapest BUR, which costs $28/m2 ($2.57/ft2) including O&P [21].9For new and re-roofing commercial projects, the market share of asphalt-based roofs has dropped from its historical dominance to about 35% [22]. Furthermore, a study by Urban and Roth [23] showed that a white single-ply membrane now costs the same as a black single-ply membrane. We assume the first installation cost for white and black roofs to be equal at $22/m2.",
+  "x0": 85.77776752999998,
+  "top": 102.37863350000009,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Disposal costs for a white or black roof depend on the condition of the roof; if the existing roof is a membrane or a BUR that is still in fair condition, it can be simply covered by a new membrane. In this case there are no disposal costs, only the costs of labor and the new membrane.10 All roof lives are limited by three major natural forces: thawing/freezing, UV radiation, and daily thermal expansion/contraction. These latter two suggest that white membranes should have a longer service life than black membranes, and indeed there is much anecdotal evidence that they do; but actual measurements and statistics are lacking. This LCCA conservatively assumes that white and black membrane roofs have identical 20-year service lives.",
+  "x0": 85.77730462000001,
+  "top": 227.90797725000004,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "1.3.2. Green roof installation and end-of-service-life replacement costs",
+  "x0": 73.82218098999999,
+  "top": 366.43661035,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "Green roofs are typically more expensive to install than white or black. Peck and Kuhn [16] point out that even the cheapest category of green roof (\u201cextensive\u201d and inaccessible to the public) costs $108\u2013248/m2($10\u201323/ft2), including 10% O&P, while an intensive and publicly accessible green roof costs $355\u20132368/m2 ($33\u2013220/ft2), including the same 10% O&P. Due to the wide range of green roof costs, this LCCA only includes the least expensive category\u2014extensive. We use $172/m2($16/ft2), the median installation cost of the 11 green roof projects surveyed in this report.",
+  "x0": 85.77762503,
+  "top": 387.358621,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Because most of the green roof system components, e.g., growth media, sedum, etc., can be salvaged, the cost to replace an extensive green roof at the end of its service life is roughly 1/3 of the initial installation cost [12]. Thus we assume that the extensive green roof replacement cost is 1/3 the median installation cost, or $57/m2($5.30/ft2).",
+  "x0": 85.77777893999999,
+  "top": 481.50567724999996,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "1.3.3. Black and white roof maintenance costs",
+  "x0": 73.82205334,
+  "top": 557.26961035,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "Black and white roofs have similar maintenance needs that include various repair procedures (for punctures, leaks, etc.) as well as gutter and downspout cleanouts. The major difference in maintenance needs between black and white roofs is the issue of power washing to maintain high solar reflectance for white roofs. However, rather than including roof power washing in this LCCA, we",
+  "x0": 85.77760949999998,
+  "top": 567.7306772500001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "8 Abbreviations and nomenclature for roof products discussed in this section can be found in more detail in the supplementary data (available in the online version at http://dx.doi.org/10.1016/j.enbuild.2013.11.058).",
+  "x0": 79.6033,
+  "top": 655.653493,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "9 The most expensive TPO is 60 mil. self-adhered. The least expensive BUR is asphalt base sheet, 3 plies #15 asphalt felt, mopped.",
+  "x0": 79.6033,
+  "top": 681.337393,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "10 This is the standard assumption we make in this study for product condition.",
+  "x0": 76.9254,
+  "top": 698.453293,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "annual maintenance cost for black and white roofs is assumed to be the same at $0.20/m2/year ($0.02/ft2/year), which is the median",
+  "x0": 343.31168637999997,
+  "top": 47.53587725000011,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "maintenance cost of the 22 projects we surveyed.",
+  "x0": 343.31190799,
+  "top": 68.45737725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "1.3.4. Extensive green roof maintenance costs",
+  "x0": 343.3118319,
+  "top": 91.28059936000011,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "The 40-year annual maintenance cost of an extensive green roof, including irrigation costs, is $2.90/m2($0.27/ft2) [12], which is 20",
+  "x0": 355.26703779999997,
+  "top": 101.74137725000003,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "times higher than for black and white roofs. The greatest mainte-",
+  "x0": 343.31183410000006,
+  "top": 122.66297725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "nance costs occur during the first two growing seasons (i.e., the",
+  "x0": 343.31135057999995,
+  "top": 133.1237772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "establishment period), which are critical to ensure the system\u2019s",
+  "x0": 343.31158339,
+  "top": 143.58457725000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "long-term success. During this period, at least two laborers are",
+  "x0": 343.31167027999993,
+  "top": 154.04532100000006,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "required to perform a minimum of three visits per year [12]. How-",
+  "x0": 343.31146808999995,
+  "top": 164.5060772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ever, after the establishment period, the demand for maintenance",
+  "x0": 343.31126549,
+  "top": 174.96687725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "is reduced slightly.",
+  "x0": 343.31198227999994,
+  "top": 185.4276772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2. Methodology",
+  "x0": 343.3113,
+  "top": 208.74902100000008,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "2.1. Life-cycle cost analysis (LCCA)",
+  "x0": 343.3113,
+  "top": 229.6706210000001,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "We use an LCCA to determine the net savings for green, white,",
+  "x0": 355.2665,
+  "top": 250.59212100000002,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "and black roofs over a 50-year life cycle. Because green roofs are",
+  "x0": 343.31149117999996,
+  "top": 261.05287725000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "expected to last for at least 40 years (compared to 20 years for white",
+  "x0": 343.31206510000004,
+  "top": 271.5136772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "and black roofs), a 50-year life cycle includes replacement costs",
+  "x0": 343.31125388999993,
+  "top": 281.974421,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "for each of the three roof types analyzed in this study. The LCCA",
+  "x0": 343.31169729,
+  "top": 292.43517725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "accounts for the following parameters: roof installation, replace-",
+  "x0": 343.31131558000004,
+  "top": 302.89597725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ment and maintenance, energy-related benefits (cooling/heating",
+  "x0": 343.31185859,
+  "top": 313.35677725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "costs, A/C downsizing, peak shaving), avoided power plant emis-",
+  "x0": 343.31178847,
+  "top": 323.81752100000006,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "sions (CO , NOx, and SO ), equivalent CO offset by global cooling 2 2 2 (the \u201calbedo effect\u201d), and stormwater-related benefits (reduced",
+  "x0": 343.31142829,
+  "top": 334.27827725000003,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "fees and installation costs). Some other benefits of white or green",
+  "x0": 343.31142647999997,
+  "top": 355.19987725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "roofs (relative to black roofs) are externalities that are either diffi-",
+  "x0": 343.31152829000007,
+  "top": 365.66067725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "cult to quantify or negligibly small, and are therefore NOT included",
+  "x0": 343.31132218999994,
+  "top": 376.12147725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "in our LCCA. These include (among others) heat island mitigation,",
+  "x0": 343.31176299000003,
+  "top": 386.58222100000006,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "biodiversity, air quality, CO sequestration, 2 and increased property value.",
+  "x0": 343.31164408,
+  "top": 397.04297725000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Table 2 shows the lamentably sparse data collected from 22",
+  "x0": 355.2665,
+  "top": 417.96452100000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "case studies of building projects across the U.S. [13\u201315,17,24\u201334].",
+  "x0": 343.3119772900001,
+  "top": 428.42532100000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Many variables are regionally dependent, e.g., installation costs,",
+  "x0": 343.31147830000003,
+  "top": 438.88607725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "water-for-irrigation costs, energy costs and demand, stormwater",
+  "x0": 343.3114315899999,
+  "top": 449.34682100000003,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "regulation/fees, roof size and accessibility. With only 22 case stud-",
+  "x0": 343.31169238,
+  "top": 459.80757725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ies spread over seven ASHRAE Climate Zones [35], the data are",
+  "x0": 343.3119362,
+  "top": 470.26842100000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "clearly inadequate for regional LCCAs and we only use national",
+  "x0": 343.31166809,
+  "top": 480.72917725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "median values.",
+  "x0": 343.31160378,
+  "top": 491.189921,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "We use Eq. (1) to calculate the net savings (NS) for each of",
+  "x0": 355.26648692,
+  "top": 501.65067724999994,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "three possible roof comparisons (xy = green\u2013black, white\u2013black, or white\u2013green)12:",
+  "x0": 343.31169348000003,
+  "top": 512.11147725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:2)N (cid:2)N + e s) t + e c) t S xy,t(1 C xy,t(1 NS = \u2212 (1 + (1) d)t xy d) t (1 + t=0 t=0",
+  "x0": 370.6562,
+  "top": 536.8114,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Here Sxy,trepresents the savings difference in year t between two roof types, Cxy,t represents the cost difference in year t (including periodic replacement costs every 20 or 40 years), d is the intergen-",
+  "x0": 355.26687585,
+  "top": 576.703021,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "erational real discount rate (set to 3.0%), es and ec are the annual fuel price escalation rates for the savings and costs respectively",
+  "x0": 343.31149698,
+  "top": 608.08527725,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(averaging 0.4\u20132.6%) [36], and N is the number of years in the life",
+  "x0": 343.31158246999996,
+  "top": 629.0068772500001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "11 See supplementary data in the online version (http://dx.doi.org/10.1016/",
+  "x0": 346.4058,
+  "top": 664.200993,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "j.enbuild.2013.11.058) for an analysis that shows power washing for white roofs",
+  "x0": 343.31093468999995,
+  "top": 673.5722810000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "not to be cost-effective relative to leaving the roof in a less reflective condition.",
+  "x0": 343.31046039999995,
+  "top": 682.140181,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "12 Note that although LCCA stands for life-cycle cost analysis, this report actually",
+  "x0": 346.4058,
+  "top": 689.8847930000001,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "calculates and plots the net present value of savings (negative of costs), so the most end-of-life",
+  "x0": 343.31058734,
+  "top": 699.255981,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "desirable outcome is positive and not negative.",
+  "x0": 343.31072506,
+  "top": 707.823981,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "]42[ ]42[ ]52[ ]62[ ]51[ ]72[ ]82[ ]92[ ]41[ ]31[ ]13[ ]23[ ]71[ ]71[ ]71[ ]71[ ]71[ ]71[ ]71[ ]33[ ]43[ ]03[",
+  "x0": 146.03200999999999,
+  "top": 38.51252599999998,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 31 B",
+  "x0": 146.03200999999999,
+  "top": 68.86875000000009,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": ")sraey(efilfooR 02 02 02 02 02 02 02 02 02 02 02 03 02 51 02 31 02 02 02 02 02 02 W",
+  "x0": 119.13301000000001,
+  "top": 89.86748499999999,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "04 04 04 04 04 04 04 04 04 04 04 52 03 04 03 04 03 04 04 04 04 04 G",
+  "x0": 195.54611,
+  "top": 121.95965000000012,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "evitalersgnivasgnilooC 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 B )raey /2m/$(k 2.0 4.0 0.4 6.0 7.0 4.0 0.0 1.0 2.0 2.0 1.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 W calbot 3.0 4.0 3.0 6.0 4.0 2.0 2.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 G",
+  "x0": 119.13301000000001,
+  "top": 141.822046,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "evitalersgnivasgnitaeH 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 B )raey /2m/$(k #W calbot 7.0 7.0 0.0 2.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 G",
+  "x0": 119.13301000000001,
+  "top": 215.40924599999994,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "1.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 B tsocecnanetniaM 2.0 2.0 1.1 9.1 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 2.0 $)raey/2m/$( W",
+  "x0": 216.76650999999998,
+  "top": 289.57504400000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "5.0 9.0 3.0 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 9.2 G",
+  "x0": 167.25231,
+  "top": 337.3208440000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "921 242 801 801 22 22 22 22 22 22 22 22 22 57 48 61 22 22 22 91 22 31 B tsocnoitallatsnitsriF 6.2 99 37 13 24 61 22 22 22 91 22 41 68 22 22 22 22 22 22 22 22 5 W",
+  "x0": 160.17891,
+  "top": 365.2330850000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": ")2m 271 271 271 271 271 271 271 271 271 271 271 271 512 622 012 381 801 551 071 461 261 271 /$( G",
+  "x0": 125.56628599999999,
+  "top": 414.48019600000003,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": ")2m(aerA 0001 8891 8891 6881 4464 4971 9778 8696 1177 5111 6173 5111 5492 1122 5822 0929 6503 9501 929 554 755 087",
+  "x0": 118.492886,
+  "top": 449.30939600000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "0002 4991 5991 9991 7991 6991 7991 6991 7991 7991 8002 8002 1002 8002 7002 6002 2002 8002 3002 8002 8002 raeY .)snaidemriehtdnaatadyek(stcejorpdeyevrus22foyrammuS fooreR fooreR fooreR fooreR fooreR fooreR fooreR fooreR fooreR fooreR fooreR fooreR weN weN weN weN weN weN weN weN A/N A/N A/N",
+  "x0": 237.98681,
+  "top": 502.664538,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "CD,notgnihsaW CD,notgnihsaW LF,hcaeBaocoC AC,otnemarcaS AC,otnemarcaS AC,otnemarcaS AV,airdnaxelA ZA,eladsttocS YN,kroYweN YN,kroYweN RO,dnaltroP RO,dnaltroP RO,dnaltroP AC,esoJnaS AG,snehtA LI,ogacihC LI,ogacihC XT,nitsuA AC,yorliG AC,sivaD noitacoL sionillI sionillI",
+  "x0": 167.25231,
+  "top": 568.3650680000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "gnidliuB.tpAnotlimaH muesuMotnemarcaS CVPetihWnanahcuB etiLreM-RnanahcuB )stcejorp9(.lateuiN ecnarusnIeladsttocS ecipsoHotnemarcaS denibmoclatserroF etnenamrePresiaK etnenamrePresiaK ecfifOotnemarcaS erotSliateRegraL gnidliuBdnaltroP ogacihCtramlaW llaHytiCogacihC loohcSnosreffeJ sgurDsgnoL s\u2019roivaSruO hamontluM nosidEnoC notsdleiF draynaT tcejorP 2elbaT 11 21 31 41 51 61 71 81 91 12 22 01 02 # 1 2 3 4 5 6 7 8 9",
+  "x0": 223.83991,
+  "top": 626.2698190000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "2.2. Data collection and handling sparse data 02",
+  "x0": 354.1212,
+  "top": 59.57472100000007,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "We calculate present values of the inputs of interest over a 50-",
+  "x0": 366.0764,
+  "top": 77.507521,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "year horizon. The values of these inputs are mainly extracted from 02",
+  "x0": 354.1217697899999,
+  "top": 87.96827725000003,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "22 case studies of flat-roofed buildings across the U.S. (summa-",
+  "x0": 354.1217265,
+  "top": 98.42912100000001,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "rized in Table 2). The costs reported in case studies are printed",
+  "x0": 354.12157668,
+  "top": 108.88992100000007,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "in bold within Table 2; the bottom row reports medians of each 04 column\u2019s bold values. However, because the available data are so",
+  "x0": 354.12151427999993,
+  "top": 119.35072100000002,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "sparse that not a single one of the 22 cases presents enough values 0.0 to evaluate Eq. (1), we replace missing values with correspond-",
+  "x0": 354.12145929999997,
+  "top": 140.27232100000003,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "ing default values printed in italics. These default values are either 2.0 medians of reported data or values gathered from relevant external",
+  "x0": 354.12139677000005,
+  "top": 161.19392100000005,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "sources regarding emission factors, air pollutant (CO , 2 SO , 2 NOx) 3.0 costs, stormwater infrastructure costs, and A/C equipment costs",
+  "x0": 354.12142339,
+  "top": 182.11552100000006,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "(default values are summarized in Table 3 [12,13,15,37\u201340]).",
+  "x0": 354.12119729000005,
+  "top": 203.0370210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "We can now apply Eq. (1) first to each of the 22 case studies (as in 0.0 Fig. 1, discussed below, which compares the NS of white and green",
+  "x0": 366.07706084999995,
+  "top": 213.49777725000013,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "roofs). We can then use the same equation to compare default val-",
+  "x0": 354.12122829,
+  "top": 234.41927725000005,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "ues (which are typically medians) in each roof color combination,",
+  "x0": 354.121728,
+  "top": 244.8800772500001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "as in Fig. 2, also discussed below.",
+  "x0": 354.12127267,
+  "top": 255.34087725000006,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "3.0",
+  "x0": 305.13471000000004,
+  "top": 266.088344,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "3. Results",
+  "x0": 354.1212,
+  "top": 277.87232100000006,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "3.1. White roofs compared to green roofs .etihwrofytlanepgnitaehretniwnoatadon,#;snaidemnahtrehtarsecruoslanretxemorfstluafed,$;etihw,W,kcalb,B;neerg,G:yeK Fig. 1 displays the net savings of only \u201cWhite\u2013Green\u201d compar-",
+  "x0": 354.1212,
+  "top": 295.805221,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "isons. In nearly all of the 22 \u2018White\u2013Green\u2019 comparisons, the tall left",
+  "x0": 354.12120946999994,
+  "top": 324.19872100000003,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "stack reflects the fact that the white roof is much less expensive to",
+  "x0": 354.12177310000004,
+  "top": 334.65947725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "install and maintain than the green roof. The shorter right stack",
+  "x0": 354.1216317000001,
+  "top": 345.12032100000005,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "shows the 50-year savings accrued by the green roof compared 22 to the white roof, namely energy savings (cooling and heating),",
+  "x0": 354.12171358999996,
+  "top": 355.58107725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "stormwater infrastructure and fee savings, and reduced power",
+  "x0": 354.12159357999997,
+  "top": 376.50267725000003,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "plant emissions. The difference of the left and right stacks is the 22 total overall net savings of \u2018White\u2013Green\u2019 over a 50-year life cycle",
+  "x0": 354.12184469,
+  "top": 386.96347725000004,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "(indicated by the blank space beneath each project\u2019s smaller stack",
+  "x0": 354.12149929,
+  "top": 407.88502100000005,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "in Fig. 1).",
+  "x0": 354.12121358999997,
+  "top": 418.34577725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "271 The median net savings of the 22 roof projects is $102/m2 ($9.5/ft2) in favor of white roofs, shown as a gold bar on the far right hand side of the figure.14The left-most project (#7) results in",
+  "x0": 304.0677,
+  "top": 421.38278500000007,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "negative net saving values, meaning that a white roof is less cost-",
+  "x0": 354.1216081,
+  "top": 460.18897725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "effective than a green roof for that project. For the remaining 21 EULAVNAIDEM projects however, white roofs are more cost-effective than green",
+  "x0": 354.12140359,
+  "top": 470.64977725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "roofs, as pure roof costs (installation, maintenance, and, replace-",
+  "x0": 354.12132829000006,
+  "top": 491.5713210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "ment) exceed the monetized environmental benefits of green roofs.",
+  "x0": 354.12116158000003,
+  "top": 502.03207725000004,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "It is important to note that we used one or more default values",
+  "x0": 354.1216399,
+  "top": 512.49287725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "(shown in Table 3) in each of the 22 projects, so results would",
+  "x0": 354.12148488,
+  "top": 522.9536210000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "change as more real project cost and benefit data were included.",
+  "x0": 354.12154367999995,
+  "top": 533.41437725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Fig. 2 takes a different approach; this figure uses the default values of Table 3 as generic proxies for all 22 project evaluations.15",
+  "x0": 366.0764,
+  "top": 543.875221,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Fig. 2 illustrates that the generic white roof, compared to the generic green roof, has a NS of $96/m2 ($8.90/ft2), which is comfortably close to the NS of $102/m2 ($9.5/ft2) shown on the far right of",
+  "x0": 354.1212,
+  "top": 564.796721,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Fig. 1. This means that white roofs are more cost-effective than",
+  "x0": 354.1212,
+  "top": 596.179021,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "green roofs over a 50-year life cycle and that a comparison of their",
+  "x0": 354.1216855900001,
+  "top": 606.6397772500001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "generic costs is a reasonable representation of data from the 22",
+  "x0": 354.12121719,
+  "top": 617.10057725,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "surveyed studies.",
+  "x0": 354.12117729,
+  "top": 627.5613772500001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "13 Prices and escalation rates for energy and avoided emission of CO2are adopted from Rushing et al. [36].",
+  "x0": 357.2157,
+  "top": 664.221493,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "14 Note that although the median, in contrast to the mean, is insensitive to outliers,",
+  "x0": 357.2157,
+  "top": 681.337393,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "the standard deviation of the median is highly sensitive to outliers. 15 The error bars in Fig. 2 come from variation in the 22 individual LCCAs that were",
+  "x0": 354.12029984000003,
+  "top": 690.7086810000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "used in Fig. 1.",
+  "x0": 354.12042015000003,
+  "top": 707.824681,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "First installation cost ($/m2) 172 22 22 Median value from Table 2, including labor Replacement cost ($/m2) 57 22 22 Equal to installation cost for white and black,",
+  "x0": 86.17538458,
+  "top": 70.02909299999999,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Maintenance cost ($/m2year) 2.9a 0.2 0.2 Median value from Table 2; assumes black",
+  "x0": 86.17429828000002,
+  "top": 95.73269300000004,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Avoided CO2emissiond,e(kg/m2year) 5.7 4.3 0 Estimated from energy saving data Avoided NOxemissiond,f($/m2year) 0.011 0.009 0 Estimated from energy saving data Avoided SO2emissiond,f($/m2year) 0.013 0.011 0 Estimated from energy saving data",
+  "x0": 86.1749401,
+  "top": 172.84349299999997,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Annual stormwater fee ($/m2year) 0 0.9 0.9 Assumes white and black retain same amount",
+  "x0": 86.17544470999998,
+  "top": 215.68289300000004,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "g This assumption refers to case #11 (Portland Building) in which up to 35% of the stormwater fee can be waived by installing a green roof or another best management",
+  "x0": 79.7729,
+  "top": 314.64179300000006,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Installation, replacement and maintenance",
+  "x0": 79.7995,
+  "top": 62.264481000000046,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Disposal cost ($/m2) 1.3 0 0 One-time cost",
+  "x0": 86.1756,
+  "top": 121.436193,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Energy-related benefits (relative to black)",
+  "x0": 79.79817003999995,
+  "top": 130.80748100000005,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Peak load shaving benefit ($/m2) 2.2 2.2c 0 CMU/ABSIC [37]",
+  "x0": 86.1756,
+  "top": 155.70779300000004,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Air-quality-related benefits (relative to black)",
+  "x0": 79.7995,
+  "top": 165.0789810000001,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "CO2e offset by global coolinge(kg/m2) 34 100 0 One-time Stormwater-related benefits (relative to green)",
+  "x0": 86.17415098999993,
+  "top": 198.54709300000002,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Annual stormwater BMP maintenance ($/m2year) 0 1.5 1.5 Median value [12] Stormwater BMP equipment cost ($/m2) 0 44.7 44.7 One-time/replacement",
+  "x0": 86.1756,
+  "top": 241.38649299999997,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "a The cost is spread across the 50 years; adopted from GSA [12]. b None of the 22 case studies provided data for the winter heating penalty, thus this figure likely overstates the net savings. c Data available for green roof only. Same value was assumed for white roofs because the cost difference is insignificant. d Emission factors for heating fuel from EPA [38]; emission factors for electricity from EPA [39]. e Price information for CO2, increasing linearly from $0/tons in 2005 to $115/tons in 2060, from Fuller and Peterson [40]. f Price information for NOxand SO2from Niu et al. [15].",
+  "x0": 79.8845,
+  "top": 263.234393,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "practice [13].",
+  "x0": 73.82038125999998,
+  "top": 324.013081,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "$500",
+  "x0": 126.43780000000001,
+  "top": 343.69105250000007,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "1-(cid:2)me storm water equipment down sizing",
+  "x0": 182.2962,
+  "top": 357.09335250000004,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "$450 Storm water avoided fee seulav Storm water avoided m aintenance $400 Reduced power plant emiss ion tneserp Global cooling (CO2 offset) $350 Energy saving s (AC + hea(cid:2)ng)",
+  "x0": 126.43780000000001,
+  "top": 369.0191525,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "ni Roo f maintenance $300 sgnivas Roo f replacement",
+  "x0": 100.2708285,
+  "top": 435.71628430000004,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Roo f 1st Install a(cid:2)on )2m/$( $250 Err or bars show 1 \u03c3 of net savings ten",
+  "x0": 182.2962,
+  "top": 462.85265250000003,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "raey-05 $200 8.7$ 4.8$ 6.221 $150 ni $secnereffiD $100",
+  "x0": 100.2718285,
+  "top": 493.00430946000006,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "$50 9.34$ $0",
+  "x0": 132.1106,
+  "top": 571.5906525,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "3.1.1. Roof installation and replacement costs",
+  "x0": 73.8219,
+  "top": 663.0212210000001,
+  "col": "L",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "The installation cost premium of green compared to white\u2014$151/m2 ($14/ft2)\u2014dominates the economics of the 50-year life-cycle NS of white and green roofs. The expensive installation cost of green roofs also contributes to their",
+  "x0": 85.77758829999999,
+  "top": 673.48197725,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Green White Black Remarks",
+  "x0": 276.8432,
+  "top": 49.113881000000106,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "1/3 of installation cost for green",
+  "x0": 445.4284338,
+  "top": 87.96818100000007,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "equals white Roof life (years) 40 20 20 Median value from Table 2",
+  "x0": 445.42806409,
+  "top": 105.10388100000011,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Avoided heating fuel cost ($/m2year) 0.3 0b 0 Median value from Table 2 Avoided cooling electricity cost ($/m2year) 0.3 0.2 0 Median value from Table 2",
+  "x0": 86.17501948999998,
+  "top": 138.57199300000002,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "of stormwater as green\u2014impervious surface feeg",
+  "x0": 445.42790089000005,
+  "top": 225.05428100000006,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "teN neerg = etihw kcats teN yb sgnivas = kcats thgiR 3.201$ yb sgnivas = sgnivasten (cid:4)eL Difference in 50-year net savings (white wins)",
+  "x0": 454.4933155,
+  "top": 351.7184255,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Project nu mber niecnereffid naideM 9.643$",
+  "x0": 406.576,
+  "top": 438.50837530000007,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "0.371$ 2.941$ 1.051$ 3.421$ 9.521$ 3.431$ 5.37$ 0.18$ 4.48$ 8.68$ 3.09$ 2.69$ 0.89$ 3.201$ 3.201$ 6.801$ 7.011$",
+  "x0": 527.0070689500001,
+  "top": 548.157197,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "7 2 1 11 9 17 13 12 18 19 4 22 21 20 16 14 10 15 3 5 6 8",
+  "x0": 161.65240142,
+  "top": 608.1368912500001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Project #",
+  "x0": 344.992,
+  "top": 621.7594382000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Fig. 1. Comparison of white and green roofs for each of the 22 surveyed projects.",
+  "x0": 211.0438,
+  "top": 642.1067810000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "replacement cost, despite the fact that green roofs last at least",
+  "x0": 343.3113,
+  "top": 663.0213210000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "twice as long as white. However, since the majority of green roof",
+  "x0": 343.31123478,
+  "top": 673.4820772500001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "components can be salvaged and only the waterproofing mem-",
+  "x0": 343.31131209,
+  "top": 683.9428210000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "brane needs to be replaced, the difference in roof replacement NS between white and green roofs is a more modest $35/m2($3.25/ft2) expensive",
+  "x0": 343.31190709,
+  "top": 694.4035210000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "(see Table 3, Line 2).16Moreover, the 50-year maintenance costs of green roofs are $69/m2($6.40/ft2) more than those of white roofs owing to the need for additional maintenance for the vegetation. In this study, we only included the least costly type of green roofs (extensive), though the maintenance costs of green roofs can vary significantly according to the type of vegetation used.",
+  "x0": 84.6318,
+  "top": 407.613896,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3.1.2. Energy costs Green roofs save roughly $11/m2($1/ft2) more than white roofs in energy costs because of the extra cooling effect of evapotranspiration during cooling seasons and the additional insulation of the growth medium during heating seasons. Depending on the climate, white roofs can lead to higher heating costs as a result of reduced solar heat gain, an effect referred to as the \u201cwinter heating penalty.\u201d This penalty varies sensitively from southern states to northern states (see \u201cMap of Winter Heating Penalty by State\u201d in [41]). The higher energy savings of green roofs is directly correlated to the larger reduction of power plant emissions (of NOx, SO and 2 CO ), 2 giving them an additional savings of about $10.3/m2 ($0.96/ft2) compared to white roofs. The downsized A/C equipment savings were assumed to be the same for green and white roofs.",
+  "x0": 84.63190032,
+  "top": 483.14912100000004,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3.1.3. Global cooling",
+  "x0": 84.63183094000001,
+  "top": 641.0514169300001,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "As discussed in Section 1.2, green roofs have less of a global cooling effect (in terms of CO offsets) 2 than white roofs, because green roofs have roughly one-third of the solar reflectance of white roofs.",
+  "x0": 96.58674592999999,
+  "top": 651.51217725,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "16 In year 40 the roof replacement NS is an insignificant $5.40/m2($0.50/ft2).",
+  "x0": 87.7261,
+  "top": 707.020693,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Fig. 2. Net present value (NPV) of 50-year life cycle savings for three different roof color comparisons.",
+  "x0": 189.935,
+  "top": 390.54098100000004,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Surprisingly, this factor of three amounts to a relatively modest NS for white roofs of $1.20/m2($0.10/ft2), as shown in Fig. 2; this",
+  "x0": 354.1212,
+  "top": 408.46662100000003,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "advantage contributes only roughly 1% of the total net benefit of",
+  "x0": 354.12153629,
+  "top": 429.38817725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "white compared to green.",
+  "x0": 354.1217875,
+  "top": 439.84897725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3.1.4. Stormwater-related costs",
+  "x0": 354.12144175000003,
+  "top": 465.96624169000006,
+  "col": "R",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "Savings from avoided stormwater-related costs (stormwater",
+  "x0": 366.07609606,
+  "top": 476.42747725000004,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "equipment downsizing, reduced stormwater maintenance and",
+  "x0": 354.12168386999997,
+  "top": 486.8884210000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "stormwater fee) are the major benefits of green roofs. The growth",
+  "x0": 354.1218127,
+  "top": 497.34917725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "medium of the green roofs retains about half of the stormwater,",
+  "x0": 354.12159599000006,
+  "top": 507.80997725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "which reduces the size of the residual stormwater management",
+  "x0": 354.12152967000003,
+  "top": 518.27077725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "equipment (mainly cisterns) needed, particularly in cities that",
+  "x0": 354.12155407,
+  "top": 528.731521,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "require a stormwater management plan for new buildings and",
+  "x0": 354.12142139,
+  "top": 539.19227725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "major retrofits. The equipment downsizing results in a NS of about $45/m2 ($4.20/ft2). Additionally, the reduced maintenance costs",
+  "x0": 354.12151569,
+  "top": 549.65307725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "associated with the stormwater equipment downsizing (mainly the maintenance of cisterns) results in another $36/m2 ($3.30/ft2) of",
+  "x0": 354.12149729,
+  "top": 570.5747210000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "NS (median value from GSA [12]). The extra stormwater retention capability of green roofs results in another $22.2/m2($2/ft2) of NS.",
+  "x0": 354.12188749999996,
+  "top": 591.49627725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "We assumed that white and black roofs both paid the stormwater runoff fee of $0.90/m2year ($0.09/ft2year) as well as the costs of",
+  "x0": 354.12112258999997,
+  "top": 612.417821,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "installing and maintaining a cistern or infiltration chamber. These",
+  "x0": 354.12139048999995,
+  "top": 633.3393772500001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "additional costs absorbed by the white and black roofs result in an",
+  "x0": 354.12131368999997,
+  "top": 643.80017725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "advantage for green roofs.",
+  "x0": 354.1215208,
+  "top": 654.26097725,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Taking into consideration all of the parameters discussed above, green roofs are about $96/m2 ($8.90/ft2) more costly than white",
+  "x0": 366.07640655,
+  "top": 664.7217772500001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "roofs. The energy, air quality and stormwater benefits of green roofs add up to around $125/m2($11.60/ft2), a large portion of which is",
+  "x0": 354.12125688000003,
+  "top": 685.643321,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "offset by the high extra costs of maintenance associated with green",
+  "x0": 354.12167149999993,
+  "top": 706.564921,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "green roofs remains the primary factor in its poor cost-effectiveness compared to white roofs.",
+  "x0": 73.82228450999997,
+  "top": 48.00212099999999,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "3.2. Comparing all three roof colors",
+  "x0": 73.8219,
+  "top": 81.12202100000002,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "3.2.1. Green\u2013black",
+  "x0": 73.8219,
+  "top": 102.04362100000003,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "As shown in Fig. 2, green roofs are less cost-effective than black roofs, while white roofs are more cost-effective than black roofs. The high installation and maintenance costs of green roofs outweigh the savings they offer and are the major drivers of green roofs\u2019 poor cost-effectiveness relative to black roofs. The total savings from green roofs of $149/m2($14/ft2) are completely offset by their additional installation costs of $151/m2 ($14/ft2). Roof replacement and maintenance for green roofs add $69/m2 ($6.40/ft2) to the costs, leaving green roofs $71/m2($6.60/ft2) more expensive than black roofs over a 50-year life cycle.",
+  "x0": 85.77676061000001,
+  "top": 112.50447725000004,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "3.2.2. White\u2013black",
+  "x0": 73.82199570999998,
+  "top": 229.31071530000008,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "White roofs have the same low installation (and replacement) costs as black roofs. Thus, the savings from energy use, power plant emissions, and global cooling associated with white roofs lead to a NS of about $26/m2 ($2.40/ft2) compared to black roofs over a 50-year life cycle. The maintenance costs were assumed the same for both white and black roofs.",
+  "x0": 85.77676061000001,
+  "top": 239.77157725000006,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "4. Discussion",
+  "x0": 73.8219,
+  "top": 315.23282100000006,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "4.1. Choosing a roof color",
+  "x0": 73.8219,
+  "top": 336.15442100000007,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "Decision-makers face three primary options when choosing a roof color\u2014white, green, or black. While black hot-mop roofs have been historically dominant for flat-roofed buildings, factoryproduced roof coatings and membranes have largely taken over the U.S. roofing market in recent years. Since most of these products can be made white at no additional cost, the cost premium of white over black has virtually disappeared, and all of these technologies run from $10\u201330/m2 ($1\u20133/ft2). Large corporations like Walmart, which owns hundreds of millions of square feet of roof space in the U.S., now choose white membrane roofs [42]. More recently, cities, states, government agencies and model building energy efficiency code organizations have implemented white roof requirements for new and replacement flat roofs on apartments and non-residential buildings.17",
+  "x0": 85.7771,
+  "top": 357.07592100000005,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "However, only a small fraction of cities and states in the U.S. are up-to-date in adopting these model standards including cool roofs. Accordingly, we recommend that every U.S. city and state as far north as Chicago, IL or Boston, MA implement a no-cost upgrade program for flat commercial building roofs to require white roofs for new construction and end-of-service-life roof replacements.",
+  "x0": 85.7771,
+  "top": 503.52672100000007,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "This \u201cno-cost upgrade program,\u201d as recommended by Levinson [43], shows that a 20-year phase-in campaign of white roofs on all commercial flat roofs in the U.S. could save more than one quadrillion BTUs in net primary energy (a present value of nearly $8 billion) at little or no extra up-front cost.18The projects we surveyed confirm this first-cost parity. The purely economic 50-year",
+  "x0": 73.82224556999998,
+  "top": 566.2913772500001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "17 See the Global Cool Cities Alliance\u2019s Cool Roofs and Pavements Toolkit (http://coolrooftoolkit.org) for a complete list of U.S. cool roof building codes and standards.",
+  "x0": 76.9164,
+  "top": 653.6799930000001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "18 These net primary energy and cost savings differ from, but are based on, those reported in Table 1 of Levinson [43], which assumes an unrealistically instanta(cid:3) neous phase-in of white roofs on flat-roofed buildings in all RECS U.S. climate zones. by 20 (i/20)(1 + We adjust those results by scaling the annual values i=1",
+  "x0": 76.9164,
+  "top": 679.363793,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "true societal advantages of white roofs\u2014namely, dark roofs pose a",
+  "x0": 343.31188040000006,
+  "top": 48.00212099999999,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "public health threat by exacerbating urban heat islands. We there-",
+  "x0": 343.31145779999997,
+  "top": 58.46287725000002,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "fore recommend that architects and building owners choose white",
+  "x0": 343.31132339,
+  "top": 68.92367725000008,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "when deciding between white and black roofs.",
+  "x0": 343.31195089999994,
+  "top": 79.38442100000009,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Green roofs have also grown more popular in recent years,",
+  "x0": 355.26658999999995,
+  "top": 89.84517725000012,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "but our LCCA shows that green roofs are the least cost-effective",
+  "x0": 343.31129177,
+  "top": 100.30612100000008,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "of the three options studied, though only by a small margin",
+  "x0": 343.31127205999996,
+  "top": 110.7668772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "on an annualized basis. Compared to green, white roofs offer a 50-year NS of $96/m2 ($8.90/ft2) and black roofs offer a NS of $71/m2($6.60/ft2) over the same period (see Fig. 2). When annu-",
+  "x0": 343.31147637000004,
+  "top": 121.227621,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "alized over 50 years, however, these premiums for green are just $2\u20134/m2year ($0.20\u20130.40/ft2year). This annualized cost difference",
+  "x0": 343.31143497999994,
+  "top": 152.61007725000013,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "should not deter building owners who are relatively unconstrained",
+  "x0": 343.31192167999995,
+  "top": 173.53167725000003,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "by budget to opt for green roofs to capture their positive environ-",
+  "x0": 343.31192967999993,
+  "top": 183.9924772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "mental qualities, heat island mitigation potential, and public health",
+  "x0": 343.3113124800001,
+  "top": 194.4532210000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "advantages\u2014none of which are included in our LCCA.",
+  "x0": 343.3118284000001,
+  "top": 204.91397725000013,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "4.2. Heat island mitigation and policy implications",
+  "x0": 343.3113,
+  "top": 225.738921,
+  "col": "R",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "As noted in Sections 1.1 and 1.2, white and green roofs offer",
+  "x0": 355.2665,
+  "top": 246.66042100000004,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "local cooling benefits that can mitigate urban heat islands that",
+  "x0": 343.31195538,
+  "top": 257.1211772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "have been partly caused by the prevalence of dark roofs. While",
+  "x0": 343.31182139,
+  "top": 267.58202100000005,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "we show black roofs to be more cost-effective than green roofs,",
+  "x0": 343.31134827999995,
+  "top": 278.0427772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "and only slightly less cost-effective than white roofs, the factors",
+  "x0": 343.31187278999994,
+  "top": 288.5035210000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "included in our analysis are limited to those that can be monetized",
+  "x0": 343.31197198999996,
+  "top": 298.96427725000007,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "for the purposes of an economic comparison; choosing dark roofs",
+  "x0": 343.31151148000004,
+  "top": 309.42507725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "in warm climates can exacerbate heat waves and risk human lives,",
+  "x0": 343.3119355,
+  "top": 319.88587725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "which are not directly reflected in our LCCA. Conversely, choosing",
+  "x0": 343.311888,
+  "top": 330.346621,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "green roofs for their environmental or esthetic benefits, in spite of",
+  "x0": 343.31196468999997,
+  "top": 340.80737725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "their poor cost-effectiveness, risks only money rather than human",
+  "x0": 343.3113875,
+  "top": 351.26822100000004,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "lives.",
+  "x0": 343.31147568999995,
+  "top": 361.72897725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "White roofs are the most cost-effective strategy, even without",
+  "x0": 355.26662568999996,
+  "top": 372.1897335,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "accounting for their heat island mitigation virtues. Still, the fact that",
+  "x0": 343.31178248000003,
+  "top": 382.650521,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "the large public health advantages of green or white roofs over black",
+  "x0": 343.31151840000007,
+  "top": 393.11127725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roofs cannot be incorporated into an economic analysis indicates",
+  "x0": 343.31168669999994,
+  "top": 403.57207725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "that private actors will not always make the socially optimal roofing",
+  "x0": 343.31124078000005,
+  "top": 414.03287725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "choice. This presents a strong case for public policy to intervene by",
+  "x0": 343.3119488,
+  "top": 424.49367725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "phasing out black roofs in locations with hot summers, as has been",
+  "x0": 343.31143110000005,
+  "top": 434.954421,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "implemented in California [44], Chicago [45], New York [46], and",
+  "x0": 343.31182649999994,
+  "top": 445.41517725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "several smaller cities.",
+  "x0": 343.31191269999994,
+  "top": 455.87597725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "5. Conclusion",
+  "x0": 343.3113,
+  "top": 477.199021,
+  "col": "R",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "We conclude that the choice of white vs. extensive green roof",
+  "x0": 355.2665,
+  "top": 498.12052100000005,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "should be based on the environmental and societal concerns of the",
+  "x0": 343.31131508000004,
+  "top": 508.5812772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "decision-maker. If global warming is a major concern, white roofs,",
+  "x0": 343.3115804,
+  "top": 519.04207725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "which are around three times as effective at cooling the globe as",
+  "x0": 343.31127279,
+  "top": 529.502821,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "green roofs, will be the preferred choice. On the other hand if the",
+  "x0": 343.3118842,
+  "top": 539.9635772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "local environment is a primary interest, green roofs will be pre-",
+  "x0": 343.31128338999997,
+  "top": 550.42437725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "ferred. Of course, stormwater management may be a decisive factor",
+  "x0": 343.31191908999995,
+  "top": 560.885121,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "in favor of green roofs, particularly in the presence of strict local",
+  "x0": 343.3117426,
+  "top": 571.3458772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "stormwater regulations.",
+  "x0": 343.31163179,
+  "top": 581.80667725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "This study was intended to address the choice between the two",
+  "x0": 355.26640253,
+  "top": 592.267421,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "principal types of environmentally friendly roofing strategies\u2014that",
+  "x0": 343.31163399,
+  "top": 602.72817725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "is, white vs. green\u2014by providing the first empirical comparison",
+  "x0": 343.3113165699999,
+  "top": 613.1889772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "between them that we are aware of. Our economic results over a",
+  "x0": 343.31179637,
+  "top": 623.64977725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "50-year life cycle were conclusive in favor of white roofs, but only",
+  "x0": 343.31165780000003,
+  "top": 634.1105210000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "over a sample of 22 projects that are fairly representative of various",
+  "x0": 343.31125699000006,
+  "top": 644.5712772500001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "U.S. regions. Still, our lessons learned from this comparison teach us",
+  "x0": 343.31152889000003,
+  "top": 655.03207725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "that each individual choice between white and green roofs depends",
+  "x0": 343.31190981000003,
+  "top": 665.49287725,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "determine results of a more realistic linear phase-in of white commercial roofs in r)\u2212i to all RECS U.S. climate zones over 20 years (r = 0.03).",
+  "x0": 343.3113,
+  "top": 699.2562810000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "and policies may greatly influence the results of the comparison. We therefore cannot present a simple conclusion for environmentally friendly roofing, but we do strongly recommend either option over dark roofs that increase building energy costs, summer urban heat islands, and global warming.",
+  "x0": 84.63194429999996,
+  "top": 47.53587725000011,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ }
+]

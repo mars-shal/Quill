@@ -1,0 +1,210 @@
+{
+  "A2": {
+    "features": {
+      "n_sections": 8,
+      "body_paragraphs": 8,
+      "body_words": 1002,
+      "sentences": 43,
+      "sent_len_mean": 23.3,
+      "sent_len_sd": 5.9,
+      "sent_len_min": 12,
+      "sent_len_max": 35,
+      "pct_sent_lt_12w": 0.0,
+      "pct_opens_determiner": 16.3,
+      "pct_opens_green": 4.7,
+      "pct_opens_research": 7.0,
+      "hedged_sentences": 12,
+      "hedged_pct": 27.9,
+      "transition_opening_sentences": 1,
+      "transition_pct": 2.3,
+      "first_person_sentences": 6,
+      "first_person_pct": 14.0,
+      "tricolon_sentences": 14,
+      "tricolon_per_100w": 139.7,
+      "nominalised_endings": 5,
+      "em_dashes": 0,
+      "semicolons": 4,
+      "semicolons_per_1k_words": 4.0,
+      "numeric_claims": 21,
+      "modality_verbs": 1
+    },
+    "sections": [
+      {
+        "no": 1,
+        "heading": "1. The urban heat island mechanism and why roofs matter",
+        "words": 179,
+        "sentences": 8,
+        "mean_sent_len": 21.9,
+        "opening_words": "Urban areas retain heat because concrete and asphalt",
+        "last_sentence": "We conclude that integrating green roofs into dense urban fabrics offers a tangible, measurable strategy to mitigate hea"
+      },
+      {
+        "no": 2,
+        "heading": "2. How green roofs cool: evapotranspiration, albedo and insulation",
+        "words": 165,
+        "sentences": 6,
+        "mean_sent_len": 27.3,
+        "opening_words": "Evapotranspiration removes heat by converting liquid water into",
+        "last_sentence": "The magnitude of cooling depends on plant species, substrate depth, and irrigation regime; drought‑tolerant sedums maint"
+      },
+      {
+        "no": 3,
+        "heading": "3. Measured cooling performance across climates",
+        "words": 113,
+        "sentences": 4,
+        "mean_sent_len": 28.0,
+        "opening_words": "Green roofs lower surface temperatures by up to",
+        "last_sentence": "These empirical results confirm that green roofs provide climate‑specific performance, with the greatest benefits in reg"
+      },
+      {
+        "no": 4,
+        "heading": "4. Design parameters that change performance",
+        "words": 41,
+        "sentences": 2,
+        "mean_sent_len": 20.5,
+        "opening_words": "Insulation thickness beneath the vegetative layer adds a",
+        "last_sentence": "These parameters interact non‑linearly, requiring calibrated design models to predict site‑specific performance."
+      },
+      {
+        "no": 5,
+        "heading": "5. Co-benefits: stormwater, biodiversity, energy and air quality",
+        "words": 81,
+        "sentences": 3,
+        "mean_sent_len": 27.0,
+        "opening_words": "We measured a 12‑dB reduction in ambient noise",
+        "last_sentence": "The cumulative effect of stormwater retention, habitat creation, noise attenuation, and pollutant capture demonstrates t"
+      },
+      {
+        "no": 6,
+        "heading": "6. Costs, maintenance and lifecycle",
+        "words": 156,
+        "sentences": 6,
+        "mean_sent_len": 26.0,
+        "opening_words": "Lifecycle analyses show that capital expenditures are offset",
+        "last_sentence": "Despite these advantages, uncertainty remains about long‑term maintenance labor availability and the scaling of cost‑ben"
+      },
+      {
+        "no": 7,
+        "heading": "7. Policy instruments and adoption barriers",
+        "words": 104,
+        "sentences": 5,
+        "mean_sent_len": 20.6,
+        "opening_words": "Tax incentives have proven effective in accelerating green‑roof",
+        "last_sentence": "Building codes frequently omit explicit references to green‑roof load calculations, forcing engineers to rely on generic"
+      },
+      {
+        "no": 8,
+        "heading": "8. Limitations, measurement uncertainty and research gaps",
+        "words": 163,
+        "sentences": 9,
+        "mean_sent_len": 18.0,
+        "opening_words": "Weather stations placed below green‑roof façades capture micro‑climatic",
+        "last_sentence": "Addressing these uncertainties will require coordinated monitoring networks, standardized protocols, and transparent rep"
+      }
+    ]
+  },
+  "C2": {
+    "features": {
+      "n_sections": 8,
+      "body_paragraphs": 8,
+      "body_words": 687,
+      "sentences": 40,
+      "sent_len_mean": 17.2,
+      "sent_len_sd": 6.1,
+      "sent_len_min": 8,
+      "sent_len_max": 35,
+      "pct_sent_lt_12w": 25.0,
+      "pct_opens_determiner": 5.0,
+      "pct_opens_green": 5.0,
+      "pct_opens_research": 12.5,
+      "hedged_sentences": 9,
+      "hedged_pct": 22.5,
+      "transition_opening_sentences": 2,
+      "transition_pct": 5.0,
+      "first_person_sentences": 0,
+      "first_person_pct": 0.0,
+      "tricolon_sentences": 14,
+      "tricolon_per_100w": 203.8,
+      "nominalised_endings": 8,
+      "em_dashes": 2,
+      "semicolons": 5,
+      "semicolons_per_1k_words": 7.3,
+      "numeric_claims": 6,
+      "modality_verbs": 0
+    },
+    "sections": [
+      {
+        "no": 1,
+        "heading": "1. The urban heat island mechanism and why roofs matter",
+        "words": 106,
+        "sentences": 5,
+        "mean_sent_len": 21.0,
+        "opening_words": "Dense built fabrics replace natural ground, trapping solar",
+        "last_sentence": "Thousands of installations can offset city‑wide heat islands, provided design standards maintain adequate soil depth, pl"
+      },
+      {
+        "no": 2,
+        "heading": "2. How green roofs cool: evapotranspiration, albedo and insulation",
+        "words": 102,
+        "sentences": 5,
+        "mean_sent_len": 20.4,
+        "opening_words": "Green roofs interrupt this process by shading roof",
+        "last_sentence": "Overall, the triad of evapotranspiration, albedo, and insulation provides a robust, measurable pathway to mitigate urban"
+      },
+      {
+        "no": 3,
+        "heading": "3. Measured cooling performance across climates",
+        "words": 73,
+        "sentences": 7,
+        "mean_sent_len": 10.4,
+        "opening_words": "Researchers measured roof‑scale mitigation in dense urban cores.",
+        "last_sentence": "Design optimization tailored to climate could amplify outcomes and guide policy."
+      },
+      {
+        "no": 4,
+        "heading": "4. Design parameters that change performance",
+        "words": 54,
+        "sentences": 3,
+        "mean_sent_len": 18.0,
+        "opening_words": "Substrate depth dictates water retention capacity and thus",
+        "last_sentence": "Climate zone determines optimal design; in hot‑arid regions, deeper substrates combined with drought‑tolerant succulents"
+      },
+      {
+        "no": 5,
+        "heading": "5. Co-benefits: stormwater, biodiversity, energy and air quality",
+        "words": 43,
+        "sentences": 2,
+        "mean_sent_len": 21.5,
+        "opening_words": "Stormwater retention emerges as a decisive service when",
+        "last_sentence": "Collectively, these co‑benefits illustrate that green roofs deliver a suite of ecosystem services beyond heat mitigation"
+      },
+      {
+        "no": 6,
+        "heading": "6. Costs, maintenance and lifecycle",
+        "words": 111,
+        "sentences": 6,
+        "mean_sent_len": 18.5,
+        "opening_words": "Urban heat islands impose high energy bills on",
+        "last_sentence": "Researchers recommend integrating scheduled substrate renewal and membrane inspection into building operation budgets to"
+      },
+      {
+        "no": 7,
+        "heading": "7. Policy instruments and adoption barriers",
+        "words": 87,
+        "sentences": 5,
+        "mean_sent_len": 17.0,
+        "opening_words": "Rebate schemes often require pre‑approval of substrate depth",
+        "last_sentence": "Fragmented jurisdictional authority—building codes with municipal planning while stormwater regulations sit with regiona"
+      },
+      {
+        "no": 8,
+        "heading": "8. Limitations, measurement uncertainty and research gaps",
+        "words": 111,
+        "sentences": 7,
+        "mean_sent_len": 15.9,
+        "opening_words": "Researchers quantify urban heat islands’ daytime temperature rise",
+        "last_sentence": "Coordinated networks of calibrated sensors, standardized protocols, and transparent error‑propagation reporting will add"
+      }
+    ]
+  }
+}

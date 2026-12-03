@@ -28,12 +28,52 @@ def _check(results, name, cond, detail=""):
     print(("PASS  " if cond else "FAIL  ") + name + ("" if cond else f"   [{detail}]"))
 
 
+
+class _KeywordEmbedder:
+    """Two-axis fake embedder: stormwater vs capital cost."""
+
+    def _vec(self, text):
+        low = text.lower()
+        return [1.0 if "stormwater" in low or "runoff" in low else 0.0,
+                1.0 if "capital" in low or "cost" in low else 0.0]
+
+    def embed(self, texts):
+        return [self._vec(t) for t in texts]
+
+    def embed_one(self, text):
+        return self._vec(text)
+
+    def similarity(self, a, b):
+        return 0.0
+
+
+def _context_selection_test(results):
+    eng = WritingEngine.__new__(WritingEngine)
+    eng.embedder = _KeywordEmbedder()
+    eng._context_cache = {}
+    storm = ("Stormwater runoff from a green roof is retained by the substrate and "
+             "released slowly, cutting peak flow. " * 4)
+    cost = ("Capital cost and lifecycle cost dominate the decision; maintenance "
+            "and replacement drive the long-run budget. " * 4)
+    policy = ("Toronto and Chicago require a share of vegetated roof area under "
+              "their bylaws, and the rules differ in substrate depth. " * 4)
+    corpus = "\n\n".join([cost, policy, storm])
+    selected = eng._select_context(corpus, "Stormwater retention", "peak runoff", budget=700)
+    _check(results, "retrieval selects the stormwater passage",
+           "runoff" in selected.lower() and "capital cost" not in selected.lower(),
+           selected[:200])
+    _check(results, "retrieval falls back when the corpus is small",
+           eng._select_context("short ctx", "Title", "claim") == "short ctx",
+           "short corpus changed")
+
+
 def main() -> int:
     results: list[bool] = []
     eng = _engine()
     eng.words_per_section = 220
     eng.max_words_per_section = 320
     eng.style = NATURAL_VOICE_STYLE
+    _context_selection_test(results)
     prompt = eng._build_body_prompt("ctx", "Title", "claim", [])
     _check(
         results, "natural voice style reaches the body prompt",

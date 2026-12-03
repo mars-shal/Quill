@@ -1,0 +1,1426 @@
+[
+ {
+  "text": "Bernhard Scharf, University of Natural Resources and Life Sciences, Department of Civil Engineering and Natural Hazards, Institute of Soilbioengineering and Landscape Construction,",
+  "x0": 70.92000000000002,
+  "top": 177.20409999999993,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Ulrike Pitha, University of Natural Resources and Life Sciences, Department of Civil Engineering and Natural Hazards, Institute of Soilbioengineering and Landscape Construction,",
+  "x0": 70.92,
+  "top": 224.60399999999993,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Heidelinde Trimmel, University of Natural Resources and Life Sciences, Department of Water, Atmosphere and Environment, Institute of Meteorology, heidelinde.trimmel@boku.ac.at, Vienna",
+  "x0": 70.92,
+  "top": 272.0039999999999,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "The structure of dense urban areas causes negative impacts as e.g. nocturnal heat island. A major reason is lack of green and water spaces and high rate of sealed surfaces. Green roofs are often traded as an attractive solution to improve the thermal comfort of cities. But how effective are they compared to standard roofings and where are limits to their positive effects on a building?",
+  "x0": 70.92000000000002,
+  "top": 364.88399999999996,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "A comprehensive investigation assessed the heat flux and temperature profiles (2 m above ground, on surface, in substrate near surface, in between substrate layers, on building envelope) of three extensive roof greenings (A, B and C) with a total height of 12 cm, a 30 cm thick reduced intensive roof greening (D) and three standard roofings (E-gravel, F-bituminous foil and G-tin). The chosen period from 9th to 23rd of July is characterized by a heat wave and two rain",
+  "x0": 70.91999999999999,
+  "top": 426.084,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Green roofs protect the buildings envelope significantly better than standard roofings. Heat waves diminish the positive effects, since all water is lost. The daily temperature amplitude of a dry green roof may rise up to 17 \u00b0C on the building envelope, while the tin roof reached over 55\u00b0C amplitude. When it comes to rainfall the temperature amplitude on the building envelope under a green roof falls to 7\u00b0C, while the tin roof still accounts over 40\u00b0C. The protection effect of the roof greening C is shown in figure 3 impressively. The investigation shows clearly that",
+  "x0": 70.91999999999989,
+  "top": 514.884,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Thermal performance of green roofs bernhard.scharf@boku.ac.at, Vienna ulrike.pitha@boku.ac.at, Vienna",
+  "x0": 70.92,
+  "top": 157.40409999999997,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "events.",
+  "x0": 70.91999999999989,
+  "top": 495.08400000000006,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "green roofs are an attractive solution to improve the thermal comfort of cities.",
+  "x0": 70.9199999999999,
+  "top": 597.6840000000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Paper title",
+  "x0": 252.72,
+  "top": 119.78399999999999,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Abstract",
+  "x0": 262.68,
+  "top": 333.26399999999995,
+  "col": "R",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "Authors\u2019 Biographies",
+  "x0": 238.32,
+  "top": 89.47199999999998,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "measurements and simulations.",
+  "x0": 196.8,
+  "top": 595.404,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "World Green Roof Congress, 19-20 September 2012, Copenhagen Page 2",
+  "x0": 105.12,
+  "top": 778.81788,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Bernhard Scharf, born 1974 in Salzburg, studied Landscape architecture and Landscape planning at the University of Natural Resources and Life Sciences Vienna. He wrote his master thesis at the institute of Soil Bioengineering and Landscape Construction (IBLB) about flowering turf, a drought and load resistant alternative to grass lawns. Since 2006 he is employed as Scientist at the IBLB. His research focus is laid upon vegetation technology, especially building integrated greening.",
+  "x0": 196.8,
+  "top": 129.32399999999996,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Ulrike Pitha, born 1976 in Moedling/Austria, studied Landscape architecture and Landscape planning at the University of Natural Resources and Life Sciences Vienna. She wrote his master thesis at the institute of Soil Bioengineering and Landscape Construction (IBLB) about Gravel paths in historical gardens and her PhD thesis about wheelchair use in urban parks. Since 2006 she is leader of the vegetation technology research group of the IBLB.",
+  "x0": 196.8,
+  "top": 287.3639999999999,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Heidelinde Trimmel, study of landscape planning at the University of Natural Resources and Life Sciences Vienna (BOKU), Diploma thesis at the Institute of Meteorology, Department Water \u2013 Atmosphere \u2013 Environment at the BOKU in 2008 in the field of urban microclimate using microscale numeric simulations in comparison with open space analysis and meteorological measurements. Since 2007 deepening of this main focus in the various studies. Further investigation of the role of vegetation, water and permeable surfaces in different urban structures using",
+  "x0": 196.8,
+  "top": 471.324,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Thermal comfort, aesthetic and ecological quality of urban quarters is in public debate today. Urban areas are growing steadily, fostering already existing deficiencies as lack of recreation areas and thermal stress (Urban Heat Island). City centres can be compared to ecological desserts, with high proportions of sealed surfaces (plaster, stone, concrete, asphalt). The potential role of building integrated green (roof and facade greenings) to improve the quality of urban quarters and bring back nature to the cities is often discussed in that context (Fassbinder, 2012). Although the positive effects of green roofs as insulation effect or cooling by evapotranspiration are broadly accepted and known, they are still not included in planning processes and tools.",
+  "x0": 70.92,
+  "top": 170.48399999999992,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "The roof greening branch developed very well over the last decades. A lot of effort has been put on technical solutions to meet all costumers\u2019 wishes. Today green roof technology allows creating parks on buildings as well as low-cost, lightweight, extensive greenings on flat and inclined roofs. The focus of research and development has been laid on material selection, plant selection, greening methods, water storage and drainage etc. In consequence green roofs are",
+  "x0": 70.92000000000013,
+  "top": 286.88399999999956,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Other aspects, as thermal properties, ecological - especially faunistic - relevance and quality of different types of green roofs, microclimatic effects and added value for real estates, have also been investigated and valuable fundamentals created, e.g. by K\u00f6hler (2003). Gerder (2007) published her research concerning thermal effects of an extensive green roof in comparison to an insulation foil and a standard roof in 2007 and linked her findings to the energy demand for air conditioning. This linkage of research results and calculable effects is of high importance to the green roof branch, since project developers need to be able to calculate and justify the",
+  "x0": 70.92000000000013,
+  "top": 375.68399999999957,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "The ability to clearly and reliably quantify the effects (as thermal insulation, Albedo) derived from different kinds of green roofs is a precondition for integration in planning processes,",
+  "x0": 70.9200000000002,
+  "top": 492.08399999999966,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Green roofs could improve our cities microclimate and reduce the energy demand of buildings (for heating and cooling) significantly. Research results concerning the thermal performance of green roofs go back to last century. But still green roofs are not broadly applied or even compulsory on at least every flat roof. Obviously stakeholders and planners are still not fully",
+  "x0": 70.92,
+  "top": 578.4839999999999,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Due to the increase of heat waves and urban heat island problematic - as consequence of climate change - the need to transform global radiation (sun energy) to useful outputs as electricity or",
+  "x0": 70.92000000000013,
+  "top": 653.484,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "To convince stakeholders and planners to apply green roofs comprehensive investigations of the thermal performance (including latent, sensible and soil heat flux and albedo) of green roofs (different materials and construction types) in comparison to standard flat roofings (gravel, tin",
+  "x0": 70.92000000000002,
+  "top": 700.884,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "constructed on a high technical level today.",
+  "x0": 70.92000000000013,
+  "top": 355.88399999999956,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "application of green roofs.",
+  "x0": 70.92000000000019,
+  "top": 472.28399999999965,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "directives and regulations and could boost the whole branch.",
+  "x0": 70.92000000000019,
+  "top": 519.6839999999997,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "convinced of the need of green roofs in cities. humidity and temperature reduction (by evapotranspiration) is rising.",
+  "x0": 70.92000000000013,
+  "top": 633.684,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "and bitumen foil) have to be conducted.",
+  "x0": 70.92000000000002,
+  "top": 742.284,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Learning Objectives:",
+  "x0": 70.92000000000002,
+  "top": 762.672,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Background Industrial Context",
+  "x0": 265.32,
+  "top": 108.56376,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Problem",
+  "x0": 281.88,
+  "top": 549.00576,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Roofings of buildings are objected to global radiation. Depending on the surface properties the",
+  "x0": 56.64,
+  "top": 189.80399999999997,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "In the year 2010 a research project was started to investigate the thermal performance of four green roofs and three standard roofings. A measurement setup has been developed to ascertain",
+  "x0": 56.640000000000015,
+  "top": 306.08399999999983,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "The aim of the project is to acquire robust data of the insulation properties of different green roofs in comparison to standard roofings. Hence, allowing pointed and calculable application of",
+  "x0": 56.639999999999986,
+  "top": 353.48399999999987,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Potential of green roofs to counteract or diminish urban heat island effect.",
+  "x0": 74.64,
+  "top": 88.79999999999995,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Thermal performance of different green roofs in hot and cold weather periods",
+  "x0": 74.63999999999999,
+  "top": 109.43999999999994,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Thermal performance of different flat roofings in hot and cold weather periods",
+  "x0": 74.63999999999993,
+  "top": 130.07999999999993,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Approach",
+  "x0": 258.36,
+  "top": 157.88375999999994,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "global radiation is",
+  "x0": 56.64,
+  "top": 203.60399999999993,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Reflected (albedo)",
+  "x0": 74.64,
+  "top": 223.31999999999994,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Converted into sensible heat flux",
+  "x0": 74.64,
+  "top": 243.95999999999992,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Converted into latent heat flux",
+  "x0": 74.64000000000001,
+  "top": 264.5999999999999,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Converted into heat flux into the building",
+  "x0": 74.64000000000001,
+  "top": 285.3599999999999,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "the albedo, sensible heat flux and heat flux into the building.",
+  "x0": 56.640000000000015,
+  "top": 333.68399999999986,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "green roofs.",
+  "x0": 56.639999999999986,
+  "top": 381.0839999999999,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "World Green Roof Congress, 19-20 September 2012, Copenhagen Page 4",
+  "x0": 105.12,
+  "top": 778.81788,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Within this paper four different green roofs and standard roofings are compared concerning their",
+  "x0": 70.92,
+  "top": 524.604,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Three extensive green roofs (A, B and C) with a total height of 12 cm, a 30 cm thick reduced intensive green roof (D) (according to ASI, 2010) and three standard roofings (E, F and G). The test sites have been constructed on a flat roof in Vienna. Each test variant has a size of 4 m2. The",
+  "x0": 70.91999999999996,
+  "top": 558.204,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Figure 1: Test site in Vienna.",
+  "x0": 70.92,
+  "top": 465.804,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "thermal performance in hot and cold weather periods:",
+  "x0": 70.91999999999996,
+  "top": 538.404,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "following table 1 shows the construction of all tested green roofs and standard roofings.",
+  "x0": 70.92000000000007,
+  "top": 599.604,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Table 1: Detailed description of the different green roofs and standard roofings.",
+  "x0": 70.92000000000007,
+  "top": 639.204,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Variant height [cm] material",
+  "x0": 84.6,
+  "top": 661.164,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "7 expanded slate, pumice,compost",
+  "x0": 164.52,
+  "top": 678.324,
+  "col": "L",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "filter fleece A",
+  "x0": 203.64,
+  "top": 694.884,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "5 drainage board",
+  "x0": 164.52,
+  "top": 709.884,
+  "col": "L",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "protection layer",
+  "x0": 203.64,
+  "top": 725.9639999999999,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "7 clayey mineral substrate, compost B filter fleece",
+  "x0": 164.52,
+  "top": 740.8439999999999,
+  "col": "L",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "5 clayey mineral substrate",
+  "x0": 164.52,
+  "top": 771.804,
+  "col": "L",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "Analysis Materials",
+  "x0": 278.04,
+  "top": 125.71295999999995,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "protection layer",
+  "x0": 189.48,
+  "top": 90.08399999999995,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "7 recycling brick, silica sand, compost",
+  "x0": 150.36,
+  "top": 104.96399999999994,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "filter fleece C",
+  "x0": 189.48,
+  "top": 121.04399999999998,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "5 recycling brick",
+  "x0": 150.36,
+  "top": 135.92399999999998,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "protection layer",
+  "x0": 189.48,
+  "top": 152.0039999999999,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "15 basalt, lava, compost, perlite",
+  "x0": 147.36,
+  "top": 166.8839999999999,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "filter fleece D",
+  "x0": 189.48,
+  "top": 183.08399999999995,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "15 perlite",
+  "x0": 147.36,
+  "top": 197.96399999999994,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "protection layer",
+  "x0": 189.48,
+  "top": 214.04399999999998,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "8 lime stone gravel (light grey) E protection layer F 0,52 torch-on polymer bitumen membrane",
+  "x0": 150.36,
+  "top": 228.92399999999998,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "G 0,2 light grey aluminium sheet-metal roofing",
+  "x0": 84.0,
+  "top": 275.4839999999999,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Measurement setup",
+  "x0": 229.44,
+  "top": 320.11295999999993,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Every test variant is equipped with",
+  "x0": 56.64,
+  "top": 348.68399999999997,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "protection MET20)",
+  "x0": 92.64,
+  "top": 383.12399999999997,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "\u2022 albedo sensor (Apogee CS300 pyranometer)",
+  "x0": 74.63999999999999,
+  "top": 402.8399999999999,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "\u2022 heat flux sensor with integrated thermocouple (Wuntronic C01-100-100K-10 Typ K)",
+  "x0": 74.63999999999999,
+  "top": 423.4799999999999,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "sensors within the test variants schematically.",
+  "x0": 56.639999999999986,
+  "top": 491.604,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Figure 2: Measurement setup showing the position of the sensors.",
+  "x0": 56.639999999999986,
+  "top": 755.3639999999999,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "World Green Roof Congress, 19-20 September 2012, Copenhagen Page 6",
+  "x0": 105.12,
+  "top": 778.81788,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "\u2022 air temperature and relative humidity sensor (Campbell Scientific CS215 and radiation Additionally the green roofs and gravel roof have been equipped with two soil moisture and soil temperature sensors (Decagon Echo2 5TM). The following figure 2 shows the position of the",
+  "x0": 74.64,
+  "top": 368.3999999999999,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "A climate station provides the necessary background information on weather properties including precipitation, wind velocity and wind direction, global radiation, air temperature and",
+  "x0": 70.92,
+  "top": 115.28399999999988,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The parameters have been logged every two minutes and summarized to 10 minutes averages resulting in 144 values per parameter per day. The measurement started in January 2011. To underpin the findings three periods have been chosen to illustrate the thermal performance of the different test variants. The following paragraphs present the results for every parameter and test",
+  "x0": 70.92000000000002,
+  "top": 345.44399999999996,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Albedo is defined as the ratio of reflected radiation from the surface to incident radiation upon it. Being a dimensionless fraction, it may also be expressed as a percentage, and is measured on a scale from zero for no reflecting power of a perfectly black surface, to 1 for perfect reflection of",
+  "x0": 70.92,
+  "top": 450.444,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "For the purpose of illustrating the differencies between the test variants an analyses from 18th of",
+  "x0": 70.92,
+  "top": 511.644,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "relative humidity 2 m above ground and 40 cm above ground.",
+  "x0": 70.92,
+  "top": 142.8839999999998,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The measurement setup allows monitoring the following parameters:",
+  "x0": 70.92,
+  "top": 201.68399999999997,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Albedo",
+  "x0": 88.92,
+  "top": 221.39999999999998,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Air temperature on surface",
+  "x0": 88.92,
+  "top": 242.03999999999996,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Soil temperature of surface of vegetation base layer",
+  "x0": 88.92000000000002,
+  "top": 262.67999999999995,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Soil temperature of bottom of vegetation base layer",
+  "x0": 88.92000000000002,
+  "top": 283.31999999999994,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Temperature of building envelope",
+  "x0": 88.92000000000002,
+  "top": 304.0799999999999,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Heat flux into building",
+  "x0": 88.92000000000002,
+  "top": 324.7199999999999,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "variant and provide a short summary.",
+  "x0": 70.92000000000002,
+  "top": 400.644,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "a white surface (compare http://en.wikipedia.org/wiki/Albedo).",
+  "x0": 70.92000000000002,
+  "top": 491.844,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "June 2011 has been chosen.",
+  "x0": 70.92000000000007,
+  "top": 525.444,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Results Albedo",
+  "x0": 281.28,
+  "top": 173.11295999999993,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Figure 3: Percentage of reflected radiation of the different test variants in comparison to the",
+  "x0": 56.639999999999986,
+  "top": 360.804,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The reflected radiation (albedo) reduces the radiation input that contributes to the sensible, latent and heat flux into the building. Green roofs can vary strongly in their albedo from 13 % to 21 %. The albedos vary depending on the colour and humidity of substrate, vitality and height of",
+  "x0": 56.640000000000015,
+  "top": 394.404,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "As figure 3 shows the standard roofings provide albedo values from 7 % for torch-on polymer",
+  "x0": 56.64000000000007,
+  "top": 455.60400000000004,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Although non-vegetated roof surfaces like gravel can have a clearly higher albedo, their inability to evapotranspirate leads them to higher surface and near-surface temperatures than vegetated",
+  "x0": 56.64000000000004,
+  "top": 489.20400000000006,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The following figures show the temperature profiles of the different test variants from 9th of July until 23rd of July 2011 including two rain events (14th of July 2011- 5 mm, 21st of July 2011-",
+  "x0": 56.64,
+  "top": 563.82828,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Every figure presents the air temperature 0.4 m above ground, air temperature on surface and the temperature at the building envelope. Additionally the soil temperature near surface and on the bottom of the vegetation base layer is shown for the green roof variants. For gravel the surface",
+  "x0": 56.6400000000001,
+  "top": 614.004,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "global radiation measured on 18th of June 2011.",
+  "x0": 56.63999999999999,
+  "top": 371.82827999999995,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "plants.",
+  "x0": 56.64000000000007,
+  "top": 435.80400000000003,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "bitumen membrane, 24 % for metal-sheet roofing and 38 % for gravel roofing. ones.",
+  "x0": 56.6400000000001,
+  "top": 469.40400000000005,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Temperature profiles of summer period 18,9 mm).",
+  "x0": 187.8,
+  "top": 539.2310399999999,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "near and bottom temperature of the gravel layer is illustrated.",
+  "x0": 56.6400000000001,
+  "top": 655.404,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "World Green Roof Congress, 19-20 September 2012, Copenhagen Page 8",
+  "x0": 105.12,
+  "top": 778.81788,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Figure 4: Temperature profile of test variant A \u2013 extensive green roof. Figure 5: Temperature profile of test variant B \u2013 extensive green roof.",
+  "x0": 70.91999999999996,
+  "top": 361.764,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Figure 6: Temperature profile of test variant C \u2013 extensive green roof.",
+  "x0": 56.639999999999986,
+  "top": 355.164,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Figure 7: Temperature profile of test variant D \u2013 reduced intensive green roof. World Green Roof Congress, 19-20 September 2012, Copenhagen Page 10",
+  "x0": 56.6400000000001,
+  "top": 661.044,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Figure 8: Temperature profile of test variant E \u2013 gravel roofing. Figure 9: Temperature profile of test variant F \u2013 torch-on polymer bitumen membrane.",
+  "x0": 70.91999999999996,
+  "top": 361.764,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Table 2 compares the surface air temperatures and the building envelope temperatures on 9th of",
+  "x0": 56.639999999999986,
+  "top": 411.78827999999993,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Table 2: Comparison of the surface air temperatures and the building envelope temperatures of",
+  "x0": 56.64000000000004,
+  "top": 448.164,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "variant surface building envelope difference surface building envelope difference",
+  "x0": 66.24,
+  "top": 513.3240000000001,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "A 31,22 30,48 -0,74 16,82 15,14 -1,68",
+  "x0": 78.6,
+  "top": 531.564,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "B 33,88 41,09 7,21 16,1 17,45 1,35",
+  "x0": 78.84,
+  "top": 547.044,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "C 34,15 25,55 -8,6 17,01 15,48 -1,53",
+  "x0": 78.84,
+  "top": 562.044,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "D 35,46 23,77 -11,69 17,42 22,53 5,11",
+  "x0": 78.6,
+  "top": 577.044,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "E 34,99 28,28 -6,71 16,4 17,25 0,85",
+  "x0": 79.2,
+  "top": 592.044,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "F 34,12 74,8 40,68 16,69 19,65 2,96",
+  "x0": 79.56,
+  "top": 607.044,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "G 31,48 68,99 37,51 16,83 21,8 4,97",
+  "x0": 78.6,
+  "top": 622.044,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "The surface air temperature vary from only 31.22 \u00b0C to 35.46 \u00b0C on 9th of July 2011 and from 16.1 \u00b0C to 17.42 \u00b0C on 21st of July 2011. The minor variations of the surface air temperatures on both days origin from the permanent air exchange caused by the wind on a flat roof. The temperature correlates with the roughness of the surfaces of the test variants e.g. the highest surface air temperatures have been measured on test variant D \u2013 reduced intensive green roof \u2013",
+  "x0": 56.64,
+  "top": 653.94828,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "The temperatures at the building envelope show that the thermal performance of the different test variants varies severely. The highest temperatures have been documented for the torch-on",
+  "x0": 56.639999999999986,
+  "top": 745.524,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Figure 10: Temperature profile of test variant G \u2013 sheet-metal roofing. July 2011 (in the middle of a heat wave) and on 21st of July 2011 after a rain event. the test variants on two selected days within the analysis period. time 09.07.2011, 12:00 21.07.2011, 12:00",
+  "x0": 56.639999999999986,
+  "top": 374.964,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "with the highest degree of plant coverage.",
+  "x0": 56.639999999999986,
+  "top": 725.7239999999999,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "World Green Roof Congress, 19-20 September 2012, Copenhagen Page 12",
+  "x0": 101.88,
+  "top": 778.81788,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "temperature [\u00b0C] temperature [\u00b0C]",
+  "x0": 177.0,
+  "top": 497.844,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "polymer bituminous membrane (74.8 \u00b0C). The lowest temperature at the building envelope has been recorded for test variant D (23.77 \u00b0C). The temperature values measured on the 21st of July, a cloudy and rainy day, illustrate that the thermal performance depends on the input of global",
+  "x0": 70.92,
+  "top": 95.48399999999992,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "The following table shows the diurnal variation of the surface air temperature and the building",
+  "x0": 70.92000000000002,
+  "top": 156.68399999999974,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Table 3: Minimum and maximum of surface air temperature and building envelope temperature",
+  "x0": 70.92000000000002,
+  "top": 210.08399999999983,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "variant minimum maximum difference minimum maximum difference",
+  "x0": 78.12,
+  "top": 275.2439999999999,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "A 16,03 34,56 18,53 16,17 46,56 30,39 B 15,78 37,44 21,66 13,8 53,42 39,62 C 15,81 37,34 21,53 21,55 40,73 19,18",
+  "x0": 90.48,
+  "top": 293.4839999999999,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "E 15,95 38,5 22,55 20,27 43,5 23,23 F 15,99 36,78 20,79 12,89 75,97 63,08 G 15,95 35,9 19,95 11,55 69,79 58,24",
+  "x0": 91.2,
+  "top": 354.084,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "While the diurnal variation of the surface air temperature varies from 18.53 \u00b0C to 22.55 \u00b0C the diurnal variation of the temperature at the building envelope ranges from 6.06 \u00b0C to 63.08 \u00b0C.",
+  "x0": 70.92,
+  "top": 418.764,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "The reflection of the global radiation (albedo) and the transformation into sensible, latent heat flux of the test variants obviously influences the soil heat flux and the heat flux into the building. The following figures show the characteristics of the test variants using a summer (9th of July 2011 to 16th of July 2011) and a winter period (5th of February 2011 to 12th of February 2011).",
+  "x0": 70.92,
+  "top": 502.164,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "radiation.",
+  "x0": 70.92000000000002,
+  "top": 136.8839999999998,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "envelope temperature of the different test variants on the 9th of July 2011.",
+  "x0": 70.92000000000002,
+  "top": 167.70827999999995,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "on 9th of July 2011.",
+  "x0": 70.92000000000002,
+  "top": 221.10827999999992,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "time 09.07.2011, 0:00 - 24:00 09.07.2011, 0:00 - 24:00",
+  "x0": 84.12,
+  "top": 244.7639999999999,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "surface air temperature [\u00b0C] building envelope temperature [\u00b0C] D 16,21 38,5 22,29 22,33 28,39 6,06",
+  "x0": 159.96,
+  "top": 259.7639999999999,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Heat flux in winter and summer period",
+  "x0": 204.84,
+  "top": 474.79103999999995,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "to 12th of February 2011).",
+  "x0": 56.639999999999986,
+  "top": 365.94827999999995,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "16th of July 2011).",
+  "x0": 56.64000000000004,
+  "top": 685.74828,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "World Green Roof Congress, 19-20 September 2012, Copenhagen Page 14",
+  "x0": 101.88,
+  "top": 778.81788,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Figure 11: Comparison of the heat flux of the test variants in winter period (5th of February 2011 Figure 12: Comparison of the heat flux of the test variants in summer period (9th of July 2011 to",
+  "x0": 56.639999999999986,
+  "top": 352.14827999999994,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "The green roof test variants have better insulation properties than the standard roofings. The insulation effect depends on the construction type, the water storage capacity and the degree of plant coverage. High heat flux amplitudes characterize the standard roofings F and G. Thanks to its porosity standard roofing E \u2013 gravel provides good thermal insulation in summer but poor",
+  "x0": 70.92,
+  "top": 313.1639999999999,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Green roofs have significantly better insulation properties than standard roofings. The insulation effect depends on the construction thickness and materials and the degree of plant coverage. Even thin, lightweight, extensive green roofs have a notable better thermal performance than standard roofings. Thanks to their unique properties they contribute to a reduction of energy demand for heating and cooling. In contrast to standard roofings they do not conduce to warming",
+  "x0": 70.92,
+  "top": 476.964,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "The major business impact to be derived from this paper is a proof of the insulation effects of green roofs and hence a reduction of energy demands for heating and cooling. In times of energy scarcity and broad public debates on sustainable development, climate change, transition to sustainable to sustainable energy sources etc. the presented results can be used as strong and",
+  "x0": 70.92,
+  "top": 604.7639999999999,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "The motivation to this research was to acquire robust data on the thermal performance of green roofs in comparison the most common standard roofings for flat roofs. The focus of the research was laid on the investigation of a whole representative cross section of green roofs and standard roofings and not only on single construction types. The hypothesis that green roofs (extensive",
+  "x0": 70.92,
+  "top": 718.764,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Table 4: Variation of the heat flux of the test variants in summer and winter 2011. period winter summer",
+  "x0": 70.92,
+  "top": 109.28399999999988,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "results in winter.",
+  "x0": 70.91999999999999,
+  "top": 368.364,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "up the urban areas but reduce the air temperature thanks to evapotranspiration. robust arguments to change our cityscapes.",
+  "x0": 70.92000000000002,
+  "top": 545.964,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "05.02.2011 - 12.02.2011 09.07.2011 - 16.07.2011",
+  "x0": 173.64,
+  "top": 139.164,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "heat flux [W/m2] heat flux [W/m2] variant minimum maximum difference minimum maximum difference",
+  "x0": 190.92,
+  "top": 154.164,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "A -3,12 2,79 5,90 -11,05 6,37 17,42",
+  "x0": 98.28,
+  "top": 187.8839999999999,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "B -6,19 4,95 11,13 -24,21 6,50 30,71",
+  "x0": 98.64,
+  "top": 203.48399999999992,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "C -11,07 5,44 16,51 -4,62 3,47 8,09",
+  "x0": 98.64,
+  "top": 218.48399999999992,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "D 1,84 2,22 0,38 3,00 4,66 1,66",
+  "x0": 98.28,
+  "top": 233.48399999999992,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "E -64,96 26,43 91,39 -13,25 3,45 16,70",
+  "x0": 99.0,
+  "top": 248.48399999999992,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "F -85,00 40,71 125,71 -71,25 71,43 142,68",
+  "x0": 99.24,
+  "top": 263.4839999999999,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "G -49,27 26,52 75,79 -43,99 21,50 65,49",
+  "x0": 98.28,
+  "top": 278.4839999999999,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "Results and Business Impacts",
+  "x0": 208.08,
+  "top": 415.04375999999996,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Key Findings",
+  "x0": 271.08,
+  "top": 447.48575999999997,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Business Impacts",
+  "x0": 258.72,
+  "top": 575.28576,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Conclusions",
+  "x0": 267.84,
+  "top": 687.51,
+  "col": "R",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "variants and reduced intensive) provide better thermal performance than standard roofings could",
+  "x0": 56.64,
+  "top": 88.8839999999999,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "The findings of the research should be used in discussions or marketing actions of companies to convince stakeholders and costumers not only of the aesthetic and ecological benefits of green",
+  "x0": 56.64,
+  "top": 122.48399999999981,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "\u2022 In times of rising energy prices or even energy scarcity stakeholders should appreciate",
+  "x0": 74.64,
+  "top": 317.64,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "ASI L1131 (2010-03-01) Gartengestaltung und Landschaftsbau \u2013 Begr\u00fcnung von D\u00e4chern und Decken auf Bauwerken; Anforderungen an Planung, Ausf\u00fchrung und Erhaltung, Austrian",
+  "x0": 56.639999999999986,
+  "top": 417.924,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Fassbinder, H. (2012) The city as nature: programming a u-turn in architecture and urban",
+  "x0": 56.640000000000036,
+  "top": 465.324,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Gerder, F. (2007) Thermisches Verhalten eines Containers mit passiver Gebaeudekuehlung Klimatisierungseffekte eines Dachbegr\u00fcnungssystems, Heft 4/2007, Bauverlag BV GmbH.",
+  "x0": 56.639999999999986,
+  "top": 498.92400000000004,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "K\u00f6hler, M. (2003) Messbare Wirkungen von Dachbegruenungen, Tagungsband EFB-FBBSymposium 2003, FBB (Fachvereinigung Bauwerksbegruenung e.V.), 25th of March",
+  "x0": 56.639999999999986,
+  "top": 532.5240000000001,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "be approved.",
+  "x0": 56.64,
+  "top": 102.68399999999986,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "roofs but also of their economic advantages compared to standard roofings. Key Lessons Learned:",
+  "x0": 56.64,
+  "top": 150.08399999999972,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "\u2022 Green roofs have significant better thermal performance than standard roofings \u2022 Construction type, materials, thickness and degree of plant coverage influence the thermal properties of green roofs \u2022 Sheet-metal roofs and torch-on polymer bitumen membranes cause severe temperature amplitudes and heat flux within a diurnal variation \u2022 Gravel roofs provide insulation effects only in summer",
+  "x0": 74.64,
+  "top": 211.22879999999986,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "the key findings and promote green roofs",
+  "x0": 92.64,
+  "top": 332.364,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ }
+]

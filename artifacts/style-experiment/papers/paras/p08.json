@@ -1,0 +1,2058 @@
+[
+ {
+  "text": "on Summer Energy Performance in Melbourne This is the Published version of the following publication",
+  "x0": 85.2,
+  "top": 205.62,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Jamei, Elmira, Thirunavukkarasu, Gokul Sidarth, Abuseif, Majed,",
+  "x0": 113.5,
+  "top": 298.53200000000004,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Energy Performance in Melbourne. Land, 12 (12). ISSN 2073-445X",
+  "x0": 113.5,
+  "top": 340.532,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "The publisher\u2019s official version can be found at https://www.mdpi.com/2073-445X/12/12/2105 Note that access to this version may require subscription.",
+  "x0": 85.2,
+  "top": 396.532,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Downloaded from VU Research Repository https://vuir.vu.edu.au/47464/",
+  "x0": 85.2,
+  "top": 508.532,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Seyedmahmoudian, Mehdi, Mekhilef, Saad, Stojcevski, Alex and Chau, HingWah (2023) Simulation-Based Study on the Effect of Green Roofs on Summer",
+  "x0": 113.5,
+  "top": 312.53200000000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Simulation-Based Study on the Effect of Green Roofs",
+  "x0": 85.2,
+  "top": 181.42000000000007,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Simulation-Based Study on the Effect of Green Roofs on",
+  "x0": 35.715999999999994,
+  "top": 118.90832479999995,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ElmiraJamei1,2,* ,GokulThirunavukkarasu3 ,MajedAbuseif4,5 ,MehdiSeyedmahmoudian3,",
+  "x0": 35.715999999999994,
+  "top": 168.33944559999986,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Seyedmahmoudian,M.;Mekhilef,S.; resultsemphasisethenecessityforprecisegreenroofrepresentationandparameteroptimisationfor Stojcevski,A.;Chau,H.-W. maximumenergyefficiency.Thisresearchoffersessentialinsightsforthoseinurbanplanningand Simulation-BasedStudyontheEffect buildingdesign,endorsinggreenroofsasapivotalsolutionforsustainableurbanenvironments.",
+  "x0": 35.716,
+  "top": 492.31112479999996,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "PerformanceinMelbourne.Land Keywords:energyperformance;EnergyPlus;greenroof;LeafAreaIndex;urbanplanning",
+  "x0": 35.716,
+  "top": 542.1963618,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Copyright: \u00a9 2023 by the authors. in temperatures within urban areas compared to their surrounding rural regions. This Licensee MDPI, Basel, Switzerland. temperaturedisparityarisesfromacombinationoffactors,includingtheabsorptionand This article is an open access article retentionofheatbybuildingsandpavements,reducedvegetationcover,andhigherenergy distributed under the terms and consumption,creatingamicroclimatecharacterisedbyelevatedtemperatures.Thebuilding conditionsoftheCreativeCommons sectorcurrentlyaccountsfornearly120EJofglobalenergyusageandapproximately30%of Attribution(CCBY)license(https:// globalcarbondioxide(CO )emissions[7]. IntheEuropeanUnion(EU28),despiteamodest",
+  "x0": 35.716,
+  "top": 683.4248531999999,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "land",
+  "x0": 74.425309048,
+  "top": 49.503706486000056,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Article",
+  "x0": 35.358,
+  "top": 105.87963859999991,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Summer Energy Performance in Melbourne",
+  "x0": 35.715999999999994,
+  "top": 137.7373247999999,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "SaadMekhilef3 ,AlexStojcevski3andHing-WahChau1,2",
+  "x0": 35.71600000000001,
+  "top": 180.8924456000001,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "hing-wah.chau@vu.edu.au",
+  "x0": 179.943,
+  "top": 227.7804682000001,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "majed.abuseif@griffithuni.edu.au",
+  "x0": 179.943,
+  "top": 292.33946820000006,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "GoldCoast,QLD4215,Australia * Correspondence:elmira.jamei@vu.edu.au",
+  "x0": 179.943,
+  "top": 313.85846820000006,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Citation:Jamei,E.; Thirunavukkarasu,G.;Abuseif,M.;",
+  "x0": 35.716,
+  "top": 470.6792308,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ofGreenRoofsonSummerEnergy 2023,12,2105. https://doi.org/ 10.3390/land12122105 AcademicEditor:ZhonghuaGou",
+  "x0": 35.716,
+  "top": 530.4178116,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "1. Introduction Received:29September2023 Revised:8November2023 Accepted:18November2023 Published:25November2023",
+  "x0": 166.394,
+  "top": 592.4064516,
+  "col": "L",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "2 creativecommons.org/licenses/by/ 4.0/).",
+  "x0": 279.908,
+  "top": 749.7265912,
+  "col": "L",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "1 CollegeofSport,Health,andEngineering,VictoriaUniversity,Melbourne,VIC3011,Australia;",
+  "x0": 166.394,
+  "top": 215.55908320000003,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "2 InstituteofSustainableIndustriesandLiveableCities,VictoriaUniversity,Melbourne,VIC3011,Australia",
+  "x0": 166.394,
+  "top": 237.07808320000004,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "3 Siemens-SwinburneEnergyTransitionHub,SchoolofScience,ComputingandEngineeringTechnologies, SwinburneUniversityofTechnology,Melbourne,VIC3122,Australia;gthirunavukkarasu@swin.edu.au(G.T.); mseyedmahmoudian@swin.edu.au(M.S.);smekhilef@swin.edu.au(S.M.);astojcevski@swin.edu.au(A.S.)",
+  "x0": 166.394,
+  "top": 247.83808320000003,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "4 SchoolofLawandSociety,UniversityoftheSunshineCoast,SunshineCoast,QLD4556,Australia;",
+  "x0": 166.394,
+  "top": 280.1170832,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "5 GreenInfrastructureResearchLabs(GIRLS),CitiesResearchInstitute,GriffithUniversity,",
+  "x0": 166.394,
+  "top": 301.63608320000003,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "Abstract: Greenroofsareincreasinglyrecognisedasacrucialurbansolution,addressingclimate change,enhancingenergyefficiency,andpromotingsustainablearchitectureindenselypopulated areas. In this manuscript, the research study delves into the influence of green roofs on energy consumption, focusing on the Treasury Place building in Melbourne, Australia. The utilisation ofDesignBuilderandEnergyPlussimulationswasexplored. Variousgreenroofparameterssuch astheLeafAreaIndex(LAI),plantheight,soilmoisture,andtreecoveragewereoptimisedand comparedagainstbasecasescenarios.ThekeyfindingsindicateanoptimalLAIof1.08formaximum energysavings,withdiminishingreturnsbeyondanLAIof2.5.Thesoilmoisturecontentwasmost effective,around50%,whileaplantheightofapproximately0.33moptimisedenergyreduction.",
+  "x0": 166.04400000000004,
+  "top": 349.48266240000004,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Theintroductionof50%canopytreecoverageprovidedtemperatureregulation,butincreasedsoil moisture due to trees and their influence on wind flow had an adverse energy impact. These",
+  "x0": 166.116,
+  "top": 466.36912479999995,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Asof2007,morethanhalfoftheglobalpopulationhasbecomeurbanised[1],andthis trendisprojectedtocontinue,withanestimated66%[2]oftheworld\u2019spopulationliving inurbanareasby2050[3]. Suchurbanisationposeschallengestopublichealth,asitexacerbateslocalwarmingphenomena,includingtheUrbanHeatIsland(UHI)effect[4]. This UHIeffectamplifiesthedemandforcoolingenergy[5,6]andcontributestogreenhousegas (GHG)emissionsthatfurtherfuelclimatechange. TheUHIeffectisthelocalisedincrease",
+  "x0": 187.653,
+  "top": 608.1078532,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "3.2%decreaseinhouseholdenergyusebetween1990and2013,significantimprovements",
+  "x0": 166.394,
+  "top": 758.7428532,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "climatestabilisation[7].",
+  "x0": 166.394,
+  "top": 110.22185320000006,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "onenergyperformance.",
+  "x0": 166.394,
+  "top": 424.0458532,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "levelofenergyefficiencyinurbancentreareas.",
+  "x0": 166.394,
+  "top": 562.1288532,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2. LiteratureReview",
+  "x0": 166.394,
+  "top": 584.3854515999999,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "inthebuildingsectorremaincrucialtoreducingenergyconsumptionandcontributingto",
+  "x0": 166.394,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Inrecentyears,nature-basedsolutionshavegainedrecognitionaseffectivestrategies tomitigatetheadverseimpactsofurbanisationonboththeclimateandurbandwellers\u2019 well-being [8,9]. Green roofs have garnered considerable attention among the various solutions,especiallyinhighlyurbanisedareas[10,11].Greenroofsofferdiverseadvantages, actingasnaturalinsulatorsthatmitigatetheUrbanHeatIslandeffectbyabsorbingand dissipatingheat,reducingenergyconsumptioninbuildingsbyprovidingthermalinsulation,andimprovingindoorairqualitythroughthefiltrationofairbornepollutantsand thereleaseofoxygen. Withbuildingroofscoveringapproximately32%ofthehorizontal surfacesinurbanenvironments[12],theypresentanexcellentopportunityforretrofitting.",
+  "x0": 187.653,
+  "top": 122.77485320000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Moreover, green roofs offer a range of benefits, including mitigating the UHI effect, reducingenergyconsumption,andimprovingindoorairquality[13\u201316]. The\u201cGreenOur Rooftop,TreasuryPlace\u201dprojectalignswiththeobjectivesoftheCityofMelbourne\u2019sGreen OurCityStrategicActionPlan.Aftercarefulconsideration,theTreasuryPlaceinMelbourne waschosenfortheimplementationofthegreenroof. Thisdecisionfollowedanextensive process,includingpublicexpressionofinterestandathoroughsitesearchtofindthemost suitablelocation. TheTreasuryPlaceisahigh-profilesite,providingmaximumexposure topromotetheprojectanditsbenefits. Itisalsowell-suitedtocomplementtheproject\u2019s coreobjectives,includingsharinginformationtoinspireotherstoadoptgreenroofs. The proposeddesignfortheintensivegreenroofisinnovativeandunique,representingthe conceptofa\u201cGardenofVictorianLandscapes\u201d. Thedesignincorporatesanovelapproach, utilising\u201ctopography\u201dand\u201cbioregion\u201dconceptsbyemployingapixelisationapproachand gridmorphingalgorithmtoreplicatethetopographyandbioregionsofVictorianregions.",
+  "x0": 166.394,
+  "top": 235.75185320000003,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Inaddition,thisresearchservestoutilisetheresearch-by-designmethodtocomplementthe designprocessbyinvestigatingoneofthemostessentialgreenroofbenefits: theirimpact",
+  "x0": 166.394,
+  "top": 398.93985319999996,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "The energy performance of a green roof is influenced by various factors, with the design settings playing a crucial role. Therefore, this study aims to achieve two main objectives: firstly,toquantifytheenergy-savingbenefitsofimplementingthegreenroofon theTreasurybuildingonanextremelyhotsummerday,andsecondly,toexaminethemost optimumdesignsettingsforthegreenrooftomaximisetheenergyperformance. Basedon thefollowingliteraturereview,theLeafAreaIndex(LAI),plantheight,soilmoisture,and treecoveragewereconsideredessentialvariablesinthedesignofthegreenroof.",
+  "x0": 187.653,
+  "top": 436.5988532,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "This study also aims to contribute valuable insights that can further promote the adoptionofgreenroofsasnature-basedsolutionstotackletheenergychallengeinurban areas. Thefindingsofthisstudywillhelpoptimisegreenroofdesignsfortheoptimum",
+  "x0": 187.653,
+  "top": 524.4698532,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Greenroofsofferseveralbenefitsdependingontheplantsandsoilused. Theyare commonlycategorisedintotwomaintypes: intensiveandextensivegreenroofs. Intensive greenroofsfeatureawidevarietyofvegetation,includingtreesanddiverseplantspecies, requiringaminimumsoildepthof12.8cm[17]. Incontrast,extensivegreenroofsconsistof low-growingvegetationlikesedum,withamaximumsoildepthof12.8cm,makingthem lighter and more suitable for retrofitting existing buildings or constructing green roofs onstructureswithlimitedload-bearingcapacity[17]. Whileextensivegreenroofsmay notexhibitthesamevisualdiversityasintensiveones,theyofferexcellentenvironmental benefits,withreducedmaintenancerequirements. Itisworthnotingthatdifferentstudies adoptalternativesoildepththresholdswhenclassifyinggreenroofs. Somestudiesconsider asoildepthof15cm[18,19],whileothersuse20cm[20,21].Thesevariationsinclassification canleadtodifferentdesignapproachesandoutcomesingreenroofconstruction.",
+  "x0": 187.653,
+  "top": 600.0868532,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Both intensive and extensive green roofs consist of multiple layers to ensure their functionality and longevity, as illustrated in Figure 1. These layers typically include a",
+  "x0": 187.653,
+  "top": 750.7218531999999,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 2of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Figure 1. Green roof layers adapted from [22,23].",
+  "x0": 169.64499999999998,
+  "top": 412.6667,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Figure1.Greenrooflayersadaptedfrom[22,23].",
+  "x0": 166.394,
+  "top": 416.3216624,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "22.1.1..G GrreeeennR Roooofsfsa annddE EnneerrggyyE Effifficcieiennccyy",
+  "x0": 166.394,
+  "top": 435.8256386,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "classification can lead to different design approaches and outcomes in green roof construc-",
+  "x0": 169.64499999999998,
+  "top": 42.27638000000002,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Both intensive and extensive green roofs consist of multiple layers to ensure their functionality and longevity, as illustrated in Error! Reference source not found.. These layers typically include a waterproofing membrane to prevent water leakage, followed by waterproofingmembranetopreventwaterleakage,followedbyarootbarriertoprotectthe a root barrier to protect the building structure, a drainage layer to manage excess water, buildingstructure,adrainagelayertomanageexcesswater,andafilterfabrictoprevent and a filter fabric to prevent soil from clogging the drainage system. The soil layer, with soil from clogging the drainage system. The soil layer, with its specific depth, allows its specific depth, allows for the growth of vegetation, and finally, the vegetation layer for the growth of vegetation, and finally, the vegetation layer completes the green roof completes the green roof ecosystem [22]. Semi-intensive green roofs represent a hybrid ecosystem[22]. Semi-intensivegreenroofsrepresentahybridapproach,combiningsome faeaptpurroeascohf, bcoomthbiinntienngs isvoemaen fdeaetxutreenss oivfe bgorthee inntreonosfisv[e2 a3n].dT ehxetyentsyipviec aglrleyefne arotuorfes [a2d3]i.v Terhseey mtyixpiocfalplyla nfetastpuercei eas ,diinvcelrusdei nmgixs oomf eptlaanllte rspveecgieetsa,t iionncl,uwdhinilge msoaminet atainllienrg vaesgoeitladtieopnt,h wthhailte fmallasinbteatiwnienegn at hsaotilo dfeipntthen tshiavte faanllds beexttweneseinv ethraoto ofsf .inTtheinssiinvete armnde dexiatteensaipvpe rrooaocfhs. oTffheirss inabtaelramnceedibaettew aepepnrovaiscuha lodffievresr asi tbyaalanndcee nbveitrwoneemne vnitsaulable ndeivfietrss,iptyro avniddi negnvairuonnimqueenstaoll ubteionneffiortss, ppercoivfiicduinrbga an ucnoinqtueex tsso[l2u4t,i2o5n] .for specific urban contexts [24,25].",
+  "x0": 190.8849296,
+  "top": 67.89651800000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "GGrreeeenn rrooooffss ppllaayy aann iimmppoorrttaannt trorolele ini nrerdeudcuincign gthteh eeneenrgeyrg cyoncsounmsupmtiopnti oinn biunilbduinilgds-. inTghse. vTegheetavteiognet aatniodn suabnsdtrsauteb satcrta taes aecxtcealsleenxtc ienllseunltationrssu blayt olorswbeyrinlogw therei ncgootlhinegc oeloelcintrgic elloeacdtr iocf lbouadildoifnbgus ialdnidn gmsinanimdisminingi minidsoinogr ainnddo oourtadnodoro tuetmdopoerratteumrepse drautruirnegs hdoutr winegahthoetr w[2e1a,t2h6e]r. [E2v1a,2p6o]t.rEavnasppoirtartainosnp i(rEaTti)o, nth(eE Tp)r,othceesps rboyce wsshbiychw phliacnhtsp lraenletsasreel ewaasetewr avtaeprovuarp oinutro inthtoe atthmeoastpmhoesrpe,h feurret,hfeurr ctohnertrcibounttersib tuo tceosotloincgo tohlein sgurtrhoeusnudrirnogu anidr ianngda miritaignadtimngit tihgea tUinHgI tehffeeUctH. AIedfdfeitcito.nAadlldyi, ttihoen atyllpy,e tohfe vteygpeetaotfiovne gaentda ttihoen tahnicdktnheesst hoifc tkhnee ssusbosfttrhaetes cuabns tirnafltueecnacne inthfleu ethnecremthale ptheerfromrmalapnecref oorfm garneceen orfoogfrse.e nVarroiaotfiso.nVs airnia tthioen LsAinI tahnedL LAeIaaf nAdreLae aDfeAnrseitay D(LenAsDity) a(LmAoDn)ga dmiffonergednitf fpelraenntt psplaenctiessp eccoinestrcibounttrei btou tveatoriavtairoinasti oinn sthine thcoeocloinogli ncgapcaapciatcyi toyf ogfrgereene nroroofosf s[2[72]7.] A. As sgrgereenen rorooofsfs ccoonntitninuuee ttoo ggaaiinn ppooppuullaarriittyy ffoorr tthheeiirr eennvviirroonnmmeennttaalla anndd aesthetic benefits, policymakers and legislators must carefully consider design settings aesthetic benefits, policymakers and legislators must carefully consider design settings whenformulatinggreenroofpolicies. Thechoicebetweenintensiveandextensivegreen when formulating green roof policies. The choice between intensive and extensive green roofsandthespecificsoildepthrequirementsshouldbetailoredtosuittheplantselection, roofs and the specific soil depth requirements should be tailored to suit the plant selection, localclimate,buildinginfrastructure,andenvironmentaltargets. Effectiveincorporation local climate, building infrastructure, and environmental targets. Effective incorporation ofgreenroofdesignintourbanplanningcanmaximizethepotentialoftheseeco-friendly of green roof design into urban planning can maximize the potential of these eco-friendly installations,creatinggreener,moresustainableurbanenvironments[28].",
+  "x0": 187.653,
+  "top": 451.5758532,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "installations, creating greener, more sustainable urban environments [28].",
+  "x0": 169.64499999999992,
+  "top": 631.71095,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Greenroofdesignreliesontwocrucialcomponents: thecharacteristicsoftheplants, Green roof design relies on two crucial components: the characteristics of the plants, suchasLAIandplantheight;andthemetricsthatdefinethequalityofthesoillayer,likethe such as LAI and plant height; and the metrics that define the quality of the soil layer, like typeofsubstrate,soilmoisture,etc. LAIisanon-dimensionalquantityrepresentingtherathe type of substrate, soil moisture, etc. LAI is a non-dimensional quantity representing tioofthetotalone-sidedleafareatooneunitofgroundsoilsurfacearea,determinedbythe the ratio of the total one-sided leaf area to one unit of ground soil surface area, determined vegetationcanopy[29]. Thisparameterispivotalintheenergyperformanceofgreenroofs, by the vegetation canopy [29]. This parameter is pivotal in the energy performance of particularlyconcerningevaporationrates[30]. DifferentLAIvaluesleadtodiversetemgreen roofs, particularly concerning evaporation rates [30]. Different LAI values lead to peratureprofilesandheatfluxcharacteristics[31],influencingthewaterstoragecapacity andheattransferprocesses[32]. ItisimportanttonotethattheLAIvaluecansignificantly vary over time for different vegetation types due to various factors, such as vegetation species,growthstage,temperature,soilmoisturecontent,humidity,radiation,andsoilconstituents[33\u201335]. Therefore,understandingthesevariationsiscriticalforoptimisinggreen",
+  "x0": 187.653,
+  "top": 639.8708531999999,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 tion. 3of19",
+  "x0": 35.493,
+  "top": 55.05689000000007,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "reductionsinannualirrigationwaterallocations[37].",
+  "x0": 166.394,
+  "top": 298.5168532,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "2.2. SoilandThermalPropertiesofGreenRoofs",
+  "x0": 166.394,
+  "top": 521.5706385999999,
+  "col": "L",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "roofdesignsandunlockingtheirmaximumenergy-savingpotential. Thus,whenplanning andimplementinggreenroofprojects,carefulconsiderationofplantcharacteristicsandthe soillayerisessentialtoeffectivelyharnesstheirenvironmentalbenefits.",
+  "x0": 166.394,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "The issue of water scarcity within the Australian landscape particularly relates to the challenges posed by climate change. Australia, being a continent characterised by climatic extremes, grapples with considerable variability in water resources across its regions. Notably,inthesoutherntemperatezone,wherebothruralandurbanpopulations, as well as irrigated agriculture, are concentrated, water scarcity is a pressing concern. Australia\u2019sstoragecapacity, approximately5000cubicmeters(5mL)perperson, ranks amongthehighestintheworld. However,thissubstantialstoragecapacityisofparamount importance due to the highly variable water resources and the wide range of climatic conditions experienced in the region. In recent years, the southern part of Australia has faced declining rainfall patterns, a trend attributed to changes in regional climate systems [36]. This decline in rainfall has been particularly evident over the past three decades,withaprolongeddroughtperiodextendingfrom1997to2010. Itisworthnoting thatclimatechangeisbelievedtohaveexacerbatedthesedroughtconditions,leadingto",
+  "x0": 187.653,
+  "top": 135.32785320000005,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "NumerousstudieshaveexploredtheimpactofconstantLAIvaluesinvariousgreen roofsimulations[38,39]. Forinstance,RefahiandTalkhabiconductedresearchestimating energysavingsachievedusingagreenroofwithaconstantLAIvalueindifferentclimatic conditions. Theyfoundthatenergysavingsofapproximately8.5%couldbeachievedin hot\u2013dryclimates[40]. Theirfindingshighlightedthesignificanceofselectingappropriate vegetationbasedonspecificclimaticconditionstooptimisegreenroofperformance. Similarly,ChanandChowconductedastudysimulatingtheenergyperformanceofagreen roofwithaspecificLAIvalueof5,usingEnergyPlus. Byapplyingcertainparametersto theEcoRoofModel,theyprojectedadecreaseinenergyconsumptionforairconditioning by 0.09%, 1.34%, and 2.81% during different future periods (2011 to 2030, 2046 to 2065, and2080to2099)undervaryingweatherconditions[41]. Thisresearchunderscoresthe potentialenergy-savingbenefitsofgreenroofswithspecificLAIvalues,supportingthe notionthatgreenroofscaneffectivelyimproveenergyefficiencyinbuildings. Thesestudies collectively contribute to our understanding of the impact of LAI values on green roof performanceandhighlighttheimportanceofselectingappropriatevegetationanddesign parametersforgreenroofstoachieveoptimalenergy-savingoutcomes.",
+  "x0": 187.653,
+  "top": 311.0698532,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "TreeshavedemonstratedtheireffectivenessasvaluabletoolsformitigatingtheUHI effectandimprovingthermalcomfortinurbanareasbyprovidingincreasedshadeand transpiration[42]. Whenintegratedintogreenroofs,treescanfurtherenhancethethermal efficiency of typical green roof systems and add financial value to buildings [18,43\u201349]. Theircontributiontogreenroofsextendsbeyondmereaesthetics,astheyplayavitalrole in enhancing the environmental benefits of such structures. While some studies have investigatedtheindoorandoutdoorthermaleffectsandenergysavingsoftypicalgreen roofs, both extensive and intensive without trees [50\u201352], there has been relatively less explorationoftheenergy-savingpotentialofintensivegreenroofswithcanopytrees. This researchgappresentsanopportunitytodelvedeeperintothebenefitsofincorporatingtrees withinintensivegreenroofdesignsandunderstandingtheirimpactonenergyconsumption andthermalperformance. Intensivegreenroofswithcanopytreesofferseveraladvantages, includingincreasedshadeprovision,higherratesoftranspiration,andadditionalcooling effects. ThesetreescancreateamicroclimatethatmitigatestheUHIeffectandenhances theoverallthermalcomfortinurbanenvironments[53]. Theshadingeffectoftreesreduces directsolarradiationontheroofsurface,minimisingheatabsorptionandheattransferto thebuildingbelow. Simultaneously,theprocessoftranspirationfromthetreesreleases watervapour,coolingthesurroundingairandfurthercontributingtothecoolingofthe greenroof. Investigatingtheenergy-savingpotentialofintensivegreenroofswithcanopy",
+  "x0": 187.653,
+  "top": 537.3218532,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 4of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "tomoresustainableandeco-friendlybuildingpractices.",
+  "x0": 166.394,
+  "top": 135.32785320000005,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "urbanenvironments.",
+  "x0": 166.394,
+  "top": 336.1748532,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "development.",
+  "x0": 166.394,
+  "top": 449.1518532,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "2.3. AddressingtheKnowledgeGap",
+  "x0": 166.394,
+  "top": 471.3586386,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "treescanleadtovaluableinsightsforurbanplanners,architects,andbuildingowners[54].",
+  "x0": 166.394,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Understandingthespecificbenefitsandchallengesassociatedwithsuchgreenroofdesigns caninformdecisionsaboutimplementinggreeninfrastructureinurbanareasandcontribute",
+  "x0": 166.394,
+  "top": 110.22185320000006,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Thethermalpropertiesofsoilarestronglyinfluencedbyitswatercontent,whichplays acrucialroleinregulatingheattransferprocesseswithingreenroofs. Waterenhancessoil thermalconductivityandheatcapacity,facilitatingthedownwardtransmissionofheatand providingheatstoragecapabilities. Thisfeaturehelpstosuppresssoiltemperaturefluctuations,contributingtotheoverallthermalstabilityofthegreenroofecosystem. Moreover, themoisturecontentofthesoildirectlyimpactswateravailabilityforET.Additionally,the soilmoisturelevelhasimplicationsforthealbedoofthegreenroof. Wettersoiltendsto haveadarkcolourand,asaresult,exhibitsaloweralbedocomparedtodrysoil[55]. A loweralbedomeansthatthesoilsurfaceabsorbsmoresolarradiation,leadingtoincreased netsolarenergygainsandwarmersoiltemperatures[56]. Understandingtheeffectsofsoil moistureisessentialforinformingsustainableirrigationandwatermanagementstrategies thatcanoptimisetheecologicalfunctionsofgreenroofs. Properirrigationpracticescan ensurethatsoilmoisturelevelsaremaintainedatappropriatelevels,promotinghealthy vegetationandefficientET[57]. Efficientwatermanagementcontributestothecooling effectsofgreenroofs,reducingUHIeffectsandenhancingtheoverallthermalcomfortin",
+  "x0": 187.653,
+  "top": 147.88085320000005,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "While soil moisture characteristics and their interactions with meteorological conditions like water scarcity have been extensively studied in natural and semi-natural environments, such as forests, croplands, and urban green spaces [58,59], research in constructedgreenroofecosystemsisrelativelyscarce. Constructedgreenroofsinvolve morehumaninputsintermsofmaterialsandmanagement,whichcaninfluencethesoil moisturedynamicsdifferentlyfromnaturalecosystems. Bridgingthisresearchgapcan providevaluableinsightsforenhancingtheperformanceandsustainabilityofgreenroofs inurbanenvironments,promotingmoreeffectiveurbanplanningandgreeninfrastructure",
+  "x0": 187.653,
+  "top": 348.72785319999997,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Fromtheextensiveliteraturereview,itisevidentthatthereisasignificantprogress inunderstandingthevariousbenefitsofgreenroofsinthecontextofurbaninfrastructure.",
+  "x0": 187.653,
+  "top": 487.1098532,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Despitethisprogress,thereremainsanunderlyinggapinourknowledgeconcerningtheir integration into urban environments and their specific impact on energy consumption, especiallyinthecontextofdifferentclimatesandbuildingstructures.Whileexistingstudies hasprovidedsomeinsightsontheroleofgreenroofsinreducingenergyusage,enhancing thermal comfort, and mitigating urban heat island effects, there is a need for more comprehensiveandlocation-specificresearch. Factorssuchasregionalclimatevariations, building types, and diverse vegetation choices necessitate a deeper exploration of how greenroofscanbetailoredtomaximizetheirenergy-savingpotentialwhileaddressinglocal environmentalandinfrastructuralchallenges. Thisstudyrepresentsafirst-of-its-kindeffort inmodellingacomplexgreenroofsystemfeaturingdiverseplantvarietiesandvarious topographicalfeatureswithinarapidlyexpandingurbanareainMelbourne. Furthermore, theresearchsubstantiatestheeffectivenessofretrofittingbuildingswithgreenroofsasa viablemeansofconservingenergyinurbanstructures. Theadoptionofgreenroofsfor otherbuildingsinMelbourne\u2019sCentralBusinessDistrict(CBD)holdssubstantialpromise for realising significant energy-saving advantages and presents a practical solution for large-scaleretrofittingprojects,andthisstudybecomesthebasecaseforencouragingthis transition. Thefindingsofthisstudyunderscorethecriticalimportanceofconsidering keyvariables,suchastheLeafAreaIndex(LAI),soilmoisturelevels,plantheight,and vegetationtypes,whenselectinganddesigninggreenroofs. ByconcentratingontheTreasuryPlacebuildinginMelbourne,Australia,thisstudyprovidesvaluableinsightstailored",
+  "x0": 166.394,
+  "top": 512.2158532,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 5of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "for the advancement of sustainable urban development.",
+  "x0": 169.22299840000002,
+  "top": 101.83378999999991,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "advancementofsustainableurbandevelopment.",
+  "x0": 166.394,
+  "top": 110.22185320000006,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "3. Design Concept\u2014Green Roof",
+  "x0": 169.22299840000002,
+  "top": 126.67336999999986,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "3. DesignConcept\u2014GreenRoof",
+  "x0": 166.394,
+  "top": 132.47845160000008,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "parbaocutitc ebsesatn pdrtahceticineds uasntdry t.he industry.",
+  "x0": 166.095,
+  "top": 283.44929599999955,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "sidering key variables, such as the Leaf Area Index (LAI), soil moisture levels, plant height, and vegetation types, when selecting and designing green roofs. By concentrating on the Treasury Place building in Melbourne, Australia, this study provides valuable insights tailored to the specific urban context, while also shedding light on broader implications to the specific urban context, while also shedding light on broader implications for the",
+  "x0": 169.2229984,
+  "top": 50.595518000000084,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The Treasury Place (Figure 2), also known as the State Government Office in MelThe Treasury Place (Figure 2), also known as the State Government Office in Melbourne, was constructed in the 1960s and currently houses the Department of Treasury bourne,wasconstructedinthe1960sandcurrentlyhousestheDepartmentofTreasury and Finance (DTF) and the Victorian Government Department of Premier and Cabinet and Finance (DTF) and the Victorian Government Department of Premier and Cabinet (DPC) with five levels of office spaces. The proposed green roof for the Treasury Place (DPC) with five levels of office spaces. The proposed green roof for the Treasury Place serves a twofold purpose. Firstly, it aims to demonstrate the successful retrofitting of serves a twofold purpose. Firstly, it aims to demonstrate the successful retrofitting of green roofs on existing buildings, breaking down perceived barriers to green roof retrofits greenroofsonexistingbuildings,breakingdownperceivedbarrierstogreenroofretrofits among stakeholders and communities. Secondly, the \u201cGreen Our Rooftop\u201d project draws amongstakeholdersandcommunities. Secondly,the\u201cGreenOurRooftop\u201dprojectdraws inspiration from the concept of a \u201cGarden of Victorian Landscapes\u201d and seeks to apply inspirationfromtheconceptofa\u201cGardenofVictorianLandscapes\u201dandseekstoapply research-based design principles to trial and test various conditions, furthering the science research-baseddesignprinciplestotrialandtestvariousconditions,furtheringthescience of green roofs in Melbourne, Australia. The project also aims to provide a space for learnofgreenroofsinMelbourne,Australia. Theprojectalsoaimstoprovideaspaceforlearning ing and promoting green roofs, where people can view, learn, and share information andpromotinggreenroofs,wherepeoplecanview,learn,andshareinformationaboutbest",
+  "x0": 190.46292800000003,
+  "top": 142.51298599999984,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Figure 2. Treasury Place in Melbourne and the location of the proposed green roof [60]. Figure2.TreasuryPlaceinMelbourneandthelocationoftheproposedgreenroof[60].",
+  "x0": 169.224,
+  "top": 597.5057,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "TThheed deessiiggnn ccoonncceepptt ooff tthhee pprrooppoosseedd ggrreeeenn rrooooff ffoorr tthhee TTrreeaassuurryyP Pllaaccee iiss iinnssppiirreedd bbyy tthhee ddiivveerrssiittyy ooff VVicicttoorriiaann ppllaanntt ttyyppeess oorr bbioiorreeggiioonnss aanndd tthheet tooppooggrraapphhyy ooff tthhee VVicicttoorriaiann pplalaininss..T Thhrroouugghht thheeu usseeo offp piixxeelliissaattiioonna annddg grriiddm moorrpphhiinnggt teecchhnniiqquueess,,t thheed deessiiggnnr reeflfleeccttss tthhisisd diviveersristiyt,yc, rceraetaintign\u201cgb \u201ciobrieogrieognios\u201dnso\u201dn othne tghree egnrereono frpoloafn p(Flaignu (rFeig3u)aren d3)p aonsidti opnoisnigtiothneimng atthdemiff earte dnitffheeriegnhtt shetoigdhetsm toon dsetrmatoentshterattoep tohger taopphoyg(rFaipghuyr e(F4i)g.ure 4).",
+  "x0": 187.653,
+  "top": 621.31528,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 6of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Figure3.ProposedbioregionsfortheTreasuryPlacegreenroof.",
+  "x0": 166.394,
+  "top": 758.7526624,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Figure 3. Proposed bioregions for the Treasury Place green roof.",
+  "x0": 167.06799999999998,
+  "top": 763.8547,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Land 2023, 12, x FOR PEER REVIEW 7 of 20 L and2023,12,2105 7of19",
+  "x0": 36.688,
+  "top": 48.42502000000013,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "a",
+  "x0": 40.138329999999996,
+  "top": 98.172053,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "20cm",
+  "x0": 158.04733000000002,
+  "top": 194.62577299999987,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "b (00,.20,. 20,.40, .a4n,adn 0d.60 m.6)m (a))( a S)ecSteicotnios,n (sb,)( b V)isVuiasuliazlaitziaotnio. n.",
+  "x0": 40.138329999999996,
+  "top": 536.9003539999999,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "OtwayRanges,andtheGippslandHighlands).",
+  "x0": 166.394,
+  "top": 653.1468532,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "ans, Otway Ranges, and the Gippsland Highlands).",
+  "x0": 169.21559127999993,
+  "top": 658.5987571999999,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Figure4. Proposedtopographiesforthegreenroofthatisabstractedwithinfourdifferentlevels Figure 4. Proposed topographies for the green roof that is abstracted within four different levels (0,",
+  "x0": 166.394,
+  "top": 555.7546624,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "To represent Victoria\u2019s topography, the designers abstracted it into four different To represent Victoria\u2019s topography, the designers abstracted it into four different heightsfromthegreenroofsurface(0,0.2,0.4,and0.6m),usinggardenedgerestraints heights from the green roof surface (0, 0.2, 0.4, and 0.6 m), using garden edge restraints andvoidformerswith200mmheightincrements. Thisabstractionresultedinagreenroof and void formers with 200 mm height increments. This abstraction resulted in a green roof thatshowcasesbothlowandflatbioregions(e.g.,theMalleeandtheWesternPlains)and that showcases both low and flat bioregions (e.g., the Mallee and the Western Plains) and undulatingandhighareas(e.g.,theGreatDividingRanges,GoldFieldRanges,Grampians, undulating and high areas (e.g., the Great Dividing Ranges, Gold Field Ranges, GrampiThe concept design of the green roof visually demonstrates the diversity of VictoThe concept design of the green roof visually demonstrates the diversity of Victorian rianplanttypesthroughacolour-codedrepresentationofthebioregions(Figure3). Each plant types through a colour-coded representation of the bioregions (Figure 3). Each 1 m 1m\u00d71m plot on the green roof is planted with species that represent a specific biore\u00d7 1 m plot on the green roof is planted with species that represent a specific bioregion, gion,creatingavisualrepresentationofvariouslandscapetypologiesfoundwithinthe creating a visual representation of various landscape typologies found within the state. state. TheproposedgreenrooffortheTreasuryPlacerepresentsauniqueandinnovative The proposed green roof for the Treasury Place represents a unique and innovative proproject. Itservesasaplatformtoexplorethepotentialbenefitsofgreenroofs,whilealso ject. It serves as a platform to explore the potential benefits of green roofs, while also acacknowledgingtheimportanceofconsideringtheirlimitations. Thisprojectnotonlycelknowledging the importance of considering their limitations. This project not only celeebratesthenaturaldiversityofVictorianlandscapesbutalsocontributestosustainable brates the natural diversity of Victorian landscapes but also contributes to sustainable buildingpracticesintheurbanenvironment. Aswedelveintothespecificcasestudyof building practices in the urban environment. As we delve into the specific case study of",
+  "x0": 187.653,
+  "top": 590.3818532,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "LaLnadnd2 022032,31, 21,22, 1x0 F5OR PEER REVIEW 8 8oof f2109",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "u4r.b Calnimdeavtee lCoopnmdeintito.n",
+  "x0": 166.394,
+  "top": 172.98685320000004,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "4. ClimateCondition in the city.",
+  "x0": 166.394,
+  "top": 195.24345160000007,
+  "col": "L",
+  "page": 10,
+  "heading": true
+ },
+ {
+  "text": "and the highest level of energy consumption for cooling. andthehighestlevelofenergyconsumptionforcooling.",
+  "x0": 168.80600400000012,
+  "top": 407.2738239999996,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "2020).",
+  "x0": 168.80399999999997,
+  "top": 711.4324,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "tion\u201d,2020).",
+  "x0": 166.394,
+  "top": 715.9881248,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "the Treasury Place building in Melbourne, Australia, we explore the rationale behind the chosen parameter values and ranges. This exploration will shed light on the consideratthioenTsr ethasaut rgyuPidlaecde tbhue isldeliencgtiionnM ofe ltbhoeuser npea,rAamusettrearlsia a,nwde tehxepirl oimreptlhiceartaiotinosn faoler ebneehrignyd ethffiecchieonsecny pina ruarmbeatne renvavliuroensmanedntrsa.n Bgye se.xTahmisineixnpglo trhaet ivoanliwdiiltlys hofe dpalirgahmteotnert hcehcooicnessi daenrda ttiohneisr tahdaatpgtuaibdielidtyt htoe svealreicotuiosn coonfttehxetsse, pwaer aamime tteor scaonndtritbhuetier itmo pal ibceatttieorn usnfodreresntearngdyinegffi ocfi ehnocwy ignrueerbna rnooenfsv ciraonn bmee onptst.imByiseedxa tmo ienninhgantchee tvhaeliird ietnyeorgfyp-asraavminegt ecracphaociictyes aanndd stuhpepiroardt asupst-- atbaiinliatyblteo uvrabraionu dsecvoenlotepxmtse,nwt.e aimtocontributetoabetterunderstandingofhowgreen roofscanbeoptimisedtoenhancetheirenergy-savingcapacityandsupportsustainable",
+  "x0": 168.804,
+  "top": 71.88238000000001,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Melbourne\u2019s climate is classified as a temperate oceanic climate according to the K\u00f6ppen climate classification. The city experiences hot summers, typically from December Melbourne\u2019s climate is classified as a temperate oceanic climate according to the to February, with a mean monthly maximum temperature of 25.3 \u00b0C. During summer, K\u00f6ppenclimateclassification. Thecityexperienceshotsummers,typicallyfromDecember Melbourne\u2019s maximum temperatures reach up to 40 \u00b0C [61]. On average, the city has nine to February, with a mean monthly maximum temperature of 25.3 \u25e6C. During summer, extremely hot days with temperatures exceeding 35 \u00b0C each year. However, climate Melbourne\u2019smaximumtemperaturesreachupto40\u25e6C[61]. Onaverage,thecityhasnine change modelling by the Bureau of Meteorology (BOM) and CSIRO predicts an increase extremelyhotdayswithtemperaturesexceeding35\u25e6Ceachyear. However,climatechange in the number of extremely hot days in Melbourne. By 2030, it is forecasted to have 11 modellingbytheBureauofMeteorology(BOM)andCSIROpredictsanincreaseinthe such days annually, and by 2070, this number is expected to rise to 20 days per year. These numberofextremelyhotdaysinMelbourne. By2030,itisforecastedtohave11suchdays projections indicate a trend towards more frequent and intense heatwaves in Melbourne annually,andby2070,thisnumberisexpectedtoriseto20daysperyear. Theseprojections due to climate change. It underscores the importance of implementing effective strategies, indicateatrendtowardsmorefrequentandintenseheatwavesinMelbourneduetoclimate such as green roofs, to mitigate the impacts of urban heat and improve thermal comfort change. Itunderscorestheimportanceofimplementingeffectivestrategies,suchasgreen roofs,tomitigatetheimpactsofurbanheatandimprovethermalcomfortinthecity.",
+  "x0": 190.0453980000001,
+  "top": 189.41998599999977,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Figure 5 displays the mean maximum temperature distribution for the year 2020, recFigure 5 displays the mean maximum temperature distribution for the year 2020, orded at the Melbourne Olympic Park station (Location: 086338). As shown in Figure 5, recordedattheMelbourneOlympicParkstation(Location: 086338). AsshowninFigure5, January is the hottest month in Melbourne, and thus, it was selected as the preferred date JanuaryisthehottestmonthinMelbourne,andthus,itwasselectedasthepreferreddate for conducting simulations and field measurements. This decision allows us to consider forconductingsimulationsandfieldmeasurements. Thisdecisionallowsustoconsider the worst-case scenario with the highest level of urban air temperature, thermal distress, theworst-casescenariowiththehighestlevelofurbanairtemperature,thermaldistress,",
+  "x0": 190.04539800000015,
+  "top": 343.19592399999954,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "FFiigguurree 55.. MMeeaann mmoonntthhllyy mmaaxxiimmuumm tteemmppeerraattuurree iinn MMeellbboouurrnnee ((OOllyymmppiicc PPaarrkk,, SSttaattiioonn nnuummbbeerr:: 086338) (2013\u2013present) (Source: BOM, \u201cMelbourne (Olympic Park), Victoria Weather observation\u201d, 086338) (2013\u2013present) (Source: BOM, \u201cMelbourne (Olympic Park), Victoria Weather observa-",
+  "x0": 166.394,
+  "top": 688.2727,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ThewindspeedinMelbournevariesdependingonthetimeofdayandtheseason.",
+  "x0": 187.653,
+  "top": 735.9678532,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Typically,windspeedsarelowestatnightandearlymorningbeforesunrise. Asthesurface heats up during the day, turbulence induced by the surface heat increases wind speed. Weatherphenomena,suchasshowersandthunderstorms,canalsoimpactwindspeed.",
+  "x0": 166.085,
+  "top": 748.5208532,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 9of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ings in urban environments.",
+  "x0": 167.96260400000003,
+  "top": 154.81855399999972,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "urbanenvironments.",
+  "x0": 166.394,
+  "top": 160.43385320000004,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "33 pp.mm .inin ssuummmmeerr ((11 JJuullyy 11997700 ttoo 99 AAuugguusst t22001199) )[[6633]]. .",
+  "x0": 166.394,
+  "top": 394.9514,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "5. Methodology",
+  "x0": 166.394,
+  "top": 616.3204516,
+  "col": "L",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "5.1. Tools(DesignBuilderandEnergyPlus) investigatesthegreenroofs.",
+  "x0": 166.394,
+  "top": 629.7206386,
+  "col": "L",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "The wind speed in Melbourne varies depending on the time of day and the season. Typically, wind speeds are lowest at night and early morning before sunrise. As the surface heats up during the day, turbulence induced by the surface heat increases wind speed. Weather phenomena, such as showers and thunderstorms, can also impact wind speed. Additionally, early spring and late winter often experience extremely windy days. Additionally, early spring and late winter often experience extremely windy days. On On 3 September 1982, a strong wind gust of 120 km/h was recorded in the area [62]. Figure 3September1982,astrongwindgustof120km/hwasrecordedinthearea[62]. Figure6 6 illustrates the wind direction and speed at the Olympic Park in Melbourne at 3 pm durillustratesthewinddirectionandspeedattheOlympicParkinMelbourneat3pmduring ing summer. This information is valuable for understanding the local wind conditions, summer. Thisinformationisvaluableforunderstandingthelocalwindconditions,which which is crucial in the energy performance and thermal comfort of green roofs and buildiscrucialintheenergyperformanceandthermalcomfortofgreenroofsandbuildingsin",
+  "x0": 189.203,
+  "top": 39.50138000000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "FFiigguurree 66.. WWiinndd ssppeeeedd aanndd WWiinndd ddiirreeccttiioonn iinn MMeellbboouurrnnee ((OOllyymmppiicc PPaarrkk,, SSttaattiioonn nnuummbbeerr:: 008866228822)) aatt",
+  "x0": 166.394,
+  "top": 383.3117,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "IInn tthhisiss tsutuddy,yt,h tehcel icmliamtiactidca dtaawtae wreeorbe toaibnteadinferdom frotwmo tmwaoi nmsaoiunr cseosu.rFcierss.t lFy,irdsatltya,w deartea dweerrive edderfirvoemd ftrhoemn ethaere nsetaBruesrte aBuuroefaMu oeft eMoreoteloogroylo(BgOy M(B)OwMe)a wtheearthsteart siotantitoont thoe tThree TarseuarsyPulrayc ePlbauciel dbiunigld;itnhge; BthOeM BOprMov pidroevsirdeegsi orengailocnlaiml caltiimcaptaicr apmareatemrsetseursc hsuacsha airs taeimr tpeemrapteurrae(t \u25e6 uCr)e, r(e\u00b0Cla)t,i vreelhautimvei dhituym(%id)i,tyso (l%ar)r, asdoilaatri ornad(Wiat/iomn 2 )(,Wan/mdw2),i nadndsp weeidnd(m sp/es)edfo r(mth/es)b froora dthere abrreoaadoferM aerlebao oufr nMee.lTbhoeusrener.e gTihoensael rdeagtiaonsearl vdeadtaa ssearvbeads isasf oar buansdise frostra unnddinegrstthanedgiennge trhael cgleimneartaicl ccloimndaittiico cnosninditthioenvs iicnin tihtye ovfictihneitTyr oefa sthuery TPrelaacseu.rySe Pcloancde.l yS,eacownedaltyh, ear wsteaatitohnerw staasitniostna lwleads oinnsttahleletdo pono fththe etobpu ioldf itnhge btouicladpintugr teot hcaepltoucrael -tshcea lleoccalilm-scaatilce ccolinmdaittiico ncosnsdpietcioifincs tsoptehceifiTcr etoa stuhrey TPrleaacseuaryn dPliatsceg raenedn irtos ogfr.eTehni srosotaf.t iTohnics osntatitniouno ucoslnytimnuoonuitsolyre mdothneitroerleedv atnhte crleilmevaatinct pclaimraamtiect perasr,aimnceltuerdsi,n igncaluirdtienmg apierr taetmurpee,rraetluarteiv, reehlautimveid hiutym, isdoiltayr, sroadlaira rtiaodni,ataionnd, wanindd wspinede dspaetetdh eaitm thme eidmiamteedsiitaet.e Tshitee.r eTchoer dreecdodrdaetad fdroamta tfhroismlo tchails wloecaatlh weresattahteior nstwateioren thenusedasinputsforthesimulationmodelofthisstudy,whichalsohelpedvalidatethe were then used as inputs for the simulation model of this study, which also helped valiexistingscenariosandtheusedsimulationmodel,ensuringtheaccuracyandreliability date the existing scenarios and the used simulation model, ensuring the accuracy and reofthefindings. Thiscomprehensiveapproachallowsforadeeperunderstandingofthe liability of the findings. This comprehensive approach allows for a deeper understanding energyimpactandelectricalenergyconservationperformanceoftheappliedgreenroof of the energy impact and electrical energy conservation performance of the applied green scenariosinthespecificcontextoftheTreasuryPlaceinMelbourne.",
+  "x0": 187.653,
+  "top": 418.32185319999996,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "roof scenarios in the specific context of the Treasury Place in Melbourne.",
+  "x0": 167.96302999999997,
+  "top": 598.15781,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Inthisstudy,DesignBuilder[64]version6wasusedtobuildtheenergymodel,and EnergyPluswasusedtoassesstheenergy-savingcapacityoftheproposedgreenroofon theTreasuryPlacebuilding. Couplingthesetoolsfacilitatesbuildingthemodelandfurther",
+  "x0": 187.653,
+  "top": 645.4708532,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "DesignBuilderisabuildingsimulationsoftwarethatallowsuserstomodel,analyse, and optimise the energy performance of buildings. It offers a user-friendly interface, makingitaccessibletobothexpertsandnon-expertsinbuildingenergysimulation. The softwareiscapableofintegratingvariousbuildingcomponents,suchaswalls,windows, roofs,andHVACsystems,tocreateadetailedvirtualmodelofthebuilding. Userscan inputspecificbuildingmaterials,constructiondetails,occupancyschedules,andHVAC settingstoaccuratelyrepresentthebuilding\u2019scharacteristics.",
+  "x0": 187.653,
+  "top": 695.6828532,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 10of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "inMelbourne.",
+  "x0": 166.394,
+  "top": 273.4108532,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "5.2. SimulationScenarios",
+  "x0": 166.394,
+  "top": 358.3816386,
+  "col": "L",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "EnergyPlusisasophisticatedbuildingenergysimulationsoftwarethatcombinesbuildingloadanalysis,systemthermodynamics,andDOE-2programstoaccuratelymodeland simulatehourlybuildingenergyconsumptionundervariousparameters,includingloads, schedules,andweatherconditions[16]. TheEcoRoofmodel,alsoknownastheintegrated GreenRoofModelwithinEnergyPlus,isacommonlyemployedtoolforexamininghow greenroofsimpactabuilding\u2019sthermalefficiencyandofferinginsightsintotheattributes ofthebuilding\u2019sthermalenvelope. Thismodel,referredtoasEcoRoof,wasinitiallyintroducedandvalidatedbySailoretal.[16]. ThefulldescriptionoftheEcoRoofmodelandits integrationwithEnergyPluscanbefoundinthepublishedresearchofSailoretal.[16]",
+  "x0": 187.653,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "ThroughtheintegrationofDesignBuilder,EnergyPlus,andtheEcoRoofmodel,this studywasabletoleveragethepowerfulcapabilitiesofthesetoolstoanalysetheproposed green roof\u2019s energy performance comprehensively. The simulation considered various design settings and optimisation scenarios to determine the most effective configuration for maximising energy efficiency and sustainability in the Treasury Place building",
+  "x0": 187.653,
+  "top": 210.64585320000003,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "However,previouscategorisationsofgreenroofs(intensive,semi-intensive,andextensive)donotprovidesufficientdetailforpartitionedgreenroofswithmultipleplantspecies andvaryingsoillayers. Zhengetal.[65]andKumaretal.[66]highlightedtheimportance ofaccuratelyrepresentinggreenroofsdowntotheplant/biomelevel,asparameterssuch asLAI,soildepth,andleafreflectivitycansignificantlyaffectenergysavings.",
+  "x0": 187.653,
+  "top": 285.9638532,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "The following scenarios were evaluated to understand the impact of the various parameters of the green roof on the electricity load for colling: the base case (no green roof),theproposedgreenroof(bythedesigner),andvariousoptimisationscenariosfor LAI,plantheight,soilmoisture,andalsoadding50%extratreecoverage.",
+  "x0": 187.653,
+  "top": 374.1328532,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Thebasecaseinvolvedmodellingtheexistingbuildingwithoutanygreenroofintervention. Figure 7 shows the model of the base case scenario considered for the case studyonoptimisationofdifferentparameterofthegreenroof. Thisscenarioallowedus toestablishabaselineforthebuilding\u2019senergyconsumptionandthermalperformance undertypicalclimaticconditionsinMelbourne. Thegreenroofdesign,includingtwoplant types(lowcanopyandtrees),threeLAIparameters,fourplantheightvalues,andfoursoil moisturelevels,wasintegratedintotheproposedgreenroofscenario. These14scenarios aimedtoevaluatethepotentialenergy-savingbenefitsandthermalcomfortimprovements associated with implementing the green roof on the Treasury Place building and were testedseparately. Inaddition,aseriesofoptimisedscenarioswereexaminedtoassessthe capabilityofthegreenrooffurtheranddeterminethemostoptimumdesignsettingsfor thegreenroof. Thesescenariosinvolvedvaryingcombinationsofplanttypes(Table1),LAI values,plantheights,soilmoisturelevels,andtreecoveragetoanalysetheirindividual andcombinedeffectsonenergyconsumptionandthermalperformance. Thegoalwasto identifytheoptimalconfigurationthatmaximisesenergyefficiencyandsustainabilityfor theproposedgreenroof. Throughthecomprehensiveanalysisofthesescenarios,thisstudy providesvaluableinsightsintothepotentialenergy-savingcapacityofthegreenroofon theTreasuryPlacebuilding,supportinginformeddecisionmakingforsustainablebuilding designandgreenroofimplementationinurbanenvironments.",
+  "x0": 187.653,
+  "top": 424.3448532,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 11of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Figure7.BasecasemodelinDesignBuilderforthecasestudy.",
+  "x0": 166.394,
+  "top": 433.8016624,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Figure 7. Base case model in DesignBuilder for the case study. Table1.SimulationParameters.",
+  "x0": 160.91780595999995,
+  "top": 448.7314,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Table 1. Simulation Parameters.",
+  "x0": 160.91780595999995,
+  "top": 472.2511,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Parameter OptimisedValue LAI (m2/m2) 1.08",
+  "x0": 172.371,
+  "top": 476.6696624,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Plant height (m) 0.4",
+  "x0": 160.91899999999998,
+  "top": 568.5413799999999,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "SoilMoisture[0.1](bars) 0.30 .3 Soil Moisture [0.1] (bars) Increase tree coverage (%) +50% Increasetreecoverage(%) +50%",
+  "x0": 172.371,
+  "top": 617.50138,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "6. Results",
+  "x0": 166.394,
+  "top": 693.2794516,
+  "col": "L",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "study provides valuable insights into the potential energy-saving capacity of the green",
+  "x0": 160.91799840000004,
+  "top": 42.040653999999904,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "building design and green roof implementation in urban environments.",
+  "x0": 160.91799840000004,
+  "top": 67.65978999999993,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Parameter Op0t.i6m9(iAsevder aVgaelLuAe Ioftheproposedgreenroof) LAI(m2/m2) 0.619. 0(8Average LAI of the proposed green roof)",
+  "x0": 160.91899999999998,
+  "top": 491.56137999999993,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "2.5 2.5 0.2 0.2 Plantheight(m) 0.33(Averageplantheightoftheproposedgreenroof)",
+  "x0": 311.212,
+  "top": 524.0941247999999,
+  "col": "R",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "0.33 (Average plant height of the proposed green roof)",
+  "x0": 299.87899999999996,
+  "top": 561.5213799999999,
+  "col": "R",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "0.4",
+  "x0": 299.87899999999996,
+  "top": 575.5013799999999,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "0.60 . 6",
+  "x0": 299.87899999999996,
+  "top": 587.1361248,
+  "col": "R",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "0.10 .1",
+  "x0": 299.87797919999997,
+  "top": 602.8961247999999,
+  "col": "R",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "0.50 (.5D(eDfaefualut lstosoili lmmooiissttuurree ooff tthheep proropposoesdedgr geerneernoo rfo)of) 0.6 0.6",
+  "x0": 299.87899999999996,
+  "top": 631.48138,
+  "col": "R",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "Theimpactofgreenroofparametersontheperformanceofgreenroofsettingsinterms ofcoolingelectricloadswasevaluated.TheevaluationincludeschangingtheplantLAIand heightandthesoilmoisturecontentandaddinga50%canopytreecoveragepercentage.",
+  "x0": 187.653,
+  "top": 708.9808532,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 roof on the Treasury Place building, supporting informed decision making for sustain1a2bolfe1 9",
+  "x0": 35.493,
+  "top": 54.88028199999985,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "percentage.",
+  "x0": 168.78200400000006,
+  "top": 52.50164199999983,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "6.1. Impact of LAI",
+  "x0": 168.78200400000006,
+  "top": 77.34122199999979,
+  "col": "L",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "6.1. ImpactofLAI",
+  "x0": 166.394,
+  "top": 97.45963859999995,
+  "col": "L",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "consumption for each scenario over 24 h.",
+  "x0": 168.7830060000001,
+  "top": 157.25873799999954,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "consumptionforeachscenarioover24h.",
+  "x0": 166.394,
+  "top": 175.97585320000007,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "LAI of 2.5 LAI of 1.08 Actual green roof Baseline (0.5 Soil moisture)",
+  "x0": 114.06060000000002,
+  "top": 207.06729999999993,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "303 304 305 306 307 308",
+  "x0": 149.76000000000002,
+  "top": 281.6467,
+  "col": "L",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "Plant height of 0.6 Plant height of 0.4 Adding 50% trees Plant height of 0.2 Actual green roof Actual Green roof Baseline",
+  "x0": 84.6003,
+  "top": 339.7863,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "305.5 306 306.5 307 307.5",
+  "x0": 149.70000000000002,
+  "top": 439.0266,
+  "col": "L",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "Increase tree coverage (%).",
+  "x0": 168.77910000000006,
+  "top": 500.35319999999996,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "(D)Increasetreecoverage(%).",
+  "x0": 166.098,
+  "top": 505.6866624,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "roend urecdinugcitnhge HthVe AHCVAsyCst seymsteelmec terlieccltoriacd lso.ads.",
+  "x0": 166.394,
+  "top": 626.638924,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "66..22.. IImmppaacctt ooff SSooiill MMooiissttuurree",
+  "x0": 166.394,
+  "top": 650.1226386,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "LAI and height and the soil moisture content and adding a 50% canopy tree coverage",
+  "x0": 168.78200400000006,
+  "top": 39.72213399999987,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "The results of the different scenarios were compared and analysed to evaluate the",
+  "x0": 190.02240000000006,
+  "top": 93.12071799999978,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "changes in energy consumption. The baseline scenario, which represents a bare roof, was The results of the different scenarios were compared and analysed to evaluate the compared to the actual green roof-settings scenario. Furthermore, the LAI was increased changesinenergyconsumption. Thebaselinescenario,whichrepresentsabareroof,was to 1.08 and then further increased to 2.5, and the corresponding effects on cooling electriccomparedtotheactualgreenroof-settingsscenario. Furthermore,theLAIwasincreased ity loads were examined. The results, presented in Figure 8A, demonstrate the energy to1.08andthen furtherincreasedto2.5, andthecorrespondingeffectsoncoolingelec-",
+  "x0": 168.78200400000006,
+  "top": 105.96034599999973,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "tricityloadswereexamined. Theresults,presentedinFigure8A,demonstratetheenergy",
+  "x0": 166.394,
+  "top": 163.42285320000008,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Soil moisture of 0.6",
+  "x0": 310.7997,
+  "top": 195.6676,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Soil moisture of 0.3",
+  "x0": 310.7997,
+  "top": 214.92759999999998,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Soil moisture of 0.1",
+  "x0": 310.7997,
+  "top": 234.1273,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Actual green roof Actual green roof",
+  "x0": 314.34,
+  "top": 247.44669999999996,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Baseline",
+  "x0": 351.17999999999995,
+  "top": 272.587,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "305.5 306 306.5 307 307.5",
+  "x0": 379.79999999999995,
+  "top": 293.94669999999996,
+  "col": "R",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "(A) (B)",
+  "x0": 180.4232400000001,
+  "top": 313.01863599999956,
+  "col": "R",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "Baseline 305.5 306 306.5 307 307.5",
+  "x0": 121.08000000000001,
+  "top": 415.8666,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "(C) (D)",
+  "x0": 180.72183600000002,
+  "top": 458.51805399999955,
+  "col": "R",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "FFiigguurree 88.. TThhee HHVVAACC ssyysstteemm eelleeccttrriicc ccoonnssuummppttioionn oof fththee vvaariroiouus sininvevsetsitgiagtaetde dgrgereene nroroofo sfestteitntignsg isn MJ for 24 h under different optimisation scenarios (A) LAI, (B) Soil Moisture, (C) Plant height, (D) inMJfor24hunderdifferentoptimisationscenarios(A)LAI,(B)SoilMoisture,(C)Plantheight,",
+  "x0": 166.394,
+  "top": 477.19259999999997,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "When comparing the green roof scenarios with the bare roof (baseline), it is evident Whencomparingthegreenroofscenarioswiththebareroof(baseline),itisevident that the actual green roof settings resulted in a slight reduction in the cooling electric load thattheactualgreenroofsettingsresultedinaslightreductioninthecoolingelectricload ooff 00.3.344%%.. TThhiiss oouuttccoommee ssuuggggeessttss tthhaatt ggrreeeenn rrooooff sseettttiinnggss ccaann ssaavvee eenneerrggyy aanndd rreedduuccee tthhee ccoooolliinngg llooaadd.. MMoorreeoovveerr,, tthhee LLAAII wwaass iinnccrreeaasseedd ttoo 11..0088,, aanndd aa ffuurrtthheerr ddeeccrreeaassee iinnc coooolliinngg eelleeccttrriicciittyy llooaaddss wwaass oobbsseerrvveedd. .TTheh eeneenregryg ycocnosnusmumptpiotnio dnrdoproppepde 0d.306.%36 c%omcopmarpeadr etod tthoe tahcetuaaclt ugarleegnre reonofr osoettfisnegttsi,n lgesa,dlienagd itno ga ttootaalt orteadlurcetdiounc toiof n0.o70f%0. 7c0o%mpcoamrepda troe tdhteo btahree broaoref. rIonotfe.reInsttienregslyti,n ignlcyr,einascirnegas tinhge tLhAeIL tAoI 2to.5 2r.e5sruelstuedlt eidn ilnesles sosfo afna neefffefectc tththaann 11..0088 ooff 00..0022%%.. TThheerreefoforree,,o ouutto offt htehev avrairoiuosuisn ivnevsetisgtiagteadtedva vluaeluseosf othf ethLeA LI,A1I.,0 18.0h8a dhathde thhieg hheigshtiemstp iamctpoanct",
+  "x0": 190.02,
+  "top": 524.16238,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "VVaarrioiouussc hchananggesesin inth tehseo islomil omisotuisrteulreev elelsvweles rweeexrae mexinaemdi.nTehde. sTchene asrcieonsawriioths rwedituhc erdesdouilcmedo sisotiul rmeoleisvteulrseo lfev0e.1lsa onfd 0.01. 3anadn d0.i3n acnreda sinecdresaosiledm sooisilt umroeiostfu0r.e6 owf e0r.6e wevearleu eavteadlu.aTtehde. results are presented in Figure 8B. When the soil moisture was reduced to 0.1, a slight",
+  "x0": 187.653,
+  "top": 665.8738532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "increaseincoolingelectricityloadswasobservedcomparedtotheactualgreenroofsettings",
+  "x0": 166.394,
+  "top": 703.5318532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "of0.17%relativetotheactualscenario.Similarly,whenthesoilmoisturewasreducedto0.3,",
+  "x0": 166.394,
+  "top": 716.0848532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "amarginalincreaseof0.09%occurredincoolingelectricityloadscomparedtotheactual",
+  "x0": 166.394,
+  "top": 728.6378532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "greenroofsettings. Incontrast,increasingthesoilmoistureto0.6resultedinareturntoa",
+  "x0": 166.394,
+  "top": 741.1908532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "similarcoolingelectricloadastheactualgreenroofsettings,increasingthesoilmoisture",
+  "x0": 166.394,
+  "top": 753.7438532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "above50%andhavingnoimpactonenergyreduction. Incomparison,50%ofsoilmoisture",
+  "x0": 166.394,
+  "top": 766.2968532,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 13of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "typeofgreenroof.",
+  "x0": 166.394,
+  "top": 110.22185320000006,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "6.3. ImpactofPlantHeight greenroof.",
+  "x0": 166.394,
+  "top": 132.4286386,
+  "col": "L",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "6.4. ImpactofAddingTrees climaticadvantages.",
+  "x0": 166.394,
+  "top": 270.81063859999995,
+  "col": "L",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "7. Discussion systemelectricloadsasthemainbenefit.",
+  "x0": 166.394,
+  "top": 434.34745159999994,
+  "col": "L",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "greenroofs[57,69]",
+  "x0": 166.394,
+  "top": 713.6608532,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "isoptimalforreducingtheHVACsystem\u2019selectricconsumptionwhileimplementingthis",
+  "x0": 166.394,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Theimpactofchangingtheplantheightwasalsoinvestigated. Thescenarioswitha reducedplantheightof0.2mandincreasedplantheightof0.4mand0.6mwereevaluated.",
+  "x0": 187.653,
+  "top": 148.17985320000003,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "TheresultsarepresentedinFigure8C.Interestingly,bothreducingandincreasingtheplant heightshadanegativeeffectonenergyreduction. Whentheplantheightwasreducedto 0.2m,aslightincreaseincoolingelectricityloadswasobservedcomparedtotheactual green roof settings of 0.17% compared to the actual green roof. In addition, increasing the plant height to 0.4 m and 0.6 m increased the energy demand by 0.09% and 0.13%, respectively. Therefore,aplantwithanaverageheightof0.33misidealforthistypeof",
+  "x0": 166.085,
+  "top": 173.28585320000002,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Theimpactofadding50%canopytreecoverageonthegreenroofwasevaluated. The resultsarepresentedinFigure8D.When50%canopytreecoveragewasaddedtothegreen roof, a slight increase in cooling electricity loads was observed compared to the actual greenroofsettingsof0.14%. Althoughtherewasareductioninthetemperatureonthe rooflevelbyaddingthetrees,theincreaseinthesoillevelduetoaddingthetreeshada negativeeffectonenergyreduction. Thisfindinghighlightsthecomplexityofgreenroof designsettingsandtheirpotentialinfluenceonenergyperformance,suggestingthatcareful considerationisneededwhenincorporatingcanopytreesintogreenroofprojects. Further investigationsarewarrantedtooptimisetheintegrationofcanopytreesongreenroofsto achievethedesiredenergy-savingbenefitswhilemaintainingoverallenvironmentaland",
+  "x0": 187.653,
+  "top": 286.5608532,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "The results obtained from the simulation scenarios provide valuable insights into thesignificanceofdifferentgreenroofparametersonenergyconsumptionandcooling loadreduction. IncreasingtheLAIto1.08ledtoafurtherdecreaseincoolingelectricity loads. These results suggest that increasing the vegetation density on green roofs can enhancetheirenergy-savingpotential. Similarfindingshavebeenreportedinprevious studies,emphasisingtheroleofvegetationdensityinimprovingthermalperformanceand reducingenergyconsumption[67,68]. However,increasingtheLAIto2.5showedlessof animpactonenergyreductionthan1.08, withonlyamarginaldecreaseof0.02%. This findingsuggeststhattheremightbeathresholdbeyondwhichincreasingtheLAIdoesnot significantlycontributetofurtherenergysavings. Thus,carefullyinvestigatingtheLAIof theselectedplantsishighlyimportant,wheregreenroofsareneededforreducingHVAC",
+  "x0": 187.653,
+  "top": 450.0488532,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Anotherparameterinvestigatedinthisstudywassoilmoisturecontent. Itwasfound thatreducingthesoilmoistureto0.1and0.3ledtoslightincreasesincoolingelectricity loadscomparedtotheactualgreenroofsettings.Thisimpliesthatmaintainingadequatesoil moisturelevelsiscrucialforachievingenergyreductionthroughgreenroofs. Incontrast, increasingthesoilmoistureto0.6resultedinareturntosimilarcoolingelectricityloadsas theactualgreenroofsettings. Theseresultssuggestthatasoilmoisturecontentofaround 50%isoptimalforreducingHVACsystemelectricconsumptionwhileimplementinggreen roofs. Thesefindingsareconsistentwithpreviousresearchhighlightingtheimportanceof properirrigationandsoilmoisturemanagementinoptimisingthecoolingperformanceof",
+  "x0": 187.653,
+  "top": 600.6838531999999,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Theimpactofplantheightonenergyreductionwasalsoexamined. Bothreducingand increasingtheplantheightshadanegativeeffectonenergyconsumption. Reducingthe plantheightto0.2mresultedinaslightincreaseincoolingelectricload,whileincreasing theplantheightto0.4mand0.6mledtofurtherenergydemandincreases. Thesefindings",
+  "x0": 187.653,
+  "top": 726.2138532,
+  "col": "R",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 14of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "designprocessandenhancetheoutcomequality.",
+  "x0": 166.394,
+  "top": 172.98685320000004,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "SignificanceoftheCaseStudy thereliabilityofthefindings.",
+  "x0": 166.394,
+  "top": 584.3356386,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "suggestthataplantheightofapproximately0.33misidealforreducingenergyinthis greenroofsetting. Previousstudieshavealsoemphasisedtheimportanceofappropriate plantheightselectiontooptimisegreenroofs\u2019thermalperformanceandenergyefficiency and maintainthis height to insure thebest outcomes [70]. It shouldbe considered that differentweatherconditions,siteorientations,andadjacentelementscouldhaveanimpact onthesimulatedparameters, and, therefore, theuseofasimulationcouldadvancethe",
+  "x0": 166.394,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Lastly,theimpactofadding50%canopytreecoverageonthegreenroofwasevaluated.",
+  "x0": 187.653,
+  "top": 185.53985320000004,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Itwasobservedthat,althoughaddingtreesresultedinatemperaturereductionattheroof level,theincreaseinsoildepthduetotreepresencehadanegativeeffectonenergyreduction. Thisfindingimpliesthat,whiletreescanprovideshadingandimprovemicroclimate conditions, carefulconsiderationshouldbegiventotheirintegrationwithingreenroof settingstominimisepotentialenergytrade-offs. Similarconclusionshavebeendrawnin previousstudies,highlightingtheneedforbalancedtreeintegrationtoachieveoptimal energy-savingoutcomes[53]. Inaddition,andashighlightedintheaboveparagraph,the useofsimulationduringthedesigncouldhavebetterinfluenceonthedecision-making process,whichwillalsohelpincreatingabalancebetweentheenergyperformanceand aestheticsaspectsofgreenroofs. Thiscanensurethattheperformanceofthedesigned greenroofisclosertorealityinsteadofrelyingongeneralresearchstudiesthatmightnot leadtothedesiredoutcomesormightprovidenegativeimpacts.",
+  "x0": 166.394,
+  "top": 198.09285320000004,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Whileourstudyhasprovidedvaluableinsightsintotheenergy-savingpotentialof greenroofsontheTreasuryPlacebuildinginMelbourne,Australia,werecognizeseveral limitationsthatrequireattention.Firstly,theresultspresentedinthismanuscriptarespecific tothelocalclimateandbuildingcharacteristicsofourstudysite,andtheirapplicability tootherregionswithdifferentclimaticconditionsmayvary. Additionally,ourfindings arebasedonsimulationmodelswithassumptionsaboutbuildingusage,occupancy,and maintenancepractices,whichmaynotfullycapturereal-worldvariations. Toaddressthese limitations and advance the field of green roof research, future studies should explore multi-objectiveoptimisationtechniquestobalanceenergysavingswithecologicalbenefits and integrating IoT-based monitoring systems in a co-simulation environment where you model and verify the system using real-world data. Moreover, conducting urbanwide impact assessments will provide a broader understanding of the implications of widespreadgreenroofadoptiononurbanheatislandmitigation. Long-termperformance analyses, incorporating plant health and maintenance considerations, are essential for ensuring sustained benefits. Furthermore, exploring the integration of emerging green rooftechnologiesandinvestigatingsocioeconomicaspects,suchascost\u2013benefitanalyses and public perception, will contribute to more comprehensive and sustainable green infrastructuresolutions,whichareconsideredfuturedirectionsofresearch.",
+  "x0": 187.653,
+  "top": 348.72785319999997,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Thisstudyrepresentsasignificantadvancementinthefieldofgreenroofresearch, offeringseveralnovelcontributionsandinnovativeapproaches:",
+  "x0": 187.653,
+  "top": 600.0868532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "1. Complexmodellingofintensivegreenroofsystems: Oneoftheprimaryinnovations",
+  "x0": 165.895,
+  "top": 628.1808532,
+  "col": "R",
+  "page": 16,
+  "heading": true
+ },
+ {
+  "text": "ofthisresearchpresentedinthismanuscriptisinitscomprehensivemodellingofa",
+  "x0": 189.456,
+  "top": 640.7338532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "complexgreenroofaddedtotheurbanbuilding. Unlikepreviousstudiesthatoften",
+  "x0": 189.456,
+  "top": 653.2868532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "focusedonsimplifiedscenarios,thisresearchdelvesintotheintricatedynamicsof",
+  "x0": 189.456,
+  "top": 665.8398532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "greenroofswithdiverseplanttypesandtopographicalvariations. Thisapproachpro-",
+  "x0": 189.456,
+  "top": 678.3928532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "videsamoreaccuraterepresentationofreal-worldgreenroofinstallations,enhancing",
+  "x0": 189.177,
+  "top": 690.9458532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "2. Location-specificinsights: Thestudy\u2019sfocusontheTreasuryPlacebuildinginMel-",
+  "x0": 166.39399999999998,
+  "top": 716.0518532,
+  "col": "R",
+  "page": 16,
+  "heading": true
+ },
+ {
+  "text": "bourne,Australia,contributeslocation-specificinsightsintogreenroofperformance.",
+  "x0": 189.456,
+  "top": 728.6048532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Byconsideringtheuniqueclimaticconditions,buildingcharacteristics,andsustain-",
+  "x0": 189.456,
+  "top": 741.1578532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "abilitygoalsofthisurbancontext,theresearchofferspracticalrecommendationsthat",
+  "x0": 189.456,
+  "top": 753.7108532,
+  "col": "R",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 15of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "thefindings.",
+  "x0": 189.456,
+  "top": 110.22185320000006,
+  "col": "L",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "retrofitsolutions.",
+  "x0": 189.456,
+  "top": 185.53985320000004,
+  "col": "L",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "andassessment.",
+  "x0": 189.456,
+  "top": 248.30485320000003,
+  "col": "L",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "theexistingbodyofknowledgeinthefield.",
+  "x0": 166.394,
+  "top": 339.1638532,
+  "col": "L",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "8. Conclusions",
+  "x0": 166.394,
+  "top": 361.4204516,
+  "col": "L",
+  "page": 17,
+  "heading": true
+ },
+ {
+  "text": "maximiseenergy-savingpotential.",
+  "x0": 166.394,
+  "top": 678.3928532,
+  "col": "L",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "canbetailoredtosimilarenvironments,ensuringtherelevanceandapplicabilityof",
+  "x0": 189.456,
+  "top": 97.66885320000006,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "3. Validationofretrofittingforenergysavings: Thisresearchconfirmstheeffectiveness",
+  "x0": 166.39399999999998,
+  "top": 122.77485320000005,
+  "col": "R",
+  "page": 17,
+  "heading": true
+ },
+ {
+  "text": "ofretrofittingbuildingsthroughgreenroofsasaviablemethodforenergyconserva-",
+  "x0": 189.456,
+  "top": 135.32785320000005,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "tioninurbanbuildings. Byquantifyingenergysavingsandexaminingthefeasibility",
+  "x0": 189.456,
+  "top": 147.88085320000005,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "of large-scale retrofits, the study addresses a critical gap in the literature and pro-",
+  "x0": 189.456,
+  "top": 160.43385320000004,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "videsvaluableguidanceforurbanplannersandbuildingownersseekingsustainable",
+  "x0": 189.177,
+  "top": 172.98685320000004,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "4. Parameter optimisation: The study explores the rationale behind the chosen pa-",
+  "x0": 166.39399999999998,
+  "top": 198.09285320000004,
+  "col": "R",
+  "page": 17,
+  "heading": true
+ },
+ {
+  "text": "rametervaluesandranges,sheddinglightontheconsiderationsthatguidedtheir",
+  "x0": 189.456,
+  "top": 210.64585320000003,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "selection. Thisapproachnotonlyvalidatestheparameterchoicesbutalsoencourages",
+  "x0": 189.456,
+  "top": 223.19885320000003,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "futureresearchtorefineandstandardizethesevaluesforimprovedgreenroofdesign",
+  "x0": 189.456,
+  "top": 235.75185320000003,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "5. Interdisciplinaryperspective: Bybridgingthegapbetweenenvironmentalscience,ur-",
+  "x0": 166.39399999999998,
+  "top": 260.8578532,
+  "col": "R",
+  "page": 17,
+  "heading": true
+ },
+ {
+  "text": "banplanning,andarchitecture,thisresearchoffersaninterdisciplinaryperspectiveon",
+  "x0": 189.456,
+  "top": 273.4108532,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "theintegrationofgreenroofsintourbanenvironments. Itunderscorestheimportance",
+  "x0": 189.456,
+  "top": 285.9638532,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "ofcollaborationacrossthesefieldstoachievesustainableurbandevelopmentgoals.",
+  "x0": 189.456,
+  "top": 298.5168532,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "Thefindingsofthisstudyhavepracticalimplicationsforsustainableurbanplanning, buildingdesign,andretrofittingstrategies,thusmakingthisstudyavaluableadditionto",
+  "x0": 187.653,
+  "top": 314.05785320000007,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "Thisstudycomprehensivelyinvestigatedtheenergy-savingpotentialofgreenroofson theTreasuryPlacebuildinginMelbourne,Australia,usingtheresearch-by-designapproach to help in the design process. Using DesignBuilder and EnergyPlus tools, 14 scenarios were analysed, including the base case, proposed green roof, and optimised scenarios, consideringdifferentgreenroofparameters,suchastheLAI,plantheight,soilmoisture, and tree coverage. The results provide valuable insights into the significance of these greenroofparametersonenergyconsumptionandcoolingloadreduction. Increasingthe LAIto1.08demonstratedafurtherdecreaseincoolingelectricityloads,highlightingthe importanceofhighervegetationdensityforenhancingenergy-savingpotential. However, increasing the LAI to 2.5 showed a lesser impact on energy reduction, suggesting the existenceofathresholdforLAIbeyondwhichfurtherenergysavingsarelimited. Proper soilmoisturecontentprovedcrucialforachievingenergyreductionthroughgreenroofs, asreducingorincreasingsoilmoisturelevelsledtoslightincreasesincoolingelectricity loads. Anoptimalsoilmoisturecontentofaround50%wasidentifiedasidealforreducing anHVACsystem\u2019selectricconsumptionwhileimplementinggreenroofs. Plantheight wasfoundtosignificantlyinfluenceenergyconsumption,withanapproximateheightof 0.33midentifiedasidealforreducingenergyinthisgreenroofsetting.Carefulplantheight selectionisvitalforoptimisingthermalperformanceandenergyefficiency.Additionally,the integrationof50%canopytreecoverageonthegreenroofreducedtheoutdoortemperature duetoshadingandimprovedmicroclimateconditions. However,theincreaseinsoildepth causedbytreepresencehadanegativeimpactonenergyreduction. Thisemphasisesthe importanceofbalancedtreeintegrationingreenroofsettingstominimisepotentialenergy trade-offs. Lastly,thisstudyunderscorestheimportanceofaccuratelyrepresentinggreen roofsdowntotheplant/biomelevelandcarefullyconsideringgreenroofparametersto",
+  "x0": 187.653,
+  "top": 377.1218532,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "Whileourstudyoffersvaluableinsightsintoaspecificurbanenvironment,thefindingsmaynotbedirectlytransferabletoallregionsduetovaryingclimaticconditionsand buildingcharacteristics. Additionally,themodellingandsimulationapproachesemployed inthisstudy,whilerobust,involvecertainassumptionsthatmayintroduceuncertainties.",
+  "x0": 187.653,
+  "top": 690.9458532,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "Furtherempiricalresearchandlong-termmonitoringareneededtovalidateourfindingsin real-worldscenarios. Moreover,ourstudyprimarilyfocusesontheenergy-savingaspects ofgreenroofs,andfutureresearchshouldconsiderabroaderspectrumofenvironmental",
+  "x0": 166.394,
+  "top": 741.1578532,
+  "col": "R",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 16of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 17,
+  "heading": false
+ },
+ {
+  "text": "Land2023,12,2105 17of19",
+  "x0": 35.493,
+  "top": 57.089096100000006,
+  "col": "F",
+  "page": 18,
+  "heading": false
+ },
+ {
+  "text": "1. UnitedNations.UrbanPopulation(%ofTotal)|Data.2018.Availableonline:https://data.worldbank.org/indicator/sp.urb.totl.",
+  "x0": 35.71600000000001,
+  "top": 404.52712479999997,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "2. Department of Economic and Social Affairs. United Nations Secretariat, World Urbanization Prospects. Highlights. 2014. Availableonline:https://esa.un.org/unpd/wup/Publications/Files/WUP2014-Highlights.pdf(accessedon23August2016).",
+  "x0": 35.716,
+  "top": 427.5411248,
+  "col": "F",
+  "page": 18,
+  "heading": false
+ },
+ {
+  "text": "3. Seto,K.C.;Fragkias,M.;G\u00fcneralp,B.;Reilly,M.K.Ameta-analysisofglobalurbanlandexpansion.PLoSONE2011,6,e23777.",
+  "x0": 35.715999999999994,
+  "top": 450.36583039999994,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "4. Grimmond, S. Urbanization and global environmental change: Local effects of urban warming. Geogr. J. 2007, 173, 83\u201388.",
+  "x0": 35.716,
+  "top": 473.37983039999995,
+  "col": "F",
+  "page": 18,
+  "heading": false
+ },
+ {
+  "text": "5. Lemonsu,A.;Kounkou-Arnaud,R.;Desplat,J.;Salagnac,J.-L.;Masson,V.EvolutionoftheParisianurbanclimateunderaglobal",
+  "x0": 35.716,
+  "top": 496.5821248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "6. Kolokotroni,M.;Giannitsaris,I.;Watkins,R.TheeffectoftheLondonurbanheatislandonbuildingsummercoolingdemandand",
+  "x0": 35.71600000000001,
+  "top": 519.5961248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "7. Susca,T.Greenroofstoreducebuildingenergyuse?Areviewonkeystructuralfactorsofgreenroofsandtheireffectsonurban",
+  "x0": 35.71599999999998,
+  "top": 542.6091248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "8. Silva,C.M.;Gomes,M.G.;Silva,M.GreenroofsenergyperformanceinMediterraneanclimate.EnergyBuild.2016,116,318\u2013325.",
+  "x0": 35.71600000000001,
+  "top": 565.4348304,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "9. Vijayaraghavan,K.Greenroofs: Acriticalreviewontheroleofcomponents,benefits,limitationsandtrends. Renew. Sustain.",
+  "x0": 35.716,
+  "top": 588.4488304,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "10. Berndtsson,J.C.Greenroofperformancetowardsmanagementofrunoffwaterquantityandquality:Areview.Ecol.Eng.2010,",
+  "x0": 35.71600000000002,
+  "top": 611.4628304,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "11. Sun,T.;Grimmond,C.S.B.;Ni,G.H.Howdogreenroofsmitigateurbanthermalstressunderheatwaves?J.Geophys.Res.2016,",
+  "x0": 35.715999999999994,
+  "top": 634.4758304,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "12. Frazer,L.PavingParadise:ThePerilofImperviousSurfaces;NationalInstitueofEnvironmentalHealthSciences:ResearchTriangle",
+  "x0": 35.716,
+  "top": 657.4898304,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "13. Abuseif, M.; Gou, Z.AReviewofRoofingMethods: ConstructionFeatures, HeatReduction, PaybackPeriodandClimatic",
+  "x0": 35.716,
+  "top": 680.6921248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "14. He,Y.;Yu,H.;Ozaki,A.;Dong,N.Thermalandenergyperformanceofgreenroofandcoolroof:AcomparisonstudyinShanghai",
+  "x0": 35.71600000000001,
+  "top": 703.7061248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "15. Imran,H.M.;Kala,J.;Ng,A.W.M.;Muthukumaran,S.Effectivenessofgreenandcoolroofsinmitigatingurbanheatislandeffects duringaheatwaveeventinthecityofMelbourneinsoutheastAustralia.J.Clean.Prod.2018,197,393\u2013405.[CrossRef]",
+  "x0": 35.71600000000001,
+  "top": 726.7201248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "16. Sailor,D.J.Agreenroofmodelforbuildingenergysimulationprograms.EnergyBuild.2008,40,1466\u20131478.[CrossRef]",
+  "x0": 35.71599999999995,
+  "top": 749.5448304,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "17. Volder,A.;Dvorak,B.Eventsize,substratewatercontentandvegetationaffectstormwaterretentionefficiencyofanun-irrigated",
+  "x0": 35.71599999999995,
+  "top": 761.2401248,
+  "col": "F",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "publishedversionofthemanuscript.",
+  "x0": 166.125,
+  "top": 255.95412479999993,
+  "col": "L",
+  "page": 18,
+  "heading": false
+ },
+ {
+  "text": "(GOR0052019)\u201d.",
+  "x0": 166.098,
+  "top": 332.2281248,
+  "col": "L",
+  "page": 18,
+  "heading": true
+ },
+ {
+  "text": "DataAvailabilityStatement:Dataisunavailableduetoprivacy.",
+  "x0": 166.394,
+  "top": 349.7776624,
+  "col": "L",
+  "page": 18,
+  "heading": false
+ },
+ {
+  "text": "ConflictsofInterest:Theauthorsdeclarenoconflictofinterest.",
+  "x0": 166.394,
+  "top": 367.4716624,
+  "col": "L",
+  "page": 18,
+  "heading": false
+ }
+]

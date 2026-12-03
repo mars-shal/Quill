@@ -1,0 +1,1978 @@
+[
+ {
+  "text": "Articlehistory: Green roofs have several environmental benefits, such as improving building energy efficiency. The Received7April2011 present paper provides a comprehensive study of the impact of a green roof on building energy Accepted4December2011 performance.Amodelofgreenroofthermalbehaviorwascoupledwithabuildingcodetoallowthe",
+  "x0": 42.5197,
+  "top": 288.48080000000004,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Keywords: fluctuationamplitudeoftheroofslabtemperaturewasfoundtobereducedby30(cid:1)Cduetothegreen Greenroof roof.Theheatfluxthroughtheroofwasalsoevaluated.Inthesummer,theroofpassivecoolingeffect",
+  "x0": 42.5197,
+  "top": 335.133752,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Heatingdemand duringcolddays;however,itincreasedtheselossesduringsunnydays.Theimpactofthegreenroofon Thermalcomfort indoorairtemperatureandcoolingandheatingdemandwasanalyzed.Withagreenroof,thesummer Roofinsulation indoorairtemperaturewasdecreasedby2(cid:1)C,andtheannualenergydemandwasreducedby6%.The",
+  "x0": 42.51970000000001,
+  "top": 366.47882410000005,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1. Introduction thermal stress to which they are subjected [2,15,17,21,24e26].",
+  "x0": 42.5197,
+  "top": 485.5578404000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "resolutionofseveralenvironmentalproblemsatthebuildingand Two types of green roofs are generally identified: extensive urbanlevels.Inadditiontothecreationofapleasantenvironment, (with soil thickness less than 10e15cm) and intensive (with soil green roofs offer several benefits in comparison to conventional thickness more than 15e20cm) [2,8,13,16,20,23,24,29e31]. roofs. They improve storm water management [1,2] as well as Because of their low additional loads, extensive green roofs are reduceairpollution[3,4]andnoise[5].Greenroofsincreasevegetal suitableforbuildingretrofitting,i.e.theydonotrequireanyaddiandanimalbiodiversityincities[6,7],andtheyalsoreduceacity\u2019s tional strengthening [20]. By calculating the net present value carbonfootprintbyconvertingcarbondioxidetooxygenthrough (NPV),CarterandKeeler[31]suggestthatgreenroofsbecomemore photosynthesis[4,8]. economicthantraditionalroofsiftheircostdecreasesby20%.",
+  "x0": 42.5197,
+  "top": 516.9126072000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Greenroofsimprovebuildingenergyefficiencybyenhancingthe The choice of green roof characteristics depends greatly on heattransferthroughroofs[2,9e23].Thereductionofthesummer climate.Forinstance,inAustralia,solutionsforgreenroofs(plants, temperature around green roofs improvesthe efficiencyof HVAC substrate,etc.)maybedifferentfromthoseusedintheEuropean systemsbyprovidingalocalfreecoolingeffecttothefluidbeforeit climate [29]. A study on the choice of suitable plant species for returnstothechiller.Thisreducedtemperaturealsoimprovesthe greenroofsinthemidwesternUSclimateispresentedin[30].",
+  "x0": 54.47214959999995,
+  "top": 600.5837668,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "efficiency of surrounding photovoltaic panels [20]. Green roofs The surface temperature of conventional roofs can reach very improve the longevity of roofing membranes by limiting the high values in the summer. For instance, a temperature of 90(cid:1)C",
+  "x0": 42.52798880000003,
+  "top": 652.9161,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "A comprehensive study of the impact of green roofs on building energy performance Issa Jaffal*, Salah-Eddine Ouldboukhitine, Rafik Belarbi LEPTIAB,UniversityofLaRochelle,AvenueMichelCr\u00e9peau,17042LaRochelle,France",
+  "x0": 42.5197,
+  "top": 177.66584450000005,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "a r t i c l e i n f o a b s t r a c t",
+  "x0": 42.5197,
+  "top": 267.12850000000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Availableonline26December2011",
+  "x0": 42.5197,
+  "top": 315.29164000000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Buildingenergyefficiency Coolingdemand",
+  "x0": 42.5197,
+  "top": 350.91435200000006,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "climates.",
+  "x0": 206.9391209,
+  "top": 423.85350090000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Greenroofsareconsideredtobeaneffectivecontributiontothe theurbanheatislandeffect[14,21,27,28].",
+  "x0": 54.4804384,
+  "top": 508.1453872000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "* Correspondingauthor.Tel.:\u00fe33546458624;fax:\u00fe33546458241.",
+  "x0": 47.5654,
+  "top": 699.9045,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "E-mailaddress:issa.jaffal@univ-lr.fr(I.Jaffal).",
+  "x0": 54.48132439999998,
+  "top": 709.927572,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "0960-1481/$eseefrontmatter(cid:1)2011ElsevierLtd.Allrightsreserved.",
+  "x0": 42.5197,
+  "top": 727.1171,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "doi:10.1016/j.renene.2011.12.004",
+  "x0": 42.519700000000014,
+  "top": 737.076412,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "RenewableEnergy43(2012)157e164",
+  "x0": 246.5007,
+  "top": 46.518800000000056,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "ContentslistsavailableatSciVerseScienceDirect",
+  "x0": 207.9495,
+  "top": 73.39113999999995,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Renewable Energy journal homepage: www.elsevier.com/locate/renene",
+  "x0": 242.4188,
+  "top": 97.73274359999994,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "evaluationofgreenrooffoliageandsoilsurfacetemperatures.Simulationswereconductedforasinglefamily house with conventional and green roofs in a temperate French climate. In the summer, the",
+  "x0": 206.93655990000002,
+  "top": 318.68672410000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "wasthreetimesmoreefficientwiththegreenroof.Inthewinter,thegreenroofreducedroofheatlosses",
+  "x0": 206.9290594,
+  "top": 355.4394232000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "presentstudyshowsthatthethermalimpactofgreenroofsisnotfunctionallyproportionaltotheleaf areaindexparameter.Italsoshowsthehighdependencyofthisimpactontheroofinsulation.Finally,the simulations suggest that green roofs are thermally beneficial for hot, temperate, and cold European (cid:1)2011ElsevierLtd.Allrightsreserved.",
+  "x0": 206.93166100000002,
+  "top": 395.1611009,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Finally,atthecitylevel,greenroofscontributetothemitigationof",
+  "x0": 311.53270399999997,
+  "top": 497.6725444000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "wasrecordedinAustralia[29].Greenroofshavealargeimpacton this temperature because of several effects (foliage shading, soil thermalresistance,evapotranspiration,etc.).Theheatfluxthrough theroofisthereforeaffected,whichinfluencesthebuildingenergy",
+  "x0": 311.5285392,
+  "top": 675.5012954,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "demand and the indoor thermal conditions. The summer and atypicalcanyon.Themodelresultswereanalyzedforninetypical wintertemperaturesontheexteriorsurfaceoftheroofslabareless climates.Fortheroofsurface,theresultssuggestthatthehighest extreme, and their fluctuation amplitude is lower than that of decrease of the mean temperature was 12.8(cid:1)C in Riyadh (desert a conventional roof. Thus, the thermal stress applied to roofing climate).Thehighestdecreaseof themaximumtemperaturewas",
+  "x0": 32.8252,
+  "top": 66.33551220000004,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "[2,15,17,21,24e26]. Generally speaking, available studies show that green roofs",
+  "x0": 32.82519999999997,
+  "top": 116.93034180000006,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Although there are many works dealing with the impact of decrease cooling demand and improve summer thermal comfort greenroofsonbuildingenergyperformance,manyaspectsarestill [9e14].Fewstudieshaveconsideredtheimpactofgreenroofson notwellunderstood,andmorestudiesonthissubjectareneces- heating demand. For the Mediterranean climate of Athens, this sary.Forinstance,quantifyingtheimpactofgreenroofsonindoor impactdependsonthe monthandiseithergloballyinsignificant airtemperaturehasnotyetbeenexaminedwithdetailedmodels. [9,16]orconstitutesadecreaseinthedemand[11].Winterenergy Inaddition,thevariationofthebuildingenergydemandandindoor consumptionwasalsodecreasedbytheuseofgreenroofsinthe",
+  "x0": 44.78593839999997,
+  "top": 129.09658719999993,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "lation, climate, and green roof configuration, requires further Manygreenroofsoilparameters,suchasthermalconductivity, investigation. specific heat capacity, short-wave reflectivity and albedo, vary as",
+  "x0": 32.82519999999997,
+  "top": 200.61744180000017,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "In this study, a comprehensive analysis of the impact of green afunctionofthemoisturecontent[34].Theopticalpropertiesand roofsonthethermalperformanceofbuildingsispresented,including geometry of foliage vary as a function of many parameters (age, consideration of the foliage and green roof soil temperatures, the vegetationwatercontent,soilwatercontent,mineraldeficiencies, indoorairtemperature, and the energy demand.Forthispurpose, outdoorconditions,etc.)[35].Thesepropertiesareconsideredtobe agreenroofthermalmodelwascoupledwithabuildingmodel,and constants in the actual green roof models. Hence, developing acomparativestudywasmadebetweentheenergyperformanceof coupledheatandmasstransfermodelsforgreenroofsandstudying conventionalandgreenroofsonasingle-familyhouse. properties of vegetation and soil are important issues. However,",
+  "x0": 44.79422719999994,
+  "top": 223.216679,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "2. Greenroofmodeling agreenroofmodelwithabuildingcodeandontheanalysisofthe",
+  "x0": 32.83348879999994,
+  "top": 306.9595704000001,
+  "col": "F",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "Modelingthethermalbehaviorofgreenroofsrequiresthestudy Infact,themodeldevelopedbySailor[13],basedontheworksof ofseveralinteractingphenomena,suchasheatandmasstransfer FrankensteinandKoenig[32],seemstobewelladaptedtoevaluate andplantphysiology.Manygreenroofmodelsareavailableinthe theperformanceofgreenroofsystems.Evenifmanysimplifications literature, ranging from simple to detailed. The simplest model weremade(foliageopticalandgeometricproperties,masstransfer, considersonlythedecreaseoftheroofU-value[9e11].Manyother etc.), this model considers several heat transfer phenomena in studieshavepresentedmoredetailedmodels,withaheatbalance a relatively simple way. It is also well adapted to coupling with that considers additional influencing phenomena, such as solar thermal software, as has beenperformed with EnergyPlus in the shading byfoliage and cooling byevapotranspiration [12,13,17,18, samework.Castletonetal.[20]alsorecommendedtheuseofthis 21,32,33]. model.Hence,themodelpresentedfortheevaluationofgreenroof Del Barrio [12] developed a thermal model for the impact of thermalbehaviorinthisstudyisbasedonSailor\u2019sapproach. greenroofsonbuildingenergyperformance.Shedividedthegreen Inadditiontogreenroofmodeling,thecouplingofmodelswith roofsystemintothreemainparts:canopy,soil,androofslab.Aheat building energy programs (TRNSYS, EnergyPlus, etc.) is an balancecalculationwasperformedforeachpartinassociationwith important issue. Models should focus on the green roof system boundary conditions at the canopyesoil, soileroof slab, and roof (canopy and substrate), thus avoiding simplifications concerning slabeindoorairinterfaces. the heat transfer in the roof structure (mainly regarding its",
+  "x0": 44.79422719999994,
+  "top": 327.8813454000001,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Frankenstein and Koenig [32] developed the FASST (Fast All- thermal mass and heat exchange between the roof and the inteSeasonSoilStrength)model.Twoheatbalancesareconsidered,at rior).Thisisimportant notonly foranaccurateevaluationof the theroofsoilsurfaceandatthefoliagesurface.Themaininfluencing thermal impact of green roofs but also for comparison with",
+  "x0": 44.794227199999995,
+  "top": 484.7667622000003,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Themodelisbasedontheenergybalanceequationsdevelopedby The presentedmodel divides the greenroofheat balance into FrankensteinandKoenig[32].Themodelwaslinearizedandinte- twoparts:thebalanceatthefoliageandatthesoilsurface.Theheat gratedintotheEnergyPlusprogram.Themodelwasvalidatedon balance equations are based on the models developed and valiaUniversitybuildinginFlorida.Then,itwasusedtoevaluatethe datedintheworksofSailor[13]andFrankensteinandKoenig[32].",
+  "x0": 32.82519999999998,
+  "top": 578.9426454000003,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "energyconsumptionforofficebuildingsinChicagoandHouston. Themainheatfluxesthatdescribetheheatbalanceofthecanopy",
+  "x0": 32.82519999999997,
+  "top": 619.1044832000002,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "greenroofsandsolarshading.Itwasvalidatedforagreenroofin (cid:3) Thesolarradiationabsorptionbythefoliage.",
+  "x0": 32.82519999999997,
+  "top": 650.5150414000003,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "YumunaNagar(India).Theresultssuggestthatahighvalueofthe (cid:3) Thelong-waveradiationexchangebetweenthefoliageandthe LAIparameterdecreasesthecanopyairtemperature,stabilizesits skyaswellasbetweenthefoliageandthesoilsurface.",
+  "x0": 32.82519999999997,
+  "top": 660.9480332000003,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "fluctuationandreducesthefluxthroughtheroof. (cid:3) Theconvectionheatexchangebetweenthefoliageandtheair",
+  "x0": 32.82519999999997,
+  "top": 681.8698082000003,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Fengetal.[8].Afinitedifferencesmodelconsideringseveralgreen (cid:3) The latent heat flux by evapotranspiration in the foliage Lf",
+  "x0": 32.833488799999955,
+  "top": 702.7338918,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "158 I.Jaffaletal./RenewableEnergy43(2012)157e164",
+  "x0": 32.82721200000003,
+  "top": 46.518800000000056,
+  "col": "L",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "membranesissubstantiallylimited,whichimprovestheirlongevity 26.1(cid:1)CinMumbai(rainforestclimate).",
+  "x0": 32.82519999999997,
+  "top": 105.59460000000001,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "conditionsasafunctionofkeyparameters,suchastheroofinsu- climatesofHoustonandChicago[13].",
+  "x0": 32.82519999999997,
+  "top": 191.8619122,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "parametersthataffectheattransferforagreenroofwereconsid- conventionalroofs.",
+  "x0": 32.825199999999995,
+  "top": 516.1773204000003,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ered: foliage height, leaf area index (LAI), fractional vegetation coverage, albedo, stomatal resistance, etc. The heat and mass 3. Method transfers in the canopy were studied by considering the leaf as asolidbodyinwhichaircirculates. 3.1. Mathematicalmodel",
+  "x0": 32.825199999999995,
+  "top": 526.6145622000006,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Sailor[13]developedanenergybalancemodelforgreenroofs.",
+  "x0": 44.78593839999999,
+  "top": 568.4581122000005,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "KumarandKaushik[19]developedamathematicalmodelbased arethefollowing.",
+  "x0": 44.78593839999998,
+  "top": 631.2749786000003,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "on thework of Del Barrio [12] to evaluate the thermal impactof",
+  "x0": 32.82519999999997,
+  "top": 641.7122204000004,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Photosynthesis was included in the thermal balance by inthecanopyHf(Wm",
+  "x0": 44.79422719999995,
+  "top": 693.9826122000001,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "rooflevelswasdevelopedbyLazzarinetal.[23]. (Wm",
+  "x0": 32.81837279999999,
+  "top": 714.9022122,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "AlexandriandJones[14]developedatwo-dimensionalmodelto studytheimpactofgreenroofsandwallsonthemicroclimatein Thefoliageheatbalance(Wm",
+  "x0": 44.77911119999999,
+  "top": 725.337379,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "thesearenottheobjectivesofthiswork,whichfocusesoncoupling impactofgreenroofsonbuildingenergyperformance.",
+  "x0": 301.82780400000007,
+  "top": 296.4707872000001,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2).",
+  "x0": 402.9731,
+  "top": 690.7214,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2).",
+  "x0": 338.4566,
+  "top": 711.6411,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2)isgivenby",
+  "x0": 428.8251,
+  "top": 732.5608,
+  "col": "R",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "h (cid:2) (cid:3) i s (cid:4) (cid:5) s s T4 \u00fe f f f 3 f 3 F f \u00bcs f Is 1(cid:4)a f \u00fe 3 I (cid:4) f ir 3 g 3 T4(cid:4)T4 g f 1 \u00feH \u00feL \u00f01\u00de f f",
+  "x0": 70.2425,
+  "top": 66.10320000000002,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "where 3 gand 3 farethesoilandfoliageemissivity,respectively,Tg and Tf (Fig. 1) are the soil and foliage temperatures (Kelvin), respectively, Is and Iir are the short- and long-wave radiations (Wm (cid:4)2), a f is the canopy albedo, s is the StefaneBoltzmann constant (5.6710 (cid:5) 10 (cid:4)8Wm (cid:4)2K (cid:4)4) and s f is the density of the foliage.",
+  "x0": 42.5197,
+  "top": 112.88041220000002,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "3 1isexpressedas",
+  "x0": 54.1279534,
+  "top": 175.63941220000004,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "3 \u00bc 1 3 \u00fe f 3 (cid:4) g 3 f 3 g (2)",
+  "x0": 42.194371399999994,
+  "top": 192.24480000000005,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "ThetermofthesensibleheatfluxHfisgivenbyDeardoff[36]:",
+  "x0": 54.4819,
+  "top": 209.50420000000008,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:4) (cid:5)(cid:4) (cid:5) H \u00bc e \u00fe1:1LAI r Cp C W T (cid:4)T (3) f 0 af a f af af f",
+  "x0": 66.5569819,
+  "top": 221.49840000000006,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "wheree0isthewindlessexchangecoefficient,Cfisthebulktransfer coefficient,Tafistheairtemperaturewithinthefoliage(Kelvin),Waf is the wind speed at the airefoliage interface (ms (cid:4)1), Cpa is the specificheatofairatconstantpressure(Jkg (cid:4)1K (cid:4)1),andr afistheair densitywithinthefoliage(kgm (cid:4)3).",
+  "x0": 42.5197,
+  "top": 250.94670000000008,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Thelatentheatfluxexchangedbetweenthevegetationandthe atmospherenearthesurfaceofthevegetationisgivenby[36]:",
+  "x0": 54.48362879999999,
+  "top": 303.2189918000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:2) (cid:3) L f \u00bc LAI r af C f lW af r 00 q af (cid:4)q f;sat (4)",
+  "x0": 121.7197,
+  "top": 325.75660000000005,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)1),qafisthemixing wherelisthelatentheatofevaporation(Jkg ratio of the air at the foliage interface, and qf,sat is the saturation mixingratioatthefoliagetemperature.",
+  "x0": 215.2629,
+  "top": 349.09000000000003,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Themainheatfluxesthatdescribetheheatbalanceofthesoil surfacelevelarethefollowing.",
+  "x0": 54.4814112,
+  "top": 382.02267500000005,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Theabsorptionofsolarradiationbythesoil.",
+  "x0": 50.917227199999985,
+  "top": 413.4332332000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Theexchangeoflong-waveradiationbetweenthesoilandthe",
+  "x0": 50.917227199999985,
+  "top": 423.8662250000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "skyaswellasbetweenthesoilandthefoliage.",
+  "x0": 58.343991999999986,
+  "top": 436.0367204000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) ThesensibleheatfluxexchangewiththeairinthecanopyHg (cid:4)2).",
+  "x0": 50.917227199999985,
+  "top": 444.7880000000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(Wm (cid:3) ThelatentheatfluxLg(Wm (cid:4)2).",
+  "x0": 58.337,
+  "top": 456.94961220000005,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Theheatfluxconductedthroughthesoilq00 (Wm (cid:4)2).",
+  "x0": 50.90746560000001,
+  "top": 474.60810000000004,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "sg",
+  "x0": 220.1385,
+  "top": 481.65493100000003,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Thesoilenergybalance(Wm (cid:4)2)isgivenby",
+  "x0": 54.485242399999976,
+  "top": 495.5278,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:2) (cid:3)h (cid:2) (cid:3) i s s g s T g 4 (cid:4) f 3 f 3 Fg \u00bc 1(cid:4)s f Is 1(cid:4)a g \u00fe 3 gI ir (cid:4) 3 g",
+  "x0": 62.9325768,
+  "top": 509.7815832,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "3 \u00feHg \u00feLg \u00feq 0 0 s g",
+  "x0": 223.15807139999998,
+  "top": 529.0911854000001,
+  "col": "L",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "Forthesoil,thesensibleheatfluxisgivenby[36]:",
+  "x0": 54.4819,
+  "top": 555.6143,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:4) (cid:5)(cid:4) (cid:5)",
+  "x0": 67.3506819,
+  "top": 567.6086,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "wherer agistheairdensityneartheground(kgm (cid:4)3)andC gisthe h bulktransfercoefficientforthesensibleheat.",
+  "x0": 42.5197,
+  "top": 595.4774,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "I.Jaffaletal./RenewableEnergy43(2012)157e164 159",
+  "x0": 227.508896,
+  "top": 46.51508799999999,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Thelatentheatfluxisgivenby[36]:",
+  "x0": 323.4895688,
+  "top": 64.6545016,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:2) (cid:3) Lg \u00bc C e glW af r ag q af (cid:4)qg (7)",
+  "x0": 311.5275,
+  "top": 77.15820000000008,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "gisthebulktransfercoefficientforthelatentheatandqgis WhereC e themixingratiooftheairatthegroundsurface.",
+  "x0": 344.0125,
+  "top": 101.35663140000008,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "A detailed expression of the heat flux through the soil q00 is sg presentedin[12].Theboundaryconditionsatthecanopyesoiland soileroofslabinterfacesare",
+  "x0": 323.48972160000005,
+  "top": 122.09230000000002,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:6) Ts \u00f00\u00de \u00bc Tg (8) Ts \u00f0L\u00de \u00bc Tr",
+  "x0": 311.5275,
+  "top": 155.90470000000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "whereTs(0)isthetemperatureatthetoplevelofthesoil(Kelvin), Ts(L)isthetemperatureatthebottomlevelofthesoil(Kelvin),and Tr(Fig.1)isthetemperatureatthetopleveloftheroofslab(Kelvin).",
+  "x0": 311.5275,
+  "top": 192.0803122000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Eqs. (1), and (5) are fourth-order functions in which the",
+  "x0": 323.48350560000006,
+  "top": 223.48879540000007,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "temperaturesatthefoliageandthesoilsurfacesareunknown.In ordertosolvetheseequations,thefourth-ordertermsTf 4andTg 4are linearizedasfollows:",
+  "x0": 311.5227672000001,
+  "top": 233.97757860000002,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:2) (cid:3) (cid:2) (cid:3) (cid:7) (cid:2) (cid:3) (cid:8) T",
+  "x0": 311.5275,
+  "top": 267.41939920000004,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "4 \u00bc Tg 4 \u00fe4 Tg 3 Tg (cid:4) Tg (9) m(cid:4)1 m(cid:4)1 m(cid:4)1 g",
+  "x0": 316.6865,
+  "top": 273.0230593000001,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "(cid:2) (cid:3) (cid:2) (cid:3) h (cid:2) (cid:3) i T4 \u00bc T 4 \u00fe4 T 3 T (cid:4) T (10) f f m(cid:4)1 f m(cid:4)1 f f m(cid:4)1",
+  "x0": 335.56478189999996,
+  "top": 292.648,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "The index (m(cid:4)1) indicates the temperature obtained in the",
+  "x0": 323.4897,
+  "top": 322.03950000000003,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "previoustimestep.",
+  "x0": 311.5289616,
+  "top": 334.2099954,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Itresultsintwolinearequationswithtwounknownsgivethe",
+  "x0": 323.4897,
+  "top": 344.64298720000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "temperaturesat the foliage (Tf) andsoilsurfaces (Tg). The assessment of these temperatures is necessary to evaluate the heat",
+  "x0": 311.5289616,
+  "top": 355.12911220000007,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "exchangewiththeoutsideenvironment,andthustoevaluatethe",
+  "x0": 311.526932,
+  "top": 376.0508872000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "impact of green roofs on the mitigation of the urban heat island",
+  "x0": 311.526932,
+  "top": 386.4838790000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "effect.Findingthetemperatureatthesoilsurface(Tg)isessentialto evaluate the impact of a green roof on building energy",
+  "x0": 311.526932,
+  "top": 396.9685122,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "performance.",
+  "x0": 311.5315104,
+  "top": 417.89028720000005,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "3.2. Integrationtobuildingthermalmodeling",
+  "x0": 311.5315104,
+  "top": 445.10055000000006,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "A schematic presentation of the coupling of the green roof",
+  "x0": 323.4922488,
+  "top": 466.0223250000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "modelwiththebuildingmodelisillustratedinFig.2.Thisapproach allows us to limit the simplification to the green roof system",
+  "x0": 311.5315104,
+  "top": 476.5111082000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(substrateandcanopy).Infact,adetailedcalculationofthebuilding",
+  "x0": 311.5397992,
+  "top": 497.4328832000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(cid:4) (cid:5) thermalbehavioriscarriedoutinthebuildingblock(Fig.2)using T4(cid:4)T4 buildingsimulationsoftware,suchasTRNSYSorEnergyPlus.This g f",
+  "x0": 242.7023,
+  "top": 507.86587500000013,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "1 detailedcalculationincludestheheattransferthroughtheroofslab",
+  "x0": 227.1684,
+  "top": 528.7876500000002,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "(5) (consideringitsthermalmass)andtheheattransferbetweenthe",
+  "x0": 282.1606,
+  "top": 539.0605124,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "insidesurfaceoftheroofandtheinteriorofthebuilding.",
+  "x0": 311.53979919999995,
+  "top": 549.7094250000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "In this work, the proposed model is coupled with TRNSYS",
+  "x0": 323.5005376,
+  "top": 560.1982082000002,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "softwarebycreatinganewcomponent.Themodelsourcecodewas",
+  "x0": 311.53979919999995,
+  "top": 570.6312000000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "componentisincludedinTRNSYS,itcanbeusedinthesamewayas",
+  "x0": 311.5397992,
+  "top": 591.5529750000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "anyother TRNSYSstandard componenttoevaluate the impactof",
+  "x0": 311.5397992,
+  "top": 602.0417582000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "greenroofsonbuildingenergyperformance.",
+  "x0": 311.5397992,
+  "top": 612.4747500000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Fig.1. Thestudiedparametersforconventionalandgreenroofs.",
+  "x0": 207.6094,
+  "top": 737.023136,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Hg \u00bc e 0 \u00fer ag Cp a C h gW af T af (cid:4)Tg (6) developed using the C\u00fe\u00fe programming language. Once the new",
+  "x0": 42.5197,
+  "top": 575.5823,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Theevolutionofthetemperaturesandofthefluxthroughthe Fig.3. SoilandfoliagesurfacetemperaturesduringthreetypicaldaysinLaRochelle:",
+  "x0": 44.7864472,
+  "top": 475.612136,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "temperature(the13thofJanuary)andthedaywiththemaximum temperature of 28(cid:1)C (Table 2). The results suggest that the roof",
+  "x0": 32.833997600000004,
+  "top": 510.64345400000013,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "However,thisworkpresentsthevariationofthesummerindoorair war O m n er th t e ha c n old th w e i o n u te ts r id d e ay te ( m Fig p . er 3 a a t ) u , r t e he by so 5 i . l 6 t (cid:1) e C m . p T e h r i a s tu d r i e ffe ( r T e g n ) c i e s twoadditionaltypicalEuropeanclimates:Athens(Greece),which temperatureby2.9(cid:1)C,aneffectthatismainlyduetoevapotrans-",
+  "x0": 32.84228640000001,
+  "top": 568.4078122,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "5. Resultsanddiscussion overarelativelymoderaterange:2e10(cid:1)Cduringthecoldwinter",
+  "x0": 32.85057520000004,
+  "top": 659.9945,
+  "col": "F",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "The energy performance of the studied house with both by4.9(cid:1)Cduringthecoldwinterday(Fig.3a).Thiseffectisobserved conventionalandgreenroofsispresentedinFigs.3e5andTables1 because the foliage is more exposed to the cold air and has and 2. The summer results are presented with a free-floating a substantial infrared radiative exchange with the cold sky temperature (Figs. 3e5 and Table 1) and with a set-point compared with the exchange between the soil and the sky.",
+  "x0": 44.811313600000034,
+  "top": 701.8338,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "160 I.Jaffaletal./RenewableEnergy43(2012)157e164",
+  "x0": 32.82956000000007,
+  "top": 46.52008799999999,
+  "col": "L",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "Fig.2. Couplingofthegreenroofmodelwiththebuildingthermalmodel.",
+  "x0": 48.189,
+  "top": 143.845236,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "4. Casestudy",
+  "x0": 32.8252,
+  "top": 165.43471220000004,
+  "col": "L",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "The developed approach is applied to the evaluation of the impactofagreenroofontheenergyperformanceofasingle-family housewithanareaof96m2.Thewindow-to-wallratiois0.18.The (cid:4)2.",
+  "x0": 44.785938400000006,
+  "top": 186.35648720000006,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "The house is mean value of the internal heat gain is 5Wm locatedinLaRochelle(France),wheretheclimateisconsideredto be temperate oceanic. Comparisons were made for the energy performanceofthehousewithaconventionalroofandanirrigated extensive green roof. The green roof considered in this case is sedumplantedandhasasoilcomposedofamixtureof40%organic materials (compost) and 60% volcanic materials (pozzolan).",
+  "x0": 233.3465584,
+  "top": 217.76221220000002,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Dynamic simulations were conducted using TRNSYS software for aone-yearperiodusingthestandardTM2meteorologicalfileforLa Rochelle.Forthewinterperiod,theheatingset-pointtemperature wasequalto19(cid:1)C.Forthesummerperiod,twocasesarepresented, forthecoolingdemand(foraset-pointtemperatureof28(cid:1)C)and theindoorairtemperature(free-floating,withoutcooling).",
+  "x0": 32.82390879999997,
+  "top": 291.01632040000004,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "For the green roof case, the soil and foliage temperatures are first shown (Tg and Tf, respectively). These values were assessed basedonthesoilandfoliageheatbalance(Section3.1),enablingthe comparisonofthefollowingparametersforbothconventionaland greenroofs(Fig.1).",
+  "x0": 44.78522160000003,
+  "top": 353.7705872000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Thetemperatureoftheexteriorsurfaceoftheroofslab(Tr).",
+  "x0": 41.16258800000002,
+  "top": 414.8506332000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) The heat flux through the roof to the inside of the building \u00f0q00 \u00de.",
+  "x0": 41.16121599999997,
+  "top": 425.27889180000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "sg (cid:3) Theindoorairtemperature(Ti).",
+  "x0": 56.2393,
+  "top": 441.232931,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Theheatingandcoolingdemand(QhandQc,respectively).",
+  "x0": 41.159611999999996,
+  "top": 456.68578320000006,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "roof are presented for three typical days of La Rochelle climatic data. For the winter season, the day with the minimum yearly",
+  "x0": 32.833997600000004,
+  "top": 489.7216790000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "solar radiation (the 7th of April) are considered. For the summer season,thedaywiththemaximumyearlytemperatureisconsidered(the21stofJuly).",
+  "x0": 32.833997600000004,
+  "top": 521.1322372000002,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Adetailedparametricstudyoftheeffectsofdifferentgreenroof system configurations is not one of the objectives of this study.",
+  "x0": 44.794736,
+  "top": 552.4870040000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "temperatureandthecoolingandheatingdemandfirstasafunction of two of the most influential parameters: the leaf area index [12,18,19,21]andthelevelofroofinsulation[9,11,20],andthenfor",
+  "x0": 32.84228640000001,
+  "top": 582.21585,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "represents the hot Mediterranean climate, and Stockholm (Sweden),whichrepresentsthecoldclimate.",
+  "x0": 32.85057520000004,
+  "top": 625.7411122000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "5.1. Descriptionoftheimpactofthegreenroof hotsummerday.",
+  "x0": 32.85057520000004,
+  "top": 683.495904,
+  "col": "L",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "(a)coldwinter,(b)sunnywinter,and(c)hotsummer.",
+  "x0": 301.833,
+  "top": 484.17510400000003,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "temperature(andthus,theheatfluxthroughtheroof,theindoor airtemperature,andthecoolingandheatingdemand)changedin asignificantwaybecauseofthepresenceofthevegetationandthe soilontheroof.",
+  "x0": 301.83622879999996,
+  "top": 524.8882918,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "occurs because of the foliage, which plays an insulating role and limitstheheattransferbetweentheroofandtheoutside.Forthe sunny winter day (Fig. 3b), the soil is colder than the outside",
+  "x0": 301.8322872,
+  "top": 589.3290039999999,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "pirationandsolarshadingbythefoliage.Onthehotsummerday (Fig.3c),thesoiltemperatureiscolderthantheoutsidetemperatureby12.8(cid:1)Cforthesamereason.Forthethreecases,Tgvaries",
+  "x0": 301.831576,
+  "top": 631.168404,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "day,7e17(cid:1)Cduringthesunnywinterdayand9e19(cid:1)Cduringthe",
+  "x0": 301.8331392,
+  "top": 670.4826,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Thefoliagetemperature(Tf)islowerthanthesoiltemperature",
+  "x0": 313.73666000000003,
+  "top": 693.9826122000001,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "summer days (Fig. 3b and c), because during the day, the solar differently vegetated roof configurations [15]. In the tropical influenceofthesolarradiationonthetemperatureofthefoliageis maximumroofsurfacetemperaturebyasmuchas30(cid:1)Cbecauseof duringthenight(Fig.3). temperature on a conventional roof surface reached 60(cid:1)C and Thecomparisonoftheroofslabtemperature(Tr)betweenthe showed large fluctuations in the summer. For green roofs, it was conventionalandgreenroofsisshowninFig.4.Asexpected,the relativelystableandremainedbelow30(cid:1)C[2].Inthecoldwinterof",
+  "x0": 42.51521679999999,
+  "top": 526.570004,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Previous studies confirm that green roofs protect the roof Day Meanindoorair Maximumindoorair tuations. From measurements taken during a hot and humid Conventional Green Conventional Green summerinOsaka,Japan,themaximumtemperatureofaconcrete roof roof roof roof roofslabdecreasedbyapproximately30(cid:1)Cforthecaseofagreen Coldwinter 19.0 19.0 19.0 19.0",
+  "x0": 54.47648319999999,
+  "top": 671.383275,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Fig.4. Temperatureoftheexteriorsurfaceoftheroofslabduringthreetypicaldaysin LaRochelle:(a)coldwinter,(b)sunnywinter,and(c)hotsummer.",
+  "x0": 42.5197,
+  "top": 470.28303600000004,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "However,thefoliagetemperatureishigherthanthesoiltemperatureby3.8(cid:1)Cduringthesunnywinterandby13.2(cid:1)Cduringthehot radiation is largely absorbed by the vegetation. The significant confirmedbythefactthat,forthethreestudieddays,thefoliageis hotter than the outside temperature during the day and colder",
+  "x0": 42.5197,
+  "top": 505.64881220000007,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "rangeofvariationofTrisclearlylowestforthegreenroofduring each dayand between these days. While Tr reaches (cid:4)6(cid:1)C in the winter and \u00fe58(cid:1)C in the summer for the conventional roof, it remainsbetween(cid:4)4and20(cid:1)Cforthegreenroof.Thefluctuation amplitudeofTrisreducedbyasmuchas30(cid:1)Conthehotsummer T dayduetothegreenroof.",
+  "x0": 42.52230399999999,
+  "top": 610.2472122,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "structurefromextremetemperaturesandlargetemperaturefluc-",
+  "x0": 42.51574480000002,
+  "top": 681.8162668,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "roof [17]. In the tropical summer of Taiwan, the measured temperatureonthesurfaceofabareroofhadfluctuationamplitude",
+  "x0": 42.51860719999999,
+  "top": 725.335204,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "I.Jaffaletal./RenewableEnergy43(2012)157e164 161",
+  "x0": 227.5086,
+  "top": 46.518800000000056,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Fig.5. HeatfluxthroughtheroofduringthreetypicaldaysinLaRochelle:(a)cold winter,(b)sunnywinter,and(c)hotsummer.",
+  "x0": 311.5275,
+  "top": 482.48730000000006,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "of32.7(cid:1)C(23.4e56.1(cid:1)C),thisamplitudeisalwayslessthan9(cid:1)Cfor",
+  "x0": 311.5316112,
+  "top": 517.0717,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "climate of Singapore, measurements suggest a decrease of the",
+  "x0": 311.53342639999994,
+  "top": 540.5736872,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "greenroofs[21].",
+  "x0": 311.5247528,
+  "top": 561.5485954000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "In Mediterranean climate of Marche, Italy, the measured",
+  "x0": 323.48549119999996,
+  "top": 571.9815872,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Tartu, Estonia, the measured temperature under the substrate",
+  "x0": 311.5236592,
+  "top": 613.820304,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "a b l e 1 I n d o o rairtemperatureforthreetypicaldaysinLaRochelle.",
+  "x0": 314.86942319999997,
+  "top": 648.865636,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "temperature((cid:1)C) temperature((cid:1)C)",
+  "x0": 378.9362128,
+  "top": 678.4032,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Sunnywinter 20.3 20.0 21.8 21.4 Hotsummer 28.4 26.4 30.1 28.0",
+  "x0": 317.4805384,
+  "top": 721.890956,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Table2 The annual cooling demand reduction for the same building was Heating,cooling,andtotalenergydemandforconventionalandgreenroofsinLa approximately 40%. The monthly effect on the heating demand",
+  "x0": 32.8252,
+  "top": 66.34148240000013,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Rooftype Heatingdemand Coolingdemand Totaldemand building,andfromadecreaseof14%toanincreaseof15%foritstop (kWhm(cid:4)2year(cid:4)1) (kWhm(cid:4)2year(cid:4)1) (kWhm(cid:4)2year(cid:4)1) floor.Theglobalheatingdemandvariationduringthewinterwas Conventional 36.0 2.5 38.5 also insignificant [16]. For a hotel, the measured indoor air Green 36.1 0.1 36.2 temperaturewasreducedby2(cid:1)C,andtheaveragedailytempera-",
+  "x0": 38.7796584,
+  "top": 97.69486800000004,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "layers of vegetated roofs did not fall below 10(cid:1)C, while it modelindicatesthattheuseofagreenroofcombinedwithsolar reached (cid:4)20(cid:1)C for a steel sheet roof. In the summer, the same thermal shading, decreased the indoor air temperature by 5.1(cid:1)C measurements indicated that the green roofs reduced the [19]. In Brasilia (savanna climate) and Hong Kong (humid temperaturefluctutationby20(cid:1)C[26]. subtropical climate), the cooling demand, given by a twoTheimportanteffectofthegreenroofontheroofslabtemper- dimensionalcanyonmodelandasimplifiedsteady-stateassumpature impacts the heat fluxexchanged between the roof and the tionoftheroofheatgain,wasreducedtozeroduetothecombined",
+  "x0": 32.8252,
+  "top": 157.86540000000002,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "demand, depending on the winter outdoor conditions and, more TheconsideredvaluesoftheLAIare0.5,2.0,3.5and5.0.Table3 importantly, the solar radiation. During the hot summer day shows that increasing the LAI reduces the summer indoor air (Fig.5c),thepassivecoolingeffectofthegreenroofisclear.Thetotal temperature and the cooling demand, but increases the heating",
+  "x0": 32.8280024,
+  "top": 265.04618719999996,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Intheliterature,manystudieshaveconcludedthatgreenroofs the variation of this parameter decreases at high levels. For haveaconsiderablepassivecoolingeffect.Thiseffectwasdemon- instance,varyingtheLAIfrom0.5to2.0producedareductionofthe stratedbymeasuringtheroofheatfluxforaUniversitybuildingin mean indoor air temperature by 0.3(cid:1)C. The corresponding value Marche, Italy [2]. Another approach to evaluate this flux is by produced by changing the LAI from 1.5 to 3.5 is 0.1(cid:1)C, and the measuring the roof surface temperature and by performing change produced byvarying it from3.5 to5.0 is less than 0.1(cid:1)C. asimplifiedcalculationoftheroofheatflux.Usingthisapproach, However,theLAIisoneofseveralparametersofagreenroofthat differentauthorshavefoundthatgreenroofsreducetheheatgain has an important effect on its thermal performance, such as the throughtheroofduringthesummerby50%inOsaka,Japan[17], foliage height, the leaf stomatal resistance, and the fractional andby91.6%inKaohsiung,Taiwan[15]. vegetationcoverage.Thelastparameterhasasignificantinfluence",
+  "x0": 44.790584800000005,
+  "top": 317.37310400000007,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Theindoorairconditionsandtheenergy demandare directly ontheabsorptionofsolarradiationbythefoliageandthusonthe",
+  "x0": 44.80716239999998,
+  "top": 411.54898720000017,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "becauseofits lowerheat losses.Duringthehotsummerday,the wereevaluatedfordifferentinsulationdepths(Table4).Thegreen",
+  "x0": 32.823825600000006,
+  "top": 474.29819540000005,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "the green roof. Hence, the green roof contributes effectively to 6.5 and 9.3(cid:1)C, respectively, for the uninsulated roof. However, summerthermalcomfort. thesereductionsarebothlessthan1.0(cid:1)Cinthecaseofthe30cm",
+  "x0": 32.827757599999984,
+  "top": 493.94090000000006,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "conventional roofs (Table 2). This similarity means that, for the Table 4 shows a heating demand reduction of 48% for the temperate climate of La Rochelle, the decrease of the heating uninsulated green roof; this reduction is mainly caused by the demandbythegreenroofduringcoldwinterdays isequaltoits additional thermal resistance of the green roof. For thicknesses increaseduringsunnywinterdays.However,Table2showsthatthe greater than 10cm, the relative importance of this additional coolingdemandwasgreatlyreduced,nearlytozero,bythepassive insulation, and thus the effect of the green roof on the heating",
+  "x0": 32.827757599999984,
+  "top": 526.5726622000001,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "the cooling demand, the total energy demand was reduced by Table 4 also indicates that the impact of a green roof on the",
+  "x0": 32.82775760000001,
+  "top": 589.3379872,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Theeffectsofgreenroofsontheindoorairtemperatureaswell conventionalroof,theinsulationleveldoesnotimpactthecooling",
+  "x0": 44.7877608,
+  "top": 610.248704,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "temperaturewithagreenroofhasafrequencydistributionthatis Meanandmaximumindoorairtemperatureandheating,cooling,andtotalenergy",
+  "x0": 32.827022400000004,
+  "top": 641.6592622000001,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "with a conventional roof. Simulations also indicated a monthly Rooftype Indoorair Energydemand cooling energy savings of 15e49% for the whole non-insulated temperature((cid:1)C) (kWhm(cid:4)2year(cid:4)1) building,and27e87%for itstop floor.Fortheinsulated building, Mean Maximum Heating Cooling Total",
+  "x0": 32.8284424,
+  "top": 662.576204,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "heatingdemandwasfoundtobeinsignificant[9]. Green(LAI\u00bc0.5) 26.6 28.3 35.4 0.2 35.6 InAthensalso,simulationsindicatedthatthemonthlycooling Green(LAI\u00bc2.0) 26.3 28.0 36.1 0.1 36.2 demandforanofficebuildingwasreducedduetotheuseofagreen Green(LAI\u00bc3.5) 26.2 27.9 36.2 0.1 36.3 roof,by15e39%forthewholebuildingand27e58%foritstopfloor. Green(LAI\u00bc5.0) 26.2 27.9 36.3 0.1 36.4",
+  "x0": 32.820153600000026,
+  "top": 702.7380418,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "162 I.Jaffaletal./RenewableEnergy43(2012)157e164",
+  "x0": 32.82721200000003,
+  "top": 46.518800000000056,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "Rochelle.",
+  "x0": 32.8252,
+  "top": 83.52867199999991,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "interior\u00f0q00\u00de.Forthewinterseason,Fig.5aandbshowsthat,inthe useofgreenwallsandagreenroof[14].",
+  "x0": 32.826689599999966,
+  "top": 220.6245,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "r i (cid:4)1on caseofthe g reenroof,theheatlossesarelowerby5.5kWhday (cid:4)1onthesunnyday.Thus, thecolddaybutgreaterby4.0kWhday the green roof can increase or decrease the building heating",
+  "x0": 70.9795,
+  "top": 227.77944780000007,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)1 heatlossesthroughthe roofwere 5.5kWhday (cid:4)1forthegreenroof.",
+  "x0": 213.0519,
+  "top": 293.2475,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "tionalroofand15.2kWhday",
+  "x0": 32.828043199999996,
+  "top": 306.9407954,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "affectedbythevariationoftheheatfluxthroughtheroofasaresult solarshadingeffect(seeEqs.(1)).",
+  "x0": 32.846423999999985,
+  "top": 420.3002668000002,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "of green roof usage. Table 1 illustrates a constant indoor air temperatureof19(cid:1)Cmaintainedbytheheatingsystemduringthe coldwinterday.Duringthesunnywinterday,whenthistemperatureexceeds19(cid:1)C,itisslightlyhigherfortheconventionalroof indoorairtemperatureislowerby2(cid:1)Casaresultoftheusageof",
+  "x0": 32.846423999999985,
+  "top": 432.4707622000002,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Asimilarheatingdemandisobservedforhouseswithgreenand insulatedroof.",
+  "x0": 44.78849599999998,
+  "top": 516.1396704000001,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "coolingeffectofthegreenroof.Finally,becauseofthereductionof demand,becomesnegligible.",
+  "x0": 32.82775760000001,
+  "top": 578.9049954000001,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1(6%).",
+  "x0": 73.5874,
+  "top": 596.5545,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "2.3kWhm as the heating and cooling demand have been studied in many works.InasimulationofanurseryschoolinAthens,theindoorair Table3 higherinthe15e25(cid:1)Crangeandlowerinthe25e35(cid:1)Crangethan demandinLaRochellefordifferentLAIlevels.",
+  "x0": 32.82775760000001,
+  "top": 599.8267704,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "these values were 6e33% and 12e76%. The global impact on the",
+  "x0": 32.820153600000026,
+  "top": 692.30505,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "ranged from a decrease of 8% to an increase of 7% for the whole",
+  "x0": 301.82486880000005,
+  "top": 87.26325740000016,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "turefluctuationwasreducedfrom7to4(cid:1)Cwithagreenroof[11].",
+  "x0": 301.8349336,
+  "top": 136.94580000000008,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "During the summer in Yumuna Nagar, India, a mathematical",
+  "x0": 313.7402696,
+  "top": 150.01479540000014,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "5.2. Impactoftheleafareaindex fortheconven- demand.Thiseffectismainlyduetoincreasingtranspirationand solarshadingbythefoliage.Table3alsoindicatesthattheimpactof",
+  "x0": 301.83413920000004,
+  "top": 244.80969599999992,
+  "col": "R",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "5.3. Impactofroofinsulation The summer indoor air temperature and the energy demand roof reduced the mean and maximum indoorair temperature by",
+  "x0": 301.836508,
+  "top": 444.2558792000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "coolingdemanddecreasesastheinsulationlevelincreases.Forthe",
+  "x0": 301.8365552000001,
+  "top": 601.129504,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Conventional 28.3 30.1 36.0 2.5 38.5",
+  "x0": 307.78421,
+  "top": 697.564436,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Insulation Meanindoorair Maximumindoorair Heatingdemand Coolingdemand Totalenergydemand level(cm) temperature((cid:1)C) temperature((cid:1)C) (kWhm(cid:4)2year(cid:4)1) (kWhm(cid:4)2year(cid:4)1) (kWhm(cid:4)2year(cid:4)1)",
+  "x0": 48.4741584,
+  "top": 89.13426800000002,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Conventional Green Conventional Green Conventional Green Conventional Green Conventional Green",
+  "x0": 97.45171560000006,
+  "top": 110.85092399999996,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roof roof roof roof roof roof roof roof roof roof",
+  "x0": 97.45171560000006,
+  "top": 119.41389199999992,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "0 29.3 22.8 33.8 24.5 133.6 69.8 7.0 0.0 140.6 69.8",
+  "x0": 48.46336520000017,
+  "top": 130.86518799999988,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "5 28.4 25.4 30.1 27.1 45.6 43.0 2.5 0.0 48.1 43.0",
+  "x0": 48.46336520000017,
+  "top": 139.42815599999983,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "10 28.4 26.4 30.1 28.0 36.0 36.1 2.5 0.1 38.5 36.2",
+  "x0": 48.46336520000017,
+  "top": 147.9911239999998,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "15 28.4 26.9 30.0 28.5 32.4 32.8 2.5 0.4 34.9 33.2",
+  "x0": 48.46336520000017,
+  "top": 156.55409199999974,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "20 28.4 27.1 30.0 28.8 30.5 31.0 2.5 0.7 33.0 31.7",
+  "x0": 48.46336520000017,
+  "top": 165.1170599999997,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "25 28.4 27.4 30.0 29.0 29.3 29.8 2.5 0.9 31.8 30.7",
+  "x0": 48.46336520000017,
+  "top": 173.68002799999965,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "30 28.4 27.5 30.0 29.1 28.5 29.0 2.5 1.1 31.0 30.1",
+  "x0": 48.46336520000017,
+  "top": 182.29400399999963,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "City Meanindoorair Maximumindoorair Heatingdemand Coolingdemand Totalenergydemand temperature((cid:1)C) temperature((cid:1)C) (kWhm(cid:4)2year(cid:4)1) (kWhm(cid:4)2year(cid:4)1) (kWhm(cid:4)2year(cid:4)1)",
+  "x0": 48.4741584,
+  "top": 238.9169680000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Conventional Green Conventional Green Conventional Green Conventional Green Conventional Green",
+  "x0": 101.0247688,
+  "top": 260.63362400000005,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roof roof roof roof roof roof roof roof roof roof",
+  "x0": 101.0247688,
+  "top": 269.196592,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Athens 33.9 31.3 35.4 32.7 14.1 15.2 26.4 12.5 40.5 27.7",
+  "x0": 48.47567879999991,
+  "top": 280.6478880000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "LaRochelle 28.4 26.4 30.1 28.0 36.0 36.1 2.5 0.1 38.5 36.2",
+  "x0": 48.47567879999991,
+  "top": 289.261864,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Stockholm 25.6 24.2 27.2 25.8 131.0 120.3 0.0 0.0 131.0 120.3",
+  "x0": 48.47567879999991,
+  "top": 297.824832,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "demandwhentheinsulationthicknessexceeds5cm.Forthegreen fortheMediterraneanclimateofAthens,2.3kWhm roof, any additional insulation limits the passive cooling effect. forthetemperateclimateofLaRochelle,and10.7kWhm Thus, the reduction of the cooling demand due to the green (8%)forthecoldclimateofStockholmwereobserved.",
+  "x0": 42.5197,
+  "top": 325.986258,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "thebuildingwith30cmofinsulation. andintegratedintoabuildingthermalprograminawaythatallows Themainconclusionofthissectionisthat,consideringenergy an objective comparison with conventional roofs. The impact of savings and thermal comfort, green roofs are more suitable for a greenroofon the energy performance of a single-family house",
+  "x0": 42.52117759999999,
+  "top": 420.15649540000004,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "well-insulatednewbuildings. slab,andtheindoorairwereevaluated.Theheatfluxthroughthe",
+  "x0": 42.52946639999998,
+  "top": 462.0000454000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "5.4. Impactofthegreenroofinthreedifferentclimates Theresultsshowthatthepresenceofagreenroofprotectsthe",
+  "x0": 42.52946639999998,
+  "top": 484.7310558000001,
+  "col": "F",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "The mean and maximum indoor air temperatures on the hot tuations. This protection is afforded by a number of thermal summerdayaswellastheheating,cooling,andtotalenergydemand phenomena that occur in the green roof, such as solar shading, arepresentedinTable5forAthens,LaRochelle,andStockholm.The evapotranspiration, and thermal resistance. Thus, green roofs impactofgreenroofsontheindoorairtemperatureismoresignifi- increasethelongevityofroofingmembranes.",
+  "x0": 54.49020479999999,
+  "top": 505.6528308000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "cantinhotclimates.Themeanindoorairtemperaturewasreduced Apassivecoolingeffectwasobservedinthesummer, andthe by 2.6, 2.0, and 1.4(cid:1)C for Athens, La Rochelle, and Stockholm, dailyheatlossesthroughtheroofwereincreasedbynearlyafactor respectively. of three with a green roof. This cooling makes green roofs an",
+  "x0": 42.52946639999996,
+  "top": 547.4963808000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Whilethegreenroofdoesnotimpacttheheatingdemandinthe effectivesolutionfortheenhancementofthermalcomfortandthe",
+  "x0": 54.48238079999999,
+  "top": 578.8980872,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(8%) is observed in the Mediterranean climate of Athens; this TheimpactoftheLAIparameteronthereductionofindoorair increase occurs because of the important shading and evapo- temperatureandenergydemandisnotproportional.Inorderfor transpiration effects that increase the heating demand in this greenroofstohaveasignificantimpactonenergyperformance,an",
+  "x0": 42.5197,
+  "top": 599.8157122,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "insulationeffectofthegreenroof. Theeffectofagreenroofonthereductionofthesummerindoor",
+  "x0": 42.516702399999986,
+  "top": 652.1452872,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Table5alsoindicatesthatthecoolingdemandwasdramatically air temperature, the cooling demand and the heating demand",
+  "x0": 54.47744079999998,
+  "top": 662.5782790000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "reductionwaslesssignificantinabsolutevalue(2.4kWhm (cid:4)2year (cid:4)1), exhibitsignificanteffectsforuninsulatedormoderatelyinsulated butitwashigherinrelativevalue(96%).InStockholm,thecooling buildings, which makes the use of green roofs more thermally demandwithaconventionalroofisnegligible,thusthegreenroofhas advantageous for retrofitting than for new building construction. noimpactonthecoolingdemand. However, for retrofitting, extensivegreenroofs are more suitable",
+  "x0": 42.521609600000005,
+  "top": 680.2899,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Finally, the green roof reduces the total energy demand in all than intensive ones because their smaller load does not require",
+  "x0": 54.47883440000001,
+  "top": 725.3379622,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Table4 Meanandmaximumindoorairtemperatureandheating,cooling,andtotalenergydemandinLaRochellefordifferentinsulationlevels.",
+  "x0": 42.5197,
+  "top": 66.402736,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Table5 Meanandmaximumindoorairtemperatureandheating,cooling,andtotalenergydemandinAthens,LaRochelleandStockholm.",
+  "x0": 42.5197,
+  "top": 216.24213600000007,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1 for the uninsulated roof to roof fell from 7.0kWhm (cid:4)2year (cid:4)1forthe30cminsulatedone.",
+  "x0": 143.0929,
+  "top": 354.1357,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "1.4kWhm Finally,itislogicalthattheeffectofthegreenroofonthetotal 6. Conclusions energydemanddecreaseswiththeincreaseoftheinsulationlevel.",
+  "x0": 42.5174696,
+  "top": 367.8298040000001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1 Theenergydemandreductiondecreasesfrom70.8kWhm (cid:4)2year (cid:4)1(3%)for (50%)forthenon-insulatedbuildingto0.9kWhm retrofittingnon-orpoorlyinsulatedoldbuildingsthanforusein",
+  "x0": 259.0865,
+  "top": 395.975,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1 temperateclimateofLaRochelle,anincreaseof1.1kWhm",
+  "x0": 259.0865,
+  "top": 586.123,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1(8%)isobservedinthe climate.Adecreaseof10.7kWhm cold climate of Stockholm, which is caused by the additional parameters,suchasthefoliagedensity. (cid:4)2year (cid:4)1(52%).InLaRochelle,this reducedinAthensby13.9kWhm",
+  "x0": 171.7795,
+  "top": 627.9624,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1 three studied climates. Reductions of 12.8kWhm",
+  "x0": 235.0488,
+  "top": 732.5608,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "I.Jaffaletal./RenewableEnergy43(2012)157e164 163",
+  "x0": 227.5086,
+  "top": 46.518800000000056,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:4)2year (cid:4)1(6%) (cid:4)2year (cid:4)1",
+  "x0": 509.6691,
+  "top": 322.78450000000004,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Inthispaper,astudyoftheimpactofgreenroofsonbuilding energyperformanceisdescribed.Agreenroofmodelispresented",
+  "x0": 323.4882384,
+  "top": 401.05028080000005,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "was analyzed. The temperatures of the foliage, the soil, the roof roof,thecoolingdemand,andtheheatingdemandwerestudied.",
+  "x0": 311.5275,
+  "top": 453.3826140000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roof slab from extreme temperatures and high temperature fluc-",
+  "x0": 311.5274999999999,
+  "top": 493.54445180000016,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "reductionofcoolingdemand.",
+  "x0": 311.5357887999998,
+  "top": 589.3462558000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "optimalLAIlevelshouldbefoundwithconsiderationofinteracting",
+  "x0": 311.53578879999975,
+  "top": 631.1898058000002,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "strongly depends on the roof insulation level. Green roofs only",
+  "x0": 311.53578879999975,
+  "top": 673.0891472000002,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(32%) additionalstrengthening.",
+  "x0": 272.9763,
+  "top": 735.8219122,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The effectiveness of green roofs also depends greatly on the [9] SantamourisM,PavlouC,DoukasP,MihalakakouG,SynnefaA,HatzibirosA, climate. The enhancement of thermal comfort and reduction of etal.Investigatingandanalysingtheenergyandenvironmentalperformance However, a significant reduction of the heating demand can be [10] WongNH,CheongDKW,YanH,SohJ,OngCL,SiaA.Theeffectsofrooftop observedincoldclimates.Forhotclimates,greenroofscanincrease gardenonenergyconsumptionofacommercialbuildinginSingapore.Energy with the cooling demand reduction. The total energy demand MihalakakouG.Analysisofthegreenroofthermalpropertiesandinvestigadecreaseswithgreenroofsinhot,temperateandcoldclimates.This tionofitsenergyperformance.EnergyBuild2001;33:719e29.",
+  "x0": 44.7874,
+  "top": 66.33551220000004,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "awiderangeofEuropeanclimates. [13] SailorDJ.Agreenroofmodelforbuildingenergysimulationprograms.Energy",
+  "x0": 32.826661599999994,
+  "top": 160.4556040000001,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "evaluatingandunderstandingtheeffectofgreenroofsonbuilding [15] Lin Y-J,Lin H-T.Thermal performance of differentplanting substrates and energyperformancerequiresfurtherstudyonthefollowingtopics. irrigationfrequenciesinextensivetropicalrooftopgreeneries.BuildEnviron",
+  "x0": 32.826661599999994,
+  "top": 201.93263200000013,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Findingsuitablesolutionsforgreenroofs,suchaswell-adapted Mihalakakou G. On the green roof system. Selection, state of the art and",
+  "x0": 41.156905599999995,
+  "top": 232.02800000000025,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Developing more detailed green roof models that precisely [18] TakakuraT,KitadeS,GotoE.Coolingeffectofgreenerycoveroverabuilding.",
+  "x0": 41.15690560000001,
+  "top": 273.66263200000014,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "phenomena. thermalprotectionofbuildings.BuildEnviron2005;40:1505e11.",
+  "x0": 48.641692000000006,
+  "top": 296.24642400000016,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "(cid:3) Detailedparametricstudiesofdifferentgreenroofconfigura- [20] CastletonHF,StovinV,BeckSBM,DavisonJB.Greenroofs;buildingenergy tions for both new construction and retrofit projects in [21] s W av o i n n g gs N a H n , d Ch th e e n p Y o , t O e n n g tia C l L f , o S r ia re A tr . o In fi v t. e E st n ig e a rg ti y on Bu o i f ld th 2 e 0 r 1 m 0 a ;4 l 2 b : e 1 n 5 e 8 fi 2 t e s 9 o 1 f . rooftop differentclimates.Thesestudiesshouldalsoconsiderbuilding gardeninthetropicalenvironment.BuildEnviron2003;38:261e70.",
+  "x0": 41.15690560000001,
+  "top": 305.28210820000027,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "use, morphology, and thermal performance level, especially [22] EumorfopoulouE,AravantinosD.Thecontributionofaplantedrooftothe",
+  "x0": 48.64998080000001,
+  "top": 337.45451200000014,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Agency (ANR) through the \u201cHabitat intelligent et solaie photo- [26] TeemuskA,\u00dcMander.Temperatureregimeofplantedroofscomparedwith volta\u00efque\u201d program (project AGROBAT n(cid:1) ANR-09-HABISOL-001) conventionalroofingsystems.EcolEng2010;36:91e5.",
+  "x0": 32.83495040000001,
+  "top": 405.4117308000003,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "and the Poitou-Charentes region through the \u201cExcellence envi- [27] Takebayashi H, Moriyama M. Surface heat budget on green roof and high",
+  "x0": 32.8265112,
+  "top": 425.0460800000001,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ }
+]

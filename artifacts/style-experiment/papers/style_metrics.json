@@ -1,0 +1,559 @@
+{
+ "p01": {
+  "paragraphs": {
+   "n": 17,
+   "words": 6148,
+   "median_words": 369,
+   "p25_words": 292,
+   "p75_words": 408,
+   "median_sentences": 10,
+   "max_words": 694
+  },
+  "sentences": {
+   "sentences": 175,
+   "mean_len": 35.0,
+   "median_len": 31,
+   "p25_len": 15,
+   "p75_len": 49,
+   "pct_under_12": 19.4,
+   "pct_over_35": 41.7,
+   "first": {
+    "Other": 43.4,
+    "Preposition": 5.1,
+    "Contrast": 2.3,
+    "Researchers/quantifier": 1.7,
+    "This/These/That": 1.1,
+    "Green/urban subject": 1.1,
+    "The": 0.6,
+    "A/An": 0.6,
+    "Results/evidence": 0.6,
+    "It": 0.6
+   },
+   "end": {
+    "other": 89.1,
+    "abstract noun/-ing": 7.4,
+    "-ed/-ly": 3.4
+   },
+   "num_per_100": 71.4,
+   "cite_per_100": 7.4,
+   "hedge_per_100": 14.3,
+   "firstperson_per_100": 1.1,
+   "contrast_per_100": 20.6,
+   "causal_per_100": 6.3,
+   "semicolon_per_100": 69.7,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 2.9,
+   "paren_per_100": 98.9
+  }
+ },
+ "p02": {
+  "paragraphs": {
+   "n": 9,
+   "words": 1898,
+   "median_words": 195,
+   "p25_words": 67,
+   "p75_words": 367,
+   "median_sentences": 7,
+   "max_words": 418
+  },
+  "sentences": {
+   "sentences": 66,
+   "mean_len": 28.8,
+   "median_len": 23.5,
+   "p25_len": 15,
+   "p75_len": 33,
+   "pct_under_12": 10.6,
+   "pct_over_35": 21.2,
+   "first": {
+    "Other": 33.3,
+    "Green/urban subject": 3.0,
+    "Contrast": 3.0,
+    "Preposition": 3.0,
+    "The": 1.5,
+    "A/An": 1.5,
+    "This/These/That": 1.5
+   },
+   "end": {
+    "other": 75.8,
+    "abstract noun/-ing": 10.6,
+    "concrete noun": 7.6,
+    "-ed/-ly": 6.1
+   },
+   "num_per_100": 42.4,
+   "cite_per_100": 1.5,
+   "hedge_per_100": 10.6,
+   "firstperson_per_100": 1.5,
+   "contrast_per_100": 13.6,
+   "causal_per_100": 12.1,
+   "semicolon_per_100": 0.0,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 0.0,
+   "paren_per_100": 48.5
+  }
+ },
+ "p03": {
+  "paragraphs": {
+   "n": 15,
+   "words": 2986,
+   "median_words": 152,
+   "p25_words": 68,
+   "p75_words": 329,
+   "median_sentences": 6,
+   "max_words": 388
+  },
+  "sentences": {
+   "sentences": 98,
+   "mean_len": 30.4,
+   "median_len": 25.5,
+   "p25_len": 12,
+   "p75_len": 38,
+   "pct_under_12": 21.4,
+   "pct_over_35": 31.6,
+   "first": {
+    "Other": 42.9,
+    "Preposition": 5.1,
+    "This/These/That": 2.0,
+    "A/An": 2.0,
+    "The": 1.0,
+    "Researchers/quantifier": 1.0,
+    "It": 1.0,
+    "Contrast": 1.0
+   },
+   "end": {
+    "other": 81.6,
+    "abstract noun/-ing": 9.2,
+    "-ed/-ly": 4.1,
+    "concrete noun": 3.1,
+    "auxiliary/verb": 2.0
+   },
+   "num_per_100": 69.4,
+   "cite_per_100": 2.0,
+   "hedge_per_100": 8.2,
+   "firstperson_per_100": 4.1,
+   "contrast_per_100": 9.2,
+   "causal_per_100": 10.2,
+   "semicolon_per_100": 27.6,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 36.7,
+   "paren_per_100": 151.0
+  }
+ },
+ "p04": {
+  "paragraphs": {
+   "n": 12,
+   "words": 2308,
+   "median_words": 168.0,
+   "p25_words": 122,
+   "p75_words": 284,
+   "median_sentences": 7.5,
+   "max_words": 327
+  },
+  "sentences": {
+   "sentences": 87,
+   "mean_len": 26.5,
+   "median_len": 22,
+   "p25_len": 17,
+   "p75_len": 30,
+   "pct_under_12": 5.7,
+   "pct_over_35": 16.1,
+   "first": {
+    "Other": 25.3,
+    "Preposition": 5.7,
+    "This/These/That": 2.3,
+    "Contrast": 2.3,
+    "We/Our": 2.3,
+    "The": 1.1,
+    "Results/evidence": 1.1,
+    "Green/urban subject": 1.1,
+    "It": 1.1,
+    "A/An": 1.1
+   },
+   "end": {
+    "other": 67.8,
+    "abstract noun/-ing": 19.5,
+    "-ed/-ly": 6.9,
+    "concrete noun": 5.7
+   },
+   "num_per_100": 57.5,
+   "cite_per_100": 25.3,
+   "hedge_per_100": 11.5,
+   "firstperson_per_100": 11.5,
+   "contrast_per_100": 13.8,
+   "causal_per_100": 4.6,
+   "semicolon_per_100": 1.1,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 10.3,
+   "paren_per_100": 54.0
+  }
+ },
+ "p05": {
+  "paragraphs": {
+   "n": 12,
+   "words": 3432,
+   "median_words": 310.5,
+   "p25_words": 106,
+   "p75_words": 376,
+   "median_sentences": 11.0,
+   "max_words": 645
+  },
+  "sentences": {
+   "sentences": 127,
+   "mean_len": 27.0,
+   "median_len": 25,
+   "p25_len": 12,
+   "p75_len": 36,
+   "pct_under_12": 24.4,
+   "pct_over_35": 26.0,
+   "first": {
+    "Other": 35.4,
+    "Preposition": 3.9,
+    "Contrast": 3.1,
+    "Green/urban subject": 1.6,
+    "Results/evidence": 1.6,
+    "This/These/That": 0.8,
+    "The": 0.8,
+    "It": 0.8,
+    "A/An": 0.8
+   },
+   "end": {
+    "other": 79.5,
+    "abstract noun/-ing": 7.9,
+    "-ed/-ly": 6.3,
+    "concrete noun": 6.3
+   },
+   "num_per_100": 59.1,
+   "cite_per_100": 3.1,
+   "hedge_per_100": 6.3,
+   "firstperson_per_100": 6.3,
+   "contrast_per_100": 15.0,
+   "causal_per_100": 8.7,
+   "semicolon_per_100": 6.3,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 0.8,
+   "paren_per_100": 46.5
+  }
+ },
+ "p06": {
+  "paragraphs": {
+   "n": 17,
+   "words": 3400,
+   "median_words": 156,
+   "p25_words": 82,
+   "p75_words": 340,
+   "median_sentences": 9,
+   "max_words": 396
+  },
+  "sentences": {
+   "sentences": 169,
+   "mean_len": 18.8,
+   "median_len": 12,
+   "p25_len": 8,
+   "p75_len": 18,
+   "pct_under_12": 46.2,
+   "pct_over_35": 9.5,
+   "first": {
+    "Other": 59.2,
+    "Preposition": 3.6,
+    "This/These/That": 1.8,
+    "Contrast": 1.2,
+    "A/An": 1.2,
+    "Researchers/quantifier": 1.2,
+    "The": 0.6,
+    "There": 0.6
+   },
+   "end": {
+    "other": 79.9,
+    "abstract noun/-ing": 10.1,
+    "-ed/-ly": 7.1,
+    "concrete noun": 2.4,
+    "auxiliary/verb": 0.6
+   },
+   "num_per_100": 53.8,
+   "cite_per_100": 40.2,
+   "hedge_per_100": 4.7,
+   "firstperson_per_100": 3.0,
+   "contrast_per_100": 8.9,
+   "causal_per_100": 7.7,
+   "semicolon_per_100": 0.6,
+   "emdash_per_100": 7.1,
+   "colon_per_100": 6.5,
+   "paren_per_100": 40.8
+  }
+ },
+ "p07": {
+  "paragraphs": {
+   "n": 7,
+   "words": 1521,
+   "median_words": 171,
+   "p25_words": 103,
+   "p75_words": 352,
+   "median_sentences": 4,
+   "max_words": 411
+  },
+  "sentences": {
+   "sentences": 46,
+   "mean_len": 33.1,
+   "median_len": 26.5,
+   "p25_len": 16,
+   "p75_len": 41,
+   "pct_under_12": 13.0,
+   "pct_over_35": 30.4,
+   "first": {
+    "Other": 28.3,
+    "Preposition": 10.9,
+    "Contrast": 4.3,
+    "The": 2.2,
+    "A/An": 2.2,
+    "Green/urban subject": 2.2,
+    "It": 2.2,
+    "This/These/That": 2.2,
+    "Results/evidence": 2.2
+   },
+   "end": {
+    "other": 65.2,
+    "concrete noun": 19.6,
+    "abstract noun/-ing": 10.9,
+    "-ed/-ly": 4.3
+   },
+   "num_per_100": 89.1,
+   "cite_per_100": 37.0,
+   "hedge_per_100": 8.7,
+   "firstperson_per_100": 6.5,
+   "contrast_per_100": 21.7,
+   "causal_per_100": 21.7,
+   "semicolon_per_100": 13.0,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 95.7,
+   "paren_per_100": 158.7
+  }
+ },
+ "p08": {
+  "paragraphs": {
+   "n": 16,
+   "words": 2914,
+   "median_words": 193.0,
+   "p25_words": 67,
+   "p75_words": 274,
+   "median_sentences": 7.5,
+   "max_words": 384
+  },
+  "sentences": {
+   "sentences": 126,
+   "mean_len": 22.0,
+   "median_len": 15.0,
+   "p25_len": 10,
+   "p75_len": 25,
+   "pct_under_12": 30.2,
+   "pct_over_35": 13.5,
+   "first": {
+    "Other": 57.1,
+    "Preposition": 4.0,
+    "This/These/That": 1.6,
+    "Contrast": 1.6,
+    "The": 0.8,
+    "It": 0.8
+   },
+   "end": {
+    "other": 77.0,
+    "abstract noun/-ing": 15.1,
+    "-ed/-ly": 5.6,
+    "concrete noun": 2.4
+   },
+   "num_per_100": 47.6,
+   "cite_per_100": 16.7,
+   "hedge_per_100": 7.1,
+   "firstperson_per_100": 4.8,
+   "contrast_per_100": 6.3,
+   "causal_per_100": 4.8,
+   "semicolon_per_100": 3.2,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 8.7,
+   "paren_per_100": 49.2
+  }
+ },
+ "p09": {
+  "paragraphs": {
+   "n": 45,
+   "words": 10666,
+   "median_words": 264,
+   "p25_words": 118,
+   "p75_words": 340,
+   "median_sentences": 9,
+   "max_words": 551
+  },
+  "sentences": {
+   "sentences": 392,
+   "mean_len": 26.9,
+   "median_len": 24.0,
+   "p25_len": 16,
+   "p75_len": 34,
+   "pct_under_12": 14.3,
+   "pct_over_35": 23.2,
+   "first": {
+    "Other": 35.2,
+    "Preposition": 2.6,
+    "Green/urban subject": 1.0,
+    "Contrast": 1.0,
+    "Researchers/quantifier": 0.8,
+    "This/These/That": 0.5,
+    "We/Our": 0.5,
+    "A/An": 0.5,
+    "The": 0.3,
+    "Results/evidence": 0.3,
+    "It": 0.3
+   },
+   "end": {
+    "other": 73.5,
+    "concrete noun": 12.2,
+    "abstract noun/-ing": 11.5,
+    "-ed/-ly": 2.8
+   },
+   "num_per_100": 66.1,
+   "cite_per_100": 7.7,
+   "hedge_per_100": 16.3,
+   "firstperson_per_100": 9.7,
+   "contrast_per_100": 17.1,
+   "causal_per_100": 6.1,
+   "semicolon_per_100": 15.3,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 5.9,
+   "paren_per_100": 83.2
+  }
+ },
+ "p10": {
+  "paragraphs": {
+   "n": 20,
+   "words": 2351,
+   "median_words": 93.0,
+   "p25_words": 58,
+   "p75_words": 174,
+   "median_sentences": 3.0,
+   "max_words": 353
+  },
+  "sentences": {
+   "sentences": 66,
+   "mean_len": 35.6,
+   "median_len": 27.5,
+   "p25_len": 20,
+   "p75_len": 39,
+   "pct_under_12": 0.0,
+   "pct_over_35": 34.8,
+   "first": {
+    "Other": 42.4,
+    "Contrast": 4.5,
+    "Preposition": 3.0,
+    "This/These/That": 3.0,
+    "Green/urban subject": 3.0,
+    "We/Our": 1.5,
+    "A/An": 1.5,
+    "The": 1.5
+   },
+   "end": {
+    "other": 63.6,
+    "concrete noun": 24.2,
+    "abstract noun/-ing": 7.6,
+    "-ed/-ly": 3.0,
+    "auxiliary/verb": 1.5
+   },
+   "num_per_100": 68.2,
+   "cite_per_100": 30.3,
+   "hedge_per_100": 25.8,
+   "firstperson_per_100": 18.2,
+   "contrast_per_100": 18.2,
+   "causal_per_100": 21.2,
+   "semicolon_per_100": 33.3,
+   "emdash_per_100": 7.6,
+   "colon_per_100": 9.1,
+   "paren_per_100": 80.3
+  }
+ },
+ "C2": {
+  "paragraphs": {
+   "n": 8,
+   "words": 684,
+   "median_words": 93.5,
+   "p25_words": 59,
+   "p75_words": 110,
+   "median_sentences": 5.0,
+   "max_words": 111
+  },
+  "sentences": {
+   "sentences": 40,
+   "mean_len": 17.1,
+   "median_len": 16.5,
+   "p25_len": 12,
+   "p75_len": 20,
+   "pct_under_12": 25.0,
+   "pct_over_35": 0.0,
+   "first": {
+    "Other": 72.5,
+    "Green/urban subject": 5.0,
+    "Researchers/quantifier": 5.0,
+    "The": 2.5,
+    "Preposition": 2.5
+   },
+   "end": {
+    "other": 60.0,
+    "abstract noun/-ing": 32.5,
+    "-ed/-ly": 5.0,
+    "concrete noun": 2.5
+   },
+   "num_per_100": 17.5,
+   "cite_per_100": 0.0,
+   "hedge_per_100": 15.0,
+   "firstperson_per_100": 0.0,
+   "contrast_per_100": 22.5,
+   "causal_per_100": 5.0,
+   "semicolon_per_100": 12.5,
+   "emdash_per_100": 5.0,
+   "colon_per_100": 0.0,
+   "paren_per_100": 0.0
+  }
+ },
+ "A2": {
+  "paragraphs": {
+   "n": 8,
+   "words": 994,
+   "median_words": 134.0,
+   "p25_words": 86,
+   "p75_words": 164,
+   "median_sentences": 5.5,
+   "max_words": 175
+  },
+  "sentences": {
+   "sentences": 43,
+   "mean_len": 23.1,
+   "median_len": 23,
+   "p25_len": 18,
+   "p75_len": 28,
+   "pct_under_12": 2.3,
+   "pct_over_35": 0.0,
+   "first": {
+    "Other": 44.2,
+    "Green/urban subject": 7.0,
+    "Results/evidence": 4.7,
+    "The": 2.3,
+    "This/These/That": 2.3,
+    "We/Our": 2.3,
+    "Contrast": 2.3,
+    "Researchers/quantifier": 2.3
+   },
+   "end": {
+    "other": 69.8,
+    "abstract noun/-ing": 16.3,
+    "concrete noun": 7.0,
+    "-ed/-ly": 7.0
+   },
+   "num_per_100": 39.5,
+   "cite_per_100": 0.0,
+   "hedge_per_100": 25.6,
+   "firstperson_per_100": 14.0,
+   "contrast_per_100": 27.9,
+   "causal_per_100": 7.0,
+   "semicolon_per_100": 9.3,
+   "emdash_per_100": 0.0,
+   "colon_per_100": 2.3,
+   "paren_per_100": 4.7
+  }
+ }
+}

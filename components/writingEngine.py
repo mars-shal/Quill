@@ -11,6 +11,7 @@ from utilis.coherence import score_text
 from utilis.grounding import (Profile, extract_claims, strip_unverified, verify,
                                GROUNDING_RULES)
 from utilis.timing import timed
+import hashlib
 import json
 import os
 import re
@@ -107,6 +108,7 @@ class WritingEngine:
         self.run_retries = 0
         self.last_gate: dict = {}
         self.last_sections: list[dict] = []
+        self._context_cache: dict = {}
         self._PLANNING_PROMPT = """
         Produce a structured plan for an academic document on the research topic below.
 
@@ -799,15 +801,59 @@ class WritingEngine:
         if research_note:
             prompt += f"\n{research_note}\n"
 
-        context = context or ""
-        budget = 6000
-        if len(context) > budget:
-            context = (
-                context[: budget // 2]
-                + "\n...[truncated]...\n"
-                + context[-budget // 2 :]
-            )
+        context = self._select_context(context or "", title, claim)
         return prompt + f"\nResearch and context to draw on:\n{context}"
+
+    def _select_context(self, context: str, title: str, claim: str, budget: int = 6000) -> str:
+        """Pass the passages that answer this section, not the corpus head/tail.
+
+        The research engine gathers ~130k characters. The old prompt kept the
+        first and last 3k, so the writer never saw most of the evidence and
+        invented numbers that grounding then deleted. Rank page-sized
+        paragraphs by embedding similarity to the section and pass the best
+        ones. Cache the paragraph vectors: the corpus is identical across all
+        sections.
+        """
+        if len(context) <= budget:
+            return context
+        paras = [p.strip() for p in re.split(r"\n\s*\n", context) if len(p.strip()) >= 200]
+        if len(paras) < 3:
+            return context[: budget // 2] + "\n...[truncated]...\n" + context[-budget // 2 :]
+        key = hashlib.sha1(context.encode("utf-8", "ignore")).hexdigest()
+        if len(self._context_cache) > 4:
+            self._context_cache.clear()
+        cached = self._context_cache.get(key)
+        if cached is None:
+            try:
+                vectors = self.embedder.embed([p[:1800] for p in paras])
+                cached = (paras, vectors)
+                self._context_cache[key] = cached
+            except Exception as exc:  # retrieval is an optimisation, never a blocker
+                logger.warning("CONTEXT_RETRIEVAL failed: {}", exc)
+                return context[: budget // 2] + "\n...[truncated]...\n" + context[-budget // 2 :]
+        paras, vectors = cached
+        try:
+            query = self.embedder.embed_one(f"{title} {claim}"[:1200])
+        except Exception as exc:
+            logger.warning("CONTEXT_QUERY failed: {}", exc)
+            return context[: budget // 2] + "\n...[truncated]...\n" + context[-budget // 2 :]
+        ranked = sorted(
+            zip(vectors, paras),
+            key=lambda pair: Embedder.cosine(query, pair[0]),
+            reverse=True,
+        )
+        chosen: list[str] = []
+        total = 0
+        for _, para in ranked:
+            if chosen and total + len(para) > budget:
+                continue
+            if not chosen and len(para) > budget:
+                para = para[:budget]
+            chosen.append(para)
+            total += len(para)
+            if total >= budget:
+                break
+        return "\n\n".join(chosen) if chosen else context[:budget]
 
     @staticmethod
     def _strip_heading_echo(body: str) -> str:

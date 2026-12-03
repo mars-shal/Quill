@@ -176,6 +176,23 @@ class Humanizer:
             if not 0 <= position < len(batch):
                 continue
             cleaned = " ".join(body.split()).strip()
-            if len(cleaned) >= 40:
-                parsed[batch[position]["index"]] = cleaned
+            original = batch[position]["text"]
+            if len(cleaned) < 40:
+                continue
+            # A rewrite that compresses the paragraph is not an edit; it is a
+            # summary. Measured on C3: 1,900 drafted words became 644 after a
+            # "humanising" pass, with several sections reduced to one sentence.
+            # Keep the original unless the rewrite stays close in length and
+            # sentence count.
+            if len(cleaned.split()) < 0.6 * max(1, len(original.split())):
+                logger.info(
+                    "humanizer: rejected compressed rewrite ({} -> {} words)",
+                    len(original.split()), len(cleaned.split()),
+                )
+                continue
+            if (len(re.findall(r"[.!?](?:\s|$)", original)) >= 3
+                    and len(re.findall(r"[.!?](?:\s|$)", cleaned)) < 2):
+                logger.info("humanizer: rejected rewrite that collapsed sentences")
+                continue
+            parsed[batch[position]["index"]] = cleaned
         return parsed

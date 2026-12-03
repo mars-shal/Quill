@@ -1,0 +1,3434 @@
+[
+ {
+  "text": "Abstract. Nature-basedsolutionshaveappearedasrelevantsolutionstomitigateurbanheatislands.Toimprove",
+  "x0": 83.33899999999996,
+  "top": 355.8243216000001,
+  "col": "F",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "ourknowledgeoftheassessmentofthisecosystemserviceandtherelatedphysicalprocesses(evapotranspira-",
+  "x0": 83.33899999999997,
+  "top": 367.7803216000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "tion),monitoringcampaignsarerequired.ThiswastheobjectiveofseveralexperimentscarriedoutontheBlue",
+  "x0": 83.33899999999997,
+  "top": 379.73532160000013,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Green Wave, a large green roof located in Champs-sur-Marne (France). Three different protocols were imple-",
+  "x0": 83.33899999999997,
+  "top": 391.69032160000006,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "mentedandtestedtoassesstheevapotranspirationfluxatdifferentscales:thefirstonewasbasedonthesurface",
+  "x0": 83.33899999999997,
+  "top": 403.6453216000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "energybalance(largescale);thesecondonewascarriedoutusinganevapotranspirationchamber(smallscale);",
+  "x0": 83.33899999999997,
+  "top": 415.60032160000003,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "andthethirdonewasbasedonthewaterbalanceevaluatedduringdryperiods(pointscale).Inadditiontothese",
+  "x0": 83.33899999999997,
+  "top": 427.55532160000007,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "evapotranspiration estimates, several hydrometeorological variables (especially temperature) were measured.",
+  "x0": 83.33899999999997,
+  "top": 439.5113216000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "RelateddataandPythonprogramsprovidingpreliminaryelementsoftheanalysisandgraphicalrepresentation",
+  "x0": 83.33899999999997,
+  "top": 451.4663216,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "have been made available. They illustrate the space\u2013time variability in the studied processes regarding their",
+  "x0": 83.33899999999997,
+  "top": 463.42132160000006,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1 Introduction as it decreases the cooling provided by vegetational evapo-",
+  "x0": 54.99199999999997,
+  "top": 517.3843216000001,
+  "col": "F",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "Nature-basedsolutions(NBSs)aresolutionsthatcanrestore urbanareas(Casconeetal.,2018;Yangetal.,2018).Therenatural processes while also providing a variety of valu- fore, the implementation of vegetated structures, like green ableenvironmental,economic,andsocialbenefits(European roofs,intonewconstructionsorretrofittedonesishighlyproCommission, 2015). Among NBSs, green roofs are often motedasasolutiontomitigatetheUHIeffect. proposed for sustainable urban adaptation. They have been Consequently, understanding the ET process is key to widelyrecognizedtoreduceurbanstormwaterrunoff(Ayata identifying the conditions under which green roofs provide etal.,2011;Stovinetal.,2012;Versinietal.,2020)andthe the highest cooling benefit. ET is a combined process by urbanheatisland(UHI)phenomenon(Casconeetal.,2018; whichwateristransferredtotheatmosphereviaevaporation Couttsetal.,2013;Sharmaetal.,2016;Wadzuketal.,2013) fromsurfacesandviatranspirationfromplants.Evaporation whilealsopreservingbiodiversity(Duffautetal.,2022). isthephysicalprocessofchangefromliquidwatertovapour,",
+  "x0": 54.99199999999997,
+  "top": 551.5173216000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "The UHI phenomenon is characterized by a difference in whereastranspirationisthetransferofliquidwaterfromthe theairtemperaturebetweenurbanandruralareas,mainlyat plant root system to the leaves, where water is evaporated. night(Oke,1982).AccordingtoSharmaetal.(2016),several The transformation of liquid water to vapour requires suffifactors contribute to the UHI effect. Among them, the con- cientenergytoovercomeliquid-phaseintermolecularforces.",
+  "x0": 64.95499999999997,
+  "top": 671.0683216000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024 \u00a9Author(s)2024.Thisworkisdistributedunder theCreativeCommonsAttribution4.0License.",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Evapotranspiration evaluation using three different",
+  "x0": 107.822,
+  "top": 166.12734820000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "protocols on a large green roof in the greater Paris area",
+  "x0": 90.16,
+  "top": 188.04534820000003,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Pierre-AntoineVersini1,LeydyAlejandraCastellanos-Diaz2,a,DavidRamier3,and IouliaTchiguirinskaia1",
+  "x0": 130.381,
+  "top": 218.6308656,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1HM&Co,\u00c9coledesPonts,77455Champs-sur-Marne,France 2Resallience,92000Nanterre,France 3TEAM,Cerema,78197Trappes,France aformerlyat:HM&Co,\u00c9coledesPonts,77455Champs-sur-Marne,France",
+  "x0": 181.09699999999998,
+  "top": 246.5258656000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Correspondence:Pierre-AntoineVersini(pierre-antopine.versini@enpc.fr)",
+  "x0": 152.19599999999997,
+  "top": 302.06632160000004,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Received:11August2023\u2013Discussionstarted:6October2023 Revised:11March2024\u2013Accepted:2April2024\u2013Published:15May2024",
+  "x0": 190.85599999999997,
+  "top": 322.73234240000005,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "observationscale.Thedatasetisavailableathttps://doi.org/10.5281/zenodo.8064053(Versinietal.,2023).",
+  "x0": 83.33899999999997,
+  "top": 475.3763216,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "version of vegetation to impervious surfaces is highlighted,",
+  "x0": 54.99199999999997,
+  "top": 718.8893216000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "PublishedbyCopernicusPublications.",
+  "x0": 54.99199999999996,
+  "top": 749.1394385000002,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "transpiration (ET) process. Several studies have found that buildings\u2019roofsrepresentaround25%ofthelandsurfacein",
+  "x0": 315.77899999999994,
+  "top": 529.3393216000001,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "2352 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "As a consequence, the heat (i.e. as a form of energy) is re- annual variability in the surface energy balance (SEB) pamovedfromtheatmospherebecauseofET. rameters(Thorp,2014),conductedonagreenrooflocatedat",
+  "x0": 54.992,
+  "top": 73.31032160000007,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Ingreenroofs,themassandheattransferofwatervapour theCaliforniaAcademyof Sciences,showedthatthesensiinvolved in the ET process makes air become moist and bleheatfluxwasthedominantcomponentoftheSEBduring reduces the surface temperature of the roofs and the adja- thedaytime;meanwhile,thelatentheat(proportionaltoET) centenvironment.DifferentconditionscanaffecttheETef- was only higher in the first daytime hours. The ECO applificiencyofgreenroofs.Thesecanincludeexternalconditions cation by Heusinger and Weber (2017) over an unirrigated (e.g.localclimate,surfacealbedo,andsoilmoisture)orinter- extensive8600m2 greenroofinBerlinconfirmedthedominal factors (e.g. substrate and vegetation properties). Exter- nantfractionofsensibleheatinthewarmerperiods. nal conditions, such as local climate, determine the amount Apart from ECO, another micrometeorological approach of energy available for ET, whereas internal factors govern that is frequently used in agriculture for the deduction of thewaterretentionandwaterlossrate.Asalargenumberof the latent heat flux by means of the SEB via estimation of physical, meteorological, and vegetation parameters are in- thesensibleheatfluxisscintillometry.ThistechniqueisdevolvedintheETprocessofgreenroofs,severalmethodsfor ployedtomeasurefluctuationsintheairreflectiveindexthat ETmeasurementhavebeendevelopedatdifferentscales. are induced by temperature changes over a horizontal path.",
+  "x0": 64.955,
+  "top": 97.22032160000015,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "One of the most widely applied methods to measure ET However,becauseofitsimplementationlimitationoversmall over green roofs is the weighing lysimeter, which is con- horizontal distances, this method has not yet been used for sidered to be the only direct quantitative ET estimation greenroofs.Variousauthorshaverecognizedopticalscintiltechnique (Rana and Katerji, 2000). This method monitors lometrymethodsasanaccurateandsuitabletooltoestimate weightchangesinthegreenroofstructureduetowaterlosses turbulent fluxes, such as the latent heat flux, over homogefromET.Fortechnicalandfinancialreasons,thismethodis neousandheterogeneoussurfaces(Guyotetal.,2009;Meilimited to small prototypes of a few square metres (Cirkel jninger et al., 2002; Moene, 2003; Moorhead et al., 2017; et al., 2018; DiGiovanni et al., 2013; Wadzuk et al., 2013). Valayamkunnathetal.,2018;Yeeetal.,2015). Laboratory experiments carried out by Ayata et al. (2011) DuetowidevariabilityinthemethodologiesandmeasuretoestimateETusingweighinglysimetersandwaterbalance mentconditionsrelatedtotheexaminationofET,misundermethods demonstrated that the main advantage of such ex- standingsregardingETandthethermo-physicalperformance perimentsisthefullcontrolofenvironmentalconditions(e.g. of green roofs persists. Moreover, despite the large number temperature, humidity, and solar radiation). Some cheaper ofpreviousstudiesdedicatedtomicroclimatemitigationusdevices (compared with lysimeters) to monitor the weight ingNBSs,nodataarecurrentlyavailable.Inthiscontext,the change of green roofs have also been used. For example, in aim of this paper is to present and make available data colNew Zealand, mass changes of eight green roof trays due lectedusingthreeETmeasurementmethodsandtodifferento water loss by ET were monitored with a weight sensor tiate them with respect to their spatial and temporal scales. (single-beam load cells) (Voyde et al., 2010). Furthermore, Thesethreeexperimentalmethodswereconductedonanexexaminations of the mass balance and soil moisture varia- tensive wavy green roof, called Blue Green Wave (BGW). tions in green roof plots (laboratory scale) inside a climate They rely on the following: (i) the surface energy balance chamber have been carried out in other studies (Po\u00eb et al., (SEB) to deduce latent heat fluxes (from measurements of 2015;TabaresandSrebric,2012). sensibleheatfluxusingthescintillometrytechnique),(ii)the",
+  "x0": 64.955,
+  "top": 252.63732160000063,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Plant physiology approaches, such as chamber systems, variation in absolute humidity within an evapotranspiration have also been used on green roofs. In New York, an ex- chamber, and (iii) the analysis of the water balance during periment used a portable dynamic closed chamber to sur- dryperiodstodeduceETbymeansofwatercontentlossin veythewatervapourconcentrationonextensivegreenroofs the ground. Additional hydrometeorological data character(Marasco et al., 2015). Likewise, measurements from a izing the measurement campaign conditions are also made chamber on warm and sunny days in Melbourne (Coutts et available, including the incident and reflected solar and atal., 2013) demonstrated the link between soil moisture and mosphericradiation;substrate,surface,andairtemperature; ET. water content; and the structural parameter of the refractive",
+  "x0": 64.955,
+  "top": 515.6513216000005,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "a consequence, it has been recognized as a useful method The experimental campaigns were carried out on the Blue to investigate green roofs and the surrounding atmospheric Green Wave (BGW), a 1ha non-irrigated extensive wavy energy exchanges in the case of a very large surface with green roof (see Fig. 1) located in front of \u00c9cole des Ponts a sufficient fetch. A 1-year ECO experiment to characterize (ENPC)inCit\u00e9Descartes(Champs-sur-Marne,20kmeastof",
+  "x0": 54.992,
+  "top": 683.0243216000006,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.99200000000002,
+  "top": 749.1394385000011,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Moreover,micrometeorologicalapproachesusedtoexam- indexofair.",
+  "x0": 64.955,
+  "top": 611.2933216000006,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "ineETatlargescalesinagriculturalexperimentation,suchas theeddycovariance(ECO)technique,havebeendeployedin urbanenvironments.TheECOtechniquederivesconvective fluxesfromthecovarianceoffluctuationsintheverticalwind velocityandtheatmosphericscalarsbyturbulenteddies.As",
+  "x0": 54.992,
+  "top": 623.2483216000005,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "2 Materialsandmethods",
+  "x0": 315.779,
+  "top": 641.5812965000011,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "2.1 TheBlueGreenWave",
+  "x0": 315.779,
+  "top": 664.2584385000011,
+  "col": "R",
+  "page": 2,
+  "heading": true
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2353 Paris),theresearchandeducationcorededicatedtosustain- thropogenicsources,photosynthesisprocess,andheatstored mainly green grass and a mix of perennial plants, grasses, AsR ,Q ,andQ aremeasuredbyradiometers,scintiland bulbs. The depth of the substrate layer varies from 20 lometer,andthermocouples,respectively(seeSect.2.3),Q to28cm,dependingonthevegetationtype.Thesubstrateis canbededucedliketheresidualcomponentofSEB:",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2.2 Experimentprotocolsandstudyscale chamber is deduced from the rise in the absolute humidity",
+  "x0": 54.992,
+  "top": 377.746321600001,
+  "col": "F",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "2.2.1 Large-scaleassessmentusingthesurfaceenergy madeeachsecondovera2minperiod.Alinearregressionis balance thencarriedoutonthefirstminuteofmeasurement(assumed",
+  "x0": 54.992,
+  "top": 400.0494385000007,
+  "col": "F",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "flux(R n )isthedifferencebetweentheincidentandreflected Q =10 \u22123L V ch dq , (3) roof,thesurroundingatmosphere,andthebuildingstructure where Q e is the latent heat flux (Wm\u22122), L v is the latent (seeFig.2)viathesensibleheatflux(Q h )producedbycon- heatofthevaporizationofwater,V ch andA ch correspondto vection, the latent heat flux (Q ) due to evapotranspiration the respective volume and area of the chamber (0.3m3 and from vegetation and soil, and the heat conduction into the 1m2, respectively), dq/dt represents the absolute humidity",
+  "x0": 54.99199999999999,
+  "top": 490.99184520000057,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "ergytransferperunitarea(Wm\u22122).Thetermsontheright- to the atmosphere as ET (see Fig. 4). Therefore, the water sentinglossesorgainsofheatwithrespecttothesurface,re- P +I =Q +ET+(cid:49)S, (4) is a heat gain and negative when there is a heat loss (Oke, whereP representstheprecipitation,I istheirrigation,Q is 1987). Additional heat fluxes transferred by advection, an- therunoff,and(cid:49)S correspondstothevariationinthestored",
+  "x0": 54.992000000000075,
+  "top": 654.1783216,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 54.992000000000075,
+  "top": 749.1394385000001,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "able cities of eastern Paris. The BGW vegetation includes inthesubstratematrixareneglected.",
+  "x0": 54.992,
+  "top": 85.2653216000001,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "a composition of volcanic soil completed by organic matter (around 13% by mass). The reader is referred to Stanic et e n h g al. (2020) and Versini et al. (2020) for more details on the compositionofthedifferentBGWlayers. 2.2.2 Small-scaleassessmentusingan Since2013andtheEITClimate-KIC\u201cBlueGreenDream\u201d evapotranspirationchamber project(Maksimovicetal.,2013),theBGWhasbecomean experimental site to study and understand the hydrological and thermal behaviour of extensive green roofs. Permanent monitoring of water balance components (e.g. rainfall, soil water content and temperature, and runoff) began in 2018 and has been presented in a previous data paper (Versini et al.,2020).Theobjectivewastobetterunderstandhowsuch NBSs can act as a stormwater management tool. To complementthisapproachandassesstheirperformancewithrespect to urban cooling, energy balance, and evapotranspiration,campaignswereconductedduringthesummermonths from 2018 to 2020. These experiments were conducted at threedifferentspatialscales,whicharepresentedinthefollowing.",
+  "x0": 54.992,
+  "top": 133.08632160000025,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "On green roof surfaces, most radiative energy comes from solarshortwaveradiationand,toalesserdegree,fromlongwave radiation provided by the ground, the leaves, and the sky.Thisenergycanbepartiallyabsorbedorreflectedbythe vegetation and the soil of the roof. Thus, the net radiative",
+  "x0": 54.99199999999999,
+  "top": 431.3563216000007,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "radiativefluxes.R n representsthemaininputofthesurface e v A ch dt energy balance (SEB), which is exchanged with the green",
+  "x0": 54.99199999999999,
+  "top": 502.0938656000009,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "e",
+  "x0": 182.42100000000005,
+  "top": 554.2768656000005,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "soil substrate (Q ) (de Munck et al., 2013; Marasco et al., g 2015).Inthisway,theenergybalanceonagreenroofcanbe definedasfollows:",
+  "x0": 54.992000000000075,
+  "top": 574.6788452000005,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "R =Q +Q +Q . (1) n h e g",
+  "x0": 54.99200000000009,
+  "top": 621.6880340000006,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Alltermsoftheenergybalanceareexpressedintermsofen-",
+  "x0": 54.992000000000075,
+  "top": 647.1583216000006,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "handsideofEq.(1)canbeeitherpositiveornegative,repre-",
+  "x0": 54.992000000000075,
+  "top": 671.0683216000007,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "spectively.Conversely,thesignofR ispositivewhenthere n",
+  "x0": 54.992000000000075,
+  "top": 694.8398452000006,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "n h g",
+  "x0": 346.71800000000013,
+  "top": 100.58986560000073,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "e",
+  "x0": 552.8640000000001,
+  "top": 112.54486560000078,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Q =R \u2212Q \u2212Q . (2)",
+  "x0": 315.7790000000001,
+  "top": 140.27603400000078,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "A portable evapotranspiration chamber built by Cerema (Centre D\u2019\u00e9tudes Et D\u2019expertise Sur Les Risques, L\u2019environnement, La Mobilit\u00e9 Et L\u2019am\u00e9nagement) was installed at specific points across the BGW vegetation to measure Q . This device (see Fig. 1) consists of a 1m2 e enclosed Plexiglas chamber with a total volume of 0.3m3 (1m2\u00d70.3m). Gas exchange, specifically water vapour (absolute humidity), H O, and carbon dioxide, CO , was",
+  "x0": 315.77900000000017,
+  "top": 198.41932160000079,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2 2 monitored inside the chamber using a LI-COR LI-7500 gas analyser. The chamber was also equipped with two smallrotatingfans(tohomogenizetheairsampleinsidethe chamber), two T107 temperature sensors, and an NR Lite radiometer(Kipp&Zonen),inordertocontrolthevariation inmicroclimateparametersinsidetheventilatedchamber.",
+  "x0": 410.3140000000002,
+  "top": 285.4738656000011,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "The latent heat flux rate of the volume enclosed by the",
+  "x0": 325.74200000000025,
+  "top": 365.79132160000097,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "(Couttsetal.,2013).Measurementsofabsolutehumidityare",
+  "x0": 315.7790000000002,
+  "top": 389.70132160000094,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "tobeshortenoughtonotgeneratemicroclimatechangesinside the chamber and to attain the saturation vapour pressure;seeFig.3).Thelatentheatfluxrateisthenobtainedby theslopeofthelinearregression(Ramieretal.,2015;Ou\u00e9draogoetal.,2023)asfollows:",
+  "x0": 315.7790000000002,
+  "top": 425.5673216000009,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "variationduringthefirstminuteofmeasurement(gm\u22123s\u22121), and10\u22123isaconversionfactor.",
+  "x0": 315.77900000000017,
+  "top": 570.683844,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2.2.3 Point-scaleassessmentusingthewaterbalance",
+  "x0": 315.7790000000001,
+  "top": 611.9494385,
+  "col": "R",
+  "page": 3,
+  "heading": true
+ },
+ {
+  "text": "Inagreenroof,waterinputfluxes(precipitationorirrigation) canbereleasedtothedischarge/sewagenetworkasrunoffor",
+  "x0": 315.7790000000001,
+  "top": 630.2673216000001,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "balanceinagreenroofcanbeexpressedasfollows:",
+  "x0": 315.7790000000001,
+  "top": 666.1333216,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "r",
+  "x0": 360.6290000000001,
+  "top": 689.9028656,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "r",
+  "x0": 544.897,
+  "top": 710.3028656,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "surfaceenergybalanceinstruments(c).",
+  "x0": 54.991999999999905,
+  "top": 445.82257760000005,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Figure2.Surfaceenergybalanceonagreenroof.",
+  "x0": 54.992,
+  "top": 693.3353424000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "2354 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof Figure1.TheBlueGreenWaveexperimentalsite:implementationofthedifferentsensors(a),theevapotranspirationchamber(b),andthe EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2355",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "waterinthesoil.AllofthetermsinEq.(4)areexpressedin in the planetary boundary layer. The magnitude of the varimillimetresperhour(mmh\u22121). ations in a scalar, the refraction index of air n for this case, Inextensivegreenroofs,wherenoirrigationsystemisusu- can be described by the structure function parameter of the waterinfiltrationinthesubstratenorrunoffduringlongdry In this experiment, a large-aperture scintillometer (LAS) periods without precipitation. Therefore, during these peri- MkI produced by Kipp&Zonen\u00ae (Kipp&Zonen B.V, 2015) ods, the ET flux can be estimated from the water balance was installed at the highest levels of the BGW. The path equationusingthesoilwatercontentvariations: lengthrangeofanLASisfrom250mupto4.5km;however, ET=\u2212(cid:49)S. (5) if the aperture diameter (D) is reduced to 10cm using a diETcanthenbeconvertedinQ e asfollows: corresponds to 850nm. An LAS MkI provides spatially av-",
+  "x0": 54.992000000000004,
+  "top": 320.1073216000002,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "e v w the variance in the intensity fluctuations\u2019 natural logarithm",
+  "x0": 63.44000000000005,
+  "top": 475.5243216,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "waterdensity. C2=1.12\u03c32 D7/3R \u22123, (8)",
+  "x0": 54.99200000000002,
+  "top": 518.7183215999999,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "2.3 Devices whereD istheaperturediameterofboththetransmitterand",
+  "x0": 54.99200000000002,
+  "top": 546.5074384999998,
+  "col": "F",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "2.3.1 Radiometer ln(I) n To analyse the main components that supply energy avoid this, the pathlength, the aperture diameter, and the to the BGW, a CNR4 radiometer from Kipp&Zonen\u00ae wavelength are used to evaluate the criterion of C n 2 for (Kipp&Zonen, 2014) was installed close to the scintillome- saturation-freeconditionsusingthefollowingformula:C n 2< wasthemeasurementofR ,theratiobetweentheincoming Thespatialfluctuationsinnalongthepathlengthareasandoutgoingshort-andlongwaveradiation(seeEqs.1and sociatedwithfluctuationsintemperature(T),humidity(Q), 2).TheCNR4radiometerincludestwopyranometerstomea- and(toalesserextent)airpressure(P).Hence,thestructure sureincident(Sw )andreflected(Sw )solarorshortwave parameterC2 canberelatedtothethermodynamicstructure radiationaswellastwopyrgeometerstoestimatelongwave parametersofairtemperatureC2,humidityC2,andtheco-",
+  "x0": 54.99200000000002,
+  "top": 601.6228632,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 54.99199999999934,
+  "top": 749.1394385000001,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Figure 3. Time series of absolute humidity variation (blue) for s 2min (start and end times are shown by the dotted red lines) and thelinearregressiononthefirstminute(black).",
+  "x0": 54.992,
+  "top": 263.70086560000016,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "ally implemented (i.e. as is the case for BGW), there is no scalarC n 2.",
+  "x0": 54.992,
+  "top": 354.23086560000013,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Q =ETL \u03c1 , (6) (2.45\u00d7106Jkg\u22121at20\u00b0C)isthelatentheatofthe whereL v vaporization of water and \u03c1 (1000kgm\u22123 at 20\u00b0C) is the n w",
+  "x0": 54.99200000000005,
+  "top": 471.23503399999987,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Thedifferentsensorsusedforthethreemeasurementprotocolsarepresentedindetailinthissection. n",
+  "x0": 54.99200000000002,
+  "top": 565.0053215999998,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "ter receiver unit and 1.5m above the ground. The objective 0.18D5/3R\u22128/3\u03bb 2/6 . n",
+  "x0": 54.99200000000002,
+  "top": 655.6868632000001,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "in out n",
+  "x0": 124.76300000000002,
+  "top": 710.3028655999998,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "radiationfromthesky(Lw )andtheground(Lw ).Dueto in out theenergygainforthesurfacefromincidentradiation,Sw in and Lw are positive, whereas the energy reflected, Sw in out andLw ,isnegative.Allradiationcomponentsareusedto out calculatethenettotalradiationontheBGWasfollows:",
+  "x0": 315.779,
+  "top": 73.31032159999984,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "R =(Sw \u2212Sw )+(Lw \u2212Lw ). (7) n in out in out",
+  "x0": 315.779,
+  "top": 144.83503400000006,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Asatemperaturesensor(Pt100)isincorporatedintheCNR4, airtemperaturewasalsorecorded.",
+  "x0": 315.77899999999994,
+  "top": 171.04932159999998,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "2.3.2 Scintillometer",
+  "x0": 315.77899999999994,
+  "top": 216.73443850000012,
+  "col": "R",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "Ascintillometerisaninstrumentthatconsistsofatransmitterthatemitsanelectromagneticwavesignal(withaspecific wavelength\u03bb )toareceiverwhichrecordstheintensityvariationsinthesignal(Yeeetal.,2015).Thevariationsinsignal intensityarecausedbythefluctuationsintherefractiveindex ofair(n)alongapropagationpath(seeFig.5),duetoeddies created by variations in temperature, humidity, or pressure",
+  "x0": 315.77899999999994,
+  "top": 236.42132160000006,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "shorterdistancesofbetween100mto1kmcanbemeasured",
+  "x0": 315.77899999999977,
+  "top": 415.74832160000005,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "aphragm.AnotherspecificationoftheLASisthe\u03bb ,which s",
+  "x0": 315.7789999999997,
+  "top": 439.5198452000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "eragedmeasurementsofC2.Indeed,theLASMkImeasures n",
+  "x0": 315.77899999999966,
+  "top": 461.82786560000005,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "(\u03c32 ),whichisrelatedtothepath-averagedrefractiveindex I l n tureparameterC2asfollows:",
+  "x0": 315.77899999999966,
+  "top": 485.68786560000007,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "str u c",
+  "x0": 315.77899999999966,
+  "top": 499.43532160000007,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "n lnI",
+  "x0": 322.65399999999966,
+  "top": 528.8428632,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "receiverandRisthepathlengthbetweenbothLASunits.",
+  "x0": 315.7789999999997,
+  "top": 561.1688452000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "When the intensity of C2 is too elevated, the signal becomes saturated and the intensity fluctuations in the scintillometer \u03c32 are no longer proportional to C2. This phenomenon is known as the \u201csaturation effect\u201d. To",
+  "x0": 325.7419999999997,
+  "top": 571.5218656000001,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "s",
+  "x0": 383.82599999999957,
+  "top": 662.6268656,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "T Q",
+  "x0": 443.37499999999943,
+  "top": 723.8978632000001,
+  "col": "R",
+  "page": 5,
+  "heading": true
+ },
+ {
+  "text": "2356 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "varianttermC (ignoringpressurefluctuations): (Kipp&Zonen B.V, 2015). MOST derived the universal diC n 2= T \u00af T 2 C T 2 + T T \u00af Q Q C TQ + Q \u00af Q 2 C Q 2, (9) C T 2(z LAS \u2212d) 2 3 =f (cid:18) z LAS \u2212d (cid:19) (11)",
+  "x0": 54.99199999999999,
+  "top": 506.3198452000001,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Nevertheless,asdemonstratebyMoene(2003),C2 canbe T2= T LAS (12)",
+  "x0": 64.95500000000004,
+  "top": 597.8258656,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "A2 which the roughness length is added to define the height at n T2 T which the logarithmic wind profile is equal to zero due to From C2, it is then possible to estimate Q by applying tiveheightofthescintillometerbeamabovethesurface,L T h MO theMonin\u2013Obukhovsimilaritytheory(MOST)incombina- istheMonin\u2013Obukhovlength,T\u2217 isthetemperaturescaling tion with the following additional meteorological data: air variable,andf correspondstotheuniversalstabilityfuncEarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 80.14200000000005,
+  "top": 646.4798656000002,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Figure4.Waterbalanceforagreenroofwithoutirrigation.",
+  "x0": 54.992,
+  "top": 322.68434240000005,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Figure5.Operationalprincipleofascintillometer.",
+  "x0": 54.992,
+  "top": 473.41934240000006,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "TQ A2 2A A A2 whereA andA areconstants(functionsofthebeamwaveT Q length),T \u00af isthemeanvalueofairtemperature,andQ \u00af isthe and meanhumidity. C2(z \u2212d)2/3 consideredtobedirectlyproportionaltoC n 2,asthis T ismore \u2217 f T (cid:16) zL L A M S \u2212 O d (cid:17) . influencedbythetemperaturethanhumidity:",
+  "x0": 112.52599999999998,
+  "top": 509.7228632000001,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "C2\u2248 T C2. (10)",
+  "x0": 54.99200000000005,
+  "top": 653.2798632000001,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "temperature,relativehumidity,windspeed,andairpressure tion.",
+  "x0": 54.99199999999999,
+  "top": 718.8893216,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "mensionlessrelationshipforC2:",
+  "x0": 315.779,
+  "top": 516.6228656000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "T",
+  "x0": 437.49099999999993,
+  "top": 523.4228632000002,
+  "col": "R",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "T2 T L \u2217 MO",
+  "x0": 341.94,
+  "top": 552.8678632,
+  "col": "R",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "Here,d isthezero-planedisplacementheight(theheightto obstaclessuchasbuildingsorthecanopy),z istheeffecLAS",
+  "x0": 315.78,
+  "top": 635.0638452000001,
+  "col": "R",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "T",
+  "x0": 375.722,
+  "top": 710.1968632,
+  "col": "R",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2357",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "where \u03c1 is air density (\u223c1.12kgm\u22123 at sea level) and C metricwatercontent(VWC)forahomogeneousmineralsoil",
+  "x0": 54.99199999999999,
+  "top": 395.27132160000053,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "AccordingtoFourier\u2019slaw,theconductionofheatfluxinto From VWC (m3m\u22123) measurements, variations in the soil capacityofthesoiltotransferheat,apropertyknownassoil (cid:49)S= z s , (16)",
+  "x0": 54.992000000000004,
+  "top": 467.85184400000054,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2202z ETintheBGWwasthendeducedfromEqs.(5)and(16).",
+  "x0": 110.115,
+  "top": 555.3998452000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "arated by 1\u20132cm, aiming to estimate the soil thermal gra- ET=\u2212(cid:49)S=\u2212 z s (17)",
+  "x0": 54.99199999999999,
+  "top": 607.6410340000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The experimental temperature data gathered by the ther- The concentration of absolute humidity within the evapomocouples placed in the deepest and most superficial soil transpiration chamber was monitored using a LI-COR LIlocations (z =6 and z =2cm, respectively), as shown in 7500CO /H Ogasanalyser(byLI-COR\u00ae;seeLi-CORBiosubstrate layer profile. (Note that z =3 and z =2cm can Measurement consists of a broadband infrared light alsobeusedtocomputeQ closertothesurface.) source, band-pass filters to select a wavelength range that https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 64.95500000000001,
+  "top": 659.1133216000001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Figure 6. Time domain reflectometry (TDR) sensor and K-type thermocoupleset-upontheBGW.",
+  "x0": 54.992,
+  "top": 271.89334240000005,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "In this way, from C2 measurements, meteorological and terrain parameters, and the application of MOST relationships, T\u2217, L , and the friction velocity u\u2217 are iteratively MO estimated.Finally,Q canbecomputedasfollows:",
+  "x0": 64.955,
+  "top": 315.51786559999994,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "=\u2212\u03c1 Q C p h a",
+  "x0": 69.93799999999999,
+  "top": 375.1560339999999,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "a p is the specific heat capacity of air at constant pressure (\u223c 1005JK\u22121kg\u22121).",
+  "x0": 87.792,
+  "top": 402.9588632,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2.3.3 Thermocouples a a",
+  "x0": 54.992000000000004,
+  "top": 452.52286560000056,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "the soil is linearly proportional to the soil temperature gra- watercontentweredeterminedasfollows: dient \u2202T/\u2202z of the soil layer (expressed in Km\u22121) and the thermalconductivityk(WmK\u22121): (cid:49)t",
+  "x0": 54.992000000000004,
+  "top": 482.5033216000005,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u2202T Q (zt)=\u2212k . (14) soilwaterstoragevariation.",
+  "x0": 108.74499999999996,
+  "top": 541.3428451999999,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "g",
+  "x0": 63.43999999999996,
+  "top": 551.8348656,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "During the energy balance measurement campaigns, four thermocouples were placed in the BGW substrate, between the LAS receiver and the CNR4. They were vertically sep- (cid:49)VWC",
+  "x0": 54.99199999999999,
+  "top": 575.4273216,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "dientasadirectapplicationoftheone-dimensionalformof Fourier\u2019s law and to quantify the heat flux transfer (Q ) by meansofEq.(14).",
+  "x0": 54.99199999999999,
+  "top": 623.2483216,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "1 4 2 2 Fig.6,wereusedtocalculatethetemperaturegradientinthe sciences,2017,fordetails).",
+  "x0": 102.13000000000001,
+  "top": 686.3928656,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "3 4",
+  "x0": 196.90699999999998,
+  "top": 710.3028656000001,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "g",
+  "x0": 161.67099999999996,
+  "top": 722.2578656000001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Ask isafunctionofseveralfactors,suchasthesoilden-",
+  "x0": 325.74199999999996,
+  "top": 73.17084520000026,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "sity,porosity,watercontent,orthermalconductivityofindi-",
+  "x0": 315.77899999999994,
+  "top": 85.26532160000022,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "vidualparticles(Veraetal.,2018),thereisagreatdifficulty",
+  "x0": 315.77899999999994,
+  "top": 97.22032160000026,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "inobtainingaccuratekmeasurementsunderfieldconditions.",
+  "x0": 315.77899999999994,
+  "top": 109.03584520000038,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Inthisexperiment,avalueofkwassetaccordingtoalitera-",
+  "x0": 315.77899999999994,
+  "top": 120.9918452000004,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "turereview(Veraetal.,2017)basedonthesoilmoisturecon-",
+  "x0": 315.77899999999994,
+  "top": 133.08632160000036,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "ditionsofgreenroofs.Twovaluescorrespondingtodryconditions (0.15WmK\u22121) and wet conditions (0.85WmK\u22121)",
+  "x0": 315.77899999999994,
+  "top": 145.0413216000004,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "have been used, but these values can be modified in the",
+  "x0": 315.7789999999998,
+  "top": 168.95132160000048,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Pythonscripttobetteraccountforthisvariability.",
+  "x0": 315.7789999999998,
+  "top": 180.90632160000052,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Asalreadymentioned,twoadditionalthermocoupleswere",
+  "x0": 325.74199999999985,
+  "top": 192.86232160000054,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "usedwiththeevapotranspirationchamber(seeSection2.2.2)",
+  "x0": 315.7789999999998,
+  "top": 204.81732160000058,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "tomeasuretheairtemperatureinandoutsideofthechamber.",
+  "x0": 315.7789999999998,
+  "top": 216.77232160000062,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2.3.4 TDRwatercontentsensor",
+  "x0": 315.7789999999998,
+  "top": 245.14843850000068,
+  "col": "R",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "Thespace\u2013timevariabilityinthelocalwatercontentandsoil",
+  "x0": 315.7789999999998,
+  "top": 263.7643216000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "temperature (T ) was monitored on the BGW by means soil of a wireless network of 16 CWS665 sensors (produced by Campbell Scientific\u00ae) placed at different locations on the",
+  "x0": 315.7789999999998,
+  "top": 275.5798452000007,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roof. The sensors use the time domain reflectometry (TDR) n techniquetomeasurethepropagationtimeofanelectromag-",
+  "x0": 315.77899999999977,
+  "top": 311.5853216000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "netic (EM) pulse. This pulse is applied to a pair of 12cm",
+  "x0": 315.77899999999977,
+  "top": 335.4953216000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "metallic rods inserted into the soil. The time necessary for h the incident EM to reach the end of the rods and its reflec-",
+  "x0": 315.77899999999977,
+  "top": 347.4503216000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "tionwilldependonthedielectricpermittivity(k )ofthesoil.",
+  "x0": 315.77899999999977,
+  "top": 371.2218452000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "u\u2217T\u2217, (13) a Anempiricaluniversalrelationshipbetweenk andthevolua",
+  "x0": 109.24699999999999,
+  "top": 374.7298656000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "wasestablishedbyToppetal.(1980):",
+  "x0": 315.77899999999977,
+  "top": 407.2263216000006,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "VWC=\u22125.3\u00d710 \u22122+2.92\u00d710 \u22122k a",
+  "x0": 315.77899999999977,
+  "top": 427.05784400000056,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "\u22125.5\u00d710 \u22124k2+4.3\u00d710 \u22126k3. (15)",
+  "x0": 340.6819999999998,
+  "top": 444.77384400000057,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:49)VWC",
+  "x0": 343.1209999999997,
+  "top": 500.8388452000005,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "wherez isthesoillayerthicknessand(cid:49)t isthetimestepof s",
+  "x0": 315.77899999999994,
+  "top": 533.4198452,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Itrepresentsthewaterlossduetosoilevaporationandplant",
+  "x0": 315.779,
+  "top": 569.4253216000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "transpirationoveradryperiod.",
+  "x0": 315.779,
+  "top": 581.3803216000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "(cid:49)t",
+  "x0": 392.824,
+  "top": 615.8298452,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "g 2.3.5 Gasanalyser",
+  "x0": 275.22200000000004,
+  "top": 638.5718656000001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "2358 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "spans absorption lines for CO and water vapour, and a de- freeconditions.Forthisreason,veryfewdifferencesbetween tector. Light is absorbed by CO and H O in the light path, localdataandM\u00e9t\u00e9o-Francedatawereassumed. andthereducedintensityobservedbythedetectorisanon- Duringthemonitoringcampaigninthesummersof2018 linearfunctionofthemolarconcentrationofCO andH O. and2019,theETchamberwasplacedoverthegroundofthe TheLI-7500isanopen-pathanalyserthathasasamplecell BGWfor2minevery10mintomonitorthevariationinthe inopenair. absolutehumidity,carbondioxide,netradiation,andtemper-",
+  "x0": 54.992,
+  "top": 73.31032160000007,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Concentration data of H O in millimoles per mole mea- ature.Itwasaccompaniedbytwothermocouples(oneinside sured by the LI-COR LI-7500 were directly converted to the chamber and one outside) and by a radiometer placed gramspercubicmetreforthedeductionofETfromEq.(3). inside the chamber. These sensors were placed about 20cm",
+  "x0": 64.95499999999998,
+  "top": 145.0413216000003,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Duetotechnicalandsafetyissues,themeasuringequipment The energy balance measurements from the LAS MkI, wasnotpermanentlyimplementedontheBGW.Asaconse- CNR4, and thermocouples were collected with a CR3000 quence, some daily monitoring campaigns were carried out datalogger (from Campbell Scientific\u00ae). A program was duringthe2018\u20132020summers. created using the LoggerNet software (i.e. from the same The LAS MkI was implemented on the BGW over some datalogger manufacturer) to communicate with the sensors average periods of 7h. Each scintillometer unit (transmitter and to collect and store the data. The LAS MkI manufacand receiver) was situated on the highest points of the roof, turer provides the EVATION software (Kipp&Zonen B.V, and the transmitter and receiver were separated by approxi- 2015) to users. It performs estimations of Q h using the mately100m(seeFig.7).Diaphragmsforshort-rangeappli- monitored data as well as those collected from M\u00e9t\u00e9ocations were placed in front of the units, reducing the aper- France, applying the iterative procedure presented previture diameter D from 15 to 10cm. As the path length and ously. The resulting data are synthesized in a unique file theheightoftheLASunitsaretheonlyvariablesthancanbe (YYYY_MM_DD_Data_SEB.csv). Each line corresponds modified to maintain a C2 value below the saturation crite- to a time step of 10min for which every piece of informarion,thetransmitterandreceiverheights(z andz ,respec- tionisrecorded(thevaluesareseparatedbyacomma).The tively)wereadjustedwithrespecttoC2<1.7\u00d710\u221210m\u22122/3 differentcolumnsaredetailedinAppendixA.",
+  "x0": 54.99199999999996,
+  "top": 226.37432160000083,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "overtheBGW. ThesensorsassociatedwiththeETchamber(gasanalyser, Additional parameters related to the terrain, such as z radiometer,andthermocouples)wereconnectedtoaCR800 (roughness length) and d (zero-displacement height), were datalogger (from Campbell Scientific\u00ae) to collect measureadoptedfollowingtheLASMkImanual(Kipp&ZonenB.V., ments every second. A Python script was written to verify 2015).Forz ,theBGWwasconsideredtoberoughterrain adequate correspondence between the installation and rewith an open landscape and obstacles separated by \u223c15h moval of the chamber and the increase in the absolute hu(where h is the crop height), while d was considered to be midityrate.ItdeterminesanETvalueforeachinstallationof negligible because the roughness elements of the BGW are the chamber. The resulting data are synthesized in a unique notcloselypacked. file(YYYY_MM_DD_EvapotranspirationData.csv),andthe TheradiometerwasplacedclosetotheLASreceiverata contentsofeachcolumnaredetailedinAppendixA.",
+  "x0": 54.991999999999905,
+  "top": 405.70132160000094,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "height of 1.5m (Fig. 7). Additional necessary meteorologi- As already presented in detail in Versini et al. (2020), caldata,suchaswindspeedanddirection,relativehumidity, k a and T soil data from TDR sensors are transmitted to a andairpressurewerenotavailableinsitu.Asaconsequence, CWB100 wireless base, which transfers them to a CR6 they were gathered from the Orly Airport weather station, datalogger (from Campbell Scientific\u00ae). The data are colfrom the national meteorological service of France (M\u00e9t\u00e9o- lected and stored every night on the HM&Co server. France,https://meteofrance.com/,lastaccess:May2024),lo- Here, these data have been gathered with the help of a cated50kmfromtheBGW.Thetimestepofthedatasetwas Python script to create a 10min resolution time series 3h. The authors are aware that micrometeorological phe- for every campaign. They are stored in a specific file nomena (particularly wind velocity) can have some influ- (YYYY_MM_DD_Data_WB.csv),inwhicheachlinecorreenceonUHIcreation.Tounderstandthevariablesthatmost spondstoatimestepforwhichbothwatercontentandtem-",
+  "x0": 54.99199999999998,
+  "top": 525.2533216000008,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "ysis, showed that the wind speed U was moderately corre- The daily monitoring campaigns were carried out during lated with Q (0.35). Moreover, for these particular cases, summers of 2018, 2019, and 2020. Unfortunately, not all the monitoring campaigns occurred under relatively wind- measuring equipment was used at the same time during",
+  "x0": 54.99199999999999,
+  "top": 694.8398452000004,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.99199999999985,
+  "top": 749.1394385000009,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "2",
+  "x0": 175.758,
+  "top": 76.67886560000011,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "2 2",
+  "x0": 182.681,
+  "top": 88.63386560000015,
+  "col": "L",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "2 2",
+  "x0": 250.518,
+  "top": 112.54486560000021,
+  "col": "L",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "2",
+  "x0": 164.00099999999998,
+  "top": 148.40986560000033,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "2.4 Monitoringcampaigns 2.5 Dataprocessing",
+  "x0": 54.99199999999996,
+  "top": 207.98143850000042,
+  "col": "L",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "n T R n",
+  "x0": 157.13699999999997,
+  "top": 376.6378632000004,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 291.6529999999999,
+  "top": 423.3788656000004,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "0",
+  "x0": 104.85299999999992,
+  "top": 459.24486560000037,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "impact the iterative process of Q calculation (Eqs. 10, 11, peraturedataarerecorded(seeAppendixA). h 12),asensitivityanalysiswasconductedusingLatinhypercubesampling(LHS;seeCastellanos,2022).Pearson\u2019scor- 3 Dataavailability relation coefficient, used as a sensitivity index in this anal-",
+  "x0": 54.99199999999998,
+  "top": 644.8053216000009,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "h",
+  "x0": 107.94999999999999,
+  "top": 710.3028656000004,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "abovethegroundsurface.",
+  "x0": 315.77899999999994,
+  "top": 180.90732160000073,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2359",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Figure 7.ImplementationoftheCNR4(yellow),theLASMkIreceiver(orange),theK-typethermocouples(red),andtheTDRsensors these periods. The data measured by the scintillometer in 3.2 Presentationoftheavailabledatasetandscripts",
+  "x0": 54.992,
+  "top": 356.84134240000003,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Table 1 presents the different daily campaigns carried out computedfromthedifferentsensors.ThefourPythonscripts duringthe2018\u20132020timeperiod.Foreachdate,theavail- (developedinPython2.6)arepresentedindetailintheApmeasuredduringthepreviousweekbytheTaranisplatform Toillustratetheprovideddataandscripts,thedailycampaign (seeGiresetal.,2018).Theweatherconditionswerevisually onthe8August2019hasbeenchosen.Ithastheadvantage reported and classified into three categories (sunny, cloudy, ofbeingoneofthedaysonwhichthethreecampaignswere orvariablewhencloudsoccasionallydarkenedthesky).The simultaneously carried out. The weather conditions for this rangesofmeasuredairtemperatureandnetradiationarealso campaignwereconsideredtobe\u201cvariable\u201d,withabluesky mentioned. crossedbysomecloudsduringtheday.InFig.8,itisclearly https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 54.992,
+  "top": 575.3813216,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "(cyan)ontheBGW.",
+  "x0": 54.992,
+  "top": 367.80034240000003,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "2018 were not considered, as the sensor had to be recalibrated. Moreover, the transpiration chamber was out of order in 2020. Finally, the three measurement methods (energy balance, water balance, and transpiration chamber) were only simultaneously operational in 2019. Nevertheless, all daily campaigns measurements are made available and presented below. This dataset (Versini et al., 2023)isavailablefordownloadfromthefollowingwebsite:",
+  "x0": 54.992,
+  "top": 412.7953216000001,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.5281/zenodo.8064053. The following references should be cited for every use of the data: Versini et al.(2023).",
+  "x0": 54.992,
+  "top": 508.4373216,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "3.1 Presentationofthedailycampaigns",
+  "x0": 54.992,
+  "top": 559.2354385,
+  "col": "L",
+  "page": 9,
+  "heading": true
+ },
+ {
+  "text": "abilityofthedataregardingthethreemeasurementmethods pendix.",
+  "x0": 54.992,
+  "top": 599.2913216,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "is mentioned. In addition, some information concerning the hydrometeorological conditions is reported. Antecedent humidity was estimated for each date from the precipitation",
+  "x0": 54.992,
+  "top": 613.4183216,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "For each campaign day, a specific folder has been constructed (e.g. YYYY_MM_DD, 2019_07_10). Every folder contains three data files (when they exist) regrouping the measured data for the three different respective methods: surface energy balance, transpiration chamber, and water balance (YYYY_MM_DD_Data_SEB.csv, YYYY_MM_DD_ETCH.csv, and YYYY_MM_DD_Data_WB.csv,respectively).",
+  "x0": 315.779,
+  "top": 419.96432160000006,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "For each method, a Python script has also been provided to select the monitoring campaign and the associated data, transform these data into physical variables, and carry out some initial analysis. An additional script is proposed to study and represent the soil, surface, and air temperatures",
+  "x0": 325.742,
+  "top": 515.6053215999999,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "3.3 Presentationofanexample",
+  "x0": 315.779,
+  "top": 628.3974384999999,
+  "col": "R",
+  "page": 9,
+  "heading": true
+ },
+ {
+  "text": "visiblewherethedifferentcomponentsoftheSEBarerepre-",
+  "x0": 315.779,
+  "top": 718.8893216,
+  "col": "R",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "2360 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 10,
+  "heading": true
+ },
+ {
+  "text": "10Jul2019 \u00d7 \u00d7 \u00d7 <1mm Sunny 25\u201338\u00b0C 380\u2013700Wm \u22122 8Aug2019 \u00d7 \u00d7 \u00d7 17mm Variable 19\u201334\u00b0C 250\u2013750Wm \u22122 23Aug2019 \u00d7 \u00d7 \u00d7 18mm Sunny 18\u201330\u00b0C 220\u2013650Wm \u22122 29Aug2019 \u00d7 \u00d7 <1mm Variable 20\u201328\u00b0C 120\u2013650Wm \u22122 30Sep2019 \u00d7 \u00d7 20mm Variable 12\u201320\u00b0C 150\u2013600Wm \u22122 2Oct2019 \u00d7 \u00d7 17mm Variable 10\u201319\u00b0C 50\u2013600Wm \u22122 3Oct2019 \u00d7 \u00d7 14mm Cloudy 7\u201317\u00b0C 50\u2013550Wm \u22122 1Jul2020 \u00d7 \u00d7 7mm Cloudy 21\u201325\u00b0C 50\u2013600Wm \u22122 8Jul2020 \u00d7 \u00d7 1mm Variable 22\u201334\u00b0C 200\u2013800Wm \u22122 9Jul2020 \u00d7 \u00d7 <1mm Sunny 24\u201336\u00b0C 150\u2013750Wm \u22122 17Jul2020 \u00d7 \u00d7 4mm Cloudy 20\u201332\u00b0C 200\u2013750Wm \u22122 22Jul2020 \u00d7 \u00d7 4mm Sunny 22\u201335\u00b0C 300\u2013700Wm \u22122 23Jul2020 \u00d7 \u00d7 <1mm Sunny 23\u201336\u00b0C 100\u2013700Wm \u22122",
+  "x0": 67.48800000000003,
+  "top": 156.15284399999985,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "sented.ThenetradiationR n fluctuatesduringtheafternoon, between two consecutive water content values, which can reaching more than 700Wm\u22122 at around 13:30LT (local sometimes be negative. This is due to the resolution of the time) and decreasing to 200Wm\u22122 at 16:00LT. The sensi- sensor, which is not actually adapted to the selected time ble heat flux Q h also fluctuates, although within a smaller step(10min).Indeed,themeasurementaccuracyissupposed range(between60and320Wm\u22122).TheconductionfluxQ g to be \u00b10.03m3m\u22123 for mineral soils, whereas the fluctuais the weakest flux, reaching 100Wm\u22122 at the end of the tionsmeasuredontheBGWareofanorderofmagnitudeof of the substrate, whose vertical gradient of temperature in- Moreover,the16TDRsensorsdonotworktogetherdueto creasesduringtheday(seealsoFig.11).Theresultinglatent occasional malfunctions. Although they represent the same heatfluxQ e roughlyfollowsQ h andvariesbetween100and dynamic, the sensors show a significant variability in terms EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.99199999999999,
+  "top": 599.1978452000001,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Table1.Presentationofthedailycampaignsandavailabilityofthedata.",
+  "x0": 54.992,
+  "top": 73.88434240000015,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "20Jun2018 \u00d7 \u00d7 <1mm Sunny 27\u201332\u00b0C 21Aug2018 \u00d7 \u00d7 <1mm Cloudy 24\u201332\u00b0C 26Sep2018 \u00d7 \u00d7 9mm Sunny 22\u201325\u00b0C 27Sep2018 \u00d7 \u00d7 9mm Sunny 20\u201330\u00b0C",
+  "x0": 67.488,
+  "top": 113.58557600000006,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ETPchamber:evapotranspirationchamber;SEB:surfaceenergybalance;WB:waterbalance.",
+  "x0": 61.51,
+  "top": 319.93154080000005,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Figure 8. Surface energy balance components estimated for the 8August2019campaign.",
+  "x0": 54.992,
+  "top": 535.0433424,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "measurement campaign. It illustrates the inertia properties 10\u22124m3m\u22123.",
+  "x0": 54.99200000000005,
+  "top": 671.0683216,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "600Wm\u22122.",
+  "x0": 54.992000000000075,
+  "top": 716.192844,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ETPchamber SEB WB Antecedentprecipitation Weatherconditions T [min\u2013max] Rn[min\u2013max]",
+  "x0": 126.265,
+  "top": 97.56281280000007,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "The ET estimated with the chamber also fluctuates dur-",
+  "x0": 325.7420000000001,
+  "top": 350.9783216000001,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ingthewholecampaign(seeFig.9),althoughbetweenquite a different range of values (from 60 to 140Wm\u22122). The",
+  "x0": 315.77900000000005,
+  "top": 362.9333216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "low values occurred around 14:00LT, as for the SEB cam-",
+  "x0": 315.77900000000005,
+  "top": 386.84332159999997,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "paign. This can be explained by the presence of clouds in",
+  "x0": 315.77900000000005,
+  "top": 398.7993216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "the sky, resulting in less radiative flux received and, there-",
+  "x0": 315.77900000000005,
+  "top": 410.7543216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "fore, less evapotranspiration. Although the order of magni-",
+  "x0": 315.77900000000005,
+  "top": 422.70932159999995,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "tudeissimilar,thedifferencebetweentheevapotranspiration",
+  "x0": 315.77900000000005,
+  "top": 434.6643216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "valuesestimatedusingthetwomethodsmaybequestionable.",
+  "x0": 315.77900000000005,
+  "top": 446.6193215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "One reason for this difference can obviously be a measure-",
+  "x0": 315.77900000000005,
+  "top": 458.57532159999994,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ment inconsistency, but it should also be remembered that",
+  "x0": 315.77900000000005,
+  "top": 470.5303216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "thesemethodsarecarriedoutattwodifferentspatialscales.",
+  "x0": 315.77900000000005,
+  "top": 482.4853215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "The transpiration chamber estimates evapotranspiration on",
+  "x0": 315.77900000000005,
+  "top": 494.44032159999995,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "aratherhomogeneousgrasssquaremetre,whereasSEBas-",
+  "x0": 315.77900000000005,
+  "top": 506.3953215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "sessesitonamoreheterogenous100mhorizontal(butwavy)",
+  "x0": 315.77900000000005,
+  "top": 518.3503215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "transeptcontainingbulbsandgrass.",
+  "x0": 315.77900000000005,
+  "top": 530.3063215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Finally,theETestimatedfromthewaterbalanceassessed",
+  "x0": 325.7420000000001,
+  "top": 542.2613216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "by the TDR sensor network is represented in Fig. 10. The",
+  "x0": 315.77900000000005,
+  "top": 554.2163215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "order of magnitude of the ET estimates, as well as their",
+  "x0": 315.77900000000005,
+  "top": 566.1713215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "range, is similar to the two previous ones. In this case,",
+  "x0": 315.77900000000005,
+  "top": 578.1263216,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "the fluctuation can be explained by the small difference",
+  "x0": 315.77900000000005,
+  "top": 590.0813215999999,
+  "col": "R",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2361",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Figure9.Latentheatfluxestimatedbythetranspirationchamber Figure 11.Comparisonofthedifferenttemperaturemeasuresfor",
+  "x0": 54.992,
+  "top": 257.7663424000001,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "ofabsolutevalue.Thesedifferencesillustratetheheterogene- different methods to assess the evapotranspiration process ityofthisgranularsubstrateintermsofporesizedistribution at three different spatial scales: the first one is based on andhydrologicalbehaviour.Itisworthnotingthatthewater the surface energy balance (large scale), the second one is contentvaluecomputedfromtheToppequation(seeEq.15) carried out by an evapotranspiration chamber and absolute could also be negative. Indeed, this formula was developed humidity measurement (small scale), and the third one is for traditional soils, which are significantly different from based on the water balance evaluated during dry periods granular substrates such as that present on the BGW. This (point scale). In addition to these evapotranspiration estidifferenceismorepronouncedduringdryperiods,whenvery mates,severalhydrometeorologicaldataaremadeavailable:",
+  "x0": 54.99199999999999,
+  "top": 527.6063215999999,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "lowwatercontentvaluesareexpected. incident and reflected solar and atmospheric radiation; sub-",
+  "x0": 54.99199999999999,
+  "top": 623.2483215999999,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Thedifferenttemperaturesmeasuredduringthedailycam- strate, surface, and air temperature; water content; and the paign are represented in Fig. 11. The different locations at structureparameteroftherefractiveindexofair.Thesedata which these measurements were made are clearly distin- werecollectedduringdailycampaignsforthreeconsecutive guishable.Thesoiltemperatures(T_1,T_2,T_3,andT_4) summers (2018, 2019, and 2020). The presented dataset is followthesametrendandincreaseduringtheday.Thever- available for download free of charge from the following tical profile is also coherent with the lowest values at depth website:https://doi.org/10.5281/zenodo.8064053(Versiniet and the highest close to the surface. The difference, which al., 2023). The dataset is provided by the Laboratory of was only a few tenths of a degree at the beginning of the Hydrology, Meteorology & Complexity of \u00c9cole des Ponts",
+  "x0": 64.95499999999998,
+  "top": 635.2033216,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 54.99200000000002,
+  "top": 749.1394385,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "forthe8August2019campaign. the8August2019campaign.",
+  "x0": 54.99199999999999,
+  "top": 268.72534240000005,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Figure10.Evapotranspirationestimatedfromthewaterbalancefor the8August2019campaign. 4 Conclusion",
+  "x0": 54.992,
+  "top": 481.04034240000004,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "day,canreach1\u00b0Cattheendofthecampaign.Itillustrates thethermalinertiaofthesubstrate.Thesurfacetemperature measured by the TDR sensors is less variable, ranging between26and29\u00b0C.Intheshadeofthesensor,themeasurement does not consider direct radiation from the Sun or the atmosphere. Finally, the air temperature measurements are quite similar from one sensor to another. The most reliable ones seem to be the measurements performed by the thermocouples inside and outside of the chamber. They fluctuate together and match very well. Taker at higher elevation (1.5minsteadof20cmforthethermocouples),thetemperaturemeasurementcarriedoutbytheCNR4isalsoinaccordanceandseemsnottobeinfluencedbytheinternalheatof thesensor.",
+  "x0": 315.779,
+  "top": 304.23932160000004,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Thispaperpresentsthermo-hydricdatacollectedusingthree",
+  "x0": 315.779,
+  "top": 515.6513215999998,
+  "col": "R",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "2362 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "(HM&Co-ENPC). The following reference should be cited \u2013 Representation of the computed data. A figure is proforeveryuseofthedata:Versinietal.(2023). posedtoillustrateandanalysetheproduceddata.Itrep-",
+  "x0": 54.992,
+  "top": 73.08118180000054,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "These measurements are useful to study the ability of resents the different components of the surface energy nature-based solutions (NBSs) like green roofs to locally balance \u2013 net radiation computed with the radiometer coolandmitigateurbanheatislands.Evapotranspirationrep- (R ), conduction heat flux computed with the thermoresents the key process responsible for this cooling effect. couples (Q ), sensitive heat flux computed with the Therefore,thepresenteddatacanbeusedtoincreaseknowl- scintillometer (Q ), and the latent heat flux deduced",
+  "x0": 64.955,
+  "top": 97.22032160000015,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "EVNATURBproject(https://hmco.enpc.fr/portfolio-archive/ ThisPythonscriptaimstoreadandtransformthedatameaevnaturb/,lastaccess:May2024).Itaimedtotakeadvantage sured by the TDR water content sensors. It is structured as",
+  "x0": 54.992,
+  "top": 442.5333216000008,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "ther efforts are required to improve this coupling and to re- \u2013 Campaignselection.Thispartcanbemodifiedtoselect producetheevapotranspirationfluxatdifferentspatialscales themonitoringcampaigntobeconsidered(16datesare",
+  "x0": 54.992,
+  "top": 488.8081818000008,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "ThisPythonscriptaimstoreadthedatameasuredduringthe sibletosmooththesedatausingamovingwindow.The SEBcampaigns.Itisstructuredasfollows: differencebetweentwoconsecutivewatercontentmea-",
+  "x0": 54.992,
+  "top": 584.1333216000005,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "data file corresponding to the measurement method is \u2013 Representationofthecomputeddata.Afirstfigurerep-",
+  "x0": 74.917,
+  "top": 670.8401818000009,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "openedandread.Theconductionheatfluxiscomputed resentsthevolumetricwatercontentcomputedfromthe",
+  "x0": 74.917,
+  "top": 683.0243216000006,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "usingsoiltemperaturedataandEq.(14).Thelatentheat Toppequationforthe16TDRsensors.Asecondfigure",
+  "x0": 74.917,
+  "top": 694.9793216000005,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "flux is also deduced from the energy balance equation depicts the average resulting latent heat flux deduced",
+  "x0": 74.917,
+  "top": 706.9343216000005,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.99200000000002,
+  "top": 749.1394385000009,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "edge of the estimation of evapotranspiration via the quan- fromthepreviouscomponent(Q ). tificationofhydrometeorologicalvariables.Thesedatacould also be used to develop, calibrate, and/or validate microclimatemodels(e.g.Solene-Microclimat\u2013Malysetal.,2014; A2 Read_Data_ETPCH.py orENVI-met\u2013Liuetal.,2021)byconsideringNBSsintheir applications.",
+  "x0": 54.992,
+  "top": 156.85684520000086,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "TheHM&Co-ENPCisstillpursuingresearchactivitieson multiscale ecosystem services assessment of NBSs and on theuseoftheBlueGreenWaveasademonstrationalexperimentalsite.Monitoringcampaignswillcontinuewithanew scintillometer (Scintec SLS20) to study the spatio-temporal variabilityintheinvolvedprocesses,particularlythesensible heat flux,as it is ofgreat importance in the energy balance. Combinedwiththeadditionalmeasurementmethods,theobjectiveistoimprovetheassessmentoftheevapotranspiration fluxacrossscales.",
+  "x0": 64.955,
+  "top": 228.72732160000055,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "This paper, which focussed on urban heat islands mitigation, complements a previous data paper focussed on hydrological data and the use of NBSs to manage stormwater (Versini et al., 2019). These data contribute to the improvement of the Multi-Hydro platform (El-Tabach et al., 2008; Qiu et al., 2021). Initially developed for rainfall\u2013 runoff modelling in urban environments, a first coupling with SOLENE-Microclimat was carried out during the",
+  "x0": 64.955,
+  "top": 348.2793216000007,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "of the distributed modelling approach to propose a coupled follows: modellingofthermicandhydrologicalprocesses.Somefur-",
+  "x0": 54.992,
+  "top": 466.4433216000008,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "(fromtheinfrastructuretothedistrictscale). proposed).",
+  "x0": 54.992,
+  "top": 512.9473216000008,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "AppendixA",
+  "x0": 54.992,
+  "top": 543.5872965000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "A1 Read_Data_SEB.py",
+  "x0": 54.992,
+  "top": 565.8164385000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Campaignselection.Thispartcanbemodifiedtoselect",
+  "x0": 64.955,
+  "top": 615.2941818000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "themonitoringcampaigntobeconsidered(13datesare",
+  "x0": 74.91700000000002,
+  "top": 627.4783216000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "proposed).",
+  "x0": 74.91700000000002,
+  "top": 639.4333216000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Data selection and transformation. The associated",
+  "x0": 64.95500000000001,
+  "top": 658.8841818000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "followingEq.(2). fromtheTDRsensors.",
+  "x0": 74.917,
+  "top": 718.8893216000005,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "n",
+  "x0": 346.00600000000003,
+  "top": 124.4998656000007,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "g",
+  "x0": 382.617,
+  "top": 136.45486560000074,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "h",
+  "x0": 406.60400000000004,
+  "top": 148.40986560000078,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "e",
+  "x0": 467.31,
+  "top": 160.3658656000008,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "This Python script aims to read the data measured during the evapotranspiration chamber campaigns. It is structured asfollows:",
+  "x0": 315.779,
+  "top": 209.40732160000073,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Campaignselection.Thispartcanbemodifiedtoselect",
+  "x0": 325.742,
+  "top": 255.68218180000088,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "the monitoring campaign to be considered (eight dates",
+  "x0": 335.70500000000004,
+  "top": 267.8663216000009,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "areproposed).",
+  "x0": 335.70500000000004,
+  "top": 279.82132160000094,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Data selection and transformation. The associated",
+  "x0": 325.742,
+  "top": 304.85518180000093,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "data file corresponding to the measurement method",
+  "x0": 335.70500000000004,
+  "top": 317.0393216000009,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "is opened, and the evapotranspiration deduced from",
+  "x0": 335.70500000000004,
+  "top": 328.99432160000094,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Eq.(3)isread.",
+  "x0": 335.70500000000004,
+  "top": 340.94932160000087,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Representation of the computed data. The point mea-",
+  "x0": 325.742,
+  "top": 365.98318180000086,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "surements carried out by the evapotranspiration cham-",
+  "x0": 335.70500000000004,
+  "top": 378.16732160000083,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "beraredepictedinaspecificfigure.",
+  "x0": 335.70500000000004,
+  "top": 390.1223216000009,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "A3 Read_Data_WB.py",
+  "x0": 315.77900000000005,
+  "top": 423.0144385000009,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Data selection and transformation. Regarding the wa-",
+  "x0": 325.7420000000001,
+  "top": 537.9811818000007,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "terbalancemethod,thedielectricconstantmeasuredby",
+  "x0": 335.70500000000004,
+  "top": 550.1653216000008,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "the16TDRsensorsisconvertedtothevolumetricwa-",
+  "x0": 335.70500000000004,
+  "top": 562.1203216000008,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "ter content using the Topp equation (Eq. 15). It is pos-",
+  "x0": 335.70500000000004,
+  "top": 574.0753216000007,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "sures is then computed to estimate water loss. Finally,",
+  "x0": 335.70500000000004,
+  "top": 609.9413216000008,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "these values are transformed to latent heat flux using",
+  "x0": 335.70500000000004,
+  "top": 621.8963216000009,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Eq. (17), and an average value for all available TDR",
+  "x0": 335.70500000000004,
+  "top": 633.8513216000008,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "sensorsiscomputed.",
+  "x0": 335.70500000000004,
+  "top": 645.8063216000008,
+  "col": "R",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2363",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 lowerpyranometer; \u2013 timestepexpressedasYYYY-MM-DDHH:MM:SS;",
+  "x0": 64.955,
+  "top": 481.044583400001,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "ometer) \u2212 (lower pyranometer + lower pyrgeometer) \u2013 volumetric water content (expressed as dielectric per\u2013 soiltemperature1(\u00b0C); \u2013 temperature(expressedin\u00b0C)forthe16TDRsensors.",
+  "x0": 74.91699999999997,
+  "top": 684.116583400001,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 54.99200000000002,
+  "top": 749.139438500001,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "A4 Read_Temperature.py \u2013 soiltemperature2(\u00b0C); This Python script aims to read and compare the different temperature data (in the soil, on the surface, and in the air) measured during the different protocols. It is structured as \u2013 soiltemperature4(\u00b0C); follows:",
+  "x0": 54.992,
+  "top": 73.24058340000067,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Campaignselection.Thispartcanbemodifiedtoselect themonitoringcampaigntobeconsidered(17datesare proposed).",
+  "x0": 64.955,
+  "top": 146.71918180000011,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Data selection. Depending on data availability, the data files corresponding to the three different methods are read. The temperature measurements are specificallyextracted.Theycorrespondtothesoiltemperature (measured from the thermocouples placed in the substratelayer),airtemperature(fromtheCNR4radiometer and from thermocouples in and outside the evapotranspiration chamber), and surface temperature (from \u2013 Sig_PUCn2(V); theTDRsensors).",
+  "x0": 64.95500000000001,
+  "top": 190.1391818000002,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 Representation of the computed data. These temperaturedatameasuredbythedifferentsensorsaredepicted.",
+  "x0": 64.95500000000001,
+  "top": 305.28918180000045,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Thelegend,thescale,andthetimewindowareadapted dependingontheavailabilityofthedata.",
+  "x0": 74.917,
+  "top": 329.42832160000046,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "A5 Contentofthedatafiles ThecontentofeachcolumnoftheSEBdatafileisasfollows:",
+  "x0": 54.992000000000004,
+  "top": 368.0844385000005,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 timestepexpressedasYYYY-MM-DDHH:MM; \u2013 Bowencoefficient;",
+  "x0": 64.955,
+  "top": 403.66758340000104,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 itemnumber; \u2013 estimatedlatentheatflux(Wm\u22122).",
+  "x0": 64.955,
+  "top": 423.78984400000104,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 internaltemperature(\u00b0C);",
+  "x0": 64.955,
+  "top": 444.44358340000053,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 upperpyranometer(solarradiation);",
+  "x0": 64.955,
+  "top": 463.95258340000055,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 externaltemperature(\u00b0C); \u2013 estimationofthelatentheatflux(Wm\u22122);",
+  "x0": 64.955,
+  "top": 501.16584400000096,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 externaltemperature(K); \u2013 netradiation(Wm\u22122); \u2013 upperpyrgeometer(Wm\u22122);",
+  "x0": 64.955,
+  "top": 522.4795834000006,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 lowerpyrgeometer(Wm\u22122);",
+  "x0": 64.95499999999998,
+  "top": 558.8718440000006,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 net solar radiation = (upper pyranometer) \u2212 (lower pyranometer)(Wm\u22122);",
+  "x0": 64.95499999999998,
+  "top": 579.8220340000006,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 net far-infrared radiation = (upper pyrgeometer) \u2212 (lowerpyrgeometer)(Wm\u22122);",
+  "x0": 64.95499999999996,
+  "top": 611.2860340000007,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 albedo = (lower pyranometer) / (upper pyranometer) (Wm\u22122);",
+  "x0": 64.95499999999996,
+  "top": 642.7500340000006,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 net radiation = (upper pyranometer + upper pyrge-",
+  "x0": 64.95499999999996,
+  "top": 674.2140340000007,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "(Wm\u22122); mittivity)forthe16TDRsensors;",
+  "x0": 74.91699999999997,
+  "top": 696.141321600001,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 soiltemperature3(\u00b0C);",
+  "x0": 325.74199999999996,
+  "top": 95.98858340000072,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 relativehumidity(%);",
+  "x0": 325.74199999999996,
+  "top": 141.48458340000082,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 pressure(hPa);",
+  "x0": 325.74199999999996,
+  "top": 164.23258340000086,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 windvelocity(ms\u22121);",
+  "x0": 325.74199999999996,
+  "top": 184.35484400000087,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 winddirection(\u00b0);",
+  "x0": 325.74199999999996,
+  "top": 209.72858340000096,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 netradiation(Wm\u22122);",
+  "x0": 325.74199999999996,
+  "top": 229.85084400000096,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 logofCn2structurefunctionPUCn2(V);",
+  "x0": 325.742,
+  "top": 253.55286560000104,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 receivedfluctuationintensity(Udemod)(mV);",
+  "x0": 325.74199999999996,
+  "top": 300.7205834000011,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 variance in the received fluctuation intensity Sig_Udemod(mV);",
+  "x0": 325.74199999999996,
+  "top": 323.4685834000011,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 conductionheatflux(Wm\u22122);",
+  "x0": 325.74199999999996,
+  "top": 355.54584400000107,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 sensitiveheatflux(Wm\u22122);",
+  "x0": 325.74199999999996,
+  "top": 378.29384400000106,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "The content of each column of the evapotranspiration chamberdatafileisasfollows:",
+  "x0": 325.74199999999996,
+  "top": 447.82232160000103,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 externaltemperature(\u00b0C);",
+  "x0": 325.742,
+  "top": 549.288583400001,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 internaltemperature(\u00b0C).",
+  "x0": 325.742,
+  "top": 572.036583400001,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "ThecontentofeachcolumnoftheTDRdatafileisasfollows:",
+  "x0": 325.742,
+  "top": 593.4433216000009,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 exact definition of the time step expressed in YYYYMM-DDHH:MM;",
+  "x0": 325.742,
+  "top": 626.665583400001,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "\u2013 itemnumber;",
+  "x0": 325.742,
+  "top": 661.368583400001,
+  "col": "R",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "2364 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 14,
+  "heading": true
+ },
+ {
+  "text": "A6 Glossaryofthevariables Financialsupport. This research has been supported by the",
+  "x0": 54.992,
+  "top": 73.67243850000011,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "ET Evapotranspiration(mmh\u22121) Reviewstatement. This paper was edited by Di Tian and re-",
+  "x0": 60.97,
+  "top": 126.2098440000002,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Q Latentheatflux(Wm\u22122) Ayata, T., Tabares-Velasco, P. C., and Srebric, J.: An inQ Heatconductionintothesoilsubstrate(Wm\u22122) vestigation of sensible heat fluxes at a green roof in Q Sensibleheatflux(Wm\u22122) a laboratory setup, Build. Environ., 46, 1851\u20131861, Q Runoff(mmh\u22121) https://doi.org/10.1016/j.buildenv.2011.03.006,2011.",
+  "x0": 60.97,
+  "top": 224.1388440000003,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "n A comprehensive study on green roof performance for",
+  "x0": 67.95400000000004,
+  "top": 279.5498656000003,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Sw in Incidentsolarorshortwaveradiation(Wm\u22122) https://doi.org/10.1016/j.buildenv.2018.03.052,2018.",
+  "x0": 60.97000000000003,
+  "top": 297.7768440000003,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Sw out Reflectedsolarorshortwaveradiation(Wm\u22122) Castellanos,L.A.:Deployingnature-basedsolutionsinurbanareas T Airtemperature(K) :thermalperformanceandurbanfeasibilityacrossscales,Enviu\u2217 Frictionvelocity(ms\u22121) ronment and Society, \u00c9cole des Ponts ParisTech, https://pastel. VWC Volumetricwatercontent(m3m\u22123) hal.science/tel-03764898(lastaccess:May2024),2022.",
+  "x0": 60.97000000000003,
+  "top": 310.1138440000003,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Disclaimer. Publisher\u2019s note: Copernicus Publications remains C.: Applicability of Classical Predictive Equations for neutral with regard to jurisdictional claims made in the text, pub- the Estimation of Evapotranspiration from Urban Green lishedmaps,institutionalaffiliations,oranyothergeographicalrep- Spaces: Green Roof Results, J. Hydrol. Eng., 18, 99\u2013107, resentationinthispaper.WhileCopernicusPublicationsmakesev- https://doi.org/10.1061/(ASCE)HE.1943-5584.0000572,2013.",
+  "x0": 54.99199999999999,
+  "top": 520.4173424000003,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "eryefforttoincludeappropriateplacenames,thefinalresponsibility Duffaut, C., Frascaria-Lacoste, N., and Versini, P.-A.: Are relieswiththeauthors. ally Nature-Based Solutions sustainable solutions to design fu-",
+  "x0": 54.992,
+  "top": 564.2533424000003,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Acknowledgements. This work has been supported by the sustainable implementation, Sci. Total Environ., 853, 158535, AgenceNationaledelaRecherche(grantno.ANR-17-CE22-0002- https://doi.org/10.1016/j.scitotenv.2022.158535,2022.",
+  "x0": 54.992,
+  "top": 610.0813424,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "01)throughtheEVNATURBprojectdealingwiththeevaluationof ElTabach,E.,Tchiguirinskaia,I.,andSchertzer,D.:Modellingand ecosystem performance for renaturing urban environments. It has managing runoff processes in peri-urban area, AGU Fall meetalsobeensupportedbytheAcademicChairof\u201cHydrologyforRe- ing,2008,SanFrancisco,UnitedStates,hal-00742388,2008.",
+  "x0": 54.992000000000004,
+  "top": 631.9993424000002,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "silientCities\u201d,apartnershipbetween\u00c9coledesPontsParisTechand European Commission, Directorate-General for Research and IntheVeoliacompany.TheauthorsareparticularlygratefultoGeorges novation:TowardsanEUresearchandinnovationpolicyagenda NajjarfromtheUniversityofStrasbourgforprovidingtheMkIscin- fornature-basedsolutions&re-naturingcities\u2013Finalreportof tillometer,toCeremafortheevapotranspirationchamber,andtothe theHorizon2020expertgroupon\u201cNature-basedsolutionsand Kipp&ZonenB.V.companyfortheirsupportconcerningsensorim- re-naturing cities\u201d \u2013 (full version), Publications Office, 2015,",
+  "x0": 54.992000000000004,
+  "top": 664.8753424000001,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.99200000000002,
+  "top": 749.1394385000001,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "C2 Structurefunctionoftherefractionindexofairn(\u2013) n",
+  "x0": 60.97,
+  "top": 114.82786560000011,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "I Irrigation(mmh\u22121) viewedbytwoanonymousreferees.",
+  "x0": 60.97,
+  "top": 138.5468440000002,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "k Soildielectricpermittivity(\u2013) a Lw Skylongwaveradiation(Wm\u22122) in Lw Groundlongwaveradiation(Wm\u22122) out P Precipitation(mmh\u22121) q Absolutehumidity(gm\u22123) References",
+  "x0": 60.97,
+  "top": 153.05784520000032,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Q Relativehumidity(%)",
+  "x0": 60.97,
+  "top": 214.35884520000036,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "e",
+  "x0": 69.418,
+  "top": 230.2038656000003,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "g",
+  "x0": 69.41800000000003,
+  "top": 242.5408656000003,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "h",
+  "x0": 69.41800000000003,
+  "top": 254.87686560000031,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "r R Netradiativeflux(Wm\u22122)",
+  "x0": 69.41800000000003,
+  "top": 267.2138656000003,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "S Waterstoredinthesoil(mm)",
+  "x0": 60.97000000000003,
+  "top": 287.9968452000003,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Authorcontributions. PAV supervised the study, wrote a large part of the manuscript and the Python scripts, and reviewed the manuscript. LACD wrote a significant part of the manuscript and thescripts,carriedoutthemeasurementcampaignsandthecollectionofthedata,andparticipatedinthereviewofthepaper.DRand ITcollaboratedonthestudysupervisionandthereviewprocess.",
+  "x0": 54.99199999999999,
+  "top": 384.92534240000026,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Competinginterests. Thecontactauthorhasdeclaredthatnone oftheauthorshasanycompetinginterests.",
+  "x0": 54.99199999999999,
+  "top": 474.58934240000025,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "plementation. https://doi.org/10.2777/479582,2015.",
+  "x0": 54.992000000000004,
+  "top": 719.6703424000001,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "AgenceNationaledelaRecherche(grantno.ANR-17-CE22-000201).",
+  "x0": 315.779,
+  "top": 85.05034240000032,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Cascone, S., Catania, F., Gagliano, A., and Sciuto, G.:",
+  "x0": 315.779,
+  "top": 270.35534240000004,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "retrofitting existing buildings, Build. Environ., 136, 227\u2013239,",
+  "x0": 325.74,
+  "top": 292.27334239999993,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Cirkel, D. G., Voortman, B. R., Van Veen, T., and Bartholomeus,",
+  "x0": 315.779,
+  "top": 358.0263424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "R. P.: Evaporation from (Blue-)Green Roofs: Assessing",
+  "x0": 325.74,
+  "top": 368.9853424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "the Benefits of a Storage and Capillary Irrigation System",
+  "x0": 325.74,
+  "top": 379.9443424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Based on Measurements and Modeling, Water, 10, 1253,",
+  "x0": 325.74,
+  "top": 390.9033424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.3390/w10091253,2018.",
+  "x0": 325.74,
+  "top": 401.8623424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Coutts, A. M., Daly, E., Beringer, J., and Tapper, N. J.:",
+  "x0": 315.779,
+  "top": 412.8213424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Assessing practical measures to reduce urban heat:",
+  "x0": 325.74,
+  "top": 423.7793424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Green and cool roofs, Build. Environ., 70, 266\u2013276,",
+  "x0": 325.74,
+  "top": 434.7383424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1016/j.buildenv.2013.08.021,2013.",
+  "x0": 325.74,
+  "top": 445.6973424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "de Munck, C. S., Lemonsu, A., Bouzouidja, R., Masson, V., and",
+  "x0": 315.779,
+  "top": 456.6563424,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Claverie, R.: The GREENROOF module (v7.3) for modelling",
+  "x0": 325.74,
+  "top": 467.61534240000003,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "greenroofhydrologicalandenergeticperformanceswithinTEB,",
+  "x0": 325.74,
+  "top": 478.57434240000003,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Geosci.ModelDev.,6,1941\u20131960,https://doi.org/10.5194/gmd-",
+  "x0": 325.74,
+  "top": 489.53334240000004,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "6-1941-2013,2013.",
+  "x0": 325.74,
+  "top": 500.49234240000004,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "DiGiovanni, K., Montalto, F., Gaffin, S., and Rosenzweig,",
+  "x0": 315.779,
+  "top": 511.45134240000004,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "ture cities in a context of global change? Discussion about",
+  "x0": 325.74,
+  "top": 588.1633424000001,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "the vulnerability of these new solutions and their probable un-",
+  "x0": 325.74,
+  "top": 599.1223424000001,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof 2365",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Gires,A.,Tchiguirinskaia,I.,andSchertzer,D.:Twomonthsofdis- Oke, T. R.: Boundary Layer Climates, 2nd edn., Routledge,",
+  "x0": 54.992,
+  "top": 74.09134239999935,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "950,https://doi.org/10.5194/essd-10-941-2018,2018. Ou\u00e9draogo,A.A.,Berthier,E.,Ramier,D.,Tan,Y.,andGromaire, Guyot, A., Cohard, J.-M., Anquetin, S., Galle, S., and Lloyd, C. M.-C.:QuantifyingEvapotranspirationFluxesonGreenRoofs:",
+  "x0": 64.952,
+  "top": 96.00834239999926,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "R.:Combinedanalysisofenergyandwaterbalancestoestimate A Comparative Analysis of Observational Methods, STOTEN,",
+  "x0": 64.952,
+  "top": 117.92634239999916,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "latentheatfluxofasudaniansmallcatchment,J.Hydrol.,375, 902, 166135, https://doi.org/10.1016/j.scitotenv.2023.166135,",
+  "x0": 64.952,
+  "top": 128.8853423999991,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Heusinger, J. and Weber, S.: Surface energy balance of an Po\u00eb, S., Stovin, V., and Berretta, C.: Parameters influenc-",
+  "x0": 54.992,
+  "top": 150.803342399999,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "extensive green roof as quantified by full year eddy- ing the regeneration of a green roof\u2019s retention capac-",
+  "x0": 64.952,
+  "top": 161.76234239999894,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "covariance measurements, Sci. Total Environ., 577, 220\u2013230, ity via evapotranspiration, J. Hydrol., 523, 356\u2013367,",
+  "x0": 64.952,
+  "top": 172.7213423999989,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1016/j.scitotenv.2016.10.168,2017. https://doi.org/10.1016/j.jhydrol.2015.02.002,2015.",
+  "x0": 64.952,
+  "top": 183.68034239999884,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Kipp&Zonen B.V.: CNR4 Net Radiometer. Instruction Man- Qiu,Y.,daSilvaRochaPaz,I.,Chen,F.,Versini,P.-A.,Schertzer,",
+  "x0": 54.992,
+  "top": 194.63934239999878,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "ual, 37 pp., https://www.kippzonen.com/Download/354/ D.,andTchiguirinskaia,I.:Spacevariabilityimpactsonhydro-",
+  "x0": 64.952,
+  "top": 205.59734239999875,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Manual-CNR-4-Net-Radiometer-English-V2104 (last access: logicalresponsesofnature-basedsolutionsandtheresultingun-",
+  "x0": 64.952,
+  "top": 216.5563423999987,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "May2024),2014. certainty: a case study of Guyancourt (France), Hydrol. Earth Kipp&Zonen B.V: EVATION, Kipp & Zonen B.V., https://www. Syst.Sci.,25,3137\u20133162,https://doi.org/10.5194/hess-25-3137-",
+  "x0": 64.952,
+  "top": 227.51534239999864,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "access:May2024),2015. Ramier, D., Chollet, J., Berthier, E., Sabre, M., T\u00e9tard, Y., Li-COR Biosciences: LI-830 and LI-850 Gas Analyz- Flori, J.-P., and Bouyer, J.: Mesure de l\u2019\u00e9vapotranspiration",
+  "x0": 64.952,
+  "top": 260.3923423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "ers For Continuous Monitoring Applications, 7 pp., \u00e0 petite \u00e9chelle spatiale: applications aux toitures v\u00e9g\u00e9tal-",
+  "x0": 64.952,
+  "top": 282.3103423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://labinstruments.ru/upload/5_4249901b904-LI-830_ is\u00e9es, Journ\u00e9e Scientifique du SIRTA, Palaiseau, France,",
+  "x0": 64.952,
+  "top": 293.2693423999983,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "LI-850_Brochure_17196-min.pdf (last access: May 2024), https://sirta.ipsl.polytechnique.fr/documents/JSS2015/posters/",
+  "x0": 64.952,
+  "top": 304.2283423999983,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "2017. JSS2015_poster-A5_Ramier.pdf(lastaccess:May2024),2015.",
+  "x0": 64.952,
+  "top": 315.18734239999833,
+  "col": "F",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "Liu,Z.,Cheng,W.,Jim,C.Y.,Morakinyo,T.E.,Shi,Y.,andNg,E.: Rana, G. and Katerji, N.: Measurement and estimation of",
+  "x0": 54.992,
+  "top": 326.14534239999836,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Heatmitigationbenefitsofurbangreenandblueinfrastructures: actual evapotranspiration in the field under Mediter-",
+  "x0": 64.952,
+  "top": 337.10434239999836,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Asystematicreviewofmodelingtechniques,validationandsce- ranean climate: a review, Eur. J. Agron., 13, 125\u2013153,",
+  "x0": 64.952,
+  "top": 348.06334239999836,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "nariosimulationinENVI-metV4,Build.Environ.,200,107939, https://doi.org/10.1016/S1161-0301(00)00070-8,2000.",
+  "x0": 64.952,
+  "top": 359.02234239999837,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1016/j.buildenv.2021.107939,2021. Sharma, A., Conry, P., Fernando, H. J. S., Hamlet, A. F., HellMaksimovic,C.,Stankovic,S.,Liu,X.,andLalic,M.:Bluegreen mann,J.J.,andChen,F.:Greenandcoolroofstomitigateurban",
+  "x0": 64.952,
+  "top": 369.98134239999837,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "dream project\u2019s solution for urban areas in the future, Inter- heatislandeffectsintheChicagometropolitanarea:evaluation",
+  "x0": 64.952,
+  "top": 391.8993423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "national science conference reporting for sustainability, 7\u201310 witharegionalclimatemodel,Environ.Res.Lett.,11,064004,",
+  "x0": 64.952,
+  "top": 402.8583423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "May2013,Becici,Montenegro,49\u201354,2013. https://doi.org/10.1088/1748-9326/11/6/064004,2016.",
+  "x0": 64.952,
+  "top": 413.8173423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Malys,L.,Musy,M.,andInard,C.:Ahydrothermalmodeltoassess Stanic,F.,Cui,Y.J.,Versini,P.-A.,Schertzer,D.,andTchiguirin-",
+  "x0": 54.992,
+  "top": 424.7763423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "the impact of green walls on urban microclimate and building skaia,I.:Adeviceforthesimultaneousdeterminationofthewa-",
+  "x0": 64.952,
+  "top": 435.7343423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "energyconsumption,Build.Environ.,73,187\u2013197,2014. terretentionpropertiesandthehydraulicconductivityofanunMarasco, D. E., Culligan, P. J., and McGillis, W. R.: Evaluation saturatedgreen-roofmaterial,GeotechnicalTestingJournal,43,",
+  "x0": 64.952,
+  "top": 446.6933423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "fromtwoextensivegreenroofsinNewYorkCity,Ecol.Eng.,84, Stovin, V., Vesuviano, G., and Kasmin, H.: The hydro-",
+  "x0": 64.952,
+  "top": 479.5703423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "451\u2013462,https://doi.org/10.1016/j.ecoleng.2015.09.001,2015. logical performance of a green roof test bed under Meijninger,W.M.L.,Green,A.E.,Hartogensis,O.K.,Kohsiek, UK climatic conditions, J. Hydrol., 414\u2013415, 148\u2013161,",
+  "x0": 64.952,
+  "top": 490.5293423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "W., Hoedjes, J. C. B., Zuurbier, R. M., and De Bruin, H. A. https://doi.org/10.1016/j.jhydrol.2011.10.022,2012.",
+  "x0": 64.952,
+  "top": 512.4473423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "R.:DeterminationofArea-AveragedWaterVapourFluxeswith Tabares, P. C. and Srebric, J.: A heat transfer model",
+  "x0": 64.952,
+  "top": 523.4063423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "LargeApertureandRadioWaveScintillometersoveraHeteroge- for assessment of plant based roofing systems in",
+  "x0": 64.952,
+  "top": 534.3653423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "neousSurface\u2013FlevolandFieldExperiment,Bound.-Lay.Me- summer conditions, Build. Environ., 49, 310\u2013323,",
+  "x0": 64.952,
+  "top": 545.3233423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "teorol., 105, 63\u201383, https://doi.org/10.1023/A:1019683616097, https://doi.org/10.1016/j.buildenv.2011.07.019,2012.",
+  "x0": 64.952,
+  "top": 556.2823423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "2002. Thorp,R.:Observationsofheat,watervaporandcarbondioxideexMoene, A. F.: Effects of water vapour on the struc- changesoveralivingroofusingeddycovariance,SanFrancisco",
+  "x0": 64.952,
+  "top": 567.2413423999984,
+  "col": "F",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "radiation, Bound.-Lay. Meteorol., 107, 635\u2013653, Topp, G. C., Davis, J. L., and Annan, A. P.: Electromag-",
+  "x0": 64.952,
+  "top": 600.1183423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1023/A:1022807617073,2003. netic determination of soil water content: Measurements in Moorhead,J.,Marek,G.,Colaizzi,P.,Gowda,P.,Evett,S.,Brauer, coaxial transmission lines, Water Resour. Res., 16, 574\u2013582,",
+  "x0": 64.952,
+  "top": 611.0773423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "and Evapotranspiration Estimates Using a Surface Layer Scin- Valayamkunnath, P., Sridhar, V., Zhao, W., and Allen, R.",
+  "x0": 64.952,
+  "top": 643.9543423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "tillometer and a Large Weighing Lysimeter, Sensors, 17, 2350, G.: Intercomparison of surface energy fluxes, soil mois-",
+  "x0": 64.952,
+  "top": 654.9123423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.3390/s17102350,2017. ture, and evapotranspiration from eddy covariance, largeOke, T. R.: The energetic basis of the urban heat aperture scintillometer, and modeling across three ecosystems",
+  "x0": 64.952,
+  "top": 665.8713423999984,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "island, Q. J. Roy. Meteor. Soc., 108, 1\u201324, in a semiarid climate, Agric. Forest Meteorol., 248, 22\u201347,",
+  "x0": 64.952,
+  "top": 687.7893423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1002/qj.49710845502,1982. https://doi.org/10.1016/j.agrformet.2017.08.025,2018.",
+  "x0": 64.952,
+  "top": 698.7483423999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.5194/essd-16-2351-2024 EarthSyst.Sci.Data,16,2351\u20132366,2024",
+  "x0": 54.99200000000002,
+  "top": 749.1394384999985,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "drometerdataintheParisarea,EarthSyst.Sci.Data,10,941\u2013 https://doi.org/10.4324/9780203407219,1987.",
+  "x0": 64.952,
+  "top": 85.0503423999993,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "227\u2013240,https://doi.org/10.1016/j.jhydrol.2008.12.027,2009. 2023.",
+  "x0": 64.952,
+  "top": 139.84434239999905,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "kippzonen.com/Download/733/EVATION-V2R5-Software (last 2021,2021.",
+  "x0": 64.952,
+  "top": 249.43334239999854,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "of common evapotranspiration models based on measurements 547\u2013564,2020.",
+  "x0": 64.952,
+  "top": 468.6113423999984,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "ture parameter of the refractive index for near-infrared StateUniversity,2014. D.,Marek,T.,andPorter,D.:EvaluationofSensibleHeatFlux https://doi.org/10.1029/WR016i003p00574,1980.",
+  "x0": 64.952,
+  "top": 589.1593423999984,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "2366 P.-A.Versinietal.:Evapotranspirationevaluationusingthreedifferentprotocolsonalargegreenroof",
+  "x0": 54.992,
+  "top": 47.54343850000009,
+  "col": "F",
+  "page": 16,
+  "heading": true
+ },
+ {
+  "text": "Vera, S., Pinto, C., Tabares-Velasco, P. C., Bustamante, W., Vic- Voyde, E., Fassman, E., Simcock, R., and Wells,",
+  "x0": 54.992,
+  "top": 74.09134239999912,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "torero, F., Giron\u00e1s, J., and Bonilla, C. A.: Influence of vege- J.: Quantifying Evapotranspiration Rates for New",
+  "x0": 64.952,
+  "top": 85.05034239999907,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "tation, substrate, and thermal insulation of an extensive vege- Zealand Green Roofs, J. Hydrol. Eng., 15, 395\u2013403,",
+  "x0": 64.952,
+  "top": 96.00934239999901,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "tated roof on the thermal performance of retail stores in semi- https://doi.org/10.1061/(ASCE)HE.1943-5584.0000141,2010.",
+  "x0": 64.952,
+  "top": 106.96734239999898,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "arid and marine climates, Energ. Buildings, 146, 312\u2013321, Wadzuk, B. M., Schneider, D., Feller, M., and Traver, R.",
+  "x0": 64.952,
+  "top": 117.92634239999893,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1016/j.enbuild.2017.04.037,2017. G.: Evapotranspiration from a Green-Roof Storm-Water Vera, S., Pinto, C., Tabares-Velasco, P. C., and Bustamante, Control Measure, J. Irrig. Drain. E., 139, 995\u20131003,",
+  "x0": 64.952,
+  "top": 128.88534239999888,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "W.: A critical review of heat and mass transfer in veg- https://doi.org/10.1061/(ASCE)IR.1943-4774.0000643,2013.",
+  "x0": 64.952,
+  "top": 150.80334239999877,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "etative roof models used in building energy and urban Yang, J., Mohan Kumar, D., llamathy, Pyrgou, A., Chong,",
+  "x0": 64.952,
+  "top": 161.76234239999872,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "enviroment simulation tools, Appl. Energy, 232, 752\u2013764, A., Santamouris, M., Kolokotsa, D., and Lee, S. E.:",
+  "x0": 64.952,
+  "top": 172.72134239999866,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1016/j.apenergy.2018.09.079,2018. Green and cool roofs\u2019 urban heat island mitigation poVersini, P.-A., Stanic, F., Gires, A., Schertzer, D., and Tchigu- tential in tropical climate, Solar Energ., 173, 597\u2013609,",
+  "x0": 64.952,
+  "top": 183.6803423999986,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "irinskaia, I.: Measurements of the water balance components https://doi.org/10.1016/j.solener.2018.08.006,2018.",
+  "x0": 64.952,
+  "top": 205.5983423999985,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "of a large green roof in the greater Paris area, Earth Syst. Yee, M. S., Pauwels, V. R. N., Daly, E., Beringer, J., R\u00fcdiger,",
+  "x0": 64.952,
+  "top": 216.55634239999847,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Sci.Data,12,1025\u20131035,https://doi.org/10.5194/essd-12-1025- C., McCabe, M. F., and Walker, J. P.: A comparison of op-",
+  "x0": 64.952,
+  "top": 227.51534239999842,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "2020,2020. tical and microwave scintillometers with eddy covariance deVersini,P.-A.,Castellanos-Diaz,L.A.,Ramier,D.,andTchiguirin- rivedsurfaceheatfluxes,Agric.ForestMeteorol.,213,226\u2013239,",
+  "x0": 64.952,
+  "top": 238.47434239999836,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "skaia,I.:Evapotranspirationevaluationby3differentprotocols https://doi.org/10.1016/j.agrformet.2015.07.004,2015.",
+  "x0": 64.952,
+  "top": 260.39234239999826,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "EarthSyst.Sci.Data,16,2351\u20132366,2024 https://doi.org/10.5194/essd-16-2351-2024",
+  "x0": 54.99200000000002,
+  "top": 749.1394384999982,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "onalargegreenroofinthegreaterParisarea,Zenodo[dataset], https://doi.org/10.5281/zenodo.8064053,2023.",
+  "x0": 64.952,
+  "top": 271.3513423999992,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ }
+]

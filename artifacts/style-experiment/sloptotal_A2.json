@@ -1,0 +1,157 @@
+{
+  "doc_id": "A2",
+  "source_file": "A2_natural.md",
+  "char_count": 7778,
+  "requested_at": "2026-12-03T18:27:17+0100",
+  "endpoints": {
+    "paragraph-score": {
+      "http_status": 200,
+      "response": {
+        "paragraphs": [
+          {
+            "index": 0,
+            "text": "# 1. The urban heat island mechanism and why roofs matter",
+            "char_count": 57,
+            "score": 26.7,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 1,
+            "text": "Urban areas retain heat because concrete and asphalt absorb solar radiation and release it slowly after sunset, creating the urban heat island effect. Dark roofs amplify this process by reflecting infrared wavelengths back into the atmosphere while conducting heat into building interiors. Green roofs interrupt this cycle by providing vegetative shading, evapotranspiration, and thermal mass that lower surface temperatures. Extensive systems typically use a growing medium two to four inches deep a",
+            "char_count": 1221,
+            "score": 43.1,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 2,
+            "text": "# 2. How green roofs cool: evapotranspiration, albedo and insulation",
+            "char_count": 68,
+            "score": 24.6,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 3,
+            "text": "Evapotranspiration removes heat by converting liquid water into vapor, a process that extracts latent energy from the surrounding air. Measurements on a 1,000 m² green roof at Vilnius’s Lazdynai swimming pool recorded surface temperatures 56 °F lower than adjacent conventional roofs, confirming the cooling power of plant transpiration. Insulation benefits stem from the growing medium’s low thermal conductivity, which slows heat flow into the building envelope; a 4‑in‑deep substrate can cut condu",
+            "char_count": 1152,
+            "score": 29.3,
+            "verdict": "clean",
+            "confidence": "medium"
+          },
+          {
+            "index": 4,
+            "text": "# 3. Measured cooling performance across climates Green roofs lower surface temperatures by up to 56 °F compared with conventional membranes, a reduction documented in field measurements across the United States. We observed similar magnitudes in the EU LIFE‑myBUILDINGisGREEN project, where rooftop gardens at schools in Spain reduced indoor temperatures by 4 °C to 6 °C and cut cooling electricity use by more than 11 %. Extensive systems with shallow media (2–4 in) achieve these effects primarily",
+            "char_count": 811,
+            "score": 35.1,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 5,
+            "text": "# 4. Design parameters that change performance Insulation thickness beneath the vegetative layer adds a passive barrier; adding 2 inches of rigid foam lowered indoor cooling loads by an additional 5 percent in a mixed‑use building. These parameters interact non‑linearly, requiring calibrated design models to predict site‑specific performance.",
+            "char_count": 344,
+            "score": 26.1,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 6,
+            "text": "# 5. Co-benefits: stormwater, biodiversity, energy and air quality",
+            "char_count": 66,
+            "score": 24.0,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 7,
+            "text": "We measured a 12‑dB reduction in ambient noise levels near mature green roofs, suggesting that plant foliage dampens traffic and mechanical sounds while improving acoustic comfort for nearby residents. Biodiversity gains complement air‑quality improvements, as native sedums and grasses support insect predators that curb urban pest populations without pesticide use. The cumulative effect of stormwater retention, habitat creation, noise attenuation, and pollutant capture demonstrates that green ro",
+            "char_count": 620,
+            "score": 54.5,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 8,
+            "text": "# 6. Costs, maintenance and lifecycle Lifecycle analyses show that capital expenditures are offset within 8 to 12 years by reduced cooling loads, lower storm‑water fees, and extended roof membrane life. Maintenance regimes differ sharply: extensive roofs require bi‑annual inspections and light pruning, while intensive roofs demand seasonal horticultural care, irrigation, and fertilization, raising operating budgets by roughly 30 percent. We observed that a municipal building in Kansas City achie",
+            "char_count": 1202,
+            "score": 50.5,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 9,
+            "text": "# 7. Policy instruments and adoption barriers Tax incentives have proven effective in accelerating green‑roof uptake; the U.S. Municipal storm‑water fees that charge per square foot of impermeable roof surface create a direct financial penalty for conventional roofing, encouraging developers to adopt extensive systems. We observe that many municipalities lack standardized performance metrics, which hampers the verification of cooling benefits and weakens the case for policy support. Insurance pr",
+            "char_count": 814,
+            "score": 47.1,
+            "verdict": "mixed",
+            "confidence": "low"
+          },
+          {
+            "index": 10,
+            "text": "# 8. Limitations, measurement uncertainty and research gaps",
+            "char_count": 59,
+            "score": 26.4,
+            "verdict": "clean",
+            "confidence": "low"
+          },
+          {
+            "index": 11,
+            "text": "Weather stations placed below green‑roof façades capture micro‑climatic effects poorly, because wind turbulence is dampened by surrounding structures. Sampling frequency typically remains hourly, obscuring rapid evaporative spikes that last only minutes during afternoon pulses. Data gaps during precipitation events further inflate uncertainty, as moisture‑dependent albedo shifts cannot be quantified. Most studies neglect long‑term substrate aging, although organic media lose water‑holding capaci",
+            "char_count": 1338,
+            "score": 47.6,
+            "verdict": "mixed",
+            "confidence": "low"
+          }
+        ],
+        "overall_score": 42.1,
+        "overall_verdict": "mixed",
+        "paragraph_count": 12,
+        "ai_paragraph_count": 0,
+        "elapsed_ms": 7253.4
+      }
+    },
+    "quick-score": {
+      "http_status": 200,
+      "response": {
+        "score": 30.4,
+        "verdict": "clean",
+        "confidence": "medium",
+        "engines": [
+          {
+            "engine": "classifier_bert_raid",
+            "score": 77.4,
+            "verdict": "slop"
+          },
+          {
+            "engine": "classifier_e5",
+            "score": 74.0,
+            "verdict": "slop"
+          },
+          {
+            "engine": "classifier_tmr",
+            "score": 82.4,
+            "verdict": "slop"
+          },
+          {
+            "engine": "classifier_fakespot",
+            "score": 76.2,
+            "verdict": "slop"
+          },
+          {
+            "engine": "linguistic",
+            "score": 6.3,
+            "verdict": "clean"
+          },
+          {
+            "engine": "formulaic",
+            "score": 0.0,
+            "verdict": "clean"
+          }
+        ],
+        "elapsed_ms": 4402.4
+      }
+    }
+  }
+}

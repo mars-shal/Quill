@@ -1,0 +1,30 @@
+{
+  "C3_v2.md": {
+    "file": "C3_v2.md",
+    "words": 636,
+    "paragraphs": 8,
+    "sentences": 48,
+    "sent_median": 8,
+    "sent_p90": 26,
+    "sent_max": 31,
+    "over35_pct": 0.0,
+    "citations_pct": 0.0,
+    "paren_pct": 2.1,
+    "slop": null,
+    "verdict": "blocked"
+  },
+  "C4_v2_editor.md": {
+    "file": "C4_v2_editor.md",
+    "words": 560,
+    "paragraphs": 8,
+    "sentences": 29,
+    "sent_median": 19,
+    "sent_p90": 27,
+    "sent_max": 31,
+    "over35_pct": 0.0,
+    "citations_pct": 0.0,
+    "paren_pct": 10.3,
+    "slop": null,
+    "verdict": "blocked"
+  }
+}

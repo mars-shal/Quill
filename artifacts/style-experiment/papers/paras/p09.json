@@ -1,0 +1,2322 @@
+[
+ {
+  "text": "aGraduate Program in Sustainability Science \u2013 Global Leadership Initiative (GPSS-GLI), University of Tokyo, 5-1-5, Kashiwanoha, Kashiwa, Chiba",
+  "x0": 39.0047,
+  "top": 227.8407737000001,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Keywords: The concentration of human activity and buildings in cities, combined with the general lack of Energy use green spaces, give rise to multiple sustainability challenges. At the same time, cities have become Climate change mitigation important arenas for decarbonization efforts. Green roofs have emerged as a promising option to",
+  "x0": 39.0047,
+  "top": 306.8171221,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Urban areas are typically characterized by concentrated human activity, high proportions of impermeable surfaces, and low green space coverage (Bevilacqua et al., 2017). Decades of intense urbanization have catalyzed adverse environmental impacts across different spatial and temporal scales globally. For example, while cities occupy only 0.2\u20132.7 % of the global land surface, they account for the bulk of global resource consumption (IRP, 2018) and produce roughly 70 % of global greenhouse gas (GHG) emissions (IPCC,",
+  "x0": 50.96622608,
+  "top": 508.48589737,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Buildings are responsible for the largest proportion of urban energy consumption and GHG emissions, accounting for 67 % of urban energy use and 28 % of urban energy-related GHG emissions (Fichera et al., 2017; Ro\u00a8ck et al., 2020). Although these figures can vary substantially between cities and geographical contexts (Dhakal, 2010), such high levels of energy consumption and emissions mean",
+  "x0": 50.96622608,
+  "top": 560.7562042,
+  "col": "F",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Systematic review of the climatic and non-climatic benefits of green roofs in urban areas Jelena Aleksejevaa,*, Gerasimos Voulgarisb, Alexandros Gasparatosc",
+  "x0": 39.0047,
+  "top": 166.95583249999993,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "277-8563, Japan bInstitute of Humanities and Social Sciences, University of Tsukuba, 2-1-1 Tennodai, Tsukuba, Ibaraki 305-8577, Japan cInstitute for Future Initiatives (IFI), University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-8654, Japan",
+  "x0": 39.00529539,
+  "top": 238.16140544,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "A R T I C L E I N F O A B S T R A C T",
+  "x0": 39.0047,
+  "top": 287.94275630000004,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Air pollution Biodiversity Decarbonization",
+  "x0": 39.0047,
+  "top": 332.49860971,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "South.",
+  "x0": 197.74499999999995,
+  "top": 450.8209237000001,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "1. Introduction",
+  "x0": 39.0047,
+  "top": 487.56677590000004,
+  "col": "L",
+  "page": 1,
+  "heading": true
+ },
+ {
+  "text": "2023).",
+  "x0": 39.0047,
+  "top": 550.32493732,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "* Corresponding author.",
+  "x0": 44.0503,
+  "top": 616.989949,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "E-mail address: jelena.aleksejeva.n7@gmail.com(J. Aleksejeva).",
+  "x0": 50.9665066,
+  "top": 626.5142584,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "https://doi.org/10.1016/j.uclim.2024.102133 Received 13 March 2024; Received in revised form 12 July 2024; Accepted 7 September 2024 Available online 19 September 2024 2212-0955/\u00a9 2024 Published by Elsevier B.V.",
+  "x0": 39.0047,
+  "top": 647.434149,
+  "col": "L",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Contents lists available at ScienceDirect",
+  "x0": 202.847,
+  "top": 62.19977590000008,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "Urban Climate",
+  "x0": 227.905,
+  "top": 87.19245450000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "journal homepage: www.elsevier.com/locate/uclim",
+  "x0": 177.165,
+  "top": 115.41052000000002,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "alleviate this multitude of sustainability challenges though the diverse benefits they can provide.",
+  "x0": 197.74500000000006,
+  "top": 336.07587730000006,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "This study systematically reviews 386 peer-reviewed studies across eleven benefit categories,",
+  "x0": 197.745,
+  "top": 345.60018670000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "spanning climatic benefits (e.g. energy and greenhouse gases emissions savings, carbon seques-",
+  "x0": 197.745,
+  "top": 355.18116280000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "tration and storage), as well as non-climatic benefits such as noise and air pollution mitigation,",
+  "x0": 197.745,
+  "top": 364.7621389,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "stormwater retention, and improved biodiversity and human wellbeing. The literature shows that",
+  "x0": 197.745,
+  "top": 374.2864483,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "green roofs can provide all of these benefits through different mechanisms, but that the actual",
+  "x0": 197.74500000000006,
+  "top": 383.86742440000006,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "magnitude of benefits depends on various factors. Although intensive green roofs generally",
+  "x0": 197.74500000000006,
+  "top": 393.44840050000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "perform better across almost all benefit categories, the available evidence is currently dominated",
+  "x0": 197.74500000000006,
+  "top": 402.97270990000004,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "by literature on extensive green roofs (80 % of reviewed articles). Similarly, for most benefit",
+  "x0": 197.74500000000006,
+  "top": 412.553686,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "categories the bulk of the evidence comes from modeling and simulations, rather than experi-",
+  "x0": 197.74500000000012,
+  "top": 422.1346621,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "mental studies in real-world conditions. There are notable research gaps in terms of long-term",
+  "x0": 197.745,
+  "top": 431.71563820000006,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "studies that explore benefit delivery over long periods of time, and case studies from the global",
+  "x0": 197.745,
+  "top": 441.23994760000005,
+  "col": "R",
+  "page": 1,
+  "heading": false
+ },
+ {
+  "text": "that decarbonizing the residential and commercial building sectors would be crucial for the ongoing urban climate change mitigation",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "At the same time, the heat-absorbing properties of buildings\u2019 mass and the impervious surfaces in (and around) them, combine with the generally low green space coverage to generate very diverse urban sustainability challenges. These include Urban Heat Island (UHI) effects (Sharma et al., 2016), local microclimate changes (Alexandri and Jones, 2008; Santamouris et al., 2018), reduced indoor thermal comfort (Santamouris et al., 2018; Mutani and Todeschi, 2020), reduced urban air quality (Grimmond, 2007; Kumar et al., 2016), reduced water runoff quality (Li and Babcock, 2014), urban flooding (Miller et al., 2023; Huang et al., 2020), biodiversity loss (Lepczyk et al., 2017; IPBES, 2019Murray et al., 2019; Kaiser et al., 2016), noise pollution (Dzhambov and Dimitrova, 2014; Van Renterghem, 2018), and overall decreases in the subjective wellbeing and mental health of urban residents (Aries et al., 2010).",
+  "x0": 50.96622608,
+  "top": 73.78854847000002,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Increasing urban green space coverage can ameliorate many of these challenges and enhance urban sustainability more broadly (Mihalakakou et al., 2023). However, several factors constrain the expansion of conventional green spaces in many cities, including locked-in infrastructure, limited space availability, and high costs (Haaland and van den Bosch, 2015). Such constraints have prompted alternative approaches to urban green spaces expansion, such as green roofs, considering that roofs constitute 20\u201330 % of urban",
+  "x0": 50.96622608,
+  "top": 148.54171039000005,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Green roofs are defined as vertical vegetation systems on rooftops, which typically comprise various layers including a root barrier, drainage layer, filter fabric, growing media, and vegetation (Whittinghill and Rowe, 2012). Some green roofs may utilize pre-",
+  "x0": 50.96622608,
+  "top": 200.81201722000003,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Green roofs are generally divided into three main types: extensive, semi-intensive, and intensive green roofs. Extensive roofs contain shallow substrates (<15 cm), which makes them lightweight, low-maintenance, cost-effective, and easily retrofitted onto existing buildings (Shafique et al., 2018a, 2018b). Extensive roofs often use hardy Sedum plants (Morakinyo et al., 2017). Semiintensive roofs have deeper substrates, require irrigation, and are heavier (Cascone et al., 2018). They can support diverse plants ranging from grasses to shrubs, but generally require maintenance (Peng and Jim, 2013). Intensive roofs, resemble urban parks and support a wide range of plants, including trees (Zhang and He, 2021). They have deeper substrates (>15 cm) and require irrigation, which makes them the costliest and heaviest types of green roofs, needing rigorous building assessments for retrofitting (Bianchini and Hewage, 2012). Due to their favorable characteristics, extensive green roofs are currently the most commonly adopted type in",
+  "x0": 50.96622608,
+  "top": 232.21979028999993,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Green roofs have been linked to many benefits for urban sustainability. For example, green roofs can contribute to urban climate change mitigation by reducing energy consumption in buildings (Susca, 2019), and storing carbon in their biomass and soil (Rowe and Getter, 2015). Green roofs can also regulate effectively temperatures in urban areas (reducing UHI effect) (Imran et al., 2018), around individual buildings (Yin et al., 2019), and inside individual buildings (Gagliano et al., 2015). Green roofs can also mitigate air and noise pollution by intercepting and filtering atmospheric pollutants (Yang et al., 2008; Currie and Bass, 2008; Speak et al., 2012; Nowak et al., 2014) and enhancing sound insulation (Van Renterghem, 2018). Green roofs can also reduce urban flood risks and improve water runoff quality by intercepting and storing runoff in soil, coupled with evapotranspiration (Stovin et al., 2012a, 2012b). Additionally, they can trap particulate matter, heavy metals, and nutrients in plant root systems and aboveground plant tissue (Li and Babcock, 2014; Gong et al., 2019). Green roofs also create pockets of habitat on rooftops for diverse plant species, which, in turn, attract insects, birds, and other wildlife, collectively benefiting urban biodiversity (Madre et al., 2014; Joimel et al., 2018; Y\u0131ld\u0131r\u0131m and Ozden, 2018). Lastly, similar to urban green spaces, green roofs can reportedly contribute to the well-being of urban residents (Wang",
+  "x0": 50.96622608,
+  "top": 326.38572478,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "When looking critically at these very diverse green roof benefits, it becomes obvious that many are directly linked to the urban climate, either by mitigating climate change or by regulating urban micro-climates. These climatic benefits are mainly associated with temperature regulation (Cascone et al., 2019), reduction of energy consumption and GHG emissions (Gagliano et al., 2017), and carbon sequestration and storage (Kristin et al., 2009). By offering such climatic benefits, green roofs have the potential to support urban decarbonization efforts (Saadatian et al., 2013). However, green roofs also offer many non-climatic benefits, which are mostly associated with improving urban ecosystem quality (Wooster et al., 2022), enhancing human wellbeing (Lee et al., 2015), and mitigating air/water/noise pollution (Stovin et al., 2012a, 2012b; Van Renterghem and Botteldooren, 2014; Jayasooriya et al., 2017). These non-climatic benefits improve the quality of life in cities and contribute to urban sustainability, without directly impacting the climate. Arguably, the potential of green roofs to provide such diverse climatic and non-climatic benefits makes them a promising",
+  "x0": 50.96622608,
+  "top": 451.90204761999996,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "Despite extensive research on green roof benefits in the past decades, there are some notable gaps in the academic literature. First, there is a dearth of comprehensive systematic reviews that synthesize the knowledge about all major green roof benefits, especially across the different dimensions of climatic and non-climatic benefits. Existing systematic reviews have focused on single benefits such as stormwater management (Czemiel Berndtsson, 2010), energy savings (Li and Babcock, 2014), biodiversity (Wang et al., 2022a, 2022b), or subsets of benefits (e.g. Francis and Jensen, 2017). More importantly, such syntheses often fail to differentiate clearly benefit delivery accross green roof type (e.g. intensive, extensive) and evidence type (e.g. experimental studies on real roofs, modeling/simulation studies). Second, despite the fact that some have studies identified the possible climatic benefits of green roofs (e. g. Shafique et al., 2020) there are still gaps about the potential contribution of green roofs to decarbonization efforts for the residential and commercial sectors. The need for this type of evidence has recently become particularly important considering the growing trend",
+  "x0": 50.96622608,
+  "top": 556.500046,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "This study aims to address these knowledge gaps by synthesizing the current literature across the full scale of climatic and nonclimatic benefits of green roofs, for different green roof types. In particular, we conduct a comprehensive systematic review of the peer-reviewed literature across eleven benefit categories. First, we outline the methodology of the systematic literature review (Section",
+  "x0": 50.96622608,
+  "top": 661.0972473700001,
+  "col": "F",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "efforts (Ke et al., 2024).",
+  "x0": 39.0047,
+  "top": 64.86363048999999,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "surface space (Org et al., 2009; Langemeyer et al., 2020) and remain largely unused (Liberalesso et al., 2020). fabricated growing modules or vegetated mats (Ampim et al., 2010). practically all geographical contexts (Getter et al., 2007; Elliott et al., 2016). \u00a8 et al., 2016).",
+  "x0": 39.00470000000011,
+  "top": 190.38075033999996,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "component of urban sustainability and decarbonization strategies.",
+  "x0": 39.00470000000011,
+  "top": 546.01219141,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "of urban policies that mandate green roofs in numerous cities (Liberalesso et al., 2020; Venter et al., 2021).",
+  "x0": 39.0047,
+  "top": 650.6093927800001,
+  "col": "L",
+  "page": 2,
+  "heading": false
+ },
+ {
+  "text": "the study of green roof performance (Section 4.2), and the priority areas for future research (Section 4.3).",
+  "x0": 39.0047,
+  "top": 85.78275196000004,
+  "col": "L",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Fig. 1. Conceptual framework of the systematic literature review.",
+  "x0": 166.054,
+  "top": 682.527049,
+  "col": "R",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "2). Then, we present the main literature patterns for these climatic and non-climatic benefits, emphasizing the underlying mechanisms, extent of benefit provision, and comparisons between green roof typesand underlying methodologies where available (Section 3). Lastly, we distill the key findings about green roof benefits (Section 4.1), before critically discussing some of the challenges related to",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 3,
+  "heading": false
+ },
+ {
+  "text": "Fig. 1summarizes the conceptual framework of the systematic review, including the approach, tasks and the main type of elicited",
+  "x0": 50.96622608,
+  "top": 75.29489737000006,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "The first stage entailed a preliminary review (Fig. 1) to (a) identify the pertinent climatic and non-climatic benefits offered by green roofs, and (b) to determine the keywords and search terms for the subsequent systematic literature search for each specific benefit. This preliminary review was conducted in December 2019 in Scopus, and in January 2020 in Web of Science. To capture the widest possible literature, the search terms were simply \u201cgreen\u201d and \u201croof\u201d for the title and abstract of peer-reviewed articles. Based on the critical reading of this literature we consolidated the green roof benefits discussed in the literature into 11 benefit categories (see Fig. 1), which were the eventual focus of the systematic literature review. Through this process, it became apparent that these 11 benefit categories could be further categorized into benefits that are directly related to climate change mitigation (climatic), and benefits that contribute",
+  "x0": 50.96622608,
+  "top": 96.21401884,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "The second stage entailed the formal systematic literature review and the elicitation of relevant information (Fig. 1). For this, we followed the process outlined in the PRISMA 2009 guidelines for literature identification and inclusion (Moher et al., 2009). Initially, we conducted in March 2020 a literature search in Scopus and Web of Science for each of the 11 individual climatic and non-climatic benefit categories, using the keywords and inclusion/exclusion criteria outlined in Tables 1 and 2respectively. The literature search in Scopus returned 3387 manuscripts and in Web of Science 4353, for a total of 7740 manuscripts. After removing duplicates, we conducted the first screening by reading abstracts for relevance. This first screening resulted in 785 publications, which were fully read and filtered based on the set of specific inclusion and exclusion criteria during the second screening process. Three of these inclusion/ exclusion criteria were the same for all studies, while some were specific for some benefit categories. Table 2outlines the general and specific inclusion criteria. During this second screening process, we also identified an additional 71 publications in the references of the reviewed studies that were not identified during the search in Scopus and Web of Science. We fully reviewed these studies as they met",
+  "x0": 50.96622608,
+  "top": 179.89209874000005,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "In February 2023 we conducted a second search in Scopus and Web of Science using the same keywords and inclusion/exclusion criteria to cover studies published since the first search. Upon concluding this second search and screening process following the same approach outlined above, we ended up with a total of 386 publications. The full list of studies included in the systematic review is included in the reference list of the supplementary material. The studies considered in each benefit category are included in the Supplementary Dataset, which outlines the meta-data extracted for each study. Fig. 2contains the number of studies included and",
+  "x0": 50.96622608,
+  "top": 294.97795170999996,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "From these 386 publications, we extracted six main meta-data categories (Fig. 1). The meta-data included the (a) bibliographic information (e.g. authors, year), (b) study location, (c) green roof type (i.e. extensive, semi-intensive, intensive, multiple), (d) benefit",
+  "x0": 50.96622608,
+  "top": 357.73611313,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Benefit Benefit Keywords Studies from initial Studies after Studies identified Studies",
+  "x0": 44.9574,
+  "top": 416.4611221,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "category search duplicate removal from other included in",
+  "x0": 44.9574,
+  "top": 425.07815095,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Non- AND retention AND 302 351 145 11 83",
+  "x0": 44.9574,
+  "top": 605.58625585,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "benefits AND quality AND stormwater 69 121 74 3 38",
+  "x0": 56.91922599,
+  "top": 631.26774346,
+  "col": "F",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "2. Methodology",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "L",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "information. Overall, we employed a two-stage process for the systematic literature review.",
+  "x0": 39.0047,
+  "top": 85.78275196000004,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "to other areas of urban sustainability (non-climatic).",
+  "x0": 39.0047,
+  "top": 169.46083185999998,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "the general and specific inclusion/exclusion criteria.",
+  "x0": 39.004699999999886,
+  "top": 284.49009712,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "excluded at every stage of the systematic review.",
+  "x0": 39.00470000000006,
+  "top": 347.30484624999997,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Table 1 Keywords, sources and number of studies included in the final analysis for each benefit category.",
+  "x0": 39.0047,
+  "top": 393.335949,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Energy and GHG green AND roof AND energy",
+  "x0": 92.521614,
+  "top": 459.887377,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "emissions savings AND reduction",
+  "x0": 92.521614,
+  "top": 468.44766034,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Carbon green AND roof AND carbon",
+  "x0": 92.521614,
+  "top": 477.06468919,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "storage uptake Urban green AND roof AND urban climatic UHI effect",
+  "x0": 92.521614,
+  "top": 494.18589346,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "benefits mitigation effect AND UHI",
+  "x0": 56.91922599,
+  "top": 515.61593095,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Microclimate green AND roof AND",
+  "x0": 92.521614,
+  "top": 528.428302,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "regulation microclimate",
+  "x0": 92.521614,
+  "top": 536.98858534,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "green AND roof AND indoor",
+  "x0": 159.13510442999998,
+  "top": 545.60561419,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "AND thermal AND comfort",
+  "x0": 159.13510442999998,
+  "top": 554.1665351199999,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Air pollution green AND roof AND air AND",
+  "x0": 92.521614,
+  "top": 562.72681846,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "mitigation pollution AND quality",
+  "x0": 92.521614,
+  "top": 571.2877393900001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Biodiversity green AND roof AND",
+  "x0": 92.521614,
+  "top": 579.84802273,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "increase biodiversity AND habitat",
+  "x0": 92.521614,
+  "top": 588.40830607,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "green AND roof AND rain Stormwater",
+  "x0": 159.13510442999998,
+  "top": 596.969227,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "retention climatic stormwater",
+  "x0": 92.521614,
+  "top": 609.83834356,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "co- green AND roof AND rain Stormwater runoff",
+  "x0": 56.91922599,
+  "top": 622.70746012,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "quality AND pollution",
+  "x0": 92.521614,
+  "top": 635.51983117,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "Noise pollution green AND roof AND surface",
+  "x0": 92.521614,
+  "top": 648.38894773,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "mitigation AND noise",
+  "x0": 92.521614,
+  "top": 656.94986866,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "green AND roof AND health",
+  "x0": 159.13510442999998,
+  "top": 665.5101520000001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "AND wellbeing",
+  "x0": 159.13510442999998,
+  "top": 674.1271808500001,
+  "col": "L",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "and abstract sources final analysis Scopus Web of screening Science",
+  "x0": 322.29566061,
+  "top": 433.63843429,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "1879 2221 134 21 69 sequestration and AND sequestration AND 56 77 54 4 16",
+  "x0": 253.24466361,
+  "top": 464.19557263,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "AND heat AND island AND 191 161 70 7 45",
+  "x0": 159.13510442999998,
+  "top": 511.30709773,
+  "col": "R",
+  "page": 4,
+  "heading": false
+ },
+ {
+  "text": "201 262 29 1 11 Indoor comfort 148 525 53 0 24",
+  "x0": 253.24466361,
+  "top": 532.73649763,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "124 132 34 0 17",
+  "x0": 253.24466361,
+  "top": 566.97890617,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "296 346 112 12 35",
+  "x0": 253.24466361,
+  "top": 584.15685595,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "88 94 88 1 17 Human wellbeing 33 13 21 13 27",
+  "x0": 253.24466361,
+  "top": 652.6977809499999,
+  "col": "R",
+  "page": 4,
+  "heading": true
+ },
+ {
+  "text": "category, (e) benefit magnitude, and (f) type of methodology (e.g. experimental, modeling). For (e), if available, we elicited directly the numerical values of each benefit category as presented in the results of each reviewed study. However, whenever the results of studies were not directly available but were only presented in tables or figures, we used WebPlotDigitizer to extract the data for the benefit magnitude. The extracted meta-data for the benefit parameters varied between and within benefit categories and is included in",
+  "x0": 39.0047,
+  "top": 622.8357759,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "The first author read the studies and did the meta-data extraction for all studies, following agreement between all authors about the",
+  "x0": 50.96622608,
+  "top": 675.16267044,
+  "col": "F",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Table 2 General and specific inclusion and exclusion criteria for the systematic literature review.",
+  "x0": 39.0047,
+  "top": 55.106948999999986,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Category of Type of criterion Inclusion criteria Exclusion criteria",
+  "x0": 44.9574,
+  "top": 78.28712210000003,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "criterion",
+  "x0": 44.9574,
+  "top": 86.84740543999999,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Publication scope benefits roof technologies General Publication source Peer-reviewed journals Reports, books, conference proceedings",
+  "x0": 107.43229374,
+  "top": 104.25169967,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Publication language Publications in English Publications in other languages",
+  "x0": 107.43229374,
+  "top": 125.68173716000001,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Carbon sequestration CO2 reduction based on air pollution CO2 reduction based on energy savings",
+  "x0": 107.43229374,
+  "top": 134.24202050000008,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "UHI mitigation Discrete temperature reduction Unclear temperature reduction results",
+  "x0": 107.43539901,
+  "top": 142.86015095000005,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Air pollution Discrete reduction of air pollutants CO2 reduction mitigation",
+  "x0": 107.43539901,
+  "top": 151.42043429,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Quantified species increase; studies on",
+  "x0": 182.49568176,
+  "top": 168.54223865999995,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Specific urban areas",
+  "x0": 44.9574,
+  "top": 177.10145789,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Studies on green roof stormwater",
+  "x0": 182.49568176,
+  "top": 185.66280533999998,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "retention",
+  "x0": 182.49568176,
+  "top": 194.22372627000004,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Noise pollution",
+  "x0": 107.43539901,
+  "top": 202.78400961,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "reduction",
+  "x0": 107.43539901,
+  "top": 211.40103846,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Indoor comfort Studies on green roofs Studies on bare roofs",
+  "x0": 107.43539901,
+  "top": 219.96195938999995,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Tables S.1-S.11 in the Supplementary Material.",
+  "x0": 39.00470000000006,
+  "top": 664.67401884,
+  "col": "L",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Publication related only to green roofs Publications unrelated to green roofs benefits or using combined",
+  "x0": 182.49257649,
+  "top": 100.00024955000004,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Biodiversity increase No species quantification; Studies on urban areas Stormwater retention Studies considering only substrate retention; unclear results Studies on green roofs Studies on roof walls or roof vegetable gardens",
+  "x0": 107.43539901,
+  "top": 172.79368878000002,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "Fig. 2. PRISMA 2009 Flow diagram of the systematic literature review.",
+  "x0": 156.813,
+  "top": 600.832949,
+  "col": "R",
+  "page": 5,
+  "heading": false
+ },
+ {
+  "text": "meta-data categories and elicitation procedure. For a few cases that meta-data extraction was not clear or straightforward, the first author consulted the other authors to obtain consensus on how the specific meta-data should be extracted, coded and analyzed.",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "The 386 studies considered here were published between 2000 and 2022 (Fig. 2) and represent very diverse geographical regions worldwide (Fig. 3). In these 22 years, green roof research has gradually become more sophisticated and has covered an ever-increasing number of parameters that affect the provision of the different benefits. These include, among others, the plant species and substrate layers of the green roofs, as well as different soil combinations and construction materials. More complex models are gradually used to simulate plants and their physicochemical properties in terms of thermal conductivity, evapotranspiration rates, moisture content and Leaf Area Index (LAI) (Table S.1 Supplementary Material). Among the 11 benefit categories considered here, the more studied have been temperature reduction (especially in regard to UHI effect mitigation) and energy savings. Stormwater retention has been the second most studied benefit category, considering that urban flooding is one of the major hazards that many cities face. The least",
+  "x0": 50.96622608,
+  "top": 128.41561387000002,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "The mobilized research approaches and methods also vary substantially between benefit categories. For example, the vast majority of temperature- and energy-related studies rely heavily on modeling, while studies on carbon sequestration/storage and biodiversity mostly rely on real-world experiments and observations on experimental green roofs. Modeling approaches also dominate studies that",
+  "x0": 50.96622608,
+  "top": 222.52496065000003,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "In terms of green roof types, approximately 80 % of the reviewed studies focused on extensive green roofs (e.g. sedum), whereas much fewer studies focused on semi-intensive (e.g grass) and intensive (e.g. shrubs, trees) green roofs. Finally, the reviewed research on green roofs disproportionally focused on the Global North (Fig. 4), specifically Western Europe (n =118), the United States (n = 73), and the UK (n =20). Focal countries from the global South include mainland China (n =49) and Brazil (n =12) (Fig. 3).",
+  "x0": 50.96622608,
+  "top": 264.3640006,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "We reviewed 69 studies on the energy-saving potential of green roofs. Fig. S.1 (Supplementary Material) shows the geographic distribution of these studies, while Table S.2 (Supplementary Material) the actual studies and elicited meta-data. Among these, 56 % of the studies examine experimental green roofs, 30 % use modeling approaches, and 15 % combine experimental data with modeling. In addition, 72 % of the studies investigate extensive, 17 % intensive, and 11 % both extensive and intensive green roofs. The overwhelming majority of these studies demonstrated that green roofs can reduce the energy demand of buildings, with only a single",
+  "x0": 50.96622608,
+  "top": 351.38713147,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "The first mechanism through which green roofs contribute to energy savings is by providing an extra insulation layer and decreasing heat fluxes through the roof. Essentially, the layers of substrate and vegetation on the roof act as a thermal barrier, reducing heat transfer from the interior to the exterior environments and vice versa. This benefit is mostly observed in uninsulated roofs, typically found in older buildings (Castleton et al., 2010). The plant cover ratio of the roof plays an important role in this process, e.g. Teemusk and Mander (2009)estimate a minimal roof surface temperature decrease (by 9 %) to a low green roof cover (45 %).",
+  "x0": 50.96622608,
+  "top": 414.14529288999995,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "The second mechanism is by decreasing roof surface temperature amplitudes through roof albedo effects, which are typically higher than conventional roofs. Saadatian et al. (2013)estimate higher albedos from green roofs (0.7\u20130.85) compared to bitumen and",
+  "x0": 50.96622608,
+  "top": 466.47218742999996,
+  "col": "F",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3. Results",
+  "x0": 39.0047,
+  "top": 86.57657391999999,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "3.1. General characteristics of reviewed studies",
+  "x0": 39.0047,
+  "top": 107.49649239999997,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "studied benefit category is human wellbeing, with only four studies covering this aspect. extrapolate benefits to larger scales.",
+  "x0": 39.00470000000011,
+  "top": 212.09369376999996,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "3.2. Urban climatic benefits",
+  "x0": 39.0047,
+  "top": 320.03594610999994,
+  "col": "L",
+  "page": 6,
+  "heading": true
+ },
+ {
+  "text": "3.2.1. Energy and GHG emission savings exception that estimated a marginal (1 %) increase in demand (Kolokotroni et al., 2016).",
+  "x0": 39.0047,
+  "top": 340.95506758,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "Fig. 3. Number of reviewed studies per year of publication (2000(cid:0) 2022).",
+  "x0": 152.787,
+  "top": 680.669242,
+  "col": "L",
+  "page": 6,
+  "heading": false
+ },
+ {
+  "text": "gravel roofs (0.1\u20130.2). Among the numerous studies showing the considerable decrease in surface temperatures on green roofs due to albedo effects, D\u2019Orazio et al. (2012)found a maximum surface temperature reduction of 50 \u25e6C compared to a conventional roof. The local climate also seems to play an important role in green roofs\u2019 ability to reduce energy demand. For example, Berardi (2016) modeled the performance of an extensive Sedum-type green roof in Toronto (Canada) estimating a small reduction in building energy demand (by 3 %), compared to a more significant reduction (47 %) in the hotter climate of Sicily (Gagliano et al., 2017).",
+  "x0": 39.0047,
+  "top": 359.06842700000004,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The average reduction in building energy demand in the reviewed literature was 22 % (Table 3). However, we should note the great variability depending on the building and roof construction parameters, the climate zone and even the research approaches. Regarding the latter, experimental studies estimate an average energy demand reduction of 2.25 % for extensive and 14 % for intensive green",
+  "x0": 50.97021017000003,
+  "top": 412.84401884,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "We reviewed 16 articles on the carbon sequestration potential of green roofs, of which 82 % focused only on extensive green roofs. This was the only benefit category where all studies were conducted on experimental green roofs. Fig. S.2 (Supplementary Material) shows the geographic distribution of these studies, while Table S.3 (Supplementary Material) the actual studies and elicited meta-data.",
+  "x0": 50.97021017000003,
+  "top": 475.60297727,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The main mechanism through which green roofs directly mitigate CO2 emissions is through sequestering and storing carbon in both plants and soil (Kristin et al., 2009). Carbon dioxide is removed from the air through photosynthesis and is then stored in the plant",
+  "x0": 50.97021017000003,
+  "top": 507.0107503400001,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Sedum-type vegetation is most commonly used in extensive green roofs due to its high resistance to drought conditions (Yamori et al., 2014). This type of vegetation has evolved to open its stomata at night when the environment is cooler (Herrera, 2009), and as a result, its photosynthetic capacity is limited to nighttime (Durhman et al., 2006). These plants have developed a succulent morphology characterized by larger photosynthetic cells with extensive vacuoles to store more carbon to overcome this limitation (Starry et al., 2014). Sedum plants sequester carbon through Crassulacean Acid Metabolism (CAM) photosynthetic pathways; however, CAM-type plants sequester far less carbon, half to 1/3 that of non-CAM type vegetation (Kristin et al., 2009). This is one of the reasons why",
+  "x0": 50.968951259999955,
+  "top": 538.41875196,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Average 2.25 % 14 % 25.50 % 10 %",
+  "x0": 44.9574,
+  "top": 669.82097273,
+  "col": "F",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Fig. 4. Heatmap of the global distribution of reviewed studies.",
+  "x0": 170.759,
+  "top": 338.57094900000004,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "roofs, while modeling studies estimate respective decreases of 25.5 % and 10 %.",
+  "x0": 39.00788707999999,
+  "top": 444.25179191,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "3.2.2. Carbon sequestration and storage",
+  "x0": 39.00788707999999,
+  "top": 465.17171039,
+  "col": "L",
+  "page": 7,
+  "heading": true
+ },
+ {
+  "text": "biomass and soil.",
+  "x0": 39.007425179999984,
+  "top": 527.93089737,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Table 3 Average energy demand reduction potential by green roofs in the reviewed literature. Energy demand reduction Experimental studies Modeling studies",
+  "x0": 39.0047,
+  "top": 620.3919490000001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Average among all studies 22 %",
+  "x0": 44.9574,
+  "top": 678.3812560700001,
+  "col": "L",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "Extensive Intensive Extensive Intensive",
+  "x0": 188.10528126,
+  "top": 656.6681286200001,
+  "col": "R",
+  "page": 7,
+  "heading": false
+ },
+ {
+  "text": "The timeframe of the majority of studies on sedum ranges from two months to two years. One exception is a five-year study by Konopka et al. (2021), which reveals variable sequestration rates depending on yearly rainfall and ranging between 95 g C m2 /y and",
+  "x0": 50.96622608,
+  "top": 64.86363048999999,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "In contrast, the limited number of studies on semi-intensive and intensive green roof types shows a much higher average potential",
+  "x0": 50.96997013999999,
+  "top": 96.21504277999998,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The literature review for UHI mitigation covered 45 studies. Fig. S.3 (Supplementary Material) shows the geographic distribution of these studies, while Table S.4 (Supplementary Material) the actual studies and elicited meta-data. Among these, 71 % used a modeling research approach, 20 % utilized small-scale experimental green roofs, and the remaining 9 % a combination of the two.",
+  "x0": 50.96886098000002,
+  "top": 138.0541642500001,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "One of the mechanisms through which green roofs mitigate the surface UHI effect is evapotranspiration in which plants absorb significant energy which is then released into the atmosphere as water vapor (Cascone et al., 2019). Additionally, green roofs provide added shading and insulation to building rooftops, hence reducing the amount of solar radiation absorbed, and consequently rereleased by buildings (Jaffal et al., 2012). This is further enhanced by their higher albedo compared to conventional roofing materials (Chen and Zhang, 2018). Most studies indicate that green roofs can reduce roof surface temperature and that this effect extends beyond the roof surface area hence contributing to lowering the ambient temperatures at a wider scale (Imran et al., 2018).",
+  "x0": 50.96886098000002,
+  "top": 169.46193732000006,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The maximum roof surface temperature reduction can be up to 66 % compared to conventional roofs (Liu and Baskaran, 2003; Jaffal et al., 2012). Reductions scale up linearly depending on the roof coverage percentage, however, there seems to be a required minimum of 40 % for extensive, 30 % for semi-intensive, and 20 % for intensive roof coverage in order to get any ambient temperature reduction on a wider scale that goes beyond the roofs (Li et al., 2014; Zuvela-Aloise et al., 2018; Imran et al., 2018).",
+  "x0": 50.96886098000002,
+  "top": 232.22009874000003,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Two studies by Djedjig et al. (2015)and Morakinyo et al. (2017), indicate an opposite, slight warming effect by green roofs during nighttime, potentially contributing to the worsening effect of surface-level UHI considering it is more pronounced during nighttime. However, other studies showed that this nighttime temperature increase can be avoided by irrigating the green roofs (Huttner et al.,",
+  "x0": 50.96886098000002,
+  "top": 274.05913869000005,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "While the results between modeling, experimental, and mixed studies show variance in roof surface temperature reductions, it does not seem to be significant. In addition, it does not seem to vary based on the climate of the research area, as is the case with other temperature-related benefits (e.g. energy reduction). For example, Klein and Coffman (2015), found a 1 \u25e6C ambient temperature reduction on an experimental extensive green roof in Norman Oklahoma. Peng and Jim (2013)modeled intensive and extensive green roofs in Hong Kong, showing a respective 0.7 and 1.7 \u25e6C ambient temperature decrease around the green roof. More recently, Tewari et al. (2019), used a single-layer urban canopy model in Phoenix, Arizona, and New York City, USA, and found that irrigated green roofs can essentially cancel out the surface-layer UHI effect with respective 1.5 and 2.5 \u25e6C roof-level temperature decreases. On average, the reviewed studies show that retrofitted green roofs with a coverage of 80\u2013100 %, can mitigate surface-layer UHI by",
+  "x0": 50.96886098000002,
+  "top": 315.89817864,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "In total 11 studies were included in the literature review, indicating that research on this benefit is somewhat limited. Fig. S.4 (Supplementary Material) shows the geographic distribution of these studies, while Table S.5 (Supplementary Material) the actual studies and elicited meta-data. Of these 10 % were experimental and 90 % used modeling approaches. 64 % focused on extensive type",
+  "x0": 50.96789081,
+  "top": 430.98575195999996,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The main mechanism here relates to the ability of a green roof to reduce temperatures in the surrounding areas of the building they are installed (Peng and Jim, 2013). Usually, these studies have focused on temperature effects at the pedestrian level, and despite the comparatively small number of studies, the results indicate that green roofs have a limited ability to reduce pedestrian-level",
+  "x0": 50.96789081,
+  "top": 472.82479191,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Yin et al. (2019)found that a Sedum-type green roof in Nanjing, China, reduced pedestrian level temperatures by 0.09 \u25e6C during the day, and by 0.15 \u25e6C at night. In the same study, an intensive green roof achieved a reduction of 1.1 \u25e6C. Smalls-Mantey and Montalto (2021)found a similar reduction of 0.91 \u25e6C by a similar green roof in New York, USA. Taleghani et al. (2016)studied a semi-intensive green roof in El Monte, California, USA, and recorded pedestrian-level daytime temperatures reduced by 0.2 \u25e6C. The average temperature reduction at the pedestrian levels among all studies was 0.4 \u25e6C for extensive and 0.56 for intensive green roofs. While the number of studies is limited, all of them showed the potential for a small improvement in microclimate control, with",
+  "x0": 50.96789081,
+  "top": 511.671386,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "We identified 24 studies related to the indoor comfort benefit category, out of which 9 were on extensive, 14 on semi-intensive, and 7 on intensive green roofs. Table S.6 (Supplementary Material) shows the actual studies and elicited meta-data.",
+  "x0": 50.97048472999995,
+  "top": 608.77508273,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The potential of green roofs to reduce temperatures is among the most researched aspects of the literature. Indoor comfort refers to green roof temperature reductions achieved in the inside spaces of buildings and specifically the floors directly under a green roof.",
+  "x0": 50.97048472999995,
+  "top": 629.6942042000001,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Similarly to the previous climatic benefits, the mechanisms through which green roofs enhance indoor comfort are decreasing roof surface temperature amplitudes and acting as an additional insulation layer, effectively reducing heat transfer through the roof thereby",
+  "x0": 50.97048472999995,
+  "top": 661.10197727,
+  "col": "F",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "Sedum-type extensive green roofs perform worse than intensive green roofs. 189 g C m2 /y. On average, sedum-type green roofs sequestrate 1.819 kg of CO2/m2/y. for sequestration of 11.566 and 20.038kgCO2/m2/y respectively.",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "3.2.3. UHI effect mitigation",
+  "x0": 39.006537890000004,
+  "top": 127.62289737000015,
+  "col": "L",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "2008; Yang and Bou-Zeid, 2019; Wang et al., 2022a, 2022b).",
+  "x0": 39.006537890000004,
+  "top": 305.41032405000004,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "0.96 \u25e6C if they are extensive, and by 1.06 \u25e6C if they are intensive.",
+  "x0": 39.00792476999999,
+  "top": 396.58438600000005,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "3.2.4. Microclimate control green roofs, and 36 % on the intensive roof type. temperatures.",
+  "x0": 39.00636473,
+  "top": 420.49789737,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "intensive green roofs achieving the highest numbers.",
+  "x0": 39.00816163999997,
+  "top": 577.4238973700001,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "3.2.5. Indoor comfort",
+  "x0": 39.00816163999997,
+  "top": 598.34301884,
+  "col": "L",
+  "page": 8,
+  "heading": true
+ },
+ {
+  "text": "Cooling effects can be felt up to two floors under a green roof retrofit (Berardi, 2016). improving overall thermal comfort within the adjacent space (Jim et al., 2022).",
+  "x0": 39.00816163999997,
+  "top": 650.61412268,
+  "col": "L",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "\u02c7",
+  "x0": 288.45233666,
+  "top": 259.63644573000005,
+  "col": "R",
+  "page": 8,
+  "heading": false
+ },
+ {
+  "text": "The indoor cooling effect of green roofs appears to depend on the insulation of the roof of the building. Gagliano et al. (2015) investigated the indoor comfort provision potential of an extensive, Sedum-type green roof in three cases of a non-insulated, averagely insulated, and well-insulated roof. According to the studies, the roof provided an indoor temperature reduction of 3.2 \u25e6C in the room directly below the non-insulated roof, 3.1 \u25e6C in the room below the averagely insulated one, and 3 \u25e6C in the room below the well-",
+  "x0": 50.9669,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "One of the major focuses of research for green roof indoor comfort is climate change. For example, Kabor\u00b4e et al. (2020)simulated the climate conditions for the year 2080 in Marseille and Paris, France. In their study, a Sedum-type green roof retrofit resulted in a 4.6 % temperature reduction for the current and 4.3 % for the 2080 climate conditions in Marseille. Paris showed much higher values with 14.6 % for the current and 8.1 % for the 2080 simulated climate conditions. Guattari et al. (2020)recorded indoor temperatures lower by 4.13 \u25e6C in indoor temperatures under a semi-intensive grass-type green roof compared to the reference roof. Interestingly, this study also investigated winter, finding indoor temperatures higher than 5.19 \u25e6C compared to the reference roof. In Klang Valley, Malaysia, Rahman et al. (2022) found a semi-intensive grass-type green roof to achieve indoor ceiling temperatures of 19.1 \u25e6C, while the reference roof recorded 49.4 \u25e6C. Pandey et al. (2013)recorded an average of 4 \u25e6C lower indoor temperatures in an intensive roof",
+  "x0": 50.97024333999997,
+  "top": 104.12855506999995,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Among all climates included in the reviewed studies, on average, extensive Sedum-type green roofs can reduce inside air temperatures by 1.95 \u25e6C, semi-intensive by 3.85 \u25e6C, and intensive by 1.6 \u25e6C. Results seem inconsistent and might be attributed to the limited research on intensive green roofs. These averages show the potential for green roofs to offer benefits of indoor comfort during warm temperatures, however, given the limited number of studies the values of indoor temperature reduction remain somewhat",
+  "x0": 50.96882102999999,
+  "top": 200.81304278000005,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "We reviewed 17 articles related to air pollution mitigation. Among the reviewed studies, 56 % are experimental, 31 % use modeling, and 13 % use mixed research approaches. In addition, 75 % focus on extensive, 19 % on intensive, and the remaining 6 % on both types of green roofs. Fig. S.5 (Supplementary Material) shows the geographic distribution of these studies, while Table S.7",
+  "x0": 50.96956498999998,
+  "top": 295.0356465,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "One of the mechanisms mediating this benefit category is that plants absorb gaseous pollutants through their leaf stomata where they are diffused, and a portion of gaseous pollutants can be permanently removed through metabolic pathways (Nowak, 2006; Nowak et al., 2014). A second mechanism relates to the ability of plants to intercept pollutants, such as particulate matter, through dry deposition (Petroff et al., 2008; Nowak et al., 2013; Salmond et al., 2016). In the reviewed literature, green roofs were shown to have the ability to reduce five types of pollutants namely NO2, O3, PM10, SO2, and PM2.5. However, not all studies investigate all of these",
+  "x0": 50.96956498999998,
+  "top": 336.87468645,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "For Sedum-type green roofs, Speak et al. (2012)conducted an experimental study in Manchester, UK, which found that a Sedumtype green roof removed 0.42 g of PM10 per m2 of green roof per year. More recently, Arbid et al. (2021)found that an extensive Sedum-type green roof in Paris, France, reduced air pollution by 0.9 g of NO2 and 1.36 g of O3 per m2 per year in their experimental",
+  "x0": 50.96956498999998,
+  "top": 399.69189737,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Concerning grass-type green roofs, Currie and Bass (2008)used a modeling approach that revealed that 360 g of PM10, 520 g of O3, 260 g of NO2, and 100 g of SO2 of pollutants per m2 per year could be removed from grass green roofs in Toronto, Canada. A short grass green roof study in Chicago, USA, by Yang et al. (2008)found a much lower pollution mitigation potential of 4.49 g of O3, 2.33 g of",
+  "x0": 50.96983628999999,
+  "top": 441.53089737,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "As for intensive green roofs, they seem to have a similar ability to remove air pollutants to the other types. Jayasooriya et al. (2017) quantified the ability of an extensive green roof in Melbourne, Australia, to mitigate air pollution, resulting in a reduction of 0.377 g of NO2, 0.10 g of SO2, 1.53 g of PM10, 0.05 g of PM2.5, and 1.24 g of O3 per m2 per year. Banirazi Motlagh et al. (2021)modeled an",
+  "x0": 50.968820309999984,
+  "top": 483.37063049000005,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Table 4summarizes the average pollution mitigation potential per type of pollutant and green roof. As described earlier, the results between experimental, modeling, and mixed studies are somewhat inconsistent. However, all studies indicate that semi-intensive and intensive green roofs have a higher ability to remove air pollutants than extensive green roofs do. As indicated in the results, however, O3 reduction for the intensive roofs is considerably lower which can be attributed to the limited number of studies. Therefore, caution",
+  "x0": 50.97001587,
+  "top": 525.2106304900001,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "We reviewed 35 articles associated with the biodiversity benefit category. All studies were performed on experimental green roofs, out of which 70 % were on extensive, 7.5 % semi-intensive, and 22.5 % intensive roofs. Fig. S.6 (Supplementary Material) shows the geographic distribution of these studies, while Table S.8 (Supplementary Material) the actual studies and elicited meta-data.",
+  "x0": 50.96611266,
+  "top": 598.40001884,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "The main mechanism reflects the ability of green roofs to essentially provide habitat for different plant species, insects, birds, and other wildlife, considering that cities are generally characterized by low green space coverage and a high proportion of paved areas (Madre et al., 2014; Joimel et al., 2018). A related mechanism is the ability of green roofs to connect fragmented habitats, and thus",
+  "x0": 50.96611266,
+  "top": 629.80779191,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Studies have compared green roofs with different comparative bases (e.g. green spaces, empty roofs) and for different species and environments. Overall, the reviewed literature indicates that urban biodiversity gains from green roofs can depend upon several",
+  "x0": 50.96611266,
+  "top": 671.64683186,
+  "col": "F",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "insulated roof.",
+  "x0": 39.00871725999997,
+  "top": 96.21504277999998,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "retrofit study, with outside air temperatures as high as 40.9 \u25e6C. inconclusive for intensive green roofs.",
+  "x0": 39.00815865999999,
+  "top": 187.387386,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "3.3. Non-climatic co-benefits",
+  "x0": 39.00724189999997,
+  "top": 263.68525815,
+  "col": "L",
+  "page": 9,
+  "heading": true
+ },
+ {
+  "text": "3.3.1. Air pollution mitigation (Supplementary Material) the actual studies and elicited meta-data.",
+  "x0": 39.00724189999997,
+  "top": 284.60437962,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "pollutant types.",
+  "x0": 39.00724189999997,
+  "top": 389.20404278,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "study.",
+  "x0": 39.00831020999999,
+  "top": 431.04304278,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "NO2, 0.65 g of SO2, and 1.12 g of PM10 per m2 per year. intensive type of green roof which showed a reduction of 10.52 g of PM10 per m2 of green roof per year. should be exercised in generalizing these results as more research is needed.",
+  "x0": 39.00848671,
+  "top": 470.4854001,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "3.3.2. Biodiversity increase",
+  "x0": 39.00538359,
+  "top": 587.96875196,
+  "col": "L",
+  "page": 9,
+  "heading": true
+ },
+ {
+  "text": "create habitats and corridors for the movement of insects, birds, and other species (Braaker et al., 2014).",
+  "x0": 39.00538359,
+  "top": 661.15897727,
+  "col": "L",
+  "page": 9,
+  "heading": false
+ },
+ {
+  "text": "Type of roof NO2 reduction (g m2y(cid:0)1) O3 reduction (g m2y(cid:0)1) PM10 reduction (g m2y(cid:0)1) SO2 reduction (g m2y(cid:0)1) PM2.5 reduction (g m2y(cid:0)1)",
+  "x0": 44.9574,
+  "top": 75.37255599999992,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Intensive 420.8 3.52 370.6 53.6 0.785",
+  "x0": 44.963174730000105,
+  "top": 117.12081623000006,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "When comparing green roofs with actual urban green spaces on the ground level, the biodiversity outcomes are somewhat mixed. Two main variables are usually investigated: (a) species density (i.e. population sizes of the same species), and (b) species richness (i.e. number of different species). Schrader and Bo\u00a8ning (2006)reported that collembolan species densities and richness in extensive green roofs in Hannover (Germany) were within the range reported for urban soils at ground level. MacIvor and Lundholm (2011a, 2011b) compared insect diversity between an intensive green roof and ground-level grassy patches with trees, finding no significant difference in species density and richness. Braaker et al. (2017)compared extensively managed green roofs with extensively managed groundlevel sites, finding significantly higher species richness on ground sites, but no significant difference in functional density. Bergeron et al. (2018)compared several Sedum-type and grass-type green roof designs, finding on average two times higher carabid densities on",
+  "x0": 50.96622608,
+  "top": 153.70204278000006,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "When comparing green roofs with conventional empty roofs, the results show overwhelming biodiversity gains. Wooster et al. (2022)found that their studied green roof supported significantly higher avian, arthropod, and gastropod diversity, compared to an equivalent conventional roof (even attracting even some locally rare species). Partridge and Clark (2018)investigated the density and richness of birds and arthropods between several sedum-type green roofs and an equivalent concrete roof, finding not only higher species density and richness, but also offering habitats to birds during migration seasons. Deng and Jim (2017)studied the potential of all three major green roof types in attracting resident and migrant species and for spontaneous plant species colonization, finding that all three roof types support plant and bird communities compared to empty roofs. Interestingly, in this study, extensive and semi-",
+  "x0": 50.96622608,
+  "top": 247.86797727000004,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Habitat fragmentation is one of the major barriers to urban biodiversity proliferation. Green roofs can become part of this fragmented green infrastructure and therefore provide minimum potential for biodiversity increase (Hanski et al., 2004). However, distance to existing green areas plays an important role a green roof\u2019s ability to do so. Aloisio et al. (2020)in a study on green roofs in New York City, found that for plant diversity as much as 80 % of the variation in species richness was due to the proximity to green areas within 100 to 200 m of the green roofs. Verticality also seems to have a similar effect. Fabia\u00b4n et al. (2021)suggest that both horizontal and vertical isolation negatively affects arthropod richness in green roofs. MacIvor and Ksiazek (2015)indicate that the height of a building could potentially be another barrier contributing to fragmentation as some species are unable to reach certain heights despite the green roof being on a building adjacent to a park. In the same study mentioned earlier, Wooster et al. (2022)concluded that in their studied green roof on a six-story building, the establishment of species could have been greater if the green roof was located on a",
+  "x0": 50.96622608,
+  "top": 331.54605717000004,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Another factor affecting a green roof\u2019s ability to contribute to urban biodiversity increase is poor habitat quality (Tscharntke et al., 2002). Gonsalves et al. (2022)investigated the effect of green roof design on beetle biodiversity. Their results showed higher species richness on a roof with a more diverse design, having varying substrate depths and varying layers of vegetation compared to a simpler green roof design. Ksiazek-Mikenas et al. (2019)concluded in their study that the commercially propagated green roof plants offer poor habitat for genetic diversity and long-term population stability of plant species (Ksiazek-Mikenas et al., 2019).",
+  "x0": 50.96622608,
+  "top": 434.6369096400001,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Finally, as is the case with other benefits, the size of a green roof is an important factor of habitat provision for biodiversity increase (MacIvor and Ksiazek, 2015). In the previously described study of Fabia\u00b4n et al. (2021)in Argentina, species density and richness were considerably greater on bigger green roofs. Kyro\u00a8 et al. (2020)conclude that their studied green roof failed to establish a grasshopper population because it was isolated from other green spaces and more importantly, it was not of large enough size.",
+  "x0": 50.96622608,
+  "top": 488.47015308000005,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "We reviewed 83 studies on stormwater retention, of which 72 % are experimental, 2.5 % use modeling, and 20.5 % use a combination of modeling based on smaller-scale experiments. Overall, 86.2 % are on extensive roofs, 11.5 % on intensive roofs, and only 2.3 %, on semi-intensive green roofs. Fig. S.7 (Supplementary Material) shows the geographic distribution of these studies, while",
+  "x0": 50.96622608,
+  "top": 551.2291115100002,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "The literature suggests that green roofs mitigate urban flood hazard through two main mechanisms. First, they can reduce runoff volume by either completely retaining rainfall during smaller precipitation events, or by reducing runoff volume through considerable rainfall retention during heavier precipitation events (Carson et al., 2013; Kuoppam\u00a8aki, 2021). Second, during heavier precipitation events green roofs reduce peak flow rates delaying overflow, and hence, not overburdening urban drainage systems (Moran, 2005;",
+  "x0": 50.96622608,
+  "top": 593.0681514600001,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "The characteristics of a green roof as well as the intensity of rainfall affect its potential to retain rainwater. Green roofs reduce runoff through interception by plants, evapotranspiration, and infiltration and storage in soil (Stovin et al., 2012a, 2012b). Older roofs have been found to retain a greater amount of runoff (Getter et al., 2007) making them a long-term investment for urban stormwater management. An overreaching consensus throughout the literature is that green roofs are indeed effective in attenuating runoff, with",
+  "x0": 50.96622608,
+  "top": 645.3384582900001,
+  "col": "F",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "Table 4 Average air pollution mitigation potential by green roof type. Extensive 1.13 1.36 0.42 N/A N/A Semi-",
+  "x0": 39.0047,
+  "top": 55.106948999999986,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "440.8 262.2 62.1 50.3 N/A Intensive factors such as distance to green spaces, habitat quality and roof size.",
+  "x0": 97.63002150000005,
+  "top": 104.25169967,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "ground sites, but no significant differences in species richness.",
+  "x0": 39.0047,
+  "top": 237.38012268000006,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "intensive roofs attracted two times more bird species than intensive roofs (Deng and Jim, 2017).",
+  "x0": 39.00470000000006,
+  "top": 321.05740557000007,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "building with fewer floors.",
+  "x0": 39.0047,
+  "top": 425.7119916600001,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "3.3.3. Stormwater retention Table S.9 (Supplementary Material) the actual studies and elicited meta-data. Johannessen et al., 2018).",
+  "x0": 39.0047,
+  "top": 540.7404599100001,
+  "col": "L",
+  "page": 10,
+  "heading": false
+ },
+ {
+  "text": "retention of 100 % in cases of lighter rain events or preceding dry weather (Moran, 2005; Carter and Rasmussen, 2006; Mentens et al., 2006; Villarreal, 2007). Getter et al. (2007)recorded a water retention of 94.2 % during light rain events, and 63.3 % during heavier",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "The climate in the region where a green roof is located also affects its water retention ability. They appear to work best in summer or hotter climates providing higher water retention due to higher evapotranspiration rates in warmer temperatures (Moran, 2005). Among the literature, the Ko\u00a8ppen classification Csa climate, characterized by hot, dry summers or the Mediterranean climate, has the highest average potential of 73 % rainwater retention. The second best performance is for Dwa climate, characterized by warm to hot summers and cold winters, or the Humid Continental climate, with an average retention of 69.6 %. The lowest recorded retention rate had an average of 56.8 % in Dfb climate zones which are characterized by warm summers and cold winters. See Table S.10 in the",
+  "x0": 50.96622608,
+  "top": 85.78275196000004,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "On average, extensive green roofs retain 59.9 % of rainwater, while 68.8 % is retained by intensive green roofs. While there are variations depending on the intensity of the rain event, or the climate zone at the roof\u2019s location, they do not exceed 10 %. This shows that both extensive and intensive green roofs can contribute to rainwater retention and hence have the potential to mitigate urban",
+  "x0": 50.96622608,
+  "top": 158.97297727,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "We reviewed 38 studies regarding the ability of green roofs to mitigate rainwater pollution. Fig. S.8 (Supplementary Material) shows the geographic distribution of these studies, while Table S.9 (Supplementary Material) the actual studies and elicited meta-data.",
+  "x0": 50.96622608,
+  "top": 221.73113868999997,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "The main mechanism here is that green roofs mitigate stormwater runoff pollution by acting as a physical barrier, trapping and retaining particulate matter, heavy metals, and nutrients from the vegetation and the substrate layers (Gong et al., 2019). However, the effectiveness of green roofs in reducing pollutants in rainwater runoff is variable. Certain studies have shown that green roofs reduce pollutants and others show that they can increase certain pollutants. This depends on several factors, including the type of pollutant.",
+  "x0": 50.96622608,
+  "top": 242.65105716999994,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "When it comes to phosphorus, its concentrations can be significant in rainfall, but also in the green roof substrate for the fertilization of plants. In this sense, green roofs can act as a source of phosphorus pollution (Czemiel Berndtsson, 2010). Green roofs are commonly installed with commercial soil and plants, both of which are fertilized to ensure plant survival and optimal coverage (Li and Babcock, 2014). Older green roofs have been shown to leach lower phosphorus amounts due to the gradual washing of initial fertilizers over time (van Seters et al., 2009). According to Carpenter et al. (2016), some extensive Sedum-type green roofs can have almost double the total phosphorus concentration in runoff compared to precipitation and an 84 % retention capacity compared to a reference roof (97.6 % mean retention capacity during the non-growing season, and 74.5 % during the growing season). Speak et al. (2014) found an intensive green roof to have half the concentration of Phosphorous compared to a reference roof. Ferrans et al. (2018), on the other hand, found that an extensive Sedum-type green roof had a substantially higher concentration of total Phosphorus of 4.06 mg/l,",
+  "x0": 50.96622608,
+  "top": 294.97795170999996,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Similar findings are also observed for nitrogen concentration in runoff, which usually presents as ammonium nitrogen and nitrate nitrogen (Li and Babcock, 2014). Carpenter et al. (2016)compared the total nitrogen concentration from the green roof discharge with rainwater. They found a concentration of 168.8 \u03bcmol/l, several times higher than the concentration in the precipitation of 52.6 \u03bcmol/l. Gong et al. (2019)found that in several Sedum-type roofs in Beijing China, concentrations of Nitrogen ranged from 8.4 to 13.6 mg/l in the green roof, and 7.1 mg/l to 5.3 mg/l in the reference roof, depending on the volume of rainfall. In contrast, Setters et al. found a 15 % decrease in total Nitrogen concentration when comparing a semi-intensive green roof to a reference roof. Speak et al. (2014)found that an intensive green roof reduced the concentrations of total Nitrogen by up to 64.4 % in rainwater. The reference roof in the same",
+  "x0": 50.96622608,
+  "top": 399.57515307999995,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "When it comes to heavy metals, the majority of studies favor green roofs, suggesting that they serve as a sink for heavy metals and suspended solids. Green roofs absorb significant quantities of heavy metals by assimilating them in both their root systems and aboveground plant tissue (Li and Babcock, 2014). Linden and Stone (2009)found a Sedum-type extensive green roof to have lower concentrations of suspended solids, averaging 5.6 mg/l compared to the 8.3 mg/l in the reference roof. Okita et al. (2018)studied an extensive Sedum-type green roof and found that it retained more than 3 times as much Zinc compared to the reference roof, as well as lower concentrations of Copper. In their study, Gnecco et al. (2013)observed that a Semi-intensive Grass-type green roof served as a sink, retaining roughly 60 % of Zinc and about 10 % for suspended solids. van Seters et al. (2009)identified lower concentrations of 69.5 % for Zinc and 53 % for Lead, in the runoff of a semi-intensive grass-type green roof compared to that of a reference roof. Speak et al. (2014)compared an intensive green roof to a reference roof finding significantly lower concentrations in Iron (40 %), Lead (76",
+  "x0": 50.97090423999998,
+  "top": 483.25693732,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "Overall, the retention of pollutants in stormwater by green roofs is unclear in the reviewed literature when it comes to Phosphorus and Nitrogen. Estimating any average reduction or increase would be of no substantial use. However, when it comes to the reduction of heavy metals, the majority of studies clearly show that green roofs can serve as sinks for several of these elements.",
+  "x0": 50.97090423999998,
+  "top": 587.85413869,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "The systematic review included 14 publications on green roofs\u2019 ability to mitigate noise pollution. The number of studies is limited, but it is noteworthy that 5 of these studies were conducted by the same researchers in the same location. Of these, 45.4 % of studies were experiments on existing green roofs, 27.3 % used a modeling approach, and 27.3 % used a mixed approach. The overwhelming majority of green roofs investigated were extensive (91.6 %), and only 8.4 % were intensive. Fig. S.9 (Supplementary Material) shows the geographic distribution of these studies, while Table S.11 (Supplementary Material) the actual studies and elicited meta-data.",
+  "x0": 50.97090423999998,
+  "top": 638.67468433,
+  "col": "F",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "rain events. In contrast, Zhang et al. (2015)found an average retention of 3.69 % on an asphalt roof. supplementary material for the rainwater retention rate per publication and climate zone. fluvial flooding and alleviate the strain on urban water systems.",
+  "x0": 39.0047,
+  "top": 75.29489737000006,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "3.3.4. Stormwater runoff quality The reviewed literature focused on three main pollutants, namely phosphorus, nitrogen, and heavy metals.",
+  "x0": 39.0047,
+  "top": 211.29987181,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "compared to the 0.08 mg/l of the control case. study had up to 142.4 % increased concentration compared to rainfall.",
+  "x0": 39.00469999999994,
+  "top": 389.1438862,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "%), and Zinc (93 %) in the green roof.",
+  "x0": 39.00858114999994,
+  "top": 577.4228718100001,
+  "col": "L",
+  "page": 11,
+  "heading": false
+ },
+ {
+  "text": "3.3.5. Noise pollution reduction",
+  "x0": 39.00858114999994,
+  "top": 629.69317864,
+  "col": "L",
+  "page": 11,
+  "heading": true
+ },
+ {
+  "text": "The main mechanism mediating noise pollution mitigation relates to the fact that green roofs essentially alter urban surfaces and act as sound-absorbing materials, reducing substantially urban noise pollution1levels in some cases (Dzhambov and Dimitrova, 2014).",
+  "x0": 50.9669,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Van Renterghem conducted several studies on the ability of green roofs to reduce noise pollution. In their 2018 study, they found that an extensive green roof can reduce the noise from traffic by 3 dBA compared to a reference roof. Yang et al. (2012)had previously found a 4dBA reduction by a semi-intensive grass-type green roof. In 2009, Van Renterghem suggested no significant difference in noise attenuation between extensive and intensive green roofs, or their different substrate depths when it comes to smaller green roof sizes. However, Galbrun and Scerri (2017)found that in a lightweight building, a Sedum-type green roof reduced the sound infiltration by 3 dBA, while a semi-intensive grass-type green roof by 7 dBA. Van Renterghem and Botteldooren (2014)found that there was a correlation between noise level reduction and the proportion of green roofs in the area, hinting at potentially larger reductions with",
+  "x0": 50.97015043999994,
+  "top": 75.29504278000002,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "In the reviewed literature, there is a potentially positive contribution to noise pollution reduction by green roofs. On average, extensive green roofs decrease the noise propagation in a surrounding area by 3.4 dBA, semi-intensive roofs by 8.9 dBA, and intensive",
+  "x0": 50.97015043999994,
+  "top": 158.97312268000007,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Although the preliminary literature review identified that this benefit category is often mentioned in the green roof literature, the deeper screening of the literature indicated rather minimal deep research on the topic. In fact, following the screening, we identified only 4 publications exploring in depth the wellbeing benefits of green roofs after engagement or use. These publications solely focused on the direct exposure, visual or physical, or use of green roofs and did not include the health benefits (hypothesized or observed) that",
+  "x0": 50.97015043999994,
+  "top": 211.3000172200001,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "The underlying mechanisms here can be very diverse and context-specific, but always reflect to some degree the ability of greenery to contribute positively to some aspect of human wellbeing after exposure and/or use during everyday activities.",
+  "x0": 50.97015043999994,
+  "top": 263.57032405,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "For example, Loder (2014)found that: (a) green roofs that break the monotony of concrete roofs provide work-related stress relief to study participants, (b) green roofs in closer proximity and at eye level have a more significant impact on stress relief, (c) grass-type green roofs had betters stress-relief effects than more popular Sedum-type roofs. Williams et al. (2019)similarly found that study participants preferred semi-intensive and intensive green roofs to Sedum in terms of psychological effects. Rezaei et al. (2021) associated green roof visits with stress alleviation and tension relief to study participants, who also indicated a higher interest in the wellbeing benefits of green roofs compared to other benefits such as biodiversity increase, water management, and noise and air pollution mitigation. A study by Lee et al. (2015)investigated the influence of views of green roofs compared to the concrete roof on office workers. They found that even 40-s breaks with the views on green roofs had a positive effect on the ability of workers to sustain",
+  "x0": 50.97015043999994,
+  "top": 284.48944552000006,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "The findings of the systematic review indicate that intensive green roofs perform better than extensive roofs across most of the",
+  "x0": 50.97015043999994,
+  "top": 441.41433844,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "Notable examples include energy and GHG emission savings, UHI effect mitigation, air pollution mitigation, rainwater retention, microclimate control, noise pollution reduction, and indoor comfort improvement. For instance, semi-intensive and intensive green roof systems, on average, sequester 11.57 and 20.04 kg of CO2/m2/y, respectively (Section 3.2.2), significantly outperforming extensive Sedum-type green roofs, which, on average, sequester 1.82 kg of CO2/m2/y. Similarly intensive green roofs on average reduce the surface-layer UHI effect by 1.06 \u25e6C when retrofitting 80\u2013100 % of roofs in a given area (Section 3.2.3), while for the same extent of deployment, extensive green roofs reduce the surface-layer UHI effect by an average of 0.96 \u25e6C. Furthermore, semi-intensive and intensive green roofs have a greater potential for air pollution mitigation. Semi-intensive roofs remove on average per square meter per year, 440.8 g NO2, 262.2 g O3, 62.1 g PM10 and 50.3 g SO2 (Section 3.3.4), while Sedum-type extensive green roofs remove",
+  "x0": 50.97015043999994,
+  "top": 462.33345991000004,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "The factors seemingly influencing this better performance primarily relate to substrate depth and the Leaf Area Index (LAI)2of plants (Chan and Chow, 2013; Gomes et al., 2019; Jamei et al., 2021). Deeper substrates tend to provide better insulation properties and more storage capacity (Zhang et al., 2019; He et al., 2020), while higher LAI is associated with wider plant cover and therefore",
+  "x0": 50.96856961999998,
+  "top": 554.0514001,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "On the one hand, intensive roofs are characterized by deeper substrates (Section 1), and thus naturally offer superior benefits. Such",
+  "x0": 50.97167803000002,
+  "top": 598.34301884,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "1 There are different sources of urban noise pollution. First, the most prevalent construction materials in cities (e.g. glass, concrete, steel), are rigid and more reflective, therefore amplifying ambient noise levels (Van Renterghem, 2018). Second, the high proportions of densely built-up areas in cities, and the abundance of high-rise buildings, further exacerbate noise reflectivity (Van Renterghem, 2018). Third, increases in urban population and high concentration of traffic in cities, has increased levels of noise pollution (Van Renterghem and Botteldooren, 2009). 2 The Leaf Area Index (LAI) is defined as leaf density within a land surface or canopy area. Generally, higher LAI is associated with wider plant",
+  "x0": 44.2771,
+  "top": 632.7688479,
+  "col": "F",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "larger roof sizes.",
+  "x0": 39.007827350000014,
+  "top": 148.54105879000008,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "roofs by 8.9 dBA.",
+  "x0": 39.007827350000014,
+  "top": 179.89224415,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "3.3.6. Human wellbeing",
+  "x0": 39.007827350000014,
+  "top": 200.81136562000006,
+  "col": "L",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "can potentially stem from temperature and pollution reduction (e.g. Clark et al., 2008; He et al., 2020).",
+  "x0": 39.007827350000014,
+  "top": 253.13905717,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "attention.",
+  "x0": 39.007827350000014,
+  "top": 368.22411313000003,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "4. Discussion",
+  "x0": 39.007827350000014,
+  "top": 389.14403161,
+  "col": "L",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "4.1. Knowledge synthesis about green roof benefits",
+  "x0": 39.007827350000014,
+  "top": 410.06315308,
+  "col": "L",
+  "page": 12,
+  "heading": true
+ },
+ {
+  "text": "4.1.1. Superior performance of intensive green roofs across most benefit categories benefit categories considered here, both climatic and non-climatic.",
+  "x0": 39.007827350000014,
+  "top": 430.98307156000004,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "on average 1.13 g NO2, 1.36 g O3, and 0.42 g PM10 per square meter of roof per year. better cooling properties of foliage (P\u00b4erez et al., 2022).",
+  "x0": 39.007508779999995,
+  "top": 546.0167759000001,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "cover and less exposed soil (Mahmoodzadeh et al., 2019), and better cooling properties of greenery (P\u00b4erez et al., 2022).",
+  "x0": 39.00517190000001,
+  "top": 680.2151005000001,
+  "col": "L",
+  "page": 12,
+  "heading": false
+ },
+ {
+  "text": "an example is stormwater retention, as the volume of retained water is directly correlated with the storage capacity of soil (Speak et al., 2013; Zhang et al., 2019). Moreover, it is also important for the carbon sequestration benefit as increased substrate depths facilitate more extensive root growth, directly correlating with a higher capacity for carbon storage (Wan Ismail et al., 2019).",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "On the other hand, intensive green roofs can accommodate a wider variety of plants in terms of species and size and thus tend to have generally higher LAI (Gomes et al., 2019). Here, a higher LAI essentially implies a larger surface area for the interception and",
+  "x0": 50.96622608,
+  "top": 85.78275196000004,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "For some benefits, it is the combined effect of deeper substrates and higher LAI that contributes to higher benefit delivery. One such example is the energy reduction of buildings where deeper substrates provide higher insulation resulting in reduced energy consumption for heating and cooling (Jaffal et al., 2012). Furthermore, a higher total leaf area per unit of the ground surface further",
+  "x0": 50.96622608,
+  "top": 117.13393731999997,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "A notable exception is stormwater quality, in that the current findings for this benefit category are mixed. Here water runoff quality highly depends on the initial nutrient concentration in the green roof soil (Czemiel Berndtsson, 2010). Intensive green roofs require higher fertilization levels to sustain the growth of their diverse range of plants and ensure their survival (Green Roofs | Soil Science Society of America, 2024). By virtue of their deeper substrates and wider plant variety as discussed above, intensive green roofs generally exhibit less favorable outcomes for rainwater runoff quality compared to extensive roofs (Mar\u00edn et al., 2023). However, recent research increasingly explores various substrate materials and soil compositions to mitigate this issue (Vijayaraghavan and Raja,",
+  "x0": 50.96622608,
+  "top": 158.97297727,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Another notable exception relates to biodiversity increase. Here, connectivity to other green areas, both in terms of distance and verticality (Tonietto et al., 2011), is the primary factor influencing green roof performance in terms of urban biodiversity improvement. In general, more isolated green roofs have a lower number and diversity of visiting species such as insects or birds (Partridge and Clark, 2018), regardless of the type of roof itself and the plants it harbors. For instance, Tonietto et al. (2011)found a positive correlation between bee abundance and species richness, and the extent of green space in the vicinity. They noted a greater abundance of bees and species richness in areas with higher proportions of the surrounding greenery, while isolated roofs exhibited lower counts.",
+  "x0": 50.96622608,
+  "top": 232.21979028999993,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Despite the apparent advantages of intensive green roofs for most benefit categories, much less research has been conducted for this type of green roof compared to extensive roofs. This is mainly because intensive green roof implementation has sometimes prohibitively high costs (Sailor, 2008; Theodoridou et al., 2017) and more stringent structural requirements (Kristin et al., 2009; Berardi), which makes it more complex and thus less prevalent. In this sense, although lower, the evidence of the benefits of extensive green roofs can be arguably seen as more robust due to its broader representation both in research and real-world implementation.",
+  "x0": 50.96622608,
+  "top": 294.97795170999996,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Green roofs are sometimes presented as a possible alternative and/or complement to conventional urban green spaces (Shafique et al., 2018a, 2018b; Shin and Kim, 2019). This is often argued across the lines of the challenges of green space expansion within some cities and the potential of green roofs to provide wellbeing and health benefits (Manso et al., 2021; Ode Sang et al., 2022; Rahman et al., 2023). For instance, green roofs can offer retreats from the bustling city (Rezaei et al., 2021), or create spaces that enhance social cohesion (Jennings and Bamkole, 2019; Green Roof Policy - Copenhagen, 2023). As a result, many cities have included green roofs in their urban policies, citing such possible wellbeing benefits as one of the justifications (Green Roof Policy - Copenhagen, 2023; Up on",
+  "x0": 50.96622608,
+  "top": 368.22476473,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "During the preliminary literature review to identify benefit categories and keywords (Section 2), well-being emerged as a frequently used term to describe the benefits of green roofs. However, we could only identify four studies that delved deeper into the wellbeing benefits of green roofs (Loder, 2014; Lee et al., 2015; Williams et al., 2019; Rezaei et al., 2021). These studies identify different mechanisms through which exposure and use of green roofs can have positive outcomes on human wellbeing, including through stress relief (Loder, 2014; Rezaei et al., 2021) or restorative health outcomes (Loder, 2014). Interestingly, these benefits do not seem to only emerge through the actual use of green roofs (e.g. Rezaei et al., 2021), but also through visual exposure (Williams et al., 2019). These reflect several of the mechanisms mediating the positive human wellbeing outcomes of exposure and use of urban green spaces identified in the considerable literature on the topic (Dzhambov and Dimitrova, 2014; Jabbar et al., 2022; Nieuwenhuijsen,",
+  "x0": 50.96622608,
+  "top": 441.41419303,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Although it is likely that such human wellbeing benefits might manifest through exposure and use of green roofs, the fact remains that the current evidence base is rather incomplete and fragmented. It is not uncommon for the existing arguments about the possible health and human wellbeing benefits of green roofs to be extrapolated from studies from conventional green areas or urban parks (e.g. see Manso et al., 2021arguing for such potential benefits drawing from (Kabisch et al., 2017) or (Hedblom et al., 2019).",
+  "x0": 50.96622608,
+  "top": 535.58012752,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Our findings suggest that green roofs can play some role in urban decarbonization efforts, particularly by improving building performance. Leibowicz et al. (2018)identify three main pathways to urban building decarbonization: (a) enhancing construction efficiency through sustainable materials and practices, (b) improving appliance efficiency, and (c) enhancing thermal efficiency.",
+  "x0": 50.96622608,
+  "top": 598.33908595,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "Green roofs can be particularly valuable for the latter pathway through three distinct mechanisms. First, green roofs can improve the thermal properties of buildings by providing an extra insulation layer that acts as a thermal barrier, diminishes heat transfer by reducing the heat flux through the roof, and ultimately creates energy savings from reduced space heating and cooling (Castleton et al., 2010; Gagliano et al., 2017). Second, and related to the first mechanism, by creating this insulation layer and minimizing heat transfer through the roof, green roofs can enhance overall indoor thermal comfort, again reducing the need for space cooling and heating (Moghbel and Erfanian Salim, 2017). Third, green roofs can affect urban microclimates, effectively lowering temperatures around the",
+  "x0": 50.96622608,
+  "top": 629.6894743,
+  "col": "F",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "storage of air pollutants (Bianchini and Hewage, 2012; Shafique et al., 2018a, 2018b). improves roof thermal performance through shading (Gomes et al., 2019). 2014; Kuoppama\u00a8ki et al., 2016).",
+  "x0": 39.00470000000017,
+  "top": 106.70267044000002,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "4.1.2. Incomplete evidence for human wellbeing benefits the roof - Eurocities, 2023).",
+  "x0": 39.0047,
+  "top": 357.73611313,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "2021).",
+  "x0": 39.0047,
+  "top": 525.09227293,
+  "col": "L",
+  "page": 13,
+  "heading": false
+ },
+ {
+  "text": "4.1.3. Possible contribution for urban decarbonization",
+  "x0": 39.0047,
+  "top": 587.85043435,
+  "col": "L",
+  "page": 13,
+  "heading": true
+ },
+ {
+  "text": "buildings where they are installed through multiple mechanisms such as cooling through evapotranspiration (Susca et al., 2011) and considerably lowering roof surface temperatures (Liu and Baskaran, 2003; Jaffal et al., 2012). If employed on a large scale, through these mechanisms green roofs can contribute to the UHI effect mitigation, again having important mitigating effects on building energy use for space cooling and heating (Li et al., 2014; Imran et al., 2018). A fourth mechanism through which green roofs can contribute directly to urban decarbonization is by sequestering and storing atmospheric carbon in plants and soil (Heusinger and Weber, 2017)",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "As outlined throughout this review and in Section 4.1.1, intensive and semi-intensive green roofs tend to have the highest positive outcomes for all these mechanisms (direct sequestration/storage, UHI effect mitigation, reduced energy demand and GHG emissions,",
+  "x0": 50.96622608,
+  "top": 117.13393731999997,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Despite the likely benefits of different green roof types and designs across the diverse benefit categories explored here, there are substantial challenges hindering their on-the-ground performance assessment and large-scale implementation. This is true not only for the generally costlier and more complex intensive green roofs, but oftentimes also for the simpler extensive green roofs that have",
+  "x0": 50.96622608,
+  "top": 179.94868644999997,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Most studies on intensive green roofs and a considerable fraction of studies on extensive green roofs tend to be limited to small-scale experimental modules (e.g. Ismail et al., 2012; Agra et al., 2017) rather than established full-scale installations on buildings. However, there are some notable examples for real-life implementation studies for extensive roofs (e.g. MacIvor and Lundholm, 2011a, 2011b; Madre et al., 2014; Squier-Babcock and Davidson, 2020), and intensive roofs (Wei Wang et al., 2017; Belcher et al., 2019). Considering this limited real-world availability of intensive green roofs, most studies have explored their performance through simulations and modeling instead rather than experimental studies (e.g. Jayasooriya et al., 2017; Knaus and Haase, 2020). For instance, energy performance assessments of green roofs involve aspects such as the physics of heat flux through buildings (Kolokotsa et al., 2013; Costanzo et al., 2015), which has contributed to the higher prevalence of modeling studies (e.g. Ascione et al., 2013; Battista et al., 2016). In particular, of the studies reviewed here, 51 % of studies on energy savings, 80 % of studies on UHI mitigation, and 90 % of studies on microclimate regulation employed either pure modeling or modeling based on some field measurements. A notable outlier is the microclimate control benefit category (Section 3.2.4), where 90 % of the reviewed studies used an experimental approach.",
+  "x0": 50.96622608,
+  "top": 221.7877264,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Overreliance on modeling studies might end up in overestimating the performance of green roofs for some benefit categories. For example, there is a discrepancy between experimental and modeling studies for energy demand decrease (Section 3.2.1), with the former estimating an average reduction of 2.25 % for extensive and 14.5 % for intensive green roofs, and the latter a respective",
+  "x0": 50.96622608,
+  "top": 336.87357936999996,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Aligned with the above points, numerous modeling studies have suggested that the benefits of green roofs would likely increase with large-scale implementation and upscaling (Imran et al., 2018; Zuvela-Aloise et al., 2018). However, it is arguably challenging (if not impossible) to validate such recommendations through large-scale experimental studies. For example, mitigating the UHI effect through the large-scale implementation of green roofs cannot be feasibly tested experimentally on a large scale due to the extensive resources and logistical challenges it would entail. In this sense, there is a need to be both cautious and convey the inherent uncertainties when discussing the performance of large-scale green roof implementation, as well as (at least some) green roof types and",
+  "x0": 50.96622608,
+  "top": 378.71261932,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "The previous sub-sections have outlined some major knowledge gaps, and particularly the (a) unclear performance of intensive green roofs (Section 4.1.1), (b) unclear evidence about the mechanisms and magnitude of human wellbeing benefits (Section 4.1.2), (c) unclear understanding of their urban decarbonization potential (Section 4.1.3), (d) overreliance on simulation and modeling (Section",
+  "x0": 50.96622608,
+  "top": 483.3664084,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Robust empirical research should seek to fill these gaps to establish better the actual potential of green roofs for urban sustainability. Furthermore, studies should adopt a much broader and comparative mindset. For example, research on decarbonization potential should not only consider the direct effects of green roofs on emission mitigation through carbon storage and energy demand decrease, but should consider the full life cycle assessment of green roofs (see Shafique et al., 2020for a review of life cycle assessment of green roofs) and compare them with other building decarbonization options such as solar photovoltaic panels.",
+  "x0": 50.96622608,
+  "top": 525.20544835,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Beyond the above, a more pervasive knowledge gap that underlies practically every green roof type/design and benefit category is the lack of long-term studies evaluating the survivability of green roofs over extended periods, as well as their sustained effectiveness and performance in delivering long-term benefits. Green roofs are essentially a living organism, and their performance might be affected not only by the weather conditions but also by their age. However, most research reviewed here spans from several days (e.g. Molineux et al., 2015; Joimel et al., 2018) to up to three years (e.g. Whittinghill et al., 2014). Among the reviewed studies, the longest monitoring period for a green roof benefit was five years, and concerned carbon sequestration and storage (Konopka et al., 2021). Another relevant knowledge gap associated with this lack of long-term monitoring is our lack of good understanding regarding the performance of green roofs during winter periods when the plants die off or undergo dormancy (Du et al., 2019). Considering, that plants contribute significantly to the overall performance of green roofs across all benefit categories, their seasonality should be",
+  "x0": 50.96622608,
+  "top": 577.4757551800001,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "Finally, we must point out the relatively limited geographical distribution of green roof studies, with most studies focusing on the",
+  "x0": 50.96622608,
+  "top": 682.0737535600001,
+  "col": "F",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "(see Section 3.2.2).",
+  "x0": 39.0047,
+  "top": 106.70267044000002,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "and increased thermal comfort), and thus hold the greatest potential for urban decarbonization.",
+  "x0": 39.00470000000006,
+  "top": 138.05305879000002,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "4.2. Challenges for performance validation accounted for the bulk of studies reviewed here.",
+  "x0": 39.0047,
+  "top": 159.02956498000003,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "reduction of 24 % and 10 %.",
+  "x0": 39.0047,
+  "top": 368.22476473,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "designs.",
+  "x0": 39.00469999999994,
+  "top": 441.47078073999995,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "4.3. Knowledge gaps and future research 4.2), and (e) inability to predict properly the benefits of large-scale green roof implementation (Section 4.2).",
+  "x0": 39.0047,
+  "top": 462.44728692999996,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "understood much better in future research.",
+  "x0": 39.0047,
+  "top": 671.64248668,
+  "col": "L",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "\u02c7",
+  "x0": 274.73156564,
+  "top": 385.20904783000003,
+  "col": "R",
+  "page": 14,
+  "heading": false
+ },
+ {
+  "text": "global North (Section 3.1) (see also Blank et al., 2013; Zhang and He, 2021). In tandem, green roofs have gained much more policy attention and traction in the global North considering their promotion and policy integration in cities such as Venice, Tokyo, Hamburg, Hannover, Toronto, and others (e.g. Liberalesso et al., 2020; Jim et al., 2022). However, it is mostly the global South that experiences rapid urbanization and its negative consequences, implying that it is in such developing contexts where green roofs can have major opportunities to enhance urban sustainability if implemented properly. Considering that benefit delivery and the underlying mechanisms can be affected by the prevailing climate, we urgently need studies about green roof benefits and performance from the global",
+  "x0": 39.0047,
+  "top": 54.37577590000001,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Despite the large number of studies included in this systematic review and the comprehensive information elicited, there are some",
+  "x0": 50.96622608,
+  "top": 159.02956498000003,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "First, we relied only on peer-reviewed literature from academic repositories, despite the fact that information on green roof applications can also be found in grey literature such as government/policy reports, construction and consultancy reports, theses, and other non-peer-reviewed documents. We decided to avoid including grey literature in the systematic review, as there is no central repository where we can systematically identify such studies in a replicable manner. Furthermore, we were concerned about possible biases as many of these reports are written by entities that design and/or implement green roofs. Although we acknowledge that by excluding these studies we do not include some of the current evidence base about green roof benefits, we believe that ultimately this",
+  "x0": 50.96622608,
+  "top": 179.94868644999997,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Second, this systematic literature review relied only on papers published in the English Language. However, green roof studies are also published in other languages including Japanese, Chinese, and Spanish, considering the large number of studies from these countries (Section 3.1). This possibly can lead to the green roof research results not being included, especially those concerning local",
+  "x0": 50.96622608,
+  "top": 253.19549946999996,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Finally, green roof research, as reflected by the results of this analysis, spans a multitude of parameters with a plethora of variables concerning different natural properties. As such, in many instances, it is not possible to normalize the results of reviewed studies in the same units of measurement, complicating the conduction of a proper meta-analysis. This is exacerbated by the existence of studies that do not clearly state the parameters of their experiments, such as green roof substrate depth, plant species, reference roof parameters, and more, making meta-data extraction a challenge and further limiting comparisons between studies. For the same reason, it is not",
+  "x0": 50.96622608,
+  "top": 295.03453941999993,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "To overcome such limitations, future comprehensive reviews could potentially capitalize on the advancements in A.I. to incorporate non-English language documents. In addition, future reviews could include findings from non-academic reports and grey literature and compare them with the academic literature. This is because most research on green roofs tends to use unique designs tailored to context-specific conditions, making it difficult to compare results across different studies. This lack of standardization highlights the need for utilizing technical reports of commercially available green roofs in order to get any meaningful comparisons. However, this must be done very carefully to avoid the possible biases mentioned above. Finally, considering the rapid expansion of the relevant literature, future studies should attempt to do proper meta-analyses for all or a subset of the benefit categories, once there is a",
+  "x0": 50.96622608,
+  "top": 357.79270083999995,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Here, we systematically reviewed 386 peer-reviewed studies to systematize the mechanisms mediating the delivery of eleven climatic and non-climatic benefits provided by green roofs, the extent of benefit delivery, and the factors affecting it. We focused on five climatic benefits (namely energy and GHG emissions savings, carbon sequestration and storage, UHI effect mitigation, microclimate control, and indoor comfort) and six non-climatic benefit categories (namely air pollution mitigation, stormwater retention,",
+  "x0": 50.96622608,
+  "top": 472.87855380999997,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Approximately 80 % of the reviewed studies focused on extensive green roofs, indicating the strong need for additional research on intensive green roofs. This is further underscored by the (as yet) limited but promising findings that intensive green roofs have",
+  "x0": 50.96622608,
+  "top": 525.14886064,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Despite this expanding literature, our study identified several knowledge gaps, and specifically the: (a) lower knowledge base about intensive green roof performance, (b) overreliance on simulations and modeling, (c) unclear understanding of human wellbeing benefits, (d) unclear understanding of urban decarbonization potential (e) inability to predict accurately the benefits of large-scale green roof implementation, (f) lack of long-term studies about green roof effectiveness, performance, and survivability, and (g)",
+  "x0": 50.96622608,
+  "top": 556.55663371,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Overall, our systematic review provided a comprehensive overview of green roof benefits (including some of the less-represented benefits). It offered a holistic perspective to assist policymakers and practitioners in decision-making, offering insights into the full",
+  "x0": 50.96622608,
+  "top": 608.88352825,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "Jelena Aleksejeva: Writing \u2013 original draft, Visualization, Validation, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. Gerasimos Voulgaris: Writing \u2013 review & editing, Formal analysis, Data curation. Alexandros Gasparatos:",
+  "x0": 50.96622608,
+  "top": 670.13613778,
+  "col": "F",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "South, and especially from areas that experience rapid urbanization and/or extreme climatic conditions.",
+  "x0": 39.0047,
+  "top": 117.13393731999997,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "4.4. Limitations limitations that the readers should be aware of when generalizing the findings of the study.",
+  "x0": 39.0047,
+  "top": 138.10964650000005,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "decision enhances the robustness of the underlying evidence and the replicability of the overall protocol. climates, not being reflected in the results of this study.",
+  "x0": 39.004699999999886,
+  "top": 242.70764487999998,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "possible to conduct a formal bias analysis.",
+  "x0": 39.00469999999983,
+  "top": 347.3048462499999,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "critical number of publications with consistent and complete parameters.",
+  "x0": 39.00470000000011,
+  "top": 431.0395138599999,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "5. Conclusions",
+  "x0": 39.0047,
+  "top": 451.95943234,
+  "col": "L",
+  "page": 15,
+  "heading": true
+ },
+ {
+  "text": "stormwater runoff quality, noise pollution mitigation, biodiversity, and human wellbeing). generally superior benefit delivery across most benefit categories.",
+  "x0": 39.0047,
+  "top": 514.71759376,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "lack of studies from the global South and/or areas with extreme climatic conditions. range of benefits and facilitating the selection of effective green roof types for implementation. CRediT authorship contribution statement",
+  "x0": 39.00469999999994,
+  "top": 598.3956736600002,
+  "col": "L",
+  "page": 15,
+  "heading": false
+ },
+ {
+  "text": "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to",
+  "x0": 50.96622608,
+  "top": 98.42572158999997,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "The authors acknowledge the support of the Asia-Pacific Network for Global Change Research (APN) through the Collaborative Regional Research Programme (CRRP) (Project Reference: CRRP2017-01MY-Marcotullio) and the Japan Society for the Promotion of",
+  "x0": 50.96622608,
+  "top": 194.74597411000002,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Agra, H., Klein, T., Vasl, A., Kadas, G., Blaustein, L., 2017. Measuring the effect of plant-community composition on carbon fixation on green roofs. Urban For. Urban Alexandri, E., Jones, P., 2008. Temperature decreases in an urban canyon due to green walls and green roofs in diverse climates. Build. Environ. 43 (4), 480\u2013493. Aloisio, J.M., Palmer, M.I., Tuininga, A.R., Lewis, J.D., 2020. Introduced and native plant species composition of vacant unmanaged green roofs in new York City. Ampim, P.A.Y., Sloan, J.J., Cabrera, R.I., Harp, D.A., Jaber, F.H., 2010. Green roof growing substrates: types, ingredients, composition and properties. J. Environ. Arbid, Y., Richard, C., Sleiman, M., 2021. Towards an experimental approach for measuring the removal of urban air pollutants by green roofs. Build. Environ. 205, Aries, M.B.C., Veitch, J.A., Newsham, G.R., 2010. Windows, view, and office characteristics predict physical and psychological discomfort. J. Environ. Psychol. 30 (4), Ascione, F., Bianco, N., Rossi, F., Turni, G., Vanoli, G., 2013. Green roofs in European climates. Are effective solutions for the energy savings in air-conditioning? Appl. Banirazi Motlagh, S.H., Pons, O., Hosseini, S.M.A., 2021. Sustainability model to assess the suitability of green roof alternatives for urban air pollution reduction Battista, G., Pastore, E.M., Mauri, L., Basilicata, C., 2016. Green roof effects in a case study of Rome (Italy). Energy Procedia 101, 1058\u20131063. https://doi.org/ Belcher, R.N., Sadanandan, K.R., Goh, E.R., Chan, J.Y., Menz, S., Schroepfer, T., 2019. Vegetation on and around large-scale buildings positively influences native tropical bird abundance and bird species richness. Urban Ecosyst. 22 (2), 213\u2013225. https://doi.org/10.1007/S11252-018-0808-0/FIGURES/5. Berardi, U., 2016. The outdoor microclimate benefits and energy saving resulting from green roofs retrofits. Energ. Buildi. 121, 217\u2013229. https://doi.org/10.1016/J. Bergeron, J.A.C., Pinzon, J., Spence, J.R., 2018. Carabid and spider population dynamics on urban green roofs. Zoosymposia 12 (1), 69\u201389. https://doi.org/ Bevilacqua, P., Mazzeo, D., Bruno, R., Arcuri, N., 2017. Surface temperature analysis of an extensive green roof for the mitigation of urban heat island in southern Bianchini, F., Hewage, K., 2012. How \u201cGreen\u201d are the green roofs? Lifecycle analysis of green roof materials. Build. Environ. 48 (1), 57\u201365. https://doi.org/10.1016/ Blank, L., Vasl, A., Levy, S., Grant, G., Kadas, G., Dafni, A., Blaustein, L., 2013. Directions in green roof research: A bibliometric study. Build. Environ. 66, 23\u201328. Braaker, S., Ghazoul, J., Obrist, M.K., Moretti, M., 2014. Habitat connectivity shapes urban arthropod communities: the key role of green roofs. Ecology 95 (4), Braaker, S., Obrist, M.K., Ghazoul, J., Moretti, M., 2017. Habitat connectivity and local conditions shape taxonomic and functional diversity of arthropods on green Carpenter, C.M.G., Todorov, D., Driscoll, C.T., Montesdeoca, M., 2016. Water quantity and quality response of a green roof to storm events: experimental and Carson, T.B., Marasco, D.E., Culligan, P.J., McGillis, W.R., 2013. Hydrological performance of extensive green roofs in new York City: observations and multi-year Carter, T.L., Rasmussen, T.C., 2006. Hydrologic behavior of vegetated roofs. JAWRA J. American Water Res. Assoc. 42 (5), 1261\u20131274. https://doi.org/10.1111/ Cascone, S., Catania, F., Gagliano, A., Sciuto, G., 2018. A comprehensive study on green roof performance for retrofitting existing buildings. Build. Environ. 136, Cascone, S., Coma, J., Gagliano, A., P\u00b4erez, G., 2019. The evapotranspiration process in green roofs: A review. Build. Environ. 147, 337\u2013355. https://doi.org/10.1016/ Castleton, H.F., Stovin, V., Beck, S.B.M., Davison, J.B., 2010. Green roofs; building energy savings and the potential for retrofit. Energ. Buildi. 42 (10), 1582\u20131591.",
+  "x0": 39.0047,
+  "top": 324.33512210000004,
+  "col": "F",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Writing \u2013 review & editing, Supervision, Resources, Funding acquisition.",
+  "x0": 39.0047,
+  "top": 52.598443599999996,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Declaration of competing interest",
+  "x0": 39.0047,
+  "top": 77.50580310999999,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "influence the work reported in this paper.",
+  "x0": 39.00469999999994,
+  "top": 108.91357618000006,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "Data availability",
+  "x0": 39.0047,
+  "top": 129.83269765,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ },
+ {
+  "text": "The meta-data is included in the Supplementary Electronic Material",
+  "x0": 50.96622608,
+  "top": 150.75261612999998,
+  "col": "L",
+  "page": 16,
+  "heading": false
+ }
+]
