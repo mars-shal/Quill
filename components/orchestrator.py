@@ -11,6 +11,7 @@ from components.PlagiarismEngine import PlagiarismEngine
 from components.researchEngine import ResearchEngine
 from components.sessionManager import SessionManager
 from components.writingEngine import NATURAL_VOICE_STYLE, WritingEngine
+from components.writing_profiles import default_writing_profile
 from components.humanizer import Humanizer
 from utilis.drift import detect_drift
 from utilis.generations import record_generation
@@ -811,14 +812,17 @@ class Task:
             style_parts.append(type_style)
         if natural_voice:
             style_parts.append(NATURAL_VOICE_STYLE)
-        if writing_profile.strip():
+        profile = writing_profile.strip() or default_writing_profile(
+            document_type, str(document.get("kind") or "")
+        )
+        if profile:
             # The natural-voice prompt is a default, not a constraint: it asks
-            # for 8-12 word sentences, which directly contradicts a supplied
-            # paper-style profile asking for long qualified sentences. Without
-            # this precedence note the default wins and the profile is ignored.
+            # for 8-12 word sentences, which directly contradicts the C6
+            # readability profile. Without this precedence note the default
+            # wins and the profile is ignored.
             style_parts.append(
                 "Where the writing profile below conflicts with the rules above, "
-                "follow the writing profile.\n" + writing_profile.strip()
+                "follow the writing profile.\n" + profile
             )
         writer = WritingEngine(
             model=self.agent,
@@ -1246,10 +1250,13 @@ class Task:
             style_parts.append(type_style)
         if natural_voice:
             style_parts.append(NATURAL_VOICE_STYLE)
-        if writing_profile.strip():
+        profile = writing_profile.strip() or default_writing_profile(
+            document_type, str(document.get("kind") or "")
+        )
+        if profile:
             style_parts.append(
                 "Where the writing profile below conflicts with the rules above, "
-                "follow the writing profile.\n" + writing_profile.strip()
+                "follow the writing profile.\n" + profile
             )
         writer = WritingEngine(
             model=self.agent,

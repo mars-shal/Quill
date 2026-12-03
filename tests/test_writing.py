@@ -4,6 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from components.writingEngine import NATURAL_VOICE_STYLE, WritingEngine
+from components.writing_profiles import default_writing_profile
 
 
 class _FakeEmbedder:
@@ -74,6 +75,15 @@ def main() -> int:
     eng.max_words_per_section = 320
     eng.style = NATURAL_VOICE_STYLE
     _context_selection_test(results)
+    _check(results, "C6 is the default profile for a report",
+           "C6 readability" in default_writing_profile("report"),
+           default_writing_profile("report")[:60])
+    _check(results, "C6 is the default profile for auto long-form",
+           "C6 readability" in default_writing_profile("auto"),
+           default_writing_profile("auto")[:60])
+    _check(results, "C6 does not hijack meeting notes",
+           default_writing_profile("meeting") == "",
+           default_writing_profile("meeting")[:60])
     prompt = eng._build_body_prompt("ctx", "Title", "claim", [])
     _check(
         results, "natural voice style reaches the body prompt",

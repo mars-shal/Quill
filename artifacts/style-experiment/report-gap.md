@@ -78,6 +78,10 @@ That is **+16.6 human points from editing, with no new facts**. The remaining fl
 - **Adding first person did not help.** A variant with “we read these figures…” scored 66.5 provisionally, well below 74.2.
 - **The v3 profile + editor + humaniser is the best generation pipeline** (57.6), but it is still 20.8 points below the papers before readability repair.
 
+## Integrated: C6 is now the default long-form profile
+
+C6_readability3's rules are built into `components/writing_profiles.py` as `READABILITY_VOICE_STYLE`. `components/orchestrator.py` uses it whenever no user/library profile is supplied and the document type is long-form (`auto`, `report`, `paper`, `thesis`). Meeting notes, proposals and other short-form types keep their existing style.
+
 ## Production path
 
 1. **Generate with the C6 pipeline**: v3 profile, v3 editor, humaniser. This is the best unedited arm.
