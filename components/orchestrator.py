@@ -655,6 +655,26 @@ class Task:
             return total
 
         timings = payload.get("timings") or {}
+
+        def _summary_metric(block, key: str) -> int:
+            """Read one integer counter from a possibly missing summary dict."""
+            if not isinstance(block, dict):
+                return 0
+            try:
+                return int(block.get(key) or 0)
+            except (TypeError, ValueError):
+                return 0
+
+        evidence = payload.get("research_evidence")
+        claim_audit = payload.get("claim_audit")
+        citations = payload.get("citations")
+        claim_summary = (
+            claim_audit.get("summary") if isinstance(claim_audit, dict) else {}
+        )
+        citation_summary = (
+            citations.get("summary") if isinstance(citations, dict) else {}
+        )
+
         record_generation(
             run_id=str(payload.get("session_id") or uuid.uuid4().hex),
             task="WRITE",
@@ -679,6 +699,19 @@ class Task:
             placeholders=int(gate.get("placeholder") or 0) if isinstance(gate, dict) else 0,
             promptTokens=delta("prompt"),
             completionTokens=delta("completion"),
+            pdf_sources=_summary_metric(evidence, "pdf_sources"),
+            source_count=_summary_metric(evidence, "source_count"),
+            passage_count=_summary_metric(evidence, "passage_count"),
+            claim_count=_summary_metric(claim_summary, "claims"),
+            consensus_claims=_summary_metric(claim_summary, "consensus"),
+            single_source_claims=_summary_metric(claim_summary, "single_source"),
+            unsupported_claims=_summary_metric(claim_summary, "unsupported"),
+            contradicted_claims=_summary_metric(claim_summary, "contradicted"),
+            citations_total=_summary_metric(citation_summary, "total"),
+            citations_verified=_summary_metric(citation_summary, "verified"),
+            citations_not_found=_summary_metric(citation_summary, "not_found"),
+            citations_retracted=_summary_metric(citation_summary, "retracted"),
+            high_impact_refs=_summary_metric(citation_summary, "high_impact"),
         )
 
     @timed("Task.Write")

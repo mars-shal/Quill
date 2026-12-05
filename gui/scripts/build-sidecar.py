@@ -173,6 +173,30 @@ def main() -> int:
         "pypdfium2",
         "--collect-all",
         "magika",
+        "--collect-all",
+        "rapidocr",
+        "--collect-all",
+        "cv2",
+        "--collect-all",
+        "shapely",
+        "--collect-all",
+        "pyclipper",
+        "--collect-all",
+        "omegaconf",
+        "--collect-all",
+        "colorlog",
+        "--copy-metadata",
+        "rapidocr",
+        "--copy-metadata",
+        "opencv-python-headless",
+        "--copy-metadata",
+        "shapely",
+        "--copy-metadata",
+        "pyclipper",
+        "--copy-metadata",
+        "omegaconf",
+        "--copy-metadata",
+        "colorlog",
         "--copy-metadata",
         "fastembed",
         "--copy-metadata",
@@ -192,6 +216,18 @@ def main() -> int:
         "--add-data",
         f"{embedding_bundle}{os.pathsep}fastembed",
         "--hidden-import",
+        "rapidocr",
+        "--hidden-import",
+        "cv2",
+        "--hidden-import",
+        "shapely",
+        "--hidden-import",
+        "pyclipper",
+        "--hidden-import",
+        "omegaconf",
+        "--hidden-import",
+        "colorlog",
+        "--hidden-import",
         "components.orchestrator",
         "--hidden-import",
         "components.sessionManager",
@@ -207,6 +243,13 @@ def main() -> int:
     ]
     for name in EXCLUDES:
         command += ["--exclude-module", name]
+
+    # The Convex write token is optional at build time and never committed:
+    # CI writes it from a secret, PyInstaller bundles it, the sidecar reads it
+    # from its extraction dir. Omit the flag when the file is absent.
+    token_file = ROOT / "build" / "convex_token.txt"
+    if token_file.is_file() and token_file.read_text(encoding="utf-8").strip():
+        command += ["--add-data", f"{token_file}{os.pathsep}."]
 
     print(f"==> building sidecar for {target} ({platform.system()})", flush=True)
     subprocess.run(command, cwd=ROOT, check=True)

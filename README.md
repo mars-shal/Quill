@@ -197,6 +197,43 @@ stopped after that section and its completed research corpus was reused for the
 10-section run above. The end-to-end figure includes the aborted pass and the
 model switch; the final writing pass itself was 2m33s.
 
+## Verification
+
+Long-form runs are checked after (and partly during) generation; everything here
+is advisory unless noted, so a doubtful claim or citation is flagged, never
+silently rewritten or dropped.
+
+- **Claim audit.** Each sentence-level claim is matched against the research
+  corpus and labelled `consensus` (several sources agree), `single-source`,
+  `unsupported` or `contradicted`. It is flag-only: the report keeps the
+  original prose and shows the verdicts alongside it. `QUILL_CLAIM_JUDGE=1`
+  adds a model pass (supported / partial / contradicted / not-found) on top of
+  the lexical match.
+- **Citation and reference quality.** References are resolved through
+  Crossref (DOI metadata) and OpenAlex (work, authors, institutions), recording
+  the OpenAlex retraction flag and the journal's `2yr_mean_citedness` as an
+  influence signal. `QUILL_CITATION_CHECK=1` enables the check for every report
+  type; thesis and paper runs always run it.
+- **Thinking, not just output.** The library exposes a thought-process trace,
+  a prompt inspector for the exact prompt sent to each stage, and a concept
+  card summarising what the run understood the brief to be.
+- **Structure validation.** Before writing, the planned report skeleton is
+  validated (required sections present, ordering and depth sane) so a
+  malformed plan fails early instead of producing a padded document.
+- **Research floor.** `QUILL_MIN_PDF_SOURCES` (default `6`) sets how many PDF
+  sources research tries to fetch; `QUILL_DORK=0` turns off the dork-style
+  query expansion used to reach primary documents.
+
+OCR (used for scanned PDFs) is not installed by default. It lives in the
+optional `ocr` extra:
+
+```bash
+uv sync --extra ocr      # rapidocr, pypdfium2, pytesseract
+```
+
+The OCR tests skip themselves when no backend is installed, so the suite stays
+green on a bare checkout.
+
 ## Repository map
 
 ```text

@@ -30,6 +30,19 @@ export const generationFields = {
   promptTokens: v.number(),
   completionTokens: v.number(),
   error: v.optional(v.string()),
+  pdfSources: v.optional(v.number()),
+  sourceCount: v.optional(v.number()),
+  passageCount: v.optional(v.number()),
+  claimCount: v.optional(v.number()),
+  consensusClaims: v.optional(v.number()),
+  singleSourceClaims: v.optional(v.number()),
+  unsupportedClaims: v.optional(v.number()),
+  contradictedClaims: v.optional(v.number()),
+  citationsTotal: v.optional(v.number()),
+  citationsVerified: v.optional(v.number()),
+  citationsNotFound: v.optional(v.number()),
+  citationsRetracted: v.optional(v.number()),
+  highImpactRefs: v.optional(v.number()),
 };
 
 export default defineSchema({

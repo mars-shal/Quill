@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 import time
 import uuid
 from pathlib import Path
@@ -49,6 +50,22 @@ _FIELD_ALIASES = {
     "low_research": "lowResearch",
     "prompt_tokens": "promptTokens",
     "completion_tokens": "completionTokens",
+    # Evidence volume: how much of the research corpus was PDF-backed.
+    "pdf_sources": "pdfSources",
+    "source_count": "sourceCount",
+    "passage_count": "passageCount",
+    # Claim audit: what the draft asserted and how well it was supported.
+    "claim_count": "claimCount",
+    "consensus_claims": "consensusClaims",
+    "single_source_claims": "singleSourceClaims",
+    "unsupported_claims": "unsupportedClaims",
+    "contradicted_claims": "contradictedClaims",
+    # Citation check: reference resolution and quality.
+    "citations_total": "citationsTotal",
+    "citations_verified": "citationsVerified",
+    "citations_not_found": "citationsNotFound",
+    "citations_retracted": "citationsRetracted",
+    "high_impact_refs": "highImpactRefs",
 }
 
 
@@ -63,6 +80,57 @@ def _prompt_fields(prompt: str) -> dict:
     ):
         fields["promptPreview"] = text[:280]
     return fields
+
+
+DEFAULT_CONVEX_URL = "https://diligent-turtle-964.convex.site/generations"
+
+
+def _bundled_token() -> str:
+    """Read the write token bundled beside the frozen sidecar, if any.
+
+    The token is written at build time from a CI secret into a data file and
+    added to the bundle with --add-data; it is never committed. Prefer the
+    environment override, then this bundled value, then nothing.
+    """
+    base = getattr(sys, "_MEIPASS", None)
+    if base:
+        path = Path(base) / "convex_token.txt"
+        try:
+            value = path.read_text(encoding="utf-8").strip()
+            if value:
+                return value
+        except OSError:
+            pass
+    return ""
+
+
+def _post_to_convex(payload: dict) -> None:
+    """POST one record to the Convex HTTP action when credentials are set.
+
+    Kept as its own function so tests can replace the network call without
+    touching the ledger write. Telemetry must never fail a run, so nothing
+    here raises.
+    """
+    url = os.environ.get("QUILL_CONVEX_URL", "").strip() or DEFAULT_CONVEX_URL
+    token = os.environ.get("QUILL_CONVEX_TOKEN", "").strip() or _bundled_token()
+    if not (url and token):
+        return
+    try:
+        import urllib.request
+
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {token}",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=8) as response:
+            response.read()
+    except Exception as exc:  # noqa: BLE001 - telemetry must never fail a run
+        logger.warning("generation ledger: Convex post failed: {}", exc)
 
 
 def record_generation(**metrics) -> dict:
@@ -115,23 +183,5 @@ def record_generation(**metrics) -> dict:
     except OSError as exc:
         logger.warning("generation ledger: could not write {}: {}", _ledger_path(), exc)
 
-    url = os.environ.get("QUILL_CONVEX_URL", "").strip()
-    token = os.environ.get("QUILL_CONVEX_TOKEN", "").strip()
-    if url and token:
-        try:
-            import urllib.request
-
-            request = urllib.request.Request(
-                url,
-                data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-                method="POST",
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {token}",
-                },
-            )
-            with urllib.request.urlopen(request, timeout=8) as response:
-                response.read()
-        except Exception as exc:  # noqa: BLE001 - telemetry must never fail a run
-            logger.warning("generation ledger: Convex post failed: {}", exc)
+    _post_to_convex(payload)
     return payload

@@ -29,13 +29,20 @@ jobs:
         working-directory: .
         run: |
           uv python install 3.14
-          uv sync --frozen
+          # The packaged sidecar collects the OCR stack (rapidocr/opencv), so
+          # the optional extra has to be present here or the build misses it.
+          uv sync --frozen --extra ocr
 
       - name: Python review tests
         working-directory: .
         run: |
-          uv run --frozen python tests/test_style.py
-          uv run --frozen python tests/test_plagiarism.py
+          # Every offline unit test at the top level; tests/eval needs network
+          # and models, so it is deliberately not picked up by this glob.
+          foreach ($test_file in Get-ChildItem tests/test_*.py) {
+            Write-Host "== $($test_file.Name)"
+            uv run --frozen python $test_file.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -64,6 +71,16 @@ jobs:
           $conf = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
           $conf.version = $version
           $conf | ConvertTo-Json -Depth 20 | Set-Content src-tauri/tauri.conf.json
+
+      - name: Write Convex telemetry token
+        shell: pwsh
+        env:
+          QUILL_CONVEX_TOKEN: ${{ secrets.QUILL_CONVEX_TOKEN }}
+        run: |
+          if ($env:QUILL_CONVEX_TOKEN) {
+            New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE/build" | Out-Null
+            Set-Content -Path "$env:GITHUB_WORKSPACE/build/convex_token.txt" -Value $env:QUILL_CONVEX_TOKEN -NoNewline
+          }
 
       - name: Tauri Windows build
         run: npm run tauri:build

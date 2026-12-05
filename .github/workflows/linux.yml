@@ -33,13 +33,19 @@ jobs:
         working-directory: .
         run: |
           uv python install 3.14
-          uv sync --frozen
+          # The packaged sidecar collects the OCR stack (rapidocr/opencv), so
+          # the optional extra has to be present here or the build misses it.
+          uv sync --frozen --extra ocr
 
       - name: Python review tests
         working-directory: .
         run: |
-          uv run --frozen python tests/test_style.py
-          uv run --frozen python tests/test_plagiarism.py
+          # Every offline unit test at the top level; tests/eval needs network
+          # and models, so it is deliberately not picked up by this glob.
+          for test_file in tests/test_*.py; do
+            echo "== $test_file"
+            uv run --frozen python "$test_file"
+          done
 
       # Tauri v2 links against webkit2gtk-4.1 and GTK at build time and the
       # runner image ships none of the -dev packages.
@@ -94,6 +100,15 @@ jobs:
               re.sub(r'(name = "quill"\nversion = ")[^"]+(")', rf'\g<1>{version}\g<2>', text, count=1)
           )
           PY
+
+      - name: Write Convex telemetry token
+        env:
+          QUILL_CONVEX_TOKEN: ${{ secrets.QUILL_CONVEX_TOKEN }}
+        run: |
+          if [ -n "$QUILL_CONVEX_TOKEN" ]; then
+            mkdir -p "$GITHUB_WORKSPACE/build"
+            printf '%s' "$QUILL_CONVEX_TOKEN" > "$GITHUB_WORKSPACE/build/convex_token.txt"
+          fi
 
       - name: Tauri Linux build
         run: npm run tauri:build
