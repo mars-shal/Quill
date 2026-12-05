@@ -119,7 +119,9 @@ Report   {sources, passages, claims, references, structure, readability, trace}
 
 **M1 live validation (2026-12-05):** the green-roof topic produced **6 unique usable PDFs (8 PDF URLs), 9 sources and 47 passages in 75 s** (`artifacts/pdf-evidence-run.json`). Sources are deduped by DOI, then normalised title, then URL, so mirrors of the same paper do not inflate the count. The first attempt stopped at 3 PDFs because SearXNG's Brave engine returned `http:///go/v1/<token>` URLs with no host; those malformed hits now fail the URL check and no longer consume crawl slots.
 
-**M1 still open:** passage-level writer retrieval; installing the OCR extra and testing a scanned fixture.
+**OCR validation:** the `ocr` extra is installed and a generated scanned PDF (Pillow image, no text layer) returns the exact sentence text through RapidOCR. `tests/test_ocr_integration.py` skips cleanly when no backend is present.
+
+**M1 still open:** passage-level writer retrieval.
 
 **M2 foundation — done:**
 - `components/claimAudit.py`: claim extraction, passage retrieval, numeric guard, lexical-overlap guard, and `consensus` / `single_source` / `unsupported` verdicts. A pluggable `judge` handles contradiction later.

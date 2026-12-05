@@ -10,6 +10,7 @@ scanned page.
 from __future__ import annotations
 
 import io
+import logging
 from typing import Any
 
 
@@ -67,6 +68,9 @@ def extract_pdf_text(data: bytes, *, max_pages: int = 8, dpi: int = 200) -> dict
     pdf = pdfium.PdfDocument(io.BytesIO(data))
     count = min(len(pdf), max(1, max_pages))
     if name == "rapidocr":
+        # RapidOCR logs every model load at INFO; the pipeline's own log is the
+        # useful one. Keep warnings and errors, drop the banner.
+        logging.getLogger("RapidOCR").setLevel(logging.WARNING)
         from rapidocr import RapidOCR
         engine = RapidOCR()
         read = lambda image: _result_texts(engine(image))  # noqa: E731
