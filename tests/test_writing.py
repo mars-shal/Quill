@@ -68,6 +68,24 @@ def _context_selection_test(results):
            "short corpus changed")
 
 
+def _passage_selection_test(results):
+    eng = WritingEngine.__new__(WritingEngine)
+    eng.embedder = _KeywordEmbedder()
+    eng._passage_vectors = {}
+    passages = [
+        {"id": "p1", "source_id": "s1", "title": "Runoff study",
+         "text": "Stormwater runoff is retained by the substrate and released slowly. " * 3},
+        {"id": "p2", "source_id": "s2", "title": "Cost study",
+         "text": "Capital cost and lifecycle cost dominate the budget. " * 3},
+    ]
+    selected = eng._select_passages(passages, "Stormwater retention", "peak runoff", 300)
+    _check(results, "passage retrieval selects the stormwater passage",
+           "runoff" in selected.lower() and "capital cost" not in selected.lower(),
+           selected[:200])
+    _check(results, "passage retrieval labels the source",
+           "[Runoff study]" in selected, selected[:80])
+
+
 def main() -> int:
     results: list[bool] = []
     eng = _engine()
@@ -75,6 +93,7 @@ def main() -> int:
     eng.max_words_per_section = 320
     eng.style = NATURAL_VOICE_STYLE
     _context_selection_test(results)
+    _passage_selection_test(results)
     _check(results, "C6 is the default profile for a report",
            "C6 readability" in default_writing_profile("report"),
            default_writing_profile("report")[:60])

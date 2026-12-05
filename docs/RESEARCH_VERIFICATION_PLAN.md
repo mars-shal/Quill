@@ -121,7 +121,9 @@ Report   {sources, passages, claims, references, structure, readability, trace}
 
 **OCR validation:** the `ocr` extra is installed and a generated scanned PDF (Pillow image, no text layer) returns the exact sentence text through RapidOCR. `tests/test_ocr_integration.py` skips cleanly when no backend is present.
 
-**M1 still open:** passage-level writer retrieval.
+**Passage-level writer retrieval — done:** `WritingEngine.writer(..., passages=...)` ranks research passages by embedding similarity and passes the best 6k to the section prompt. The page-level head/tail fallback remains for old payloads. Tests: `test_writing` 34/34.
+
+**M1 remaining:** the soft-gate UI.
 
 **M2 foundation — done:**
 - `components/claimAudit.py`: claim extraction, passage retrieval, numeric guard, lexical-overlap guard, and `consensus` / `single_source` / `unsupported` verdicts. A pluggable `judge` handles contradiction later.

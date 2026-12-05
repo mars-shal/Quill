@@ -109,6 +109,8 @@ class WritingEngine:
         self.last_gate: dict = {}
         self.last_sections: list[dict] = []
         self._context_cache: dict = {}
+        self._passages: list[dict] = []
+        self._passage_vectors: dict = {}
         self._PLANNING_PROMPT = """
         Produce a structured plan for an academic document on the research topic below.
 
@@ -219,8 +221,10 @@ class WritingEngine:
         research_note: str = "",
         evidence: dict | None = None,
         on_draft=None,
+        passages: list[dict] | None = None,
     ) -> str:
         evidence = evidence or {}
+        self._passages = passages or []
         corpus_chars = int(evidence.get("corpus_chars") or 0)
         relevant_pages = int(evidence.get("relevant_pages") or 0)
         quality = float(evidence.get("quality") or 0.0)
@@ -814,6 +818,10 @@ class WritingEngine:
         ones. Cache the paragraph vectors: the corpus is identical across all
         sections.
         """
+        if getattr(self, "_passages", None):
+            selected = self._select_passages(self._passages, title, claim, budget)
+            if selected:
+                return selected
         if len(context) <= budget:
             return context
         paras = [p.strip() for p in re.split(r"\n\s*\n", context) if len(p.strip()) >= 200]
@@ -854,6 +862,51 @@ class WritingEngine:
             if total >= budget:
                 break
         return "\n\n".join(chosen) if chosen else context[:budget]
+
+    def _select_passages(self, passages: list[dict], title: str, claim: str, budget: int) -> str:
+        """Rank the research passages that answer this section, not page blocks."""
+        usable = [p for p in passages if str(p.get("text") or "").strip()]
+        if not usable:
+            return ""
+        try:
+            query = self.embedder.embed_one(f"{title} {claim}"[:1200])
+        except Exception:
+            return ""
+        ranked: list[tuple[float, dict]] = []
+        for passage in usable:
+            key = str(passage.get("id") or passage.get("source_id") or "")
+            if not key:
+                continue
+            vector = self._passage_vectors.get(key)
+            if vector is None:
+                try:
+                    vector = self.embedder.embed_one(str(passage.get("text") or "")[:1800])
+                    self._passage_vectors[key] = vector
+                except Exception:
+                    continue
+            try:
+                score = self.embedder.similarity(query, vector)
+            except Exception:
+                continue
+            ranked.append((score, passage))
+        if not ranked:
+            return ""
+        ranked.sort(key=lambda pair: pair[0], reverse=True)
+        chosen: list[str] = []
+        total = 0
+        for _, passage in ranked:
+            text = str(passage.get("text") or "").strip()
+            source = str(passage.get("title") or passage.get("source_id") or "source").strip()
+            block = f"[{source}] {text}"
+            if chosen and total + len(block) > budget:
+                continue
+            if not chosen and len(block) > budget:
+                block = block[:budget]
+            chosen.append(block)
+            total += len(block)
+            if total >= budget:
+                break
+        return "\n\n".join(chosen)
 
     @staticmethod
     def _strip_heading_echo(body: str) -> str:

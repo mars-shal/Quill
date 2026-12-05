@@ -834,6 +834,7 @@ class Task:
         writing_started = time.monotonic()
         written = writer.writer(
             plan, context, research_note, evidence=evidence, on_draft=on_draft,
+            passages=research.get("passages") or [],
         )
 
         gap = None
@@ -1283,7 +1284,10 @@ class Task:
             model=self.agent,
             style="\n".join(style_parts),
         )
-        written = writer.writer(plan, context, evidence=evidence, on_draft=on_draft)
+        written = writer.writer(
+            plan, context, evidence=evidence, on_draft=on_draft,
+            passages=research.get("passages") or [],
+        )
         # Layer two: correct the paragraphs the screen flagged, then keep the
         # version whose score is actually lower. Off only when the environment
         # or the caller says so; token-saving runs skip it because a rewrite
