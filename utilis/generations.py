@@ -82,7 +82,7 @@ def _prompt_fields(prompt: str) -> dict:
     return fields
 
 
-DEFAULT_CONVEX_URL = "https://diligent-turtle-964.convex.site/generations"
+DEFAULT_CONVEX_URL = "https://terrific-mallard-313.convex.site/generations"
 
 
 def _bundled_token() -> str:

@@ -35,10 +35,11 @@ QUILL_CONVEX_URL=https://<deployment>.convex.site/generations
 QUILL_CONVEX_TOKEN=<the token set above>
 ```
 
-The current deployment is `diligent-turtle-964`:
+The current production deployment is `terrific-mallard-313` (the telemetry
+target); `diligent-turtle-964` is the local development deployment:
 
-- Cloud: `https://diligent-turtle-964.convex.cloud`
-- HTTP Actions: `https://diligent-turtle-964.convex.site`
+- Cloud: `https://terrific-mallard-313.convex.cloud`
+- HTTP Actions: `https://terrific-mallard-313.convex.site`
 
 For a production deployment, run `npx convex deploy` with a production deploy
 key and use its `.convex.site` URL.
