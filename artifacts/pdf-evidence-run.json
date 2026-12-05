@@ -1,0 +1,72 @@
+{
+  "topic": "green roofs urban heat island mitigation",
+  "elapsed_s": 94.0,
+  "pages": 11,
+  "usable_pdfs": 7,
+  "pdf_flags": [
+    {
+      "url": "https://www.epa.gov/sites/default/files/2017-05/documents/reducing_urban_heat_islands_ch_3.pdf",
+      "title": "Reducing Urban Heat Islands - Green roofs - EPA",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://sites.bu.edu/efm/files/2016/02/The-effectiveness-of-cool-and-green-roofs-as-urban-heat-island-mitigation-strategies.pdf",
+      "title": "The effectiveness of cool and green roofs as urban heat island ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://www.coolrooftoolkit.org/wp-content/uploads/2015/07/Bou-Zeid-Effectiveness-of-Cool-Roofs-for-UHIM.pdf",
+      "title": "The effectiveness of cool and green roofs as urban heat island ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://www.coolrooftoolkit.org/wp-content/uploads/2014/05/Cool-and-Green-Roofs-as-UHI-Mitigation-Strategies.pdf",
+      "title": "The effectiveness of cool and green roofs as urban heat island ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://vuir.vu.edu.au/37719/7/Revised_Manuscript_Clearversion.pdf",
+      "title": "Effectiveness of green and cool roofs in mitigating urban heat island ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://www.epa.gov/sites/default/files/2014-08/documents/greenroofscompendium_ch3.pdf",
+      "title": "Green roofs - Reducing Urban Heat Islands - EPA",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://civil.utm.my/wp-content/uploads/2016/12/Urban-Heat-Island-Mitigation-by-Introducing-Green-Roof-System.pdf",
+      "title": "Urban Heat Island Mitigation by Introducing Green Roof System",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    }
+  ],
+  "sources": 11,
+  "passages": 55,
+  "evidence": {
+    "pdf_sources": 7,
+    "source_count": 11,
+    "passage_count": 55,
+    "min_pdf_sources": 6
+  }
+}

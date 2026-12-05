@@ -1791,9 +1791,12 @@ Respond with JSON only:
                 link = str(item.get("url") or "").strip()
                 if not title or not link:
                     continue
-                if not link.lower().startswith(("http://", "https://")):
-                    # javascript:/data: results would reach _fetch, which raises
-                    # and swallows them one at a time; drop them here instead.
+                parsed_link = urllib.parse.urlparse(link)
+                if parsed_link.scheme not in ("http", "https") or not parsed_link.netloc:
+                    # SearXNG's Brave engine can return `http:///go/v1/<token>`
+                    # with no host. It is not a redirect we can follow; keeping
+                    # it burns a crawl slot and then fails as "no-host".
+                    logger.debug("searxng: dropping malformed url={}", link[:120])
                     continue
                 hits.append({"title": title, "url": link,
                              "snippet": str(item.get("content") or "").strip()[:300]})
