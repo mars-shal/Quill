@@ -888,6 +888,22 @@ class Task:
             unique_id=document_id,
         )
 
+        # Claim-level verification is evidence, not an edit: it reports which
+        # claims rest on two sources, one source, or none. The audit runs after
+        # the humaniser so it sees the text the reader will actually get.
+        claim_audit = None
+        if research.get("passages") and str(written).strip() and not token_saving:
+            try:
+                from components.claimAudit import audit as claim_audit_pass
+
+                claim_audit = claim_audit_pass(
+                    written,
+                    research.get("passages") or [],
+                    embedder=writer.embedder,
+                )
+            except Exception as exc:  # a failed audit must not fail the run
+                logger.warning("claim audit failed: {}: {}", type(exc).__name__, exc)
+
         payload = {
             "unique_id": document_id,
             "session_id": session["id"],
@@ -913,6 +929,8 @@ class Task:
                 for section in (source_plan.get("sections") or [])
             ] if source_plan else [],
             "plagiarism": plagiarism,
+            "claim_audit": claim_audit,
+            "research_evidence": research.get("evidence") or {},
             "gap_research": gap,
         }
         self.database.set(f"written:{document_id}", payload)

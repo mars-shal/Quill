@@ -121,6 +121,13 @@ Report   {sources, passages, claims, references, structure, readability, trace}
 
 **M1 still open:** passage-level writer retrieval; installing the OCR extra and testing a scanned fixture.
 
+**M2 foundation — done:**
+- `components/claimAudit.py`: claim extraction, passage retrieval, numeric guard, lexical-overlap guard, and `consensus` / `single_source` / `unsupported` verdicts. A pluggable `judge` handles contradiction later.
+- `components/orchestrator.py`: the post-humaniser audit runs when research passages exist and is stored in the payload as `claim_audit`, with `research_evidence` counts beside it.
+- Tests: `tests/test_claim_audit.py` 9/9.
+
+**M2 still open:** the LLM contradiction judge, a gold-set precision/recall run, and the soft-gate UI.
+
 ## Milestones
 
 ### M1 — Source and passage foundation
