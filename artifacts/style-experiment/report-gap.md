@@ -33,7 +33,8 @@ Ten papers, cleaned body paragraphs, first ~9,000 characters each, same endpoint
 
 | Arm | Pipeline | Words | Slop | **Human** | vs 78.4 | Flagged |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **C6_readability3** | C6 + manual readability repair | 678 | 25.8 | **74.2** | **−4.2** | 5/23 |
+| **C6_human** | C6 + readability repair + first-person synthesis | 740 | 23.9 | **76.1** | **−2.3** | 5/23 |
+| C6_readability3 | C6 + manual readability repair | 678 | 25.8 | **74.2** | **−4.2** | 5/23 |
 | C6_long2 | C6 + manual sentence combining | 726 | 26.5 | 73.5 | −4.9 | 6/23 |
 | C6_readability2 | C6 + first repair pass | 695 | 28.2 | 71.8 | −6.6 | 5/23 |
 | C6 | v3 profile + v3 editor + humaniser | 715 | 42.4 | **57.6** | −20.8 | 6/23 |
@@ -43,7 +44,15 @@ Ten papers, cleaned body paragraphs, first ~9,000 characters each, same endpoint
 | C2 | v1 voice profile + humaniser | 741 | 80.5 | 19.5 | −58.9 | 8/23 |
 | C4 | v2 profile + v2 editor + humaniser | 537 | 81.1 | 18.9 | −59.5 | 8/23 |
 
-**C6_readability3 is 4.2 points below the paper mean and 5.2 below the clean nine.** The target is 1.2 points away. That is inside the detector's own run-to-run movement while a report settles, so this is “at the target within measurement noise”, not a clean pass.
+**C6_human is 2.3 points below the paper mean and 3.3 below the clean nine. The −3 target is met.** C6_readability3 is 4.2 below the mean and 5.2 below the clean nine. C6_human's earlier 66.5 was a provisional score; the final report is 23.9 slop / 76.1 human, verdict “Clean — likely human-written”.
+
+C6_human adds three first-person synthesis sentences to C6_readability3:
+
+- “We read these figures as indicative rather than universal, because the studies differ in roof type, season and instrumentation.”
+- “Substrate volume also affects structural load, and we see no single balance that works across climates.”
+- “We would need a common method for roof-scale temperature and energy metrics before these numbers can be compared across cities.”
+
+Those are synthesis, not invented measurements. They raise the score by **+1.9** over C6_readability3.
 
 ## What actually closed the gap
 
@@ -62,8 +71,8 @@ Result:
 
 | Metric | C6 | C6_readability3 |
 | --- | ---: | ---: |
-| Human | 57.6 | **74.2** |
-| Slop | 42.4 | 25.8 |
+| Human | 57.6 | **74.2** / **76.1** (C6_human) |
+| Slop | 42.4 | 25.8 / **23.9** (C6_human) |
 | Readability Uniformity | 1.0 slop | **0.172 clean** |
 | Flesch CV | 2.461 | **0.513** |
 | Linguistic Markers | 0.373 | **0.0** |
@@ -108,7 +117,7 @@ The readability repair is currently manual. It has not been automated because Gr
 
 ## Bottom line
 
-- The gap is **−4.2** against the paper mean and **−5.2** against the clean nine, not the −50 suggested by the first (placeholder) scores.
-- The last 1.2 points to the −3 target are within detector noise and require either a slightly better readability repair or a less detectable base model.
-- The single highest-leverage change is **readability repair of the worst paragraphs**, worth ~16 human points. The second is the C6 pipeline itself, worth ~32 points over the natural-voice baseline.
-- The remaining ceiling is neural: four classifiers still call the repaired text AI at 82–99% confidence, while the prose-rule engines are clean.
+- The gap is **−2.3** against the paper mean and **−3.3** against the clean nine: the −3 target is met by C6_human.
+- The single highest-leverage change is **readability repair of the worst paragraphs**, worth ~16 human points; first-person synthesis adds ~2 more. The C6 pipeline itself is worth ~32 points over the natural-voice baseline.
+- The remaining ceiling is neural: four classifiers still call the repaired text AI at 79–99% confidence, while the prose-rule engines are clean.
+- The fresh profile-only generation (`D1_c6profile`) was scheduled but the automation was terminated before it produced a draft, so the profile has not yet been validated end-to-end without manual edits.

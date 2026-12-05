@@ -36,6 +36,10 @@ OPENINGS AND TRANSITIONS
 - Some paragraphs may open with "But", "However", "In hot-arid regions", or a back-reference such as "That moisture dependence..." when they carry the previous paragraph forward.
 - Do not open every paragraph with "The".
 
+STANCE
+- Use "we" or "our" once or twice for the report's own synthesis ("We read these results as..."), never for measurements the report did not perform.
+- Hedge the inference, not the number.
+
 LANGUAGE
 - Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.
 - Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.
