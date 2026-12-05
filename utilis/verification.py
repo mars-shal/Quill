@@ -131,6 +131,8 @@ def openalex_lookup(doi: str) -> dict | None:
                 institutions.append(inst["display_name"])
             if inst.get("country_code"):
                 countries.append(inst["country_code"])
+    primary_location = data.get("primary_location") or {}
+    source = primary_location.get("source") or {}
     return {
         "source": "openalex",
         "id": data.get("id", ""),
@@ -138,13 +140,46 @@ def openalex_lookup(doi: str) -> dict | None:
         "title": data.get("title", ""),
         "authors": authors,
         "year": data.get("publication_year"),
-        "venue": ((data.get("primary_location") or {}).get("source") or {}).get("display_name", ""),
+        "venue": source.get("display_name", ""),
         "cited_by": data.get("cited_by_count", 0),
         "is_retracted": bool(data.get("is_retracted")),
         "type": data.get("type", ""),
         "institutions": list(dict.fromkeys(institutions)),
         "countries": list(dict.fromkeys(countries)),
         "orcids": list(dict.fromkeys(orcids)),
+        "source_id": source.get("id") or "",
+        "issn_l": source.get("issn_l") or "",
+        "is_oa": bool((data.get("open_access") or {}).get("is_oa")),
+        "host_venue": source.get("display_name", ""),
+    }
+
+
+def journal_metrics(doi: str, openalex: dict | None = None) -> dict | None:
+    """Return journal-level quality metrics for a DOI's host source.
+
+    ``openalex`` may be passed in when the work lookup has already been done,
+    so annotating a document does not repeat the same request. Returns None on
+    any missing field or lookup failure instead of raising.
+    """
+    work = openalex if openalex is not None else openalex_lookup(doi)
+    if not work:
+        return None
+    source_id = (work.get("source_id") or "").rsplit("/", 1)[-1]
+    if not source_id:
+        return None
+    data = _json(
+        f"https://api.openalex.org/sources/{urllib.parse.quote(source_id)}"
+        "?mailto=eval@example.com"
+    )
+    if not data:
+        return None
+    stats = data.get("summary_stats") or {}
+    return {
+        "journal": data.get("display_name") or work.get("venue") or "",
+        "issn_l": data.get("issn_l") or work.get("issn_l") or "",
+        "2yr_mean_citedness": stats.get("2yr_mean_citedness"),
+        "works_count": data.get("works_count", stats.get("works_count")),
+        "cited_by_count": data.get("cited_by_count", stats.get("cited_by_count")),
     }
 
 
@@ -419,6 +454,111 @@ def analyse_document(text: str) -> dict:
         "verified_dois": sum(1 for item in citations if item["status"] == "verified"),
         "plagiarism": plagiarism_scan(text),
     }
+
+
+def _reference_lines(text: str, dois: list[str]) -> list[str]:
+    lines = []
+    for line in text.splitlines():
+        stripped = line.strip(" -*\t")
+        words = stripped.split()
+        if len(words) < 8 or len(words) > 60:
+            continue
+        if any(doi.lower() in stripped.lower() for doi in dois):
+            continue
+        lower = stripped.lower()
+        starts_like_reference = bool(
+            re.match(r"^(?:\[\d+\]|\d+\.)\s", stripped)
+            or re.match(r"^[A-Z][^.]{2,80}\(?(?:19|20)\d{2}\)?", stripped)
+        )
+        if ("doi" in lower or "http" in lower or starts_like_reference) and re.search(r"\b(19|20)\d{2}\b", stripped):
+            lines.append(stripped[:300])
+    return lines
+
+
+def _quality(openalex: dict | None, crossref: dict | None, metrics: dict | None) -> dict:
+    openalex = openalex or {}
+    crossref = crossref or {}
+    metrics = metrics or {}
+    return {
+        "venue": openalex.get("venue") or crossref.get("venue") or "",
+        "year": openalex.get("year") or crossref.get("year"),
+        "cited_by": openalex.get("cited_by"),
+        "2yr_mean_citedness": metrics.get("2yr_mean_citedness"),
+        "is_oa": openalex.get("is_oa"),
+        "is_retracted": openalex.get("is_retracted"),
+    }
+
+
+def _is_high_impact(quality: dict) -> bool:
+    return bool(
+        (quality.get("2yr_mean_citedness") or 0) >= 2.0
+        or (quality.get("cited_by") or 0) >= 50
+    )
+
+
+def annotate_references(text: str) -> dict:
+    """Verify citations in ``text`` and attach journal-quality metadata.
+
+    Each annotated entry carries a ``quality`` block and a ``high_impact``
+    flag. A work is high impact when its journal's 2-year mean citedness is at
+    least 2.0 or the work itself has at least 50 citations. Journal metrics are
+    computed from the OpenAlex work already fetched during verification, so no
+    lookup is repeated.
+    """
+    dois = extract_dois(text)
+    references: list[dict] = []
+
+    for doi in dois:
+        result = verify_citation(doi=doi)
+        openalex = result.get("openalex") or {}
+        crossref = result.get("crossref") or {}
+        metrics = journal_metrics(doi, openalex=openalex) if openalex else None
+        quality = _quality(openalex, crossref, metrics)
+        references.append({
+            "input": doi,
+            "kind": "doi",
+            "status": result.get("status"),
+            "doi": openalex.get("doi") or crossref.get("doi") or doi,
+            "title": openalex.get("title") or crossref.get("title") or "",
+            "quality": quality,
+            "high_impact": _is_high_impact(quality),
+            "journal_metrics": metrics,
+            "verification": result,
+        })
+
+    for line in _reference_lines(text, dois):
+        result = verify_citation(reference=line)
+        best = result.get("best_match") or {}
+        matched_doi = best.get("doi") or ""
+        openalex = {}
+        metrics = None
+        if result.get("status") == "probable" and matched_doi:
+            # Only probable matches have a reliable DOI; resolve its quality
+            # once and reuse the work for the journal lookup.
+            openalex = openalex_lookup(matched_doi) or {}
+            if openalex:
+                metrics = journal_metrics(matched_doi, openalex=openalex)
+        quality = _quality(openalex, best, metrics)
+        references.append({
+            "input": line,
+            "kind": "reference",
+            "status": result.get("status"),
+            "doi": openalex.get("doi") or matched_doi,
+            "title": openalex.get("title") or best.get("title") or "",
+            "quality": quality,
+            "high_impact": _is_high_impact(quality),
+            "journal_metrics": metrics,
+            "verification": result,
+        })
+
+    summary = {
+        "total": len(references),
+        "verified": sum(1 for item in references if item["status"] == "verified"),
+        "not_found": sum(1 for item in references if item["status"] == "not_found"),
+        "retracted": sum(1 for item in references if item["quality"].get("is_retracted")),
+        "high_impact": sum(1 for item in references if item["high_impact"]),
+    }
+    return {"dois": dois, "references": references, "summary": summary}
 
 
 def main() -> None:

@@ -670,6 +670,88 @@ pub async fn api_profile(
     Ok(payload)
 }
 
+/// The document-type rule and writing profile a request resolves to.
+///
+/// The inspector shows exactly these strings and nothing more. They are the
+/// configuration a turn carries, not the rendered system prompt, so no provider
+/// key or hidden instruction can leak through this route.
+#[tauri::command]
+pub async fn api_prompt(
+    app: tauri::AppHandle,
+    prompt: String,
+    document_type: Option<String>,
+    kind: Option<String>,
+    writing_profile: Option<String>,
+) -> AppResult<serde_json::Value> {
+    let _ = ensure_started(&app).await;
+    let client = reqwest::Client::builder()
+        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
+        .timeout(std::time::Duration::from_secs(30))
+        .build()
+        .map_err(map_transport)?;
+    let response = client
+        .post(format!("{}/prompt", base_url()))
+        .json(&serde_json::json!({
+            "prompt": prompt,
+            "document_type": document_type.unwrap_or_else(|| "auto".into()),
+            "kind": kind.unwrap_or_default(),
+            "writing_profile": writing_profile.unwrap_or_default(),
+        }))
+        .send()
+        .await
+        .map_err(|_| AppError::Offline)?;
+    let status = response.status();
+    let payload: serde_json::Value = response.json().await.map_err(map_transport)?;
+    if !status.is_success() {
+        let message = payload
+            .get("error")
+            .and_then(|value| value.as_str())
+            .unwrap_or("the prompt could not be assembled");
+        return Err(AppError::Validation(message.into()));
+    }
+    Ok(payload)
+}
+
+/// What the assistant understood the request to be about, and its terms.
+#[tauri::command]
+pub async fn api_concept(
+    app: tauri::AppHandle,
+    state: crate::commands::SharedState<'_>,
+    prompt: String,
+    draft: Option<String>,
+) -> AppResult<serde_json::Value> {
+    if prompt.trim().is_empty() {
+        return Err(AppError::Validation("no prompt to map".into()));
+    }
+    let _ = ensure_started(&app).await;
+    let provider = resolve_provider(&state.pool).await?;
+    let client = reqwest::Client::builder()
+        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
+        .timeout(std::time::Duration::from_secs(90))
+        .build()
+        .map_err(map_transport)?;
+    let response = client
+        .post(format!("{}/concept", base_url()))
+        .json(&serde_json::json!({
+            "provider": provider,
+            "prompt": prompt,
+            "draft": draft.unwrap_or_default(),
+        }))
+        .send()
+        .await
+        .map_err(|_| AppError::Offline)?;
+    let status = response.status();
+    let payload: serde_json::Value = response.json().await.map_err(map_transport)?;
+    if !status.is_success() {
+        let message = payload
+            .get("error")
+            .and_then(|value| value.as_str())
+            .unwrap_or("the request could not be read");
+        return Err(AppError::Validation(message.into()));
+    }
+    Ok(payload)
+}
+
 /// Transcribe one short voice recording.
 #[tauri::command]
 pub async fn api_transcribe(
@@ -763,6 +845,45 @@ pub async fn api_verify(
             .get("error")
             .and_then(|value| value.as_str())
             .unwrap_or("verification could not be completed");
+        return Err(AppError::Validation(message.into()));
+    }
+    Ok(payload)
+}
+
+/// Audit each claim in the draft against the document's stored passages.
+#[tauri::command]
+pub async fn api_audit(
+    app: tauri::AppHandle,
+    state: crate::commands::SharedState<'_>,
+    text: String,
+    document_id: Option<String>,
+) -> AppResult<serde_json::Value> {
+    if text.trim().len() < 80 {
+        return Err(AppError::Validation("text is too short to audit".into()));
+    }
+    let _ = ensure_started(&app).await;
+    let _ = state;
+    let client = reqwest::Client::builder()
+        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
+        .timeout(std::time::Duration::from_secs(120))
+        .build()
+        .map_err(map_transport)?;
+    let response = client
+        .post(format!("{}/audit", base_url()))
+        .json(&serde_json::json!({
+            "text": text,
+            "document_id": document_id.unwrap_or_default(),
+        }))
+        .send()
+        .await
+        .map_err(|_| AppError::Offline)?;
+    let status = response.status();
+    let payload: serde_json::Value = response.json().await.map_err(map_transport)?;
+    if !status.is_success() {
+        let message = payload
+            .get("error")
+            .and_then(|value| value.as_str())
+            .unwrap_or("claims could not be audited");
         return Err(AppError::Validation(message.into()));
     }
     Ok(payload)
@@ -1010,6 +1131,38 @@ async fn stream_chat(
                         serde_json::json!({
                             "turnId": turn_id,
                             "step": step,
+                            // `source` and `took` are the evidence half of a
+                            // stage: which engine call produced it and how long
+                            // it ran. They were dropped before, so every row in
+                            // the trace was a label with a client-side guess at
+                            // its duration.
+                            "source": value.get("source").cloned().unwrap_or(serde_json::Value::Null),
+                            "took": value.get("took").cloned().unwrap_or(serde_json::Value::Null),
+                            "data": value.get("data").cloned(),
+                            "t": value.get("t").cloned().unwrap_or(serde_json::Value::Null),
+                        }),
+                    );
+                }
+                // The writer and the research gate report structured verdicts on
+                // their own event names. They are evidence, not a different kind
+                // of message, so they ride the stage channel with the event name
+                // and its JSON attached. The panel composes the sentence from
+                // the numbers instead of showing a bare "Checked the draft".
+                "grounding" | "section" | "write_gate" | "drift" | "entity" => {
+                    let _ = app.emit(
+                        "quill://chat-stage",
+                        serde_json::json!({
+                            "turnId": turn_id,
+                            "event": event_name,
+                            "source": event_name,
+                            // The sidecar composes the sentence; a client that
+                            // receives an older event with no `step` can still
+                            // compose one from the numbers.
+                            "step": value.get("step").and_then(|v| v.as_str()).unwrap_or(""),
+                            // Older sidecars put the fields at the top level;
+                            // fall back to the whole event so their counts still
+                            // arrive.
+                            "data": value.get("data").cloned().unwrap_or_else(|| value.clone()),
                             "t": value.get("t").cloned().unwrap_or(serde_json::Value::Null),
                         }),
                     );
@@ -1092,7 +1245,10 @@ async fn stream_chat(
             .and_then(|v| v.as_bool())
             .unwrap_or(false),
         questions: serde_json::from_value(
-            value.get("questions").cloned().unwrap_or(serde_json::Value::Null),
+            value
+                .get("questions")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
         )
         .unwrap_or_default(),
     }))

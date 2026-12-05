@@ -97,6 +97,60 @@ const report = {
 }
 
 
+const paper = {
+  id: 'paper',
+  name: 'Research paper',
+  eyebrow: 'Journal or conference submission',
+  description: 'Abstract, related work, method, results, limitations and references.',
+  icon: 'published',
+  title: 'Untitled paper',
+  kind: 'Paper',
+  collections: ['Papers'],
+  color: '#35597a',
+  content: page(
+    'Paper title',
+    'Author · Affiliation · Conference or journal',
+    [
+      '<h2>Abstract</h2><p>State the problem, the method, the main result and why it matters in one paragraph.</p>',
+      '<h2>Keywords</h2><p>Add four to six terms that describe the topic, method and contribution.</p>',
+      '<h2>1. Introduction</h2><p>Motivate the problem, state the contribution and outline the paper.</p>',
+      '<h2>2. Related work</h2><p>Map the closest prior work and name the gap this paper fills.</p>',
+      '<h2>3. Method</h2><h3>3.1 Design</h3><p>Describe the approach and the choices behind it.</p><h3>3.2 Data and materials</h3><p>Record the sources, sample and instruments.</p>',
+      '<h2>4. Results</h2><p>Present the findings with the tables and figures the claims rest on.</p>',
+      '<h2>5. Discussion</h2><p>Interpret the results and connect them back to the related work.</p>',
+      '<h2>6. Limitations</h2><p>Name the boundaries of the study and what they mean for the claims.</p>',
+      '<h2>7. Conclusion</h2><p>Restate the contribution and suggest the next question.</p>',
+      '<h2>References</h2><ul><li>Add references in the venue’s citation style.</li></ul>',
+    ].join(''),
+  ),
+}
+
+const proposal = {
+  id: 'proposal',
+  name: 'Proposal',
+  eyebrow: 'Plan, scope and budget',
+  description: 'Problem, approach, scope, deliverables, timeline, risks and budget.',
+  icon: 'details',
+  title: 'Untitled proposal',
+  kind: 'Proposal',
+  collections: ['Proposals'],
+  color: '#8a4a5c',
+  content: page(
+    'Proposal title',
+    'Prepared by · For · Date',
+    [
+      '<h2>Problem</h2><p>Describe the problem, who it affects and why it is worth solving now.</p>',
+      '<h2>Approach</h2><p>Explain the method, the reasoning behind it and what makes it credible.</p>',
+      '<h2>Scope</h2><p>State what is included and, just as clearly, what is not.</p>',
+      '<h2>Deliverables</h2><ul><li>Deliverable one, with the form it takes.</li><li>Deliverable two, with the standard it must meet.</li></ul>',
+      '<h2>Timeline</h2><p>Lay out the phases, the milestones and the dates each one lands on.</p>',
+      '<h2>Risks</h2><p>Name the main risks, how likely they are and how the plan handles them.</p>',
+      '<h2>Budget</h2><p>Give the total, the main lines and what each one buys.</p>',
+    ].join(''),
+  ),
+}
+
+
 const cv = {
   id: 'cv',
   name: 'CV / résumé',
@@ -182,7 +236,7 @@ const blank = {
 }
 
 /** The templates, in the order the picker shows them. */
-export const DOCUMENT_TEMPLATES = [blank, thesis, essay, report, cv, notes, chapter]
+export const DOCUMENT_TEMPLATES = [blank, thesis, essay, paper, report, proposal, cv, notes, chapter]
 
 /** A template by id, falling back to the blank page. */
 export function templateById(id) {

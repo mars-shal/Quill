@@ -200,6 +200,11 @@ def is_document_question(text: str) -> bool:
     )
 
 
+def _env_flag(name: str) -> bool:
+    """True when an opt-in environment switch is set to a truthy value."""
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _research_effort(variant: str) -> dict:
     """Research limits for the model-effort variant.
 
@@ -895,15 +900,47 @@ class Task:
         claim_audit = None
         if research.get("passages") and str(written).strip() and not token_saving:
             try:
-                from components.claimAudit import audit as claim_audit_pass
+                from components.claimAudit import (
+                    audit as claim_audit_pass,
+                    judge_with_agent,
+                )
 
+                # The judge costs a model call per flagged claim, so it is
+                # opt-in and never runs on a token-saving pass.
+                judge = None
+                if _env_flag("QUILL_CLAIM_JUDGE"):
+                    judge = judge_with_agent(self.agent)
+                judge_kwargs = {"judge": judge} if judge is not None else {}
                 claim_audit = claim_audit_pass(
                     written,
                     research.get("passages") or [],
                     embedder=writer.embedder,
+                    **judge_kwargs,
                 )
             except Exception as exc:  # a failed audit must not fail the run
                 logger.warning("claim audit failed: {}: {}", type(exc).__name__, exc)
+
+        # Citation checks resolve DOIs over the network, so they are opt-in for
+        # most forms but on by default where references are part of the genre.
+        resolved_type = str(document_type or "").strip().lower()
+        if resolved_type in ("", "auto"):
+            resolved_type = infer_document_type(prompt) or _KIND_TO_TYPE.get(
+                str(document.get("kind") or "").strip().lower(), ""
+            )
+        citations = None
+        if (
+            not token_saving
+            and str(written).strip()
+            and (_env_flag("QUILL_CITATION_CHECK") or resolved_type in ("thesis", "paper"))
+        ):
+            try:
+                from utilis.verification import annotate_references
+
+                citations = annotate_references(written)
+            except Exception as exc:  # a failed check must not fail the run
+                logger.warning(
+                    "citation check failed: {}: {}", type(exc).__name__, exc
+                )
 
         payload = {
             "unique_id": document_id,
@@ -931,6 +968,8 @@ class Task:
             ] if source_plan else [],
             "plagiarism": plagiarism,
             "claim_audit": claim_audit,
+            "citations": citations,
+            "passages": research.get("passages") or [],
             "research_evidence": research.get("evidence") or {},
             "gap_research": gap,
         }

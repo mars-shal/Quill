@@ -2,7 +2,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from components.claimAudit import audit, extract_claims
+from components.claimAudit import audit, extract_claims, judge_with_agent
 
 RESULTS = []
 
@@ -33,6 +33,18 @@ class FakeEmbedder:
         na = math.sqrt(sum(x * x for x in a)) or 1.0
         nb = math.sqrt(sum(x * x for x in b)) or 1.0
         return dot / (na * nb)
+
+
+class FakeAgent:
+    """Agent stub: records the prompt and returns a fixed JSON verdict."""
+
+    def __init__(self, reply):
+        self.reply = reply
+        self.prompts = []
+
+    def Quill(self, prompt, temperature=0):
+        self.prompts.append(prompt)
+        return self.reply
 
 
 def main() -> int:
@@ -84,6 +96,34 @@ Toronto requires green roofs on new commercial buildings, and the bylaw applies 
                    support_threshold=0.5, judge=judge)
     check("the judge can override the verdict",
           judged["claims"][0]["verdict"] == "contradicted", str(judged["claims"]))
+
+    fake = FakeAgent(
+        '{"verdict": "contradicted", "reason": "The passage says costs are high."}'
+    )
+    agent_judge = judge_with_agent(fake)
+    claim = {"text": "The annual maintenance cost of an intensive roof is low."}
+    support = [{
+        "passage_id": "p3",
+        "source_id": "s3",
+        "title": "C",
+        "url": "https://example.org/c",
+        "text": "Maintenance cost is high for intensive roofs.",
+    }]
+    check("judge_with_agent parses the verdict",
+          agent_judge(claim, support) == "contradicted", str(fake.prompts))
+    check("judge_with_agent puts the passage in the prompt",
+          support[0]["text"] in fake.prompts[-1] and claim["text"] in fake.prompts[-1],
+          fake.prompts[-1])
+
+    flipped = audit("# X\n\nThe annual maintenance cost of an intensive roof is low.",
+                    passages, embedder=FakeEmbedder(), support_threshold=0.5,
+                    judge=judge_with_agent(fake))
+    check("judge_with_agent flips the audit to contradicted",
+          flipped["claims"][0]["verdict"] == "contradicted", str(flipped["claims"]))
+
+    broken = judge_with_agent(FakeAgent("no json here at all"))
+    check("judge_with_agent returns None on unparseable output",
+          broken(claim, support) is None, str(broken(claim, support)))
 
     print(f"\n{'ALL PASS' if all(RESULTS) else 'FAILURES'}: {sum(RESULTS)}/{len(RESULTS)}")
     return 0 if all(RESULTS) else 1

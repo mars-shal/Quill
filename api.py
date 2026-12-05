@@ -39,8 +39,8 @@ from pathlib import Path
 from loguru import logger
 
 from components.orchestrator import (
-    TaskRouter, is_document_question, is_document_transform_request,
-    normalize_task_type,
+    TaskRouter, document_type_style, infer_document_type, is_document_question,
+    is_document_transform_request, normalize_task_type,
 )
 from components.sessionManager import SessionManager
 
@@ -253,6 +253,67 @@ def _human_stage(name: str) -> str:
     return ""
 
 
+# The open document's `kind` names a form the type rules also know. Kept here
+# rather than imported from orchestrator's private table so the prompt inspector
+# can name the resolved type without reaching into another module's internals.
+_KIND_TO_TYPE = {
+    "thesis": "thesis",
+    "paper": "paper",
+    "report": "report",
+    "notes": "meeting",
+    "meeting": "meeting",
+    "essay": "essay",
+    "proposal": "proposal",
+    "chapter": "chapter",
+}
+
+
+def _prompt_strings(prompt: str, document_type: str = "auto", kind: str = "",
+                    writing_profile: str = "") -> dict:
+    """Assemble the three read-only strings the prompt inspector shows.
+
+    Kept out of the HTTP handler so it can be tested without a socket, and so
+    there is exactly one place that decides which type and profile a request
+    resolves to. It never reads a provider, an API key or a raw system prompt.
+    """
+    prompt = str(prompt or "").strip()
+    document_type = str(document_type or "auto").strip() or "auto"
+    kind = str(kind or "").strip().lower()
+    custom = str(writing_profile or "").strip()
+
+    from components.writing_profiles import default_writing_profile
+
+    inferred = infer_document_type(prompt)
+    resolved = document_type.lower()
+    if resolved in ("", "auto"):
+        resolved = inferred or _KIND_TO_TYPE.get(kind, kind) or "auto"
+    rule = document_type_style(document_type, kind, prompt)
+    built = default_writing_profile(resolved, kind)
+    profile = custom or built
+    return {
+        "document_type": resolved,
+        "inferred_type": inferred,
+        "type_rule": rule,
+        "writing_profile": profile,
+        "profile_source": "custom" if custom else ("default" if built else "none"),
+    }
+
+
+def _emit_evidence(run, event: str, step: str = "", **data) -> None:
+    """Publish one structured verdict as a stage-like event, with its JSON.
+
+    Long-form runs already forward every event to the GUI, so the typed event is
+    the record. A chat turn only renders `stage`; pipeline.rs maps these typed
+    events onto the same channel. Carrying a readable `step` alongside the JSON
+    means a client does not have to invent the sentence, and `data` keeps the
+    numbers together so the panel can show `3 claims · 2 corroborated` under the
+    row. The payload is duplicated inside `data` so an older client that reads
+    only the top-level keys still sees them.
+    """
+    payload = {key: value for key, value in data.items()}
+    run.emit(event, step=step, **payload, data=payload)
+
+
 def _install_sink() -> None:
     """Register the log tap so it survives timing's own handler reset.
 
@@ -327,7 +388,7 @@ def _sink(message) -> None:
         stage = "Downloading resources" if m.group(1) == "DOWNLOAD" else "Loading the local model"
         if stage != run.last_stage:
             run.last_stage = stage
-            run.emit("stage", step=stage)
+            run.emit("stage", step=stage, source="EMBED", took=0.0)
         return
 
     # The timing wrapper's line, which is what a chat turn shows as progress.
@@ -375,18 +436,30 @@ def _sink(message) -> None:
                 unverified = int(unverified or 0)
             except (TypeError, ValueError):
                 unverified = 0
-        run.emit("grounding", section=str(d.get("section") or "")[:80],
-                 claims=d.get("claims"), corroborated=d.get("corroborated"),
-                 unverified=unverified,
-                 authority_suspects=d.get("authority_suspects"))
+        grounding_section = str(d.get("section") or "")[:80]
+        _emit_evidence(
+            run, "grounding",
+            step=(
+                f"Checked \u201c{grounding_section}\u201d against its sources"
+                if grounding_section else "Checked the draft against its sources"
+            ),
+            section=grounding_section,
+            claims=d.get("claims"), corroborated=d.get("corroborated"),
+            unverified=unverified,
+            authority_suspects=d.get("authority_suspects"),
+        )
         return
     if _COHERENCE.search(text):
         d = _parse_json_object(text, "COHERENCE")
         if d is None:
             return
         section = str(d.get("section") or "")[:80]
-        run.emit("section", section=section, attempt=d.get("attempt"),
-                 verdict=d.get("verdict"), words=d.get("words"))
+        _emit_evidence(
+            run, "section",
+            step=(f"Reviewed \u201c{section}\u201d" if section else "Reviewed a section"),
+            section=section, attempt=d.get("attempt"),
+            verdict=d.get("verdict"), words=d.get("words"),
+        )
         # A write is the one task long enough that its sections *are* the
         # progress: the body is produced section by section, and each section
         # takes minutes. Without this the panel shows one unchanging line for
@@ -396,16 +469,22 @@ def _sink(message) -> None:
             step = f"Writing \u201c{section}\u201d"
             if step != run.last_stage:
                 run.last_stage = step
-                run.emit("stage", step=step, source="COHERENCE")
+                run.emit("stage", step=step, source="COHERENCE", took=0.0)
         return
     if (m := _WRITE_GATE.search(text)):
-        run.emit("write_gate", written=int(m.group(1)), placeholder=int(m.group(2)))
+        _emit_evidence(
+            run, "write_gate",
+            step="Checked the draft for placeholders",
+            written=int(m.group(1)), placeholder=int(m.group(2)),
+        )
         return
     if (m := _DRIFT.search(text)):
-        run.emit("drift", signal=m.group(1))
+        _emit_evidence(run, "drift", step=f"Research drift: {m.group(1)}",
+                       signal=m.group(1))
         return
     if (m := _ENTITY.search(text)):
-        run.emit("entity", detail=m.group(1)[:200])
+        _emit_evidence(run, "entity", step=f"Resolved {m.group(1)[:80]}",
+                       detail=m.group(1)[:200])
 
 
 # ---------------------------------------------------------------------------
@@ -1214,6 +1293,50 @@ class Handler(BaseHTTPRequestHandler):
             logger.exception("api profile failed")
             return self._json(502, {"error": str(exc)})
 
+    def _prompt_info(self, body: dict) -> None:
+        """The style, profile and document-type strings a request resolves to.
+
+        This is the inspector's read-only view of the *configuration* a turn will
+        carry, not the rendered system prompt: the provider's key, the raw
+        instructions and any hidden engine prompt never leave the process. The
+        three strings shown are exactly the ones a reader can already see in the
+        Settings screen or infer from the document form.
+        """
+        try:
+            payload = _prompt_strings(
+                str(body.get("prompt") or "")[:8000],
+                str(body.get("document_type") or "auto"),
+                str(body.get("kind") or ""),
+                str(body.get("writing_profile") or ""),
+            )
+            payload["natural_voice"] = bool(body.get("natural_voice"))
+            return self._json(200, payload)
+        except Exception as exc:  # noqa: BLE001 - the reason is the result
+            logger.exception("api prompt inspector failed")
+            return self._json(502, {"error": str(exc)})
+
+    def _concept_info(self, body: dict) -> None:
+        """Restate the request's concept and define its terms, in one call.
+
+        The panel shows this before a write so the reader can correct a misread
+        subject before ten sections are produced. Definitions come only from the
+        request and draft; no new facts are allowed.
+        """
+        prompt = str(body.get("prompt") or "").strip()
+        if not prompt:
+            return self._json(400, {"error": "prompt is required"})
+        draft = str(body.get("draft") or "").strip()[:12000]
+        provider = _provider_config(body)
+        if provider.get("error"):
+            return self._json(400, {"error": provider["error"]})
+        try:
+            from components.conceptAudit import concept_map
+
+            return self._json(200, concept_map(prompt, draft, provider=provider))
+        except Exception as exc:  # noqa: BLE001 - the reason is the result
+            logger.exception("api concept map failed")
+            return self._json(502, {"error": str(exc)})
+
     def _transcribe(self, body: dict) -> None:
         """Turn a short voice recording into text through the provider's STT."""
         import base64
@@ -1275,6 +1398,45 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, analyse_document(text))
         except Exception as exc:  # noqa: BLE001 - the reason is the result
             logger.exception("api verification failed")
+            return self._json(502, {"error": str(exc)})
+
+    def _audit(self, body: dict) -> None:
+        """Check each claim in the draft against the document's research passages.
+
+        The passages come from whatever the run stored for this document, so a
+        claim can be traced back to a title and URL the reader already has. If
+        nothing is stored, the audit still runs and reports every claim as
+        unsupported rather than failing the panel.
+        """
+        text = str(body.get("text") or "").strip()
+        if len(text) < 80:
+            return self._json(400, {"error": "text is too short to audit"})
+        if len(text) > 40000:
+            text = text[:40000]
+        document_id = str(body.get("document_id") or "").strip()
+
+        passages: list = []
+        if document_id:
+            try:
+                from utilis.store import SqliteDatabase
+
+                db = SqliteDatabase()
+                stored = db.get(f"written:{document_id}")
+                if not (isinstance(stored, dict) and isinstance(stored.get("passages"), list)):
+                    stored = db.get(f"research:{document_id}") or stored
+                if isinstance(stored, dict):
+                    candidate = stored.get("passages")
+                    if isinstance(candidate, list):
+                        passages = [item for item in candidate if isinstance(item, dict)]
+            except Exception:  # noqa: BLE001 - a missing DB just means no anchors
+                logger.exception("api audit could not read stored passages")
+
+        try:
+            from components.claimAudit import audit
+
+            return self._json(200, audit(text, passages))
+        except Exception as exc:  # noqa: BLE001 - the reason is the result
+            logger.exception("api claim audit failed")
             return self._json(502, {"error": str(exc)})
 
     def _questionnaire(self, body: dict) -> None:
@@ -1666,6 +1828,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._questionnaire(body)
         if route == "/verify":
             return self._verify(body)
+        if route == "/audit":
+            return self._audit(body)
+        if route == "/prompt":
+            return self._prompt_info(body)
+        if route == "/concept":
+            return self._concept_info(body)
         if route == "/profile":
             return self._profile(body)
         if route == "/transcribe":

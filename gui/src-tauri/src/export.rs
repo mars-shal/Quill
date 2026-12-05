@@ -722,11 +722,12 @@ fn write_docx(
     let mut skip_title_heading = true;
     if let Some(blocks) = document.get("content").and_then(Value::as_array) {
         for node in blocks {
-            if skip_title_heading && node_type(node) == "heading" {
-                if normalize_heading(&plain_node_text(node)) == normalize_heading(title) {
-                    skip_title_heading = false;
-                    continue;
-                }
+            if skip_title_heading
+                && node_type(node) == "heading"
+                && normalize_heading(&plain_node_text(node)) == normalize_heading(title)
+            {
+                skip_title_heading = false;
+                continue;
             }
             skip_title_heading = false;
             add_docx_block(&mut doc, node, &mut warnings);

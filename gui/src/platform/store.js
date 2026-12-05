@@ -888,8 +888,10 @@ export async function startRun({ prompt, documentId, sessionName, conceptMode } 
 /**
  * One assistant turn, reporting its stages as they happen.
  *
- * `onStage` is called with `{ step, t }` each time the sidecar logs something it
- * has a readable name for -- "Reading the question", "Searching the web". It is
+ * `onStage` is called with `{ step, event, source, took, data, t }` each time the
+ * sidecar logs something it has a readable name for -- "Reading the question",
+ * "Searching the web". An evidence event (`grounding`, `write_gate`, ...) has an
+ * empty `step` and its JSON under `data`; the panel composes its sentence. It is
  * optional: the reply is the same either way, and a caller that ignores it just
  * waits.
  *
@@ -908,7 +910,19 @@ export async function chat({ messages, draft, conceptMode, task, documentType, v
     ? subscribe('quill://chat-stage', (payload) => {
       if (payload?.turnId !== turnId) return
       const step = String(payload?.step || '').trim()
-      if (step) onStage({ step, t: Number(payload?.t) || 0 })
+      const event = String(payload?.event || '').trim()
+      // A stage is a label; an evidence event (`grounding`, `write_gate`, ...)
+      // carries its JSON under `data` and is composed by the panel. Both ride
+      // the same channel because they are both progress, not a second reply.
+      if (!step && !event) return
+      onStage({
+        step,
+        event,
+        source: String(payload?.source || ''),
+        took: Number(payload?.took) || 0,
+        data: payload?.data && typeof payload.data === 'object' ? payload.data : null,
+        t: Number(payload?.t) || 0,
+      })
     })
     : () => {}
   const releaseDraft = typeof onDraft === 'function'
@@ -1059,6 +1073,50 @@ export async function transcribeAudio({ audio, mime, filename } = {}) {
 export async function verifyText({ text } = {}) {
   if (!isTauri) throw new Error('Verification needs the desktop app.')
   return (await tauriInvoke())('api_verify', { text: text ?? '' })
+}
+
+/**
+ * Audit each claim in the draft against the document's stored research.
+ *
+ * Same evidence-only contract as verification: it reports which sources back
+ * a claim, or that none did, and never edits the text.
+ */
+export async function auditText({ text, documentId } = {}) {
+  if (!isTauri) throw new Error('Claim audit needs the desktop app.')
+  return (await tauriInvoke())('api_audit', {
+    text: text ?? '',
+    documentId: documentId ?? '',
+  })
+}
+
+/**
+ * The document-type rule and writing profile a request resolves to.
+ *
+ * Read-only strings for the inspector: the same ones a turn carries, never the
+ * provider key or the rendered system prompt.
+ */
+export async function promptInfo({ prompt, documentType, kind, writingProfile } = {}) {
+  if (!isTauri) throw new Error('The prompt inspector needs the desktop app.')
+  return (await tauriInvoke())('api_prompt', {
+    prompt: prompt ?? '',
+    documentType: documentType || 'auto',
+    kind: kind || '',
+    writingProfile: writingProfile || '',
+  })
+}
+
+/**
+ * What the assistant understood the request to be about.
+ *
+ * One model call: a concept sentence, a confidence, and definitions of the terms
+ * the request or draft already uses. It never adds facts.
+ */
+export async function conceptInfo({ prompt, draft } = {}) {
+  if (!isTauri) throw new Error('Reading the request needs the desktop app.')
+  return (await tauriInvoke())('api_concept', {
+    prompt: prompt ?? '',
+    draft: draft ?? '',
+  })
 }
 
 export async function runStatus(runId) {

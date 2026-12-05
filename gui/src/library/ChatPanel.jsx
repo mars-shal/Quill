@@ -41,6 +41,8 @@ import {
 } from './ui/select.jsx'
 import { BorderBeam, BotAvatar, Liquid, LiquidItem, MetalFx, ThinkingOrb } from './chat-effects.js'
 import ThoughtLine from './ui/ThoughtLine.jsx'
+import ConceptCard from './ConceptCard.jsx'
+import PromptInspector from './PromptInspector.jsx'
 import { MorphTip } from './interior/MorphTip.jsx'
 import {
   deleteChatSession,
@@ -53,6 +55,7 @@ import {
 } from './chatSessions.js'
 import {
   chat,
+  conceptInfo,
   describeFailure,
   listProviderModels,
   questionnaire,
@@ -166,7 +169,8 @@ const DEFAULT_SIZE = '12'
  * connecting / weaving / composing / breathing / shaping).
  */
 function orbStateFor(steps) {
-  const last = (steps[steps.length - 1] || '').toLowerCase()
+  const newest = steps[steps.length - 1]
+  const last = String(typeof newest === 'string' ? newest : newest?.step || '').toLowerCase()
   if (!last) return 'breathing'
   if (/sleuth|search|searxng|the web|source/.test(last)) return 'searching'
   if (/writ|draft|assembl/.test(last)) return 'composing'
@@ -175,6 +179,85 @@ function orbStateFor(steps) {
   if (/subject|concept|thinking it/.test(last)) return 'shaping'
   return 'working'
 }
+
+/**
+ * A stage or an evidence event, normalised into one trace row.
+ *
+ * `stage` already carries a readable sentence. The writer's verdict events
+ * (`grounding`, `write_gate`, ...) carry numbers instead, so the label is
+ * composed here — the panel is the only place that knows how much of a sentence
+ * fits next to a timer.
+ */
+function stageEntry(payload) {
+  const step = String(payload?.step || '').trim()
+  const event = String(payload?.event || '').trim()
+  const data = payload?.data && typeof payload.data === 'object' ? payload.data : null
+  if (!step && !event) return null
+  let label = step
+  if (!label) {
+    if (event === 'grounding') {
+      label = data?.section
+        ? `Checked “${data.section}” against its sources`
+        : 'Checked the draft against its sources'
+    }
+    else if (event === 'section') label = `Reviewed “${data?.section || 'a section'}”`
+    else if (event === 'write_gate') label = 'Checked the draft for placeholders'
+    else if (event === 'drift') label = `Research drift: ${data?.signal || 'signal'}`
+    else if (event === 'entity') label = `Resolved ${data?.detail || 'the subject'}`
+    else label = event
+  }
+  return {
+    step: label,
+    source: String(payload?.source || event || ''),
+    took: Number(payload?.took) || 0,
+    event,
+    data,
+  }
+}
+
+/** The numbers behind an evidence row, or empty when there are none. */
+function evidenceText(entry) {
+  const data = entry?.data
+  if (!data) return ''
+  if (entry.event === 'grounding') {
+    const parts = []
+    if (data.claims != null) {
+      const count = Number(data.claims) || 0
+      parts.push(`${count} claim${count === 1 ? '' : 's'}`)
+    }
+    if (data.corroborated != null) parts.push(`${Number(data.corroborated) || 0} corroborated`)
+    if (Number(data.unverified)) parts.push(`${Number(data.unverified)} unverified`)
+    return parts.join(' · ')
+  }
+  if (entry.event === 'write_gate') {
+    const placeholder = Number(data.placeholder) || 0
+    return `${Number(data.written) || 0} written · ${placeholder} placeholder${placeholder === 1 ? '' : 's'}`
+  }
+  if (entry.event === 'section') {
+    return [
+      data.verdict ? String(data.verdict) : '',
+      data.words != null ? `${Number(data.words) || 0} words` : '',
+    ].filter(Boolean).join(' · ')
+  }
+  if (entry.event === 'drift') return String(data.signal || '')
+  if (entry.event === 'entity') return String(data.detail || '')
+  return ''
+}
+
+/** The stored writing profile, reduced to the string a turn receives. */
+function writingProfileFor(settings) {
+  try {
+    return JSON.parse(settings?.writingProfile || 'null')?.prompt || ''
+  } catch {
+    return ''
+  }
+}
+
+// A request that will probably become a document. Only these pay for the
+// concept readout before the writer starts; a plain question does not need it.
+// "section" is deliberately absent: "what does this section mean" is a question
+// about a document already written, not a request to write one.
+const WRITE_HINT = /\b(write|draft|compose|rewrite|revise|expand|thesis|dissertation|paper|essay|report|chapter|proposal|minutes)\b/i
 
 /**
  * Re-renders the toolbar as the selection moves.
@@ -1218,7 +1301,16 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
   const [modelsError, setModelsError] = useState('')
   const [modelsRevision, setModelsRevision] = useState(0)
   // The stages this turn has actually reported, in the order they happened.
+  // Each row is `{ step, source, took, event, data }` rather than a bare string:
+  // the evidence events carry numbers, and keeping them means the finished
+  // message can show the same trace instead of losing it when typing ends.
   const [turnSteps, setTurnSteps] = useState([])
+  const turnStepsRef = useRef([])
+  // The "What I understood" card for the turn in flight. It is cleared when the
+  // reply lands and moved onto the message, so the card before and the readout
+  // after are the same data, not two model calls.
+  const [pendingConcept, setPendingConcept] = useState(null)
+  const [promptOpen, setPromptOpen] = useState(false)
   const [shownCount, setShownCount] = useState(MESSAGE_WINDOW)
   const scrollRef = useRef(null)
   const fileRef = useRef(null)
@@ -1586,7 +1678,26 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
       content: message.prompt || message.text,
     }))
 
+    turnStepsRef.current = []
     setTurnSteps([])
+    setPendingConcept(null)
+    // The concept readout is started alongside the turn, not before it: the
+    // write must not wait on a card. A request that looks like a document pays
+    // for it; a plain question does not. The same promise feeds the card before
+    // the reply and is attached to the reply afterwards.
+    let concept = null
+    const conceptRequest = WRITE_HINT.test(prompt)
+      ? conceptInfo({
+        prompt,
+        draft: typeof getDraft === 'function' ? getDraft() : '',
+      })
+        .then((map) => {
+          concept = map
+          if (turn === turnSeq.current && map?.concept) setPendingConcept(map)
+          return map
+        })
+        .catch(() => null)
+      : Promise.resolve(null)
     // A document that already has headings is being edited, not started. A
     // WRITE turn then replaces the draft instead of appending a second copy of
     // the same sections underneath it -- the duplicate-header bug.
@@ -1601,19 +1712,20 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
       variant,
       tokenSaving: Boolean(settings?.tokenSaving),
       naturalVoice: settings?.naturalVoice !== false,
-      writingProfile: (() => {
-        try {
-          return JSON.parse(settings?.writingProfile || 'null')?.prompt || ''
-        } catch {
-          return ''
-        }
-      })(),
+      writingProfile: writingProfileFor(settings),
       // Each stage the sidecar reports is appended once. The sidecar already
       // drops a repeat of the stage it just emitted; this keeps a step that
-      // legitimately happens twice from filling the list twice.
-      onStage: ({ step }) => setTurnSteps((current) => (
-        current.includes(step) ? current : [...current, step]
-      )),
+      // legitimately happens twice from filling the list twice. Evidence rows
+      // (`grounding`, `write_gate`, ...) are appended the same way, with their
+      // numbers kept, so the finished message can show the same trace.
+      onStage: (payload) => setTurnSteps((current) => {
+        const entry = stageEntry(payload)
+        if (!entry) return current
+        if (current.some((existing) => existing.step === entry.step)) return current
+        const next = [...current, entry]
+        turnStepsRef.current = next
+        return next
+      }),
       // A write streams its sections as they finish. FORMAT and REWRITE own
       // the whole page, so their preview replaces it; WRITE replaces only the
       // region it appended to when the final answer lands.
@@ -1630,6 +1742,8 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
       .then(({ reply, transport, task, sources, wroteDocument, questions }) => {
         if (turn !== turnSeq.current) return
         setTyping(false)
+        setPendingConcept(null)
+        const steps = turnStepsRef.current.slice()
         // Research found no evidence. The pipeline asked instead of writing, so
         // render the questionnaire card here rather than the halt notice.
         if (Array.isArray(questions) && questions.length) {
@@ -1639,6 +1753,7 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
             text: 'I could not find usable sources for that subject. Pick the closest answer, or type your own.',
             questions,
             status: 'Clarify',
+            steps,
           })
           return
         }
@@ -1665,8 +1780,9 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
             final: true,
           })
           : false
+        const replyId = nextMessageId('ai')
         appendReply({
-          id: nextMessageId('ai'),
+          id: replyId,
           role: 'ai',
           text: wrote
             ? writtenMessage(writingSummary(reply), task)
@@ -1675,7 +1791,20 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
           task,
           sources: Array.isArray(sources) ? sources : [],
           written: wrote,
+          // The trace is evidence, not a wait state. Keeping it on the message
+          // is what lets the reader check the numbers after the answer lands;
+          // it used to vanish with the typing bubble.
+          steps,
+          concept: concept?.concept ? concept : undefined,
         })
+        if (!concept?.concept) {
+          conceptRequest.then((map) => {
+            if (!map?.concept || turn !== turnSeq.current) return
+            setMessages((current) => current.map((message) => (
+              message.id === replyId ? { ...message, concept: map } : message
+            )))
+          })
+        }
       })
       .catch((error) => {
         if (turn !== turnSeq.current) return
@@ -1684,11 +1813,13 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
         // ever wrong.
         notify(describeFailure(error))
         setTyping(false)
+        setPendingConcept(null)
         appendReply({
           id: nextMessageId('ai'),
           role: 'error',
           text: 'I could not answer that.',
           status: describeFailure(error),
+          steps: turnStepsRef.current.slice(),
         })
       })
   }
@@ -1805,7 +1936,9 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
   const stopTurn = () => {
     turnSeq.current += 1
     setTyping(false)
+    turnStepsRef.current = []
     setTurnSteps([])
+    setPendingConcept(null)
     cancelChat().catch(() => {})
   }
 
@@ -1836,6 +1969,13 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
     fileRef, busy: typing, voiceState, voiceError, onVoiceStart: startVoice,
     onVoiceStop: stopVoice, mentions,
   }
+
+  // The inspector describes the request in the composer, or the last thing the
+  // reader asked when the composer is empty. Nothing is sent anywhere by
+  // opening it: this is a readout of the configuration a turn would carry.
+  const inspectorPrompt = input.trim()
+    || [...messages].reverse().find((message) => message.role === 'user')?.text
+    || ''
 
   return (
     <aside className="assistant-panel reduce-motion-exempt" aria-label="Conclave assistant">
@@ -1892,6 +2032,15 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
             disabled={typing}
           >
             <Icon name="plus" size={15} />
+          </button>
+          <button
+            className="assistant-head-action"
+            type="button"
+            aria-label="Inspect the prompt"
+            title="Inspect the prompt"
+            onClick={() => setPromptOpen(true)}
+          >
+            <Icon name="details" size={15} />
           </button>
         </div>
         {sessionsOpen && (
@@ -2064,6 +2213,41 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
                     />
                   )}
                 </div>
+                {(message.concept?.concept || message.steps?.length > 0) && (
+                  // `.message-content` is a two-column grid (avatar + body), so
+                  // the cards below the answer have to name the second column.
+                  <div style={{ gridColumn: 2 }}>
+                    {message.concept?.concept && <ConceptCard data={message.concept} />}
+                    {message.steps?.length > 0 && (
+                      <div style={{ marginTop: 2 }}>
+                        <ThoughtLine
+                          glyph="none"
+                          label="Thought process"
+                          doneLabel="Thought process"
+                          working={false}
+                          showTimer={false}
+                          fontSize={11.5}
+                          steps={message.steps.map((entry) => entry.step)}
+                          // The engine's own timings, kept from the stage
+                          // event. A settled trace has no live clock to derive
+                          // them from, so without these every row but the last
+                          // would have no time and the last would read 0.0s.
+                          stepTimes={message.steps.map((entry) => (entry.took > 0 ? entry.took : null))}
+                          defaultOpen={false}
+                          className="message-thoughts"
+                        />
+                        {message.steps.some((entry) => evidenceText(entry)) && (
+                          <ul style={{ margin: '1px 0 0', padding: '0 0 0 18px', color: 'var(--text-3)', fontSize: 11, lineHeight: 1.5 }}>
+                            {message.steps.map((entry, index) => {
+                              const note = evidenceText(entry)
+                              return note ? <li key={`${entry.step}-${index}`}>{note}</li> : null
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
                 {message.sources?.length > 0 && message.task === 'RESEARCH' && (
                   <button
                     className="message-pull"
@@ -2137,21 +2321,25 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
                       orb above is the visual, so the line contributes only the
                       breathing label and the elapsed count.
 
-                      It is short-lived by construction. The block is gated on
-                      `typing`, so the line never settles here -- it unmounts
-                      the moment the reply lands, which is the right ending for
-                      a wait that is over. */}
+                      It settles when the reply lands: the trace is copied onto
+                      the message (`steps`), so the wait ending no longer erases
+                      the evidence it produced. */}
                   <ThoughtLine
                     glyph="none"
                     label="Thinking…"
                     working
                     showTimer
                     fontSize={12.5}
-                    steps={turnSteps}
+                    steps={turnSteps.map((entry) => entry.step)}
                     defaultOpen={false}
                     className="typing-thoughts"
                   />
                 </div>
+                {pendingConcept?.concept && (
+                  <div style={{ gridColumn: 2 }}>
+                    <ConceptCard data={pendingConcept} defaultOpen />
+                  </div>
+                )}
               </div>
             </motion.div>
           )}
@@ -2212,6 +2400,13 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
           )}
         </EffectBoundary>
       </div>
+
+      <PromptInspector
+        open={promptOpen}
+        onClose={() => setPromptOpen(false)}
+        prompt={inspectorPrompt}
+        writingProfile={writingProfileFor(settings)}
+      />
     </aside>
   )
 }

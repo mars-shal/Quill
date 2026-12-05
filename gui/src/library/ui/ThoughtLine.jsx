@@ -84,6 +84,11 @@ export default function ThoughtLine({
   renderLabel,
   glyph = 'sparkle',
   steps = EMPTY_STEPS,
+  // Durations measured by the backend, one per step. A finished trace has no
+  // live clock to derive them from — `useStepTimes` would report 0.0s for the
+  // last row — so a caller that kept the engine's `took` values passes them
+  // here. `null`/`undefined` keeps the old client-side behaviour.
+  stepTimes: providedStepTimes = null,
   collapsible = true,
   collapseOnSettle = true,
   defaultOpen = true,
@@ -108,7 +113,8 @@ export default function ThoughtLine({
   const [autoSettled, setAutoSettled] = useState(false);
   const [open, setOpen] = useState(defaultOpen);
   const isWorking = working && !autoSettled;
-  const stepTimes = useStepTimes(steps.length, isWorking);
+  const measuredTimes = useStepTimes(steps.length, isWorking);
+  const stepTimes = Array.isArray(providedStepTimes) ? providedStepTimes : measuredTimes;
   const doneText = doneLabel || (showTimer ? 'Thought for' : 'Done thinking');
   const hasTrace = steps.length > 0;
   const depth = reduce ? Math.min(breathDepth, 0.2) : breathDepth;

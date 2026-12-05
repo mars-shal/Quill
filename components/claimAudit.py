@@ -17,6 +17,11 @@ from typing import Callable
 
 from utilis.embeddings import Embedder
 
+try:  # Optional: repairs the loose JSON that small models actually emit.
+    import json_repair as _json_repair
+except Exception:  # pragma: no cover - dependency is optional
+    _json_repair = None
+
 _HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 _WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’.-]*")
@@ -202,3 +207,76 @@ def audit(
         "summary": summary,
         "passages": len(passages),
     }
+
+
+_JUDGE_VERDICTS = ("supported", "partial", "contradicted", "not_found")
+
+
+def _judge_prompt(claim: dict, support: list[dict], max_passages: int) -> str:
+    lines = [
+        "Decide whether the passages below agree with the claim.",
+        "Return JSON only, with this shape:",
+        '{"verdict": "supported" | "partial" | "contradicted" | "not_found", "reason": "..."}',
+        "",
+        f"Claim: {str(claim.get('text') or '').strip()}",
+        "",
+        "Passages:",
+    ]
+    for index, item in enumerate(support[:max_passages], 1):
+        title = str(item.get("title") or "").strip()
+        url = str(item.get("url") or "").strip()
+        source = str(item.get("source_id") or item.get("passage_id") or "").strip()
+        header = " ".join(part for part in (title, f"({source})" if source else "", url) if part)
+        lines.append(f"[{index}] {header}".rstrip())
+        lines.append(str(item.get("text") or "").strip())
+    lines.extend([
+        "",
+        "Use 'contradicted' only when a passage states the opposite of the claim.",
+        "Use 'not_found' when the passages do not address the claim.",
+        "JSON:",
+    ])
+    return "\n".join(lines)
+
+
+def _parse_verdict(raw: object) -> str | None:
+    """Pull a known verdict out of a model reply, or return None."""
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    verdict: object = None
+    if _json_repair is not None:
+        try:
+            data = _json_repair.loads(text)
+            if isinstance(data, dict):
+                verdict = data.get("verdict")
+        except Exception:
+            verdict = None
+    if not isinstance(verdict, str):
+        match = re.search(
+            r"""["']?verdict["']?\s*[:=]\s*["']?([A-Za-z_]+)""",
+            text,
+            re.IGNORECASE,
+        )
+        verdict = match.group(1) if match else None
+    if not isinstance(verdict, str):
+        return None
+    verdict = verdict.strip().lower()
+    return verdict if verdict in _JUDGE_VERDICTS else None
+
+
+def judge_with_agent(agent, max_passages: int = 3) -> Callable[[dict, list[dict]], str | None]:
+    """Build a judge callback backed by an agent exposing ``.Quill``.
+
+    The returned callable never raises: any model or parse failure becomes
+    ``None`` so the deterministic verdict is kept.
+    """
+
+    def judge(claim: dict, support: list[dict]) -> str | None:
+        try:
+            prompt = _judge_prompt(claim, support, max_passages)
+            raw = agent.Quill(prompt, temperature=0)
+            return _parse_verdict(raw)
+        except Exception:
+            return None
+
+    return judge

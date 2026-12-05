@@ -18,6 +18,9 @@ def main() -> int:
     check("RapidOCR 3.x object", _result_texts(type("R", (), {"txts": ["alpha", "beta"]})()) == ["alpha", "beta"])
     check("dict payload", _result_texts({"txts": ["gamma"]}) == ["gamma"])
     check("empty payload", _result_texts([]) == [])
+    import utilis.ocr as ocr_mod
+    _real_backend = ocr_mod.backend
+    ocr_mod.backend = lambda: None
     try:
         extract_pdf_text(b"%PDF-1.4\n")
         check("missing backend raises", False, "returned instead of raising")
@@ -25,6 +28,8 @@ def main() -> int:
         check("missing backend raises", True)
     except Exception as exc:
         check("missing backend raises", False, f"{type(exc).__name__}: {exc}")
+    finally:
+        ocr_mod.backend = _real_backend
     try:
         extract_pdf_text(b"not a pdf")
         check("non-PDF rejected", False, "returned instead of raising")

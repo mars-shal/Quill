@@ -1,0 +1,230 @@
+[
+  {
+    "id": "c01",
+    "claim": "Green roofs reduce rooftop temperature by 5 C in summer.",
+    "passages": [
+      {
+        "id": "c01-p1",
+        "source_id": "src-roof-study",
+        "title": "Green roof cooling study",
+        "text": "Green roofs reduce rooftop temperature by 5 C in summer."
+      },
+      {
+        "id": "c01-p2",
+        "source_id": "src-city-report",
+        "title": "Municipal heat report",
+        "text": "A green roof reduces rooftop temperature by 5 C during summer."
+      }
+    ],
+    "expected": "consensus"
+  },
+  {
+    "id": "c02",
+    "claim": "The city bylaw requires green roofs on new commercial buildings.",
+    "passages": [
+      {
+        "id": "c02-p1",
+        "source_id": "src-bylaw-text",
+        "title": "Green roof bylaw",
+        "text": "The city bylaw requires green roofs on new commercial buildings."
+      },
+      {
+        "id": "c02-p2",
+        "source_id": "src-planning-notes",
+        "title": "Planning department notes",
+        "text": "City bylaws require green roofs on commercial buildings constructed after 2010."
+      }
+    ],
+    "expected": "consensus"
+  },
+  {
+    "id": "c03",
+    "claim": "Rooftop solar panels cut building energy costs by 30 percent.",
+    "passages": [
+      {
+        "id": "c03-p1",
+        "source_id": "src-solar-review",
+        "title": "Solar retrofit review",
+        "text": "Rooftop solar panels cut building energy costs by 30 percent."
+      },
+      {
+        "id": "c03-p2",
+        "source_id": "src-utility-brief",
+        "title": "Utility program brief",
+        "text": "Solar panels on rooftops cut building energy costs by 30 percent each year."
+      }
+    ],
+    "expected": "consensus"
+  },
+  {
+    "id": "c04",
+    "claim": "Planting street trees lowers summer air temperature near sidewalks.",
+    "passages": [
+      {
+        "id": "c04-p1",
+        "source_id": "src-urban-forest",
+        "title": "Urban forest field trial",
+        "text": "Planting street trees lowers summer air temperature near sidewalks."
+      },
+      {
+        "id": "c04-p2",
+        "source_id": "src-transit-news",
+        "title": "Transit maintenance news",
+        "text": "Bicycle lanes need repainting every few years."
+      }
+    ],
+    "expected": "single_source"
+  },
+  {
+    "id": "c05",
+    "claim": "Annual maintenance of an intensive roof costs about 2000 dollars.",
+    "passages": [
+      {
+        "id": "c05-p1",
+        "source_id": "src-cost-guide",
+        "title": "Roof cost guide",
+        "text": "Annual maintenance of an intensive roof costs about 2000 dollars."
+      },
+      {
+        "id": "c05-p2",
+        "source_id": "src-transit-news",
+        "title": "Transit maintenance news",
+        "text": "Bicycle lanes need repainting every few years."
+      }
+    ],
+    "expected": "single_source"
+  },
+  {
+    "id": "c06",
+    "claim": "The municipal policy bans plastic bags at grocery checkouts.",
+    "passages": [
+      {
+        "id": "c06-p1",
+        "source_id": "src-policy-page",
+        "title": "Municipal policy page",
+        "text": "The municipal policy bans plastic bags at grocery checkouts."
+      },
+      {
+        "id": "c06-p2",
+        "source_id": "src-transit-news",
+        "title": "Transit maintenance news",
+        "text": "Bicycle lanes need repainting every few years."
+      }
+    ],
+    "expected": "single_source"
+  },
+  {
+    "id": "c07",
+    "claim": "Bananas orbit the moon every Tuesday according to the lunar survey.",
+    "passages": [
+      {
+        "id": "c07-p1",
+        "source_id": "src-roof-study",
+        "title": "Green roof cooling study",
+        "text": "Green roofs reduce rooftop temperature by 5 C in summer."
+      },
+      {
+        "id": "c07-p2",
+        "source_id": "src-solar-review",
+        "title": "Solar retrofit review",
+        "text": "Rooftop solar panels cut building energy costs by 30 percent."
+      }
+    ],
+    "expected": "unsupported"
+  },
+  {
+    "id": "c08",
+    "claim": "Green roofs reduce rooftop temperature by 9 C in summer.",
+    "passages": [
+      {
+        "id": "c08-p1",
+        "source_id": "src-roof-study",
+        "title": "Green roof cooling study",
+        "text": "Green roofs reduce rooftop temperature by 5 C in summer."
+      },
+      {
+        "id": "c08-p2",
+        "source_id": "src-city-report",
+        "title": "Municipal heat report",
+        "text": "A green roof reduces rooftop temperature by 5 C during summer."
+      }
+    ],
+    "expected": "unsupported"
+  },
+  {
+    "id": "c09",
+    "claim": "Green roofs increase rooftop temperature by 5 C in summer.",
+    "passages": [
+      {
+        "id": "c09-p1",
+        "source_id": "src-roof-study",
+        "title": "Green roof cooling study",
+        "text": "Green roofs reduce rooftop temperature by 5 C in summer."
+      },
+      {
+        "id": "c09-p2",
+        "source_id": "src-city-report",
+        "title": "Municipal heat report",
+        "text": "A green roof reduces rooftop temperature by 5 C during summer."
+      }
+    ],
+    "expected": "contradicted"
+  },
+  {
+    "id": "c10",
+    "claim": "The city bylaw forbids green roofs on new commercial buildings.",
+    "passages": [
+      {
+        "id": "c10-p1",
+        "source_id": "src-bylaw-text",
+        "title": "Green roof bylaw",
+        "text": "The city bylaw requires green roofs on new commercial buildings."
+      },
+      {
+        "id": "c10-p2",
+        "source_id": "src-planning-notes",
+        "title": "Planning department notes",
+        "text": "City bylaws require green roofs on commercial buildings constructed after 2010."
+      }
+    ],
+    "expected": "contradicted"
+  },
+  {
+    "id": "c11",
+    "claim": "Rooftop solar panels raise building energy costs by 30 percent.",
+    "passages": [
+      {
+        "id": "c11-p1",
+        "source_id": "src-solar-review",
+        "title": "Solar retrofit review",
+        "text": "Rooftop solar panels cut building energy costs by 30 percent."
+      },
+      {
+        "id": "c11-p2",
+        "source_id": "src-utility-brief",
+        "title": "Utility program brief",
+        "text": "Solar panels on rooftops cut building energy costs by 30 percent each year."
+      }
+    ],
+    "expected": "contradicted"
+  },
+  {
+    "id": "c12",
+    "claim": "Planting street trees increases summer air temperature near sidewalks.",
+    "passages": [
+      {
+        "id": "c12-p1",
+        "source_id": "src-urban-forest",
+        "title": "Urban forest field trial",
+        "text": "Planting street trees lowers summer air temperature near sidewalks."
+      },
+      {
+        "id": "c12-p2",
+        "source_id": "src-heat-brief",
+        "title": "Neighbourhood heat brief",
+        "text": "Street trees lower summer air temperature near sidewalks."
+      }
+    ],
+    "expected": "contradicted"
+  }
+]

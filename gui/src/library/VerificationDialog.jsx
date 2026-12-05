@@ -1,11 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import { ModalLayer } from '../ModalLayer.jsx'
 import { Icon } from '../Icon.jsx'
-import { verifyText } from '../platform/store.js'
+import { auditText, verifyText } from '../platform/store.js'
 import { notify } from './toast.js'
 
+// Claims get the same pill styling as citations, mapped onto the statuses the
+// dialog already has colours for rather than adding new ones.
+const VERDICT_STATUS = {
+  consensus: 'verified',
+  supported: 'verified',
+  single_source: 'probable',
+  partial: 'probable',
+  unsupported: 'not_found',
+  contradicted: 'not_found',
+  not_found: 'not_found',
+}
+
+const MAX_CLAIMS = 40
+
 /**
- * Citation and plagiarism verification for the open draft.
+ * Citation, claim-support and plagiarism verification for the open draft.
  *
  * The checks are slow because they are real: DOIs are resolved against
  * Crossref and OpenAlex, works are enriched with institutions and ORCID
@@ -13,14 +27,18 @@ import { notify } from './toast.js'
  * Wikipedia. The dialog never edits the document; it reports what it found so
  * the reader can decide what to keep.
  */
-export function VerificationDialog({ text, onClose }) {
+export function VerificationDialog({ text, documentId, onClose }) {
   const [state, setState] = useState('loading')
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
+  const [auditResult, setAuditResult] = useState(null)
+  const [auditState, setAuditState] = useState('loading')
 
   useEffect(() => {
     let cancelled = false
     setState('loading')
+    setAuditResult(null)
+    setAuditState('loading')
     verifyText({ text })
       .then((data) => {
         if (cancelled) return
@@ -34,8 +52,20 @@ export function VerificationDialog({ text, onClose }) {
         notify(message)
         setState('error')
       })
+    // Independent of the citation check, so a slow or failing audit never
+    // delays the results the reader is waiting on.
+    auditText({ text, documentId })
+      .then((data) => {
+        if (cancelled) return
+        setAuditResult(data && typeof data === 'object' ? data : null)
+        setAuditState('ready')
+      })
+      .catch(() => {
+        if (cancelled) return
+        setAuditState('error')
+      })
     return () => { cancelled = true }
-  }, [text])
+  }, [text, documentId])
 
   const checks = [...(result?.citations || []), ...(result?.reference_lines || [])]
   const verified = checks.filter((item) => item.status === 'verified').length
@@ -81,6 +111,45 @@ export function VerificationDialog({ text, onClose }) {
                 <div><span>Passages flagged</span><strong className={flagged ? 'is-bad' : ''}>{flagged}<em> / {checked}</em></strong></div>
                 <div><span>Links reachable</span><strong>{(result.url_checks || []).filter((item) => item.status === 'reachable').length}<em> / {(result.url_checks || []).length}</em></strong></div>
               </div>
+
+              <h3 className="verify-heading">Claims</h3>
+              {auditState === 'loading' && (
+                <p className="verify-note">Checking claims against the stored sources…</p>
+              )}
+              {auditState === 'error' && (
+                <p className="verify-note">The claim audit could not be completed for this draft.</p>
+              )}
+              {auditState === 'ready' && Number(auditResult?.summary?.claims || 0) === 0 && (
+                <p className="verify-note">No claims could be checked.</p>
+              )}
+              {auditState === 'ready' && Number(auditResult?.summary?.claims || 0) > 0 && (
+                <div className="verify-matches" style={{ maxHeight: 280, overflowY: 'auto' }}>
+                  {(auditResult.claims || []).slice(0, MAX_CLAIMS).map((claim, index) => {
+                    const top = (claim.support || [])[0]
+                    const verdict = String(claim.verdict || 'unsupported')
+                    const status = VERDICT_STATUS[verdict] || 'probable'
+                    const snippet = String(top?.text || '')
+                    return (
+                      <div className="verify-match" key={claim.id || index}>
+                        <p>{claim.text}</p>
+                        <small>
+                          <span className={`verify-status is-${status}`}>{verdict.replace(/_/g, ' ')}</span>
+                          {' · '}{Number(claim.source_count || 0)} source{Number(claim.source_count || 0) === 1 ? '' : 's'}
+                          {top?.title ? ` · ${top.title}` : ''}
+                        </small>
+                        {snippet && (
+                          <small className="verify-osint" style={{ display: 'block', marginTop: 4 }}>
+                            {snippet.length > 160 ? `${snippet.slice(0, 160)}…` : snippet}
+                          </small>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+              {auditState === 'ready' && (auditResult?.claims || []).length > MAX_CLAIMS && (
+                <p className="verify-note">Showing the first {MAX_CLAIMS} of {(auditResult.claims || []).length} claims.</p>
+              )}
 
               <h3 className="verify-heading">Citations</h3>
               {!checks.length ? (
