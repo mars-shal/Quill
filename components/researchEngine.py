@@ -541,10 +541,29 @@ class ResearchEngine:
             f"[{p['title']}] {p['snippet']}\n{p['text']}" for p in pages
         )
 
+    @staticmethod
+    def _source_key(page: dict) -> str:
+        """Canonical identity for a source: DOI, then title, then URL.
+
+        The same paper is routinely served from three mirrors; counting URLs
+        would let one work satisfy the six-PDF target three times.
+        """
+        doi = str(page.get("doi") or "").strip().lower()
+        if doi:
+            return "doi:" + doi
+        title = re.sub(r"[^a-z0-9]+", " ", str(page.get("title") or "").lower()).strip()
+        if len(title) >= 20:
+            return "title:" + title[:160]
+        return "url:" + str(page.get("url") or "").strip().lower()
+
     @classmethod
     def _usable_pdf(cls, page: dict) -> bool:
         """A PDF counts only when it produced enough text to be evidence."""
         return bool(page.get("is_pdf")) and len(str(page.get("text") or "").strip()) >= cls.MIN_PDF_TEXT
+
+    @classmethod
+    def _unique_pdf_count(cls, pages: list[dict]) -> int:
+        return len({cls._source_key(page) for page in pages if cls._usable_pdf(page)})
 
     @staticmethod
     def _source_rows(pages: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -572,9 +591,10 @@ class ResearchEngine:
                 )
             except ValueError:
                 continue
-            if source.id in seen:
+            key = ResearchEngine._source_key(page)
+            if key in seen:
                 continue
-            seen.add(source.id)
+            seen.add(key)
             sources.append(source.to_dict())
             passages.extend(p.to_dict() for p in build_passages(source))
         return sources, passages
@@ -917,7 +937,8 @@ class ResearchEngine:
         payload["sources"] = source_rows
         payload["passages"] = passage_rows
         payload["evidence"] = {
-            "pdf_sources": sum(1 for p in pages if self._usable_pdf(p)),
+            "pdf_sources": self._unique_pdf_count(pages),
+            "pdf_pages": sum(1 for p in pages if p.get("is_pdf")),
             "source_count": len(source_rows),
             "passage_count": len(passage_rows),
             "min_pdf_sources": self.min_pdf_sources,
@@ -1866,7 +1887,7 @@ Respond with JSON only:
         if not getattr(self, "dork", False) or getattr(self, "min_pdf_sources", 0) <= 0:
             return pages
         target = int(getattr(self, "min_pdf_sources", 0))
-        current = sum(1 for page in pages if self._usable_pdf(page))
+        current = self._unique_pdf_count(pages)
         if current >= target:
             return pages
         seen = {page.get("url") for page in pages if page.get("url")}
@@ -1888,7 +1909,7 @@ Respond with JSON only:
                 added = self._crawl_within(queries, seen=seen, page_cap=cap)
                 pages.extend(added)
                 seen.update(page.get("url") for page in added if page.get("url"))
-                current = sum(1 for page in pages if self._usable_pdf(page))
+                current = self._unique_pdf_count(pages)
                 logger.info(
                     "pdf rescue attempt={} pdf_sources={}/{} pages={}",
                     attempts + 1, current, target, len(pages),

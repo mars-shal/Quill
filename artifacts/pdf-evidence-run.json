@@ -1,28 +1,21 @@
 {
   "topic": "green roofs urban heat island mitigation",
-  "elapsed_s": 94.0,
+  "elapsed_s": 74.9,
   "pages": 11,
-  "usable_pdfs": 7,
+  "pdf_pages": 8,
+  "usable_pdfs": 6,
   "pdf_flags": [
-    {
-      "url": "https://www.epa.gov/sites/default/files/2017-05/documents/reducing_urban_heat_islands_ch_3.pdf",
-      "title": "Reducing Urban Heat Islands - Green roofs - EPA",
-      "chars": 8000,
-      "is_pdf": true,
-      "ocr": false,
-      "ocr_error": ""
-    },
-    {
-      "url": "https://sites.bu.edu/efm/files/2016/02/The-effectiveness-of-cool-and-green-roofs-as-urban-heat-island-mitigation-strategies.pdf",
-      "title": "The effectiveness of cool and green roofs as urban heat island ...",
-      "chars": 8000,
-      "is_pdf": true,
-      "ocr": false,
-      "ocr_error": ""
-    },
     {
       "url": "https://www.coolrooftoolkit.org/wp-content/uploads/2015/07/Bou-Zeid-Effectiveness-of-Cool-Roofs-for-UHIM.pdf",
       "title": "The effectiveness of cool and green roofs as urban heat island ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
+      "url": "https://www.epa.gov/sites/default/files/2017-05/documents/reducing_urban_heat_islands_ch_3.pdf",
+      "title": "Reducing Urban Heat Islands - Green roofs - EPA",
       "chars": 8000,
       "is_pdf": true,
       "ocr": false,
@@ -53,20 +46,37 @@
       "ocr_error": ""
     },
     {
+      "url": "https://sites.bu.edu/efm/files/2016/02/The-effectiveness-of-cool-and-green-roofs-as-urban-heat-island-mitigation-strategies.pdf",
+      "title": "The effectiveness of cool and green roofs as urban heat island ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
+    },
+    {
       "url": "https://civil.utm.my/wp-content/uploads/2016/12/Urban-Heat-Island-Mitigation-by-Introducing-Green-Roof-System.pdf",
       "title": "Urban Heat Island Mitigation by Introducing Green Roof System",
       "chars": 8000,
       "is_pdf": true,
       "ocr": false,
       "ocr_error": ""
+    },
+    {
+      "url": "https://www.cedengineering.com/userfiles/C02-099.pdf",
+      "title": "Urban Heat Island Mitigation: The Roles Of Landscapes And Green ...",
+      "chars": 8000,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": ""
     }
   ],
-  "sources": 11,
-  "passages": 55,
+  "sources": 9,
+  "passages": 47,
   "evidence": {
-    "pdf_sources": 7,
-    "source_count": 11,
-    "passage_count": 55,
+    "pdf_sources": 6,
+    "pdf_pages": 8,
+    "source_count": 9,
+    "passage_count": 47,
     "min_pdf_sources": 6
   }
 }

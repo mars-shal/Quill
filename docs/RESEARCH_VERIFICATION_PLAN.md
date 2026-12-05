@@ -117,7 +117,7 @@ Report   {sources, passages, claims, references, structure, readability, trace}
 - `components/orchestrator.py`: evidence now carries `pdf_sources`, `source_count` and `passage_count`.
 - `pyproject.toml`: optional `ocr` group (`rapidocr`, `pypdfium2`, `pytesseract`).
 
-**M1 live validation (2026-12-05):** green-roof topic produced **7 usable PDFs, 11 sources and 55 passages in 94 s** (`artifacts/pdf-evidence-run.json`). The first attempt stopped at 3 PDFs because SearXNG's Brave engine returned `http:///go/v1/<token>` URLs with no host; those malformed hits now fail the URL check and no longer consume crawl slots.
+**M1 live validation (2026-12-05):** the green-roof topic produced **6 unique usable PDFs (8 PDF URLs), 9 sources and 47 passages in 75 s** (`artifacts/pdf-evidence-run.json`). Sources are deduped by DOI, then normalised title, then URL, so mirrors of the same paper do not inflate the count. The first attempt stopped at 3 PDFs because SearXNG's Brave engine returned `http:///go/v1/<token>` URLs with no host; those malformed hits now fail the URL check and no longer consume crawl slots.
 
 **M1 still open:** passage-level writer retrieval; installing the OCR extra and testing a scanned fixture.
 
