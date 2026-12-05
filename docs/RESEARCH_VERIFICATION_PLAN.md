@@ -193,6 +193,12 @@ Report   {sources, passages, claims, references, structure, readability, trace}
 - **Paywalls:** abstract-only sources should be marked `abstract` and counted separately; never treat an abstract as full support.
 - **Recency:** add publication year and a recency filter, but do not equate new with good.
 
+## Decisions (2026-12-05)
+
+- **OCR backend:** RapidOCR (ONNX) as the primary backend — pip-installable, no system binary, works inside the existing PyInstaller sidecar, and supports Python 3.14 (`rapidocr>=3.10`). Tesseract remains an optional higher-accuracy backend behind the same interface if it is installed. If neither is available, mark the PDF `ocr_unavailable`; never silently drop it.
+- **Claim audit:** flag-only. The audit reports `supported`, `single_source`, `consensus`, `contradicted` or `not_found`, with passage links; it does not rewrite or remove claims.
+- **Reference quality:** combine OpenAlex `2yr_mean_citedness`, `cited_by_count` and publication year; show the raw values. Enforce the minimum for thesis and paper, warn for reports, and leave meeting/essay/proposal/chapter unenforced.
+
 ## Open questions
 
 1. OCR packaging: bundle Tesseract, require it, or add an ONNX OCR backend?
