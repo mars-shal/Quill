@@ -38,6 +38,8 @@ from utilis.coverage import (
     ranked_missing_terms,
 )
 from utilis.embeddings import Embedder
+from utilis.ocr import OCRUnavailable, extract_pdf_text
+from utilis.passages import Source, build_passages
 from utilis.drift import detect_drift
 from utilis.model import Agent
 from utilis.pydanticModels import OracleDecision, ResearchPlan, ResearchStrategy, ScoutReport
@@ -447,6 +449,11 @@ class ResearchEngine:
     # research run for minutes while the rest of the plan waits.
     MAX_PDF_BYTES = 12 * 1024 * 1024
     PDF_DEADLINE_SECONDS = 25
+    # A PDF below this many extracted characters is treated as scanned and
+    # handed to OCR. A short genuine PDF (a one-page brief) still qualifies.
+    MIN_PDF_TEXT = 200
+    # Extra pages the PDF rescue lane may add beyond the normal ceiling.
+    PDF_RESCUE_PAGE_BUDGET = 12
 
     def __init__(
         self,
@@ -467,6 +474,7 @@ class ResearchEngine:
         max_question_rounds: int = 1,
         dork: bool | None = None,
         dork_queries: int | None = None,
+        min_pdf_sources: int | None = None,
     ):
         self.agent = agent if agent is not None else Agent()
         self.embedder = embedder if embedder is not None else Embedder.get()
@@ -495,6 +503,16 @@ class ResearchEngine:
             self.dork_queries = max(0, int(dork_queries))
         except (TypeError, ValueError):
             self.dork_queries = 2
+        if min_pdf_sources is None:
+            try:
+                min_pdf_sources = int(os.environ.get("QUILL_MIN_PDF_SOURCES", "6"))
+            except (TypeError, ValueError):
+                min_pdf_sources = 6
+        self.min_pdf_sources = max(0, int(min_pdf_sources))
+        # Set by _fetch, read by _crawl_node. Kept on the instance because the
+        # fetch signature is shared by HTML and PDF paths and callers depend on
+        # a plain string return.
+        self._last_fetch: dict = {}
         self.QUESTION_DUP_THRESHOLD = 0.6
         self._asked_question_tokens: list[set[str]] = []
         self._question_rounds = 0
@@ -522,6 +540,44 @@ class ResearchEngine:
         return "\n\n".join(
             f"[{p['title']}] {p['snippet']}\n{p['text']}" for p in pages
         )
+
+    @classmethod
+    def _usable_pdf(cls, page: dict) -> bool:
+        """A PDF counts only when it produced enough text to be evidence."""
+        return bool(page.get("is_pdf")) and len(str(page.get("text") or "").strip()) >= cls.MIN_PDF_TEXT
+
+    @staticmethod
+    def _source_rows(pages: list[dict]) -> tuple[list[dict], list[dict]]:
+        """Build stable source and passage rows for verification."""
+        sources: list[dict] = []
+        passages: list[dict] = []
+        seen: set[str] = set()
+        for page in pages:
+            try:
+                year = page.get("year")
+                year = int(year) if year not in (None, "") else None
+            except (TypeError, ValueError):
+                year = None
+            try:
+                source = Source.build(
+                    url=str(page.get("url") or ""),
+                    doi=str(page.get("doi") or ""),
+                    title=str(page.get("title") or ""),
+                    kind="pdf" if page.get("is_pdf") else "web",
+                    is_pdf=bool(page.get("is_pdf")),
+                    ocr=bool(page.get("ocr")),
+                    venue=str(page.get("venue") or ""),
+                    year=year,
+                    text=str(page.get("text") or ""),
+                )
+            except ValueError:
+                continue
+            if source.id in seen:
+                continue
+            seen.add(source.id)
+            sources.append(source.to_dict())
+            passages.extend(p.to_dict() for p in build_passages(source))
+        return sources, passages
 
     # --- run -----------------------------------------------------------------
     # --- quality gate ---------------------------------------------------------
@@ -663,6 +719,10 @@ class ResearchEngine:
                 )
             )
 
+        # The dork lane is best-effort; this is the bounded top-up that makes
+        # "at least six PDFs on the topic" a target instead of a hope.
+        pages = self._ensure_pdf_sources(pages, concept, prompt)
+
         status, summary, coverage, answers = "continue", "", 0.0, {}
         used_iterations = 0
         for i in range(self.max_iterations):
@@ -763,6 +823,11 @@ class ResearchEngine:
             pages.extend(added)
             assessment = self.assess(concept, pages)
             low_research = self._needs_rescue(assessment, self.min_research_quality)
+        # Gap/rescue rounds can add web pages without adding PDFs; top up once
+        # more and re-assess against the final page set.
+        pages = self._ensure_pdf_sources(pages, concept, prompt)
+        assessment = self.assess(concept, pages)
+        low_research = self._needs_rescue(assessment, self.min_research_quality)
         if low_research:
             logger.warning(
                 "research gate: quality={} relevant_pages={} after rescue round "
@@ -828,6 +893,10 @@ class ResearchEngine:
                     "url": p["url"],
                     "snippet": p["snippet"],
                     "chars": len(p["text"]),
+                    "is_pdf": bool(p.get("is_pdf")),
+                    "ocr": bool(p.get("ocr")),
+                    "ocr_error": str(p.get("ocr_error") or ""),
+                    "content_type": str(p.get("content_type") or ""),
                 }
                 for p in pages
             ],
@@ -843,6 +912,15 @@ class ResearchEngine:
             "iterations": used_iterations,
             "drift": drift,
             "corpus": corpus_text,
+        }
+        source_rows, passage_rows = self._source_rows(pages)
+        payload["sources"] = source_rows
+        payload["passages"] = passage_rows
+        payload["evidence"] = {
+            "pdf_sources": sum(1 for p in pages if self._usable_pdf(p)),
+            "source_count": len(source_rows),
+            "passage_count": len(passage_rows),
+            "min_pdf_sources": self.min_pdf_sources,
         }
         if unique_id:
             self.db.set(f"research:{unique_id}", payload)
@@ -1363,6 +1441,7 @@ Respond with JSON only:
                     entity[:80], hit["url"],
                 )
                 continue
+            fetched = getattr(self, "_last_fetch", {}) or {}
             pages.append(
                 {
                     "level": level,
@@ -1371,6 +1450,10 @@ Respond with JSON only:
                     "url": hit["url"],
                     "snippet": hit["snippet"],
                     "text": text,
+                    "is_pdf": bool(fetched.get("is_pdf")),
+                    "ocr": bool(fetched.get("ocr")),
+                    "ocr_error": str(fetched.get("ocr_error") or ""),
+                    "content_type": str(fetched.get("content_type") or ""),
                 }
             )
         for sub in node.sub_queries:
@@ -1760,6 +1843,64 @@ Respond with JSON only:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read()
 
+    def _pdf_rescue_queries(self, concept: str, prompt: str = "", attempt: int = 0) -> list[str]:
+        """One focused `filetype:pdf` query per rescue attempt."""
+        base = _DORK_OPERATOR.sub(" ", str(concept or ""))
+        base = re.sub(r"[\"()\[\]]", " ", base)
+        base = " ".join(base.split())
+        if len(base) < 8:
+            return []
+        qualifiers = ("review", "study", "report", "assessment", "journal article")
+        return [f"{base[:110]} {qualifiers[attempt % len(qualifiers)]} filetype:pdf"]
+
+    def _ensure_pdf_sources(self, pages: list[dict], concept: str, prompt: str = "") -> list[dict]:
+        """Best-effort lane that adds PDF sources until the target is met.
+
+        The page ceiling is a cost bound, not a promise that the first plan
+        found documents. Each round is capped, the overflow is bounded by
+        `PDF_RESCUE_PAGE_BUDGET`, and a shortfall is logged rather than hidden.
+        """
+        if not getattr(self, "dork", False) or getattr(self, "min_pdf_sources", 0) <= 0:
+            return pages
+        target = int(getattr(self, "min_pdf_sources", 0))
+        current = sum(1 for page in pages if self._usable_pdf(page))
+        if current >= target:
+            return pages
+        seen = {page.get("url") for page in pages if page.get("url")}
+        previous_ceiling = int(getattr(self, "max_pages_total", 32))
+        budget = int(getattr(self, "PDF_RESCUE_PAGE_BUDGET", 12))
+        hard_ceiling = previous_ceiling + budget
+        self.max_pages_total = hard_ceiling
+        attempts = 0
+        try:
+            while current < target and attempts < 3 and len(pages) < hard_ceiling:
+                queries = self._pdf_rescue_queries(concept, prompt, attempt=attempts)
+                if not queries:
+                    break
+                remaining = max(0, hard_ceiling - len(pages))
+                if remaining <= 0:
+                    break
+                cap = min(remaining, max(2, (target - current) * 2))
+                before = current
+                added = self._crawl_within(queries, seen=seen, page_cap=cap)
+                pages.extend(added)
+                seen.update(page.get("url") for page in added if page.get("url"))
+                current = sum(1 for page in pages if self._usable_pdf(page))
+                logger.info(
+                    "pdf rescue attempt={} pdf_sources={}/{} pages={}",
+                    attempts + 1, current, target, len(pages),
+                )
+                if current == before:
+                    attempts += 1
+        finally:
+            self.max_pages_total = previous_ceiling
+        if current < target:
+            logger.warning(
+                "pdf shortfall: {}/{} PDF sources for {!r}; web pages still used",
+                current, target, concept[:80],
+            )
+        return pages
+
     def _dork_queries(self, queries: list[str], concept: str) -> list[str]:
         """Build capped `filetype:pdf` variants of the plan's best queries.
 
@@ -1829,14 +1970,41 @@ Respond with JSON only:
             logger.debug("pdf extraction failed: {}: {}", type(exc).__name__, exc)
             return ""
 
+    def _ocr_if_needed(self, data: bytes, text: str) -> str:
+        """Use OCR only when the PDF text layer is missing or too thin."""
+        if len((text or "").strip()) >= self.MIN_PDF_TEXT:
+            return text
+        try:
+            result = extract_pdf_text(data)
+        except OCRUnavailable:
+            self._last_fetch["ocr_error"] = "ocr_unavailable"
+            return text
+        except Exception as exc:  # a bad scan must not fail the research run
+            self._last_fetch["ocr_error"] = f"{type(exc).__name__}: {exc}"[:120]
+            logger.debug("ocr failed: {}: {}", type(exc).__name__, exc)
+            return text
+        if result.get("text"):
+            self._last_fetch["ocr"] = True
+            return str(result["text"])
+        self._last_fetch["ocr_error"] = "ocr_empty"
+        return text
+
     @timed("ResearchEngine._fetch")
     def _fetch(self, url: str, max_chars: int = 8000) -> str:
+        self._last_fetch = {"is_pdf": False, "ocr": False, "ocr_error": "", "content_type": ""}
         try:
             # A `.pdf` path gets the bounded reader up front; anything else is
             # read normally and still checked for the magic bytes, because a PDF
             # can sit at a URL with no extension.
             if urllib.parse.urlparse(url).path.lower().endswith(".pdf"):
                 data = self._http_get_pdf(url)
+                if not data.startswith(b"%PDF"):
+                    self._last_fetch["content_type"] = "text/html"
+                    soup = BeautifulSoup(data, "html.parser")
+                    for tag in soup(["script", "style", "nav", "footer", "aside", "noscript"]):
+                        tag.decompose()
+                    return re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:max_chars]
+                self._last_fetch.update(is_pdf=True, content_type="application/pdf")
                 text = self._pdf_text(data)
                 # A PDF's xref usually sits at the end, so a body cut by the
                 # deadline cannot be read even when most of it arrived. One
@@ -1846,16 +2014,19 @@ Respond with JSON only:
                     logger.debug("pdf was truncated at {} bytes; retrying slower", len(data))
                     data = self._http_get_pdf(url, deadline=self.PDF_DEADLINE_SECONDS * 3)
                     text = self._pdf_text(data)
-                return text[:max_chars]
+                return self._ocr_if_needed(data, text)[:max_chars]
             data = self._http_get(url)
             if data.startswith(b"%PDF"):
-                return self._pdf_text(data)[:max_chars]
+                self._last_fetch.update(is_pdf=True, content_type="application/pdf")
+                return self._ocr_if_needed(data, self._pdf_text(data))[:max_chars]
+            self._last_fetch["content_type"] = "text/html"
             soup = BeautifulSoup(data, "html.parser")
             for tag in soup(["script", "style", "nav", "footer", "aside", "noscript"]):
                 tag.decompose()
             text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
             return text[:max_chars]
-        except Exception:
+        except Exception as exc:
+            logger.debug("fetch failed: {}: {}", type(exc).__name__, exc)
             return ""
 
     # --- validate + think ----------------------------------------------------

@@ -19,6 +19,9 @@ dependencies = [
 
 [project.optional-dependencies]
 scrapegraph = ["scrapegraphai>=1.0"]
+# OCR for scanned PDFs. RapidOCR is the primary backend (no system binary);
+# pytesseract is optional for machines that already have Tesseract.
+ocr = ["rapidocr>=3.10", "pypdfium2>=5.0", "pytesseract>=0.3.13"]
 # The evaluation harness uses an ONNX detector and a Hugging Face tokenizer;
 # torch is not required for inference.
 eval = ["transformers>=4.49", "onnxruntime>=1.18", "huggingface-hub>=0.24"]

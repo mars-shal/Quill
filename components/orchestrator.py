@@ -245,6 +245,9 @@ def _evidence_of(research: dict) -> dict:
         "relevant_pages": int(research.get("relevant_pages") or 0),
         "quality": float(research.get("quality") or 0.0),
         "page_titles": [p.get("title", "") for p in (research.get("pages") or [])],
+        "pdf_sources": int((research.get("evidence") or {}).get("pdf_sources") or 0),
+        "source_count": int((research.get("evidence") or {}).get("source_count") or 0),
+        "passage_count": int((research.get("evidence") or {}).get("passage_count") or 0),
     }
 
 

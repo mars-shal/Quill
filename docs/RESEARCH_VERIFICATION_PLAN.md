@@ -108,6 +108,17 @@ Report   {sources, passages, claims, references, structure, readability, trace}
    - Concept audit card before writing; prompt inspector drawer; draft concept review after.
    - Extend the existing `VerificationDialog` with claim support, consensus, contradictions and reference quality.
 
+## Progress (2026-12-05)
+
+**M1 foundation — done:**
+- `utilis/passages.py`: stable DOI/URL source IDs, passage IDs, chunking, offsets; 12/12 tests.
+- `utilis/ocr.py`: RapidOCR/Tesseract adapter with explicit `ocr_unavailable`; 7/7 tests.
+- `components/researchEngine.py`: PDF tagging (`is_pdf`, `ocr`, `ocr_error`, `content_type`), OCR fallback when text is thin, bounded 6-PDF rescue lane (`QUILL_MIN_PDF_SOURCES`, default 6), and `sources`/`passages`/`evidence` in the research payload.
+- `components/orchestrator.py`: evidence now carries `pdf_sources`, `source_count` and `passage_count`.
+- `pyproject.toml`: optional `ocr` group (`rapidocr`, `pypdfium2`, `pytesseract`).
+
+**M1 still open:** a live research run that proves six usable PDFs on a real topic; passage-level writer retrieval; installing the OCR extra and testing a scanned fixture.
+
 ## Milestones
 
 ### M1 — Source and passage foundation

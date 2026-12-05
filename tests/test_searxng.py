@@ -720,6 +720,12 @@ _re.use_questionary = False
 _re.max_iterations = 1
 _re.max_pages_total = 0
 _re.min_research_quality = 0.35
+_re.dork = False
+_re.dork_queries = 0
+_re.pages_per_query = 1
+_re.min_pdf_sources = 0
+_re.PDF_RESCUE_PAGE_BUDGET = 0
+_re._last_fetch = {}
 _re.planner = lambda concept, prompt="": (
     _run_seen.update(concept=concept, prompt=prompt)
     or RE.ResearchPlan.model_validate(
