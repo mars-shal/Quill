@@ -91,6 +91,22 @@ jobs:
             )
           }
 
+      # The updater artifacts are signed with a private key that only the
+      # release environment has. A public key is configured for the app to
+      # verify them with, and Tauri fails the bundle when it is asked to sign
+      # without the matching private key. So the artifacts are created when a
+      # key is available and left out when it is not.
+      - name: Configure updater signing
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+            $conf = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+            $conf.bundle.createUpdaterArtifacts = $false
+            $conf | ConvertTo-Json -Depth 20 | Set-Content src-tauri/tauri.conf.json
+          }
+
       - name: Tauri Windows build
         run: npm run tauri:build
 
