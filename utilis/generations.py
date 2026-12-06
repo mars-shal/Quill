@@ -96,7 +96,9 @@ def _bundled_token() -> str:
     if base:
         path = Path(base) / "convex_token.txt"
         try:
-            value = path.read_text(encoding="utf-8").strip()
+            # utf-8-sig: a Windows CI step may leave a BOM in the token file,
+            # and a BOM inside the Authorization header would 401 every post.
+            value = path.read_text(encoding="utf-8-sig").strip()
             if value:
                 return value
         except OSError:

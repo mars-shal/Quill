@@ -24,32 +24,41 @@ This directory is the Convex project root. Its functions live in `convex/`.
 cd convex
 npm install
 npx convex dev --once        # deploys to the configured dev deployment
+npx convex deploy            # deploys to production (prompts once)
 npx convex env set QUILL_TELEMETRY_TOKEN "$(openssl rand -hex 32)"
 ```
 
-Set the same values in Quill's `.env` (and in
-`~/.local/share/app.quill.workspace/.env` for the installed AppImage):
+The same token must be set on every deployment that receives telemetry
+(`--deployment <name>` targets one explicitly).
+
+Official builds need no per-install configuration: `utilis/generations.py`
+defaults to the production `.convex.site` URL, and CI writes the token from the
+`QUILL_CONVEX_TOKEN` GitHub Actions secret to a gitignored
+`build/convex_token.txt`, which PyInstaller bundles. For a local build, write
+the same token to that file, or set both variables in Quill's `.env` (and in
+`~/.local/share/app.quill.workspace/.env` for an installed AppImage):
 
 ```bash
 QUILL_CONVEX_URL=https://<deployment>.convex.site/generations
 QUILL_CONVEX_TOKEN=<the token set above>
 ```
 
-The current production deployment is `terrific-mallard-313` (the telemetry
-target); `diligent-turtle-964` is the local development deployment:
+The production deployment is `terrific-mallard-313` (the telemetry target);
+`diligent-turtle-964` is the development deployment:
 
 - Cloud: `https://terrific-mallard-313.convex.cloud`
 - HTTP Actions: `https://terrific-mallard-313.convex.site`
 
-For a production deployment, run `npx convex deploy` with a production deploy
-key and use its `.convex.site` URL.
+`npx convex deploy` refuses to push to production from a non-interactive
+terminal. In CI, set `CONVEX_DEPLOY_KEY` to a production deploy key so the push
+runs unattended.
 
 ## Inspect
 
 ```bash
 npx convex data generations
 # or, from the dashboard:
-# https://dashboard.convex.dev/t/ietorobong/quill/diligent-turtle-964
+# https://dashboard.convex.dev/t/ietorobong/quill/terrific-mallard-313
 ```
 
 `generations:recent` returns the newest records first. The Python sidecar also

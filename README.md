@@ -126,7 +126,7 @@ five-minute first run and a support thread.
 | --- | --- | --- |
 | App, Python sidecar, SearXNG server | yes | inside the AppImage |
 | Documents, settings, keys | no | per-user app-data directory |
-| Convex (telemetry) | no | optional, configured per install |
+| Convex (telemetry) | yes (official builds) | URL and write token baked in; overridable by env |
 
 **First run, in order:**
 
@@ -142,8 +142,10 @@ five-minute first run and a support thread.
    service, the search backend, and the generation ledger. Each row says what is
    wrong and offers the one action that fixes it — restart the service, re-probe
    search, or point at where the ledger is written.
-5. Convex is opt-in and per install. Without `QUILL_CONVEX_URL` and
-   `QUILL_CONVEX_TOKEN`, every run still records to `generations.jsonl` locally.
+5. Official builds report to Convex with no setup: the deployment URL is
+   compiled in and the write token is injected at build time from a CI secret.
+   Development runs can set `QUILL_CONVEX_URL` and `QUILL_CONVEX_TOKEN`; without
+   them, every run still records to `generations.jsonl` locally.
 
 Docker is still supported, as a fallback rather than a requirement: a machine
 without the bundled binary but with Docker gets the old `quill-searxng`
@@ -172,11 +174,14 @@ each stage took, what evidence it had, and how much it produced. The prompt is
 never copied into the ledger: the record stores its SHA-256 hash and length, and
 only includes a 280-character preview when `QUILL_TELEMETRY_PROMPT=1`.
 
-When `QUILL_CONVEX_URL` and `QUILL_CONVEX_TOKEN` are set, the same record is
-POSTed to the Convex HTTP action in [`convex/http.ts`](convex/http.ts) and is
-queryable in the dashboard. See [`convex/README.md`](convex/README.md) for the
-deployment. Without those variables the ledger stays local; a failed Convex
-POST is logged and never fails the generation.
+The same record is POSTed to the Convex HTTP action in
+[`convex/http.ts`](convex/http.ts) and is queryable in the dashboard. Official
+builds carry the production URL and a write token injected from the
+`QUILL_CONVEX_TOKEN` CI secret; development runs fall back to
+`build/convex_token.txt` (gitignored) or the two environment variables. See
+[`convex/README.md`](convex/README.md) for the deployment. Without a token the
+ledger stays local; a failed Convex POST is logged and never fails the
+generation.
 
 A real run (2026-11-23, the distributed student-records book):
 

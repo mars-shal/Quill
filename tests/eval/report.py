@@ -16,7 +16,7 @@ OUT = Path(__file__).parent / "out"
 def load_manifest() -> list[dict]:
     path = OUT / "manifest.json"
     if path.exists():
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     return [
         {"slug": p.stem, "domain": "", "prompt": "", "file": p.name}
         for p in sorted(OUT.glob("*.md"))
@@ -109,7 +109,8 @@ def build() -> str:
         }
         records.append(record)
         (OUT / f"{item['slug']}.eval.json").write_text(
-            json.dumps({k: v for k, v in record.items() if k != "text"}, indent=2, ensure_ascii=False)
+            json.dumps({k: v for k, v in record.items() if k != "text"}, indent=2, ensure_ascii=False),
+            encoding="utf-8",
         )
 
     controls = []

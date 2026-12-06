@@ -73,7 +73,9 @@ def _per_call_env_models():
     found = []
     for folder in ("components", "utilis"):
         for path in sorted(pathlib.Path(folder).glob("*.py")):
-            for lineno, line in enumerate(path.read_text().splitlines(), 1):
+            for lineno, line in enumerate(
+                path.read_text(encoding="utf-8").splitlines(), 1
+            ):
                 if pattern.search(line):
                     found.append(f"{path}:{lineno}")
     return found

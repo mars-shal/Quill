@@ -1,0 +1,86 @@
+import json, os, time
+
+os.makedirs("/tmp/opencode", exist_ok=True)
+os.environ["QUILL_DB_PATH"] = "/tmp/opencode/quill-smoke.db"
+os.environ["QUILL_GENERATIONS_PATH"] = "/tmp/opencode/generations.jsonl"
+os.environ["QUILL_CITATION_CHECK"] = "1"
+os.environ["QUILL_CLAIM_JUDGE"] = "0"
+
+from dotenv import load_dotenv
+load_dotenv("/home/marshall/Documents/projects/InProgress/Quill_New/.env", override=True)
+
+from components.orchestrator import Task
+from utilis.model import Agent
+
+cfg = {
+    "protocol": "openai_chat",
+    "base_url": os.environ.get("OPENAI_BASE_URL", ""),
+    "model": "openai/gpt-oss-120b",
+    "thinking_model": "openai/gpt-oss-120b",
+    "writing_model": "openai/gpt-oss-120b",
+}
+
+doc_id = "e2e-smoke"
+prompt = ("Write a technical report on green roofs as a strategy for urban heat "
+          "island mitigation. Cover the mechanism, measured performance, design, "
+          "co-benefits, costs, policy and research gaps.")
+
+task = Task(agent=Agent(cfg))
+task.database.set(doc_id, {
+    "unique_id": doc_id,
+    "title": "Green roofs as urban heat island mitigation",
+    "kind": "report",
+    "markdown": "# Green roofs as urban heat island mitigation\n\nGreen roofs cool buildings and cities.",
+    "sections": [],
+})
+
+started = time.time()
+result = task.Write(
+    prompt, doc_id, concept_mode="reference", token_saving=False,
+    natural_voice=False, writing_profile="", variant="fast",
+    document_type="report", humanize=True, clarify=False,
+)
+elapsed = round(time.time() - started, 1)
+
+if result.get("error") and not result.get("markdown"):
+    print(json.dumps({"error": result.get("error"), "blocked": result.get("blocked")}, indent=2))
+    raise SystemExit(1)
+
+markdown = str(result.get("markdown") or "")
+words = len(markdown.split())
+claim = (result.get("claim_audit") or {}).get("summary") or {}
+citations = (result.get("citations") or {}).get("summary") or {}
+plagiarism = result.get("plagiarism") or {}
+evidence = result.get("research_evidence") or {}
+gate = result.get("write_gate") or {}
+summary = {
+    "elapsed_s": elapsed,
+    "words": words,
+    "sections": gate.get("written"),
+    "placeholders": gate.get("placeholder"),
+    "research_quality": result.get("research_quality"),
+    "evidence": evidence,
+    "claim_audit": claim,
+    "citations": citations,
+    "plagiarism": {
+        "score": plagiarism.get("score"),
+        "verdict": plagiarism.get("verdict"),
+        "flagged": len(plagiarism.get("flagged") or []),
+    },
+    "title": result.get("title"),
+}
+print(json.dumps(summary, indent=2))
+out = "/tmp/opencode"
+os.makedirs(out, exist_ok=True)
+open(f"{out}/e2e_smoke_claim_audit.json", "w", encoding="utf-8").write(
+    json.dumps(result.get("claim_audit") or {}, indent=2)
+)
+open(f"{out}/e2e_smoke_markdown.md", "w", encoding="utf-8").write(markdown)
+print(f"markdown -> {out}/e2e_smoke_markdown.md")
+
+# A run is only a pass if the pipeline produced prose and the evidence floor
+# held. Claim/citation counts are reported but vary by topic and genre.
+if not words:
+    raise SystemExit("smoke failed: no words")
+if int(evidence.get("pdf_sources") or 0) < int(evidence.get("min_pdf_sources") or 1):
+    raise SystemExit("smoke failed: PDF evidence below the configured floor")

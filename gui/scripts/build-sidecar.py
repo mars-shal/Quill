@@ -248,7 +248,7 @@ def main() -> int:
     # CI writes it from a secret, PyInstaller bundles it, the sidecar reads it
     # from its extraction dir. Omit the flag when the file is absent.
     token_file = ROOT / "build" / "convex_token.txt"
-    if token_file.is_file() and token_file.read_text(encoding="utf-8").strip():
+    if token_file.is_file() and token_file.read_text(encoding="utf-8-sig").strip():
         command += ["--add-data", f"{token_file}{os.pathsep}."]
 
     print(f"==> building sidecar for {target} ({platform.system()})", flush=True)

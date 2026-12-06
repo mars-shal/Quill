@@ -79,7 +79,11 @@ jobs:
         run: |
           if ($env:QUILL_CONVEX_TOKEN) {
             New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE/build" | Out-Null
-            Set-Content -Path "$env:GITHUB_WORKSPACE/build/convex_token.txt" -Value $env:QUILL_CONVEX_TOKEN -NoNewline
+            # WriteAllText emits UTF-8 with no BOM on every PowerShell version.
+            [System.IO.File]::WriteAllText(
+              "$env:GITHUB_WORKSPACE/build/convex_token.txt",
+              $env:QUILL_CONVEX_TOKEN
+            )
           }
 
       - name: Tauri Windows build

@@ -1,6 +1,8 @@
 # Research, verification and report-quality plan
 
-Status: planning. No feature code has been written for this plan.
+Status: M1–M6 delivered (2026-12-06). The audit below records the state at
+planning time and is kept for context; see **Delivered** at the end for the
+implemented surfaces and the one open follow-up.
 
 ## Decisions taken
 
@@ -198,6 +200,34 @@ Report   {sources, passages, claims, references, structure, readability, trace}
 **Scope:** performance, telemetry, docs, OCR packaging, gold sets, CI.
 
 **Done when:** the full audit suite runs in CI; OCR is optional and documented; a failed audit never blocks the editor; the generation ledger records evidence counts and audit outcomes.
+
+### Delivered (2026-12-06)
+
+- **Research:** dynamic dorking with `filetype:pdf`, DOI/title/URL mirror dedupe,
+  ≥6 unique PDFs enforced, RapidOCR primary with Tesseract optional and an
+  explicit `ocr_unavailable`, passage-level retrieval.
+- **Claims:** deterministic flag-only audit
+  (`supported`/`single_source`/`consensus`/`contradicted`/`not_found`), optional
+  agent judge, 12-case gold set at 1.00 F1.
+- **Citations/references:** OpenAlex/Crossref resolution, retraction checks,
+  journal `2yr_mean_citedness` and `cited_by_count`, `high_impact` flag,
+  minimums enforced for thesis/paper and warned for reports.
+- **Trace/audit surfaces:** evidence-carrying stage trace, `/prompt` inspector,
+  `/concept` card, Claims section in the verification dialog.
+- **Structure/style:** thesis/paper/report schemas and validator, readability
+  repair, C6 profile default for long-form; C6_human 76.1 against papers 78.4.
+- **Telemetry:** one ledger row per `WRITE`, locally and in Convex; official
+  builds bundle the production URL and a write token injected from a CI secret;
+  the schema stores PDF, passage, claim and citation counts. Live writes to the
+  production deployment verified 2026-12-06.
+- **CI:** every `tests/test_*.py` runs with the `ocr` extra on Linux and Windows.
+
+**Open follow-up:** the green-roof report e2e produced no References section,
+so citation verification had nothing to resolve and reported zero. The report
+schema requires references, but the writer does not yet append them. Next
+change: emit a reference list from the research sources, then let
+`annotate_references` verify it. Reports should also fail the structure gate
+when the section is missing.
 
 ## Acceptance metrics
 
