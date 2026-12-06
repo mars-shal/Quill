@@ -530,6 +530,9 @@ class ResearchEngine:
         self.last_concept = ""
         # The anchored queries from the current plan, for the PDF rescue lane.
         self._plan_queries: list[str] = []
+        # True while the rescue lane is hunting for documents. The crawl then
+        # orders its hits so documents come first.
+        self._document_hunt = False
 
     @staticmethod
     def corpus_from_pages(pages: Iterable[dict]) -> str:
@@ -1433,13 +1436,44 @@ Respond with JSON only:
             kept.append(hit)
         return kept
 
+    @staticmethod
+    def _looks_like_document(hit: dict) -> bool:
+        """True when a search hit points at a document rather than a page.
+
+        A backend that ignores `filetype:pdf` answers a PDF query with web
+        pages. Fetching those spends the document budget on the wrong thing,
+        so the rescue lane recognises a document by its URL and its snippet.
+        """
+        url = str((hit or {}).get("url") or "").lower()
+        if url.endswith(".pdf") or ".pdf?" in url or ".pdf#" in url:
+            return True
+        title = str((hit or {}).get("title") or "").lower()
+        snippet = str((hit or {}).get("snippet") or "").lower()
+        blob = f"{title} {snippet}"
+        return any(
+            marker in blob
+            for marker in (".pdf", "pdf", "report", "compendium", "guidance",
+                           "handbook", "white paper", "journal article", "study")
+        )
+
+    def _pdf_hits(self, query: str) -> list[dict]:
+        """Search hits for a document query, documents first."""
+        hits = self._filter_hits(query, self.search(query))
+        documents = [hit for hit in hits if self._looks_like_document(hit)]
+        others = [hit for hit in hits if not self._looks_like_document(hit)]
+        return documents + others
+
     @timed("ResearchEngine._crawl_node")
     def _crawl_node(self, node: ResearchStrategy, pages: list[dict], seen: set, level: int | None = None):
         level = level or int(node.level or 1)
         query = (node.query or "").strip()
         if not query:
             return
-        hits = self._filter_hits(query, self.search(query))
+        hits = (
+            self._pdf_hits(query)
+            if getattr(self, "_document_hunt", False)
+            else self._filter_hits(query, self.search(query))
+        )
         if not hits:
             logger.debug(f"no relevant results for query: {query!r}")
         for hit in hits[: self.pages_per_query]:
@@ -1950,6 +1984,7 @@ Respond with JSON only:
                 if remaining <= 0:
                     break
                 cap = min(remaining, max(4, (target - current) * 3))
+                self._document_hunt = True
                 added = self._crawl_within(queries, seen=seen, page_cap=cap)
                 pages.extend(added)
                 seen.update(page.get("url") for page in added if page.get("url"))
@@ -1965,6 +2000,7 @@ Respond with JSON only:
         finally:
             self.max_pages_total = previous_ceiling
             self.pages_per_query = previous_per_query
+            self._document_hunt = False
         if current < target:
             logger.warning(
                 "pdf shortfall: {}/{} PDF sources for {!r}; web pages still used",

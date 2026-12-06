@@ -9,6 +9,14 @@ from utilis.ocr import OCRUnavailable
 RESULTS = []
 
 
+class _FakeEmbedder:
+    def embed_one(self, text):
+        return [1.0]
+
+    def similarity(self, a, b):
+        return 0.0
+
+
 def check(name, cond, detail=""):
     RESULTS.append(cond)
     print(("PASS  " if cond else "FAIL  ") + name + ("" if cond else f"   [{detail}]"))
@@ -96,10 +104,50 @@ def test_ocr_fallback():
         research_engine.extract_pdf_text = original
 
 
+def test_document_hits():
+    """The rescue lane must prefer documents over web pages.
+
+    A backend that ignores `filetype:pdf` answers a PDF query with web pages.
+    Fetching those spends the document budget on the wrong thing, so a hit is
+    recognised as a document by its URL and its snippet.
+    """
+    check("a .pdf URL is a document",
+          ResearchEngine._looks_like_document({"url": "https://example.org/a.pdf"}),
+          "")
+    check("a .pdf URL with a query is a document",
+          ResearchEngine._looks_like_document({"url": "https://example.org/a.pdf?x=1"}),
+          "")
+    check("a compendium title is a document",
+          ResearchEngine._looks_like_document({
+              "url": "https://example.org/page",
+              "title": "Reducing Urban Heat Islands: Compendium of Strategies",
+          }),
+          "")
+    check("an ordinary page is not a document",
+          not ResearchEngine._looks_like_document({
+              "url": "https://example.org/page", "title": "Blog post",
+          }),
+          "")
+
+    eng = ResearchEngine.__new__(ResearchEngine)
+    eng.embedder = _FakeEmbedder()
+    eng.min_hit_relevance = 0.5
+    eng._NEUTRAL_REFERENCE = "unrelated"
+    eng._filter_hits = lambda query, hits: hits
+    eng.search = lambda query: [
+        {"title": "Blog post", "url": "https://example.org/blog", "snippet": ""},
+        {"title": "Compendium chapter", "url": "https://example.org/c.pdf", "snippet": ""},
+    ]
+    ordered = eng._pdf_hits("green roofs filetype:pdf")
+    check("documents come first", ordered[0]["url"].endswith(".pdf"), str(ordered))
+    check("nothing is dropped", len(ordered) == 2, str(len(ordered)))
+
+
 def main() -> int:
     test_source_rows()
     test_pdf_rescue()
     test_ocr_fallback()
+    test_document_hits()
     print(f"\n{'ALL PASS' if all(RESULTS) else 'FAILURES'}: {sum(RESULTS)}/{len(RESULTS)}")
     return 0 if all(RESULTS) else 1
 
