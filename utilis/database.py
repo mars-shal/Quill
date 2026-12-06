@@ -1,6 +1,7 @@
 from utilis.timing import timed
 import json
 import os
+from typing import Any, Dict
 
 from pydantic import BaseModel
 
@@ -27,11 +28,11 @@ class JsonDatabase:
     def _load(self) -> Dict[str, Any]:
         if not os.path.exists(self.file_path):
             return {}
-        with open(self.file_path, "r") as f:
+        with open(self.file_path, "r", encoding="utf-8") as f:
             return json.load(f)
 
     def _save(self, data: Dict[str, Any]):
-        with open(self.file_path, "w") as f:
+        with open(self.file_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4)
 
     @timed("JsonDatabase.get")
