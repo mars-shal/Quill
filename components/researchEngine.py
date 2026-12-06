@@ -455,8 +455,9 @@ class ResearchEngine:
     # Extra pages the PDF rescue lane may add beyond the normal ceiling.
     PDF_RESCUE_PAGE_BUDGET = 12
     # Hits the rescue lane may look at per query. It is a targeted search for
-    # documents, so it may look wider than the general lane does.
-    PDF_RESCUE_HITS_PER_QUERY = 8
+    # documents, so it may look wider than the general lane does: most hits
+    # are skipped because they do not look like documents.
+    PDF_RESCUE_HITS_PER_QUERY = 12
 
     def __init__(
         self,
@@ -1476,9 +1477,20 @@ Respond with JSON only:
         )
         if not hits:
             logger.debug(f"no relevant results for query: {query!r}")
+        # While hunting for documents, a hit that does not look like one is
+        # skipped rather than fetched. The page budget is a document budget:
+        # spending it on an HTML page leaves fewer pages for the PDFs the run
+        # is short of. The fallback matters because a document is detected by
+        # its bytes, not its URL -- a PDF served from a download endpoint has
+        # no .pdf in its address, so a query with no document-looking hit at
+        # all is still allowed to try its hits.
+        documents_only = getattr(self, "_document_hunt", False)
+        has_documents = bool(hits) and self._looks_like_document(hits[0])
         for hit in hits[: self.pages_per_query]:
             if len(pages) >= self.max_pages_total:
                 return
+            if documents_only and has_documents and not self._looks_like_document(hit):
+                continue
             if hit["url"] in seen:
                 continue
             seen.add(hit["url"])

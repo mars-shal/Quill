@@ -44,6 +44,7 @@ export const generationFields = {
   citationsNotFound: v.optional(v.number()),
   citationsRetracted: v.optional(v.number()),
   highImpactRefs: v.optional(v.number()),
+  danglingCitations: v.optional(v.number()),
 };
 
 export default defineSchema({

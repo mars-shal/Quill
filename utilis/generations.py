@@ -67,6 +67,7 @@ _FIELD_ALIASES = {
     "citations_not_found": "citationsNotFound",
     "citations_retracted": "citationsRetracted",
     "high_impact_refs": "highImpactRefs",
+    "dangling_citations": "danglingCitations",
 }
 
 

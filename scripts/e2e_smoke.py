@@ -38,9 +38,13 @@ task.database.set(doc_id, {
 })
 
 started = time.time()
+# The default budget, not the `fast` shortcut. The evidence floor (six PDF
+# sources) is an academic acceptance metric, and `fast` caps the run at eight
+# pages in total -- two per query -- which cannot meet it. A smoke run that
+# fails a floor the variant was never meant to reach tests nothing.
 result = task.Write(
     prompt, doc_id, concept_mode="reference", token_saving=False,
-    natural_voice=False, writing_profile="", variant="fast",
+    natural_voice=False, writing_profile="", variant=os.environ.get("QUILL_SMOKE_VARIANT", "balanced"),
     document_type="report", humanize=True, clarify=False,
 )
 elapsed = round(time.time() - started, 1)

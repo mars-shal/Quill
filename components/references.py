@@ -95,8 +95,21 @@ def _entry(source: dict, number: int) -> str:
     return " ".join(parts)
 
 
-def build_references(sources: list[dict], limit: int = DEFAULT_LIMIT) -> list[str]:
-    """Return numbered reference lines, best-evidenced sources first.
+def _source_keys(source: dict) -> set[str]:
+    """The identity keys a source is deduplicated by."""
+    return {
+        key
+        for key in (
+            f"doi:{_doi(source)}" if _doi(source) else "",
+            f"title:{_title_key(source.get('title'))}",
+            f"url:{_url_key(source.get('url'))}" if _url_key(source.get("url")) else "",
+        )
+        if key
+    }
+
+
+def select_sources(sources: list[dict], limit: int = DEFAULT_LIMIT) -> list[dict]:
+    """Pick the sources a reference list should carry, best-evidenced first.
 
     Duplicates are collapsed by DOI, then normalized title, then mirror URL, so
     the same paper reached through a publisher page, a repository and a PDF does
@@ -117,22 +130,66 @@ def build_references(sources: list[dict], limit: int = DEFAULT_LIMIT) -> list[st
     chosen: list[dict] = []
     seen: set[str] = set()
     for source in ordered:
-        keys = {
-            key
-            for key in (
-                f"doi:{_doi(source)}" if _doi(source) else "",
-                f"title:{_title_key(source.get('title'))}",
-                f"url:{_url_key(source.get('url'))}" if _url_key(source.get("url")) else "",
-            )
-            if key
-        }
+        keys = _source_keys(source)
         if keys & seen:
             continue
         seen.update(keys)
         chosen.append(source)
         if len(chosen) >= cap:
             break
+    return chosen
+
+
+def build_references(sources: list[dict], limit: int = DEFAULT_LIMIT) -> list[str]:
+    """Return numbered reference lines, best-evidenced sources first."""
+    chosen = select_sources(sources, limit=limit)
     return [_entry(source, number) for number, source in enumerate(chosen, 1)]
+
+
+def extend_references(
+    entries: list[str], sources: list[dict], limit: int = DEFAULT_LIMIT
+) -> list[str]:
+    """Add sources the list does not carry yet, without renumbering.
+
+    A gap round can add pages after the write. The body has already cited the
+    numbers it was given, so a new source joins the end of the list rather
+    than shifting the entries above it.
+    """
+    if not entries:
+        return build_references(sources, limit=limit)
+    taken: set[str] = set()
+    for entry in entries:
+        title = entry.partition(". ")[2]
+        taken.add(f"title:{_title_key(title)}")
+        for marker in (".pdf", "http"):
+            if marker in title:
+                url = title[title.find(marker):].split()[0].rstrip(".")
+                taken.add(f"url:{_url_key(url)}")
+                break
+    out = list(entries)
+    for source in select_sources(sources, limit=limit):
+        keys = _source_keys(source)
+        if keys & taken:
+            continue
+        taken.update(keys)
+        out.append(_entry(source, len(out) + 1))
+    return out
+
+
+def citation_guide(entries: list[str]) -> str:
+    """A numbered source list the writer can cite as ``[12]``.
+
+    The writer had no idea what a citation should look like, so it invented
+    fragments -- "(Toronto bylaw)", "(Chicago City Hall report)" -- which
+    resolve to nothing and are sometimes left unclosed. Handing it the
+    numbered list it must draw from gives every inline citation a referent
+    that exists in the reference section.
+    """
+    lines = []
+    for entry in entries:
+        number, _, rest = entry.partition(". ")
+        lines.append(f"[{number}] {rest}")
+    return "\n".join(lines)
 
 
 def append_references(
@@ -140,6 +197,7 @@ def append_references(
     sources: list[dict],
     document_type: str,
     limit: int = DEFAULT_LIMIT,
+    entries: list[str] | None = None,
 ) -> tuple[str, dict]:
     """Append a References section when the genre expects one.
 
@@ -161,7 +219,11 @@ def append_references(
         report["reason"] = "already_present"
         return markdown, report
 
-    entries = build_references(sources, limit=limit)
+    # The writer was handed this same list before the write, so the numbers it
+    # cites in the body are the numbers that end up here.
+    entries = list(entries) if entries is not None else build_references(
+        sources, limit=limit
+    )
     if not entries:
         report["reason"] = "no_usable_sources"
         return markdown, report

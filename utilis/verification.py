@@ -484,6 +484,7 @@ def analyse_document(text: str) -> dict:
         "citations": citations,
         "reference_lines": probable,
         "verified_dois": sum(1 for item in citations if item["status"] == "verified"),
+        "dangling_citations": dangling_citations(text),
         "plagiarism": plagiarism_scan(text),
     }
 
@@ -538,6 +539,43 @@ def _is_high_impact(quality: dict) -> bool:
         (quality.get("2yr_mean_citedness") or 0) >= 2.0
         or (quality.get("cited_by") or 0) >= 50
     )
+
+
+_NUMBERED_ENTRY = re.compile(r"^\s*(\d+)[.)]\s+\S")
+_BRACKET_CITATION = re.compile(r"\[(\d{1,3})\]")
+
+
+def reference_numbers(text: str) -> set[int]:
+    """The numbers a reference list actually carries."""
+    numbers: set[int] = set()
+    for line in (text or "").splitlines():
+        match = _NUMBERED_ENTRY.match(line)
+        if match:
+            numbers.add(int(match.group(1)))
+    return numbers
+
+
+def dangling_citations(text: str) -> list[int]:
+    """Inline ``[n]`` citations with no matching reference entry.
+
+    A numbered body that points at a number the list does not carry is a
+    citation the reader cannot follow. Markdown links (``[text](url)``) are
+    not citations and are skipped.
+    """
+    entries = reference_numbers(text)
+    if not entries:
+        return []
+    missing: list[int] = []
+    for match in _BRACKET_CITATION.finditer(text or ""):
+        number = int(match.group(1))
+        if number in entries or number in missing:
+            continue
+        # A markdown link follows the bracket; that is not a citation.
+        tail = (text or "")[match.end():match.end() + 1]
+        if tail == "(":
+            continue
+        missing.append(number)
+    return missing
 
 
 def annotate_references(text: str) -> dict:
@@ -605,6 +643,8 @@ def annotate_references(text: str) -> dict:
         "not_found": sum(1 for item in references if item["status"] == "not_found"),
         "retracted": sum(1 for item in references if item["quality"].get("is_retracted")),
         "high_impact": sum(1 for item in references if item["high_impact"]),
+        # Inline citations that point at a number the list does not carry.
+        "dangling_citations": dangling_citations(text),
     }
     return {"dois": dois, "references": references, "summary": summary}
 

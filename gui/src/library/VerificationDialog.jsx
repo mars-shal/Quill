@@ -76,6 +76,8 @@ export function VerificationDialog({ text, documentId, onClose }) {
   const scan = result?.plagiarism || {}
   const flagged = Number(scan.flagged_sentences || 0)
   const checked = Number(scan.checked_sentences || 0)
+  // Inline citations that point at a number the reference list does not carry.
+  const dangling = Array.isArray(result?.dangling_citations) ? result.dangling_citations : []
 
   return (
     <ModalLayer onClose={onClose}>
@@ -120,6 +122,13 @@ export function VerificationDialog({ text, documentId, onClose }) {
                 <div><span>Passages flagged</span><strong className={flagged ? 'is-bad' : ''}>{flagged}<em> / {checked}</em></strong></div>
                 <div><span>Links reachable</span><strong>{(result.url_checks || []).filter((item) => item.status === 'reachable').length}<em> / {(result.url_checks || []).length}</em></strong></div>
               </div>
+
+              {dangling.length > 0 && (
+                <p className="verify-note">
+                  {dangling.length} inline citation{dangling.length === 1 ? '' : 's'} point at a number the
+                  reference list does not carry: {dangling.join(', ')}.
+                </p>
+              )}
 
               <h3 className="verify-heading">Claims</h3>
               {auditState === 'loading' && (

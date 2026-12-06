@@ -117,6 +117,9 @@ class WritingEngine:
         self._context_cache: dict = {}
         self._passages: list[dict] = []
         self._passage_vectors: dict = {}
+        # The numbered source list the body cites as [n]. Empty when the genre
+        # does not take a reference section.
+        self._citations = ""
         self._PLANNING_PROMPT = """
         Produce a structured plan for an academic document on the research topic below.
 
@@ -786,7 +789,10 @@ class WritingEngine:
         research_note: str = "",
         temperature: float | None = None,
     ) -> str:
-        prompt = self._build_body_prompt(context, title, claim, digests, research_note)
+        prompt = self._build_body_prompt(
+            context, title, claim, digests, research_note,
+            citations=getattr(self, "_citations", ""),
+        )
         body = self.model.Quill(prompt, temperature=temperature) or ""
         body = self._strip_heading_echo(body)
         body = self._clean(body)
@@ -799,6 +805,7 @@ class WritingEngine:
         claim: str,
         digests: list[str],
         research_note: str = "",
+        citations: str = "",
     ) -> str:
         target, ceiling = self.words_per_section, self.max_words_per_section
         claim = (claim or "").strip()
@@ -816,6 +823,13 @@ class WritingEngine:
         if self.style:
             prompt += "\n" + self.style + "\n"
         prompt += GROUNDING_RULES
+        if citations:
+            prompt += (
+                "\nCITATIONS: cite the numbered sources below in square brackets,"
+                " e.g. [3]. Use only the numbers listed here, always close the"
+                " bracket, and never write a source name that is not on this"
+                " list.\n" + citations + "\n"
+            )
         if digests:
             listed = "\n".join(f"  - {d}" for d in digests[-6:])
             prompt += (

@@ -142,6 +142,28 @@ def main() -> int:
     check("a title match is not counted as a resolved DOI",
           annotated["summary"]["verified"] == 0, annotated["summary"])
 
+    # The writer cites the numbered list it was given, so the numbers must
+    # line up with the entries the list carries.
+    from components.references import citation_guide as _guide  # noqa: E402
+    entries = _guide([
+        "1. Green roofs (2020). https://example.org/a.pdf",
+        "2. Urban heat (2021). https://example.org/b.pdf",
+    ])
+    check("the guide numbers the entries",
+          "[1] Green roofs" in entries and "[2] Urban heat" in entries, entries)
+
+    cited = "# Findings\n\nCooling is real [1] and so is heat [2].\n\n# References\n\n1. Green roofs (2020). https://example.org/a.pdf\n2. Urban heat (2021). https://example.org/b.pdf\n"
+    check("citations that resolve are not dangling",
+          verification.dangling_citations(cited) == [], verification.dangling_citations(cited))
+    check("a citation with no entry is dangling",
+          verification.dangling_citations(cited.replace("[2]", "[9]")) == [9],
+          verification.dangling_citations(cited.replace("[2]", "[9]")))
+    check("a markdown link is not a citation",
+          verification.dangling_citations(
+              "See [the study](https://example.org/a) for details."
+          ) == [],
+          verification.dangling_citations("See [the study](https://example.org/a) for details."))
+
     print(f"\n{'ALL PASS' if all(RESULTS) else 'FAILURES'}: {sum(RESULTS)}/{len(RESULTS)}")
     return 0 if all(RESULTS) else 1
 

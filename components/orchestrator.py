@@ -766,6 +766,7 @@ class Task:
             citations_not_found=_summary_metric(citation_summary, "not_found"),
             citations_retracted=_summary_metric(citation_summary, "retracted"),
             high_impact_refs=_summary_metric(citation_summary, "high_impact"),
+            dangling_citations=len(citation_summary.get("dangling_citations") or []),
         )
 
     @timed("Task.Write")
@@ -893,6 +894,15 @@ class Task:
             style="\n".join(style_parts),
             plan_requirements=type_style,
         )
+        # The genre decides three things: whether a reference section is
+        # required, whether citation checks run by default, and what the
+        # structure gate expects. Resolve it once, before the write, so every
+        # stage sees the same answer.
+        resolved_type = str(document_type or "").strip().lower()
+        if resolved_type in ("", "auto"):
+            resolved_type = infer_document_type(prompt) or _KIND_TO_TYPE.get(
+                str(document.get("kind") or "").strip().lower(), ""
+            )
         plan = writer.planner(concept["concept"])
         # The reader's own headings win over the planner's invented ones. This
         # is the difference between filling in a document and replacing it.
@@ -928,6 +938,21 @@ class Task:
                 "needs_input": needs_input,
             }
         writing_started = time.monotonic()
+        # The reference list is built BEFORE the write, not after it, so the
+        # body can cite the same numbers the bibliography carries. The writer
+        # used to invent its own citation fragments -- "(Toronto bylaw)" --
+        # which resolved to nothing and were sometimes left unclosed.
+        reference_entries: list[str] = []
+        if resolved_type in ("report", "thesis", "paper"):
+            try:
+                from components.references import build_references, citation_guide as _guide
+
+                reference_entries = build_references(research.get("sources") or [])
+                writer._citations = _guide(reference_entries)
+            except Exception as exc:  # a failed bibliography must not fail the run
+                logger.warning(
+                    "citation guide failed: {}: {}", type(exc).__name__, exc
+                )
         written = writer.writer(
             plan, context, research_note, evidence=evidence, on_draft=on_draft,
             passages=research.get("passages") or [],
@@ -966,6 +991,22 @@ class Task:
                     "skipped": reports[-1].get("skipped", ""),
                     "reports": reports,
                 }
+            if reference_entries:
+                # A gap round can add pages, and therefore sources. The body has
+                # already cited the numbers it was given, so a new source joins
+                # the end of the list rather than shifting the entries above.
+                try:
+                    from components.references import extend_references
+                    from components.references import citation_guide as _guide
+
+                    reference_entries = extend_references(
+                        reference_entries, research.get("sources") or []
+                    )
+                    writer._citations = _guide(reference_entries)
+                except Exception as exc:  # a failed bibliography must not fail the run
+                    logger.warning(
+                        "reference extension failed: {}: {}", type(exc).__name__, exc
+                    )
 
         # Layer two: correct the paragraphs the screen flagged, then keep the
         # version whose score is actually lower. Off only when the environment
@@ -984,15 +1025,6 @@ class Task:
             sources=[concept["concept"], research["corpus"]] if research.get("corpus") else [concept["concept"]],
             unique_id=document_id,
         )
-
-        # The genre decides two things below: whether a reference section is
-        # required and whether citation checks run by default. Resolve it once,
-        # before the audits, so every gate sees the same answer.
-        resolved_type = str(document_type or "").strip().lower()
-        if resolved_type in ("", "auto"):
-            resolved_type = infer_document_type(prompt) or _KIND_TO_TYPE.get(
-                str(document.get("kind") or "").strip().lower(), ""
-            )
 
         # Claim-level verification is evidence, not an edit: it reports which
         # claims rest on two sources, one source, or none. The audit runs after
@@ -1030,7 +1062,8 @@ class Task:
                 from components.references import append_references
 
                 written, references = append_references(
-                    written, research.get("sources") or [], resolved_type
+                    written, research.get("sources") or [], resolved_type,
+                    entries=reference_entries,
                 )
                 if references.get("appended"):
                     logger.info(

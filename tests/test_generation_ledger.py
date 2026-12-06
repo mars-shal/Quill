@@ -60,6 +60,7 @@ try:
             citations_not_found=6,
             citations_retracted=1,
             high_impact_refs=7,
+            dangling_citations=2,
         )
 
         with open(ledger, encoding="utf-8") as handle:
@@ -82,6 +83,7 @@ try:
             "citationsNotFound": 6,
             "citationsRetracted": 1,
             "highImpactRefs": 7,
+            "danglingCitations": 2,
         }
         for key, value in expected.items():
             chk(f"ledger has {key}", record.get(key) == value, repr(record.get(key)))
@@ -96,6 +98,7 @@ try:
                 "consensus_claims", "unsupported_claims", "contradicted_claims",
                 "citations_total", "citations_verified", "citations_probable",
                 "citations_not_found", "citations_retracted", "high_impact_refs",
+                "dangling_citations",
             )))
         chk("existing fields untouched",
             record.get("documentId") == "doc-1"
@@ -160,7 +163,7 @@ try:
         }},
         "citations": {"summary": {
             "total": 18, "verified": 11, "probable": 3, "not_found": 6,
-            "retracted": 1, "high_impact": 7,
+            "retracted": 1, "high_impact": 7, "dangling_citations": [9, 12],
         }},
     }
     Task._record_generation(
@@ -175,7 +178,7 @@ try:
         ("contradicted_claims", 0), ("citations_total", 18),
         ("citations_verified", 11), ("citations_probable", 3),
         ("citations_not_found", 6), ("citations_retracted", 1),
-        ("high_impact_refs", 7),
+        ("high_impact_refs", 7), ("dangling_citations", 2),
     ):
         chk(f"orchestrator forwards {key}", metrics.get(key) == value,
             repr(metrics.get(key)))
@@ -198,7 +201,7 @@ try:
             "consensus_claims", "single_source_claims", "unsupported_claims",
             "contradicted_claims", "citations_total", "citations_verified",
             "citations_probable", "citations_not_found", "citations_retracted",
-            "high_impact_refs",
+            "high_impact_refs", "dangling_citations",
         )),
         repr({k: v for k, v in empty.items() if k.startswith("citation")}))
 finally:
