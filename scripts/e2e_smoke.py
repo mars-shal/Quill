@@ -15,12 +15,21 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 from components.orchestrator import Task
 from utilis.model import Agent
 
+# The models come from the environment, the way the API builds a provider
+# block: the thinking model for the reasoning personas, the writing model for
+# the prose, and LLM_MODEL as the fallback for both. Hardcoding one model here
+# quietly ran every stage on the largest one, which is what spent the daily
+# allowance on the previous run.
 cfg = {
     "protocol": "openai_chat",
     "base_url": os.environ.get("OPENAI_BASE_URL", ""),
-    "model": "openai/gpt-oss-120b",
-    "thinking_model": "openai/gpt-oss-120b",
-    "writing_model": "openai/gpt-oss-120b",
+    "model": os.environ.get("LLM_MODEL", ""),
+    "thinking_model": os.environ.get("QUILL_THINKING_MODEL", ""),
+    "writing_model": os.environ.get("QUILL_WRITING_MODEL", ""),
+    # Groq allows 1000 output tokens per minute on the writing model, and a
+    # request that does not name its own ceiling is charged for the model's
+    # whole window. A section is 220-320 words, which fits well inside 900.
+    "max_output_tokens": int(os.environ.get("QUILL_SMOKE_MAX_TOKENS", "900")),
 }
 
 doc_id = "e2e-smoke"
