@@ -133,9 +133,12 @@ for _k, _v in (
     ("entity:a thesis on the demolition of a stadium in rome", "Stadio delle Alpi"),
 ):
     _db.set(_k, _v)
-_eng = R(agent=None, embedder=None, db=_db)
-_eng.agent = type("A", (), {"model": lambda self, *a, **k:
-                            '{"entity":"Colosseum","ambiguous":false}'})()
+# The agent is passed in, not replaced afterwards: an engine built with
+# `agent=None` constructs a real Agent, which demands a provider credential
+# and so fails on a CI runner that has none.
+_eng = R(agent=type("A", (), {"model": lambda self, *a, **k:
+                               '{"entity":"Colosseum","ambiguous":false}'})(),
+        embedder=None, db=_db)
 _eng.search = lambda q: [{"title": "Colosseum - Wikipedia",
                          "snippet": "amphitheatre in Rome"}]
 _got = _eng._resolve_entity("demolition of the stadium of rome")
@@ -148,9 +151,9 @@ chk("v1 stale key left alone",
     _db.get("entity:demolition of the stadium of rome") == "Stadio del Sole")
 
 _db2 = SqliteDatabase(os.path.join(_d, "t2.db"))
-_eng2 = R(agent=None, embedder=None, db=_db2)
-_eng2.agent = type("A", (), {"model": lambda self, *a, **k:
-                             '{"entity":"Stadio del Sole","ambiguous":false}'})()
+_eng2 = R(agent=type("A", (), {"model": lambda self, *a, **k:
+                               '{"entity":"Stadio del Sole","ambiguous":false}'})(),
+         embedder=None, db=_db2)
 _eng2.search = lambda q: [{"title": "New AS Roma Stadium",
                            "snippet": "Stadio Olimpico in Rome"}]
 _got2 = _eng2._resolve_entity("demolition of the stadium of rome")
@@ -407,7 +410,11 @@ class _CappedOpenAI:
         completions=types.SimpleNamespace(create=_CappedCompletions.create))
 
 
-_capped_agent = _Agent({"base_url": "https://example.invalid/v1", "model": "qwen"})
+_capped_agent = _Agent({"base_url": "https://example.invalid/v1", "model": "qwen",
+                        # The key is never sent: the provider is faked below.
+                        # Without one the agent refuses to be constructed, which
+                        # is right for a real run and fatal for a test.
+                        "api_key": "test-key"})
 _capped_agent.OpenAi = _CappedOpenAI
 _CappedCompletions.calls = []
 try:

@@ -35,6 +35,11 @@ jobs:
 
       - name: Python review tests
         working-directory: .
+        env:
+          # A Windows console defaults to cp1252, and a test that prints a
+          # curly quote or an em dash raises UnicodeEncodeError before the
+          # result can be read. The runner's console is UTF-8; this says so.
+          PYTHONIOENCODING: utf-8
         run: |
           # Every offline unit test at the top level; tests/eval needs network
           # and models, so it is deliberately not picked up by this glob.

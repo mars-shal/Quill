@@ -36,16 +36,21 @@ for url, want in [
 kept, blk = filter_urls(["https://en.wikipedia.org/wiki/Rome", "https://pornhub.com/x"])
 chk("filter_urls splits correctly", kept == ["https://en.wikipedia.org/wiki/Rome"] and len(blk) == 1)
 
-e = R(db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
+class _A:
+    def model(self, *_a, **_k):
+        return '{"entity":"demolition of the Stadium of Rome","ambiguous":true}'
+
+
+# An engine built without an agent constructs a real one, which demands a
+# provider credential -- something a test runner does not have. The stub is
+# passed in instead.
+e = R(agent=_A(), db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
 hits = [{"title": "Stadium of Domitian - Wikipedia", "snippet": "a stadium in Rome"},
         {"title": "Reconstructing the Stadium of Domitian", "snippet": "Campus Martius"}]
 chk("attested entity extracted from titles",
     R._attested_entity(hits) == "Stadium of Domitian", R._attested_entity(hits))
 chk("no title -> no attested entity", R._attested_entity([{"title": "some page", "snippet": "x"}]) == "")
 
-class _A:
-    def model(self, *_a, **_k):
-        return '{"entity":"demolition of the Stadium of Rome","ambiguous":true}'
 e2 = R(agent=_A(), db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
 e2.search = lambda q: hits
 resolved = e2._resolve_entity("thesis on the demolition of the Stadium of Rome")
@@ -92,7 +97,7 @@ class _AnyEmb:
         return 0.5
 
 
-e4 = R(db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
+e4 = R(agent=_A(), db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
 e4.embedder = _AnyEmb()
 generic = [{"title": "Demolition (2015 film) - Wikipedia",
             "snippet": "Demolition is a 2015 American comedy-drama film directed by Jean-Marc Vallée."},
@@ -133,7 +138,7 @@ class _ScaleEmb:
         return 0.6
 
 
-e5 = R(db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
+e5 = R(agent=_A(), db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
 e5.embedder = _ScaleEmb()
 mixed_pages = [
     {"title": "on topic page", "text": "on topic page content"},
