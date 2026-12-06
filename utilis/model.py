@@ -46,10 +46,42 @@ _CREDIT_MARKERS = (
     "can only afford",
 )
 
+# A provider that caps output tokens per minute refuses a request whose
+# *expected* output exceeds the cap. Retrying it unchanged fails the same
+# way, so the request has to be made smaller instead.
+_OUTPUT_CAP_MARKERS = (
+    "request too large",
+    "exceed the enforced limit",
+    "reduce max_tokens",
+)
+
 
 def _is_credit_error(exc: BaseException) -> bool:
     text = str(exc).lower()
     return any(marker in text for marker in _CREDIT_MARKERS)
+
+
+def _is_output_cap_error(exc: BaseException) -> bool:
+    """True when the provider refused the request for being too large.
+
+    Groq answers this with the limit it enforced, which is the ceiling the
+    next attempt has to fit under.
+    """
+    text = str(exc).lower()
+    return any(marker in text for marker in _OUTPUT_CAP_MARKERS)
+
+
+def _output_cap_tokens(exc: BaseException) -> int:
+    """The output ceiling the provider enforced, from its own message."""
+    match = re.search(
+        r"limit[:\s]+(\d+)", str(exc), re.IGNORECASE
+    )
+    if not match:
+        return 0
+    try:
+        return int(match.group(1))
+    except ValueError:
+        return 0
 
 
 def _affordable_tokens(exc: BaseException) -> int:
@@ -676,7 +708,24 @@ class Agent:
         try:
             output = run_with_retry(_call)()
         except Exception as exc:
-            if _is_credit_error(exc):
+            if _is_output_cap_error(exc):
+                # The provider refused the request for being too large, and
+                # retrying it unchanged fails the same way. The message names
+                # the ceiling it enforced, so the next attempt fits under it.
+                cap = _output_cap_tokens(exc)
+                current = self.max_output_tokens or 0
+                target = min(current or cap, cap - 64) if cap else 1024
+                target = max(256, target)
+                if not current or target < current:
+                    self.max_output_tokens = target
+                    logger.warning(
+                        "[model] provider output cap; retrying {} with "
+                        "max_tokens={}", model_name, target,
+                    )
+                    output = run_with_retry(_call)()
+                else:
+                    raise
+            elif _is_credit_error(exc):
                 affordable = _affordable_tokens(exc)
                 current = self.max_output_tokens or 0
                 target = min(current or 2048, affordable - 128) if affordable else 1024

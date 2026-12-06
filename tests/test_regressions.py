@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 import time
+import types
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -31,6 +32,7 @@ from utilis.ratelimit import RateLimitError, TokenBudget, run_with_retry, _quota
 from utilis.model import Agent as _Agent, _credit_message, _is_credit_error
 from utilis.generations import record_generation
 import utilis.model as _model_module
+import utilis.ratelimit as _ratelimit_module
 
 RESULTS: list[tuple[bool, str, str]] = []
 
@@ -348,6 +350,81 @@ chk("a numeric grounding count is not treated as a list",
     _sink_turn.events[0][1]["unverified"] == 3)
 chk("a list grounding count keeps its length",
     _sink_turn.events[1][1]["unverified"] == 2)
+
+# A provider that caps output tokens per minute refuses a request whose
+# expected output exceeds the cap. Retrying it unchanged fails the same way,
+# so the request has to be made smaller instead.
+_oversized = RuntimeError(
+    "Error code: 429 - Request too large for model `qwen/qwen3.8-27b` on "
+    "output tokens per minute (OTPM): Limit 1000, Requested 2010. The "
+    "request's expected output tokens exceed the enforced limit; reduce "
+    "max_tokens (or the request's expected output) and try again."
+)
+chk("an oversized request is recognised",
+    _model_module._is_output_cap_error(_oversized))
+chk("the enforced ceiling is read from the message",
+    _model_module._output_cap_tokens(_oversized) == 1000)
+chk("an oversized request is not retried unchanged",
+    not _ratelimit_module.retryable(_oversized))
+
+
+class _Status429(RuntimeError):
+    """A provider error that carries its HTTP status, like the SDK's do."""
+
+    status_code = 429
+
+
+chk("a transient 429 is still retried",
+    _ratelimit_module.retryable(_Status429("too many requests")))
+
+
+class _CappedCompletions:
+    """Refuses a request above the cap, like the provider does.
+
+    A request that names no ceiling is charged for the model's whole window,
+    which is over the cap, so it is refused as well.
+    """
+
+    calls = []
+
+    @classmethod
+    def create(cls, **kwargs):
+        cls.calls.append(kwargs)
+        if kwargs.get("max_tokens", 2010) > 1000:
+            raise RuntimeError(
+                "Error code: 429 - Request too large for model `qwen` on output "
+                "tokens per minute (OTPM): Limit 1000, Requested 2010. The "
+                "request's expected output tokens exceed the enforced limit; "
+                "reduce max_tokens (or the request's expected output) and try again."
+            )
+        return types.SimpleNamespace(
+            choices=[types.SimpleNamespace(
+                message=types.SimpleNamespace(content="ok"))])
+
+
+class _CappedOpenAI:
+    chat = types.SimpleNamespace(
+        completions=types.SimpleNamespace(create=_CappedCompletions.create))
+
+
+_capped_agent = _Agent({"base_url": "https://example.invalid/v1", "model": "qwen"})
+_capped_agent.OpenAi = _CappedOpenAI
+_CappedCompletions.calls = []
+try:
+    _capped_out = _capped_agent.Quill("hello")
+except Exception as _cap_error:  # noqa: BLE001 - the reason is the result
+    _capped_out = f"failed: {_cap_error}"
+chk("an oversized request is retried smaller and then succeeds",
+    _capped_out == "ok", str(_capped_out)[:120])
+chk("the retry carries a ceiling under the cap",
+    bool(_CappedCompletions.calls)
+    and (len(_CappedCompletions.calls) < 2
+         or _CappedCompletions.calls[-1].get("max_tokens", 0) <= 1000),
+    str([c.get("max_tokens") for c in _CappedCompletions.calls]))
+chk("the agent keeps the ceiling it learned",
+    0 < _capped_agent.max_output_tokens <= 1000,
+    str(_capped_agent.max_output_tokens))
+
 
 chk("chat streams the whole draft instead of a 12k slice",
     "[:12000]" not in _inspect.getsource(_api_module.Handler._chat_stream))

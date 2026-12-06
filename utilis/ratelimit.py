@@ -189,9 +189,29 @@ def _is_transport_error(exc: BaseException) -> bool:
 def retryable(exc: BaseException) -> bool:
     if is_exhausted_quota(exc):
         return False
+    # A request the provider refused for being too large fails the same way
+    # every time. Retrying it burns the backoff budget and delays the fix,
+    # which is to make the request smaller -- so it must reach the caller.
+    if _is_oversized_request(exc):
+        return False
     if _status_from_exc(exc) in (408, 409, 429, 500, 502, 503, 504):
         return True
     return _is_transport_error(exc)
+
+
+# Groq refuses a request whose expected output exceeds its per-minute output
+# cap. The request cannot succeed as it stands, so it is not a transient
+# burst and must not be retried unchanged.
+_OVERSIZED_MARKERS = (
+    "request too large",
+    "exceed the enforced limit",
+    "reduce max_tokens",
+)
+
+
+def _is_oversized_request(exc: BaseException) -> bool:
+    text = str(exc).lower()
+    return any(marker in text for marker in _OVERSIZED_MARKERS)
 
 
 # Groq reports exhausted *daily* allowances with a 429 that will not clear by
