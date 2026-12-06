@@ -235,7 +235,11 @@ def main() -> int:
     # a dev launch needs: Tauri requires every externalBin to exist, but
     # rebuilding a 60 MB server on every `tauri dev` would be absurd.
     BINARIES.mkdir(parents=True, exist_ok=True)
-    target = BINARIES / f"quill-searxng-{target_triple()}"
+    # Tauri resolves an external binary by name, and on Windows that name has
+    # to carry the .exe suffix. Writing the file without it leaves the build
+    # looking for a binary that is not there.
+    suffix = ".exe" if os.name == "nt" else ""
+    target = BINARIES / f"quill-searxng-{target_triple()}{suffix}"
     if "--ensure" in sys.argv and target.is_file():
         print(f"==> {target} is present; skipping the SearXNG build")
         return 0
@@ -245,7 +249,9 @@ def main() -> int:
     freeze_version(package)
     built = build(package)
     shutil.copy2(built, target)
-    target.chmod(0o755)
+    # Windows has no execute bit; the mode change is harmless there and the
+    # binary stays marked executable where there is one.
+    target.chmod(target.stat().st_mode | 0o111)
     size = target.stat().st_size / (1024 * 1024)
     print(f"==> wrote {target} ({size:.1f} MiB)")
     return 0
