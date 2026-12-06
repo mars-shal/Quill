@@ -1,5 +1,8 @@
-import json, os, time
+import json, os, sys, time
+from pathlib import Path
 
+# Run from anywhere: the package root is one level above this script.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.makedirs("/tmp/opencode", exist_ok=True)
 os.environ["QUILL_DB_PATH"] = "/tmp/opencode/quill-smoke.db"
 os.environ["QUILL_GENERATIONS_PATH"] = "/tmp/opencode/generations.jsonl"
@@ -7,7 +10,7 @@ os.environ["QUILL_CITATION_CHECK"] = "1"
 os.environ["QUILL_CLAIM_JUDGE"] = "0"
 
 from dotenv import load_dotenv
-load_dotenv("/home/marshall/Documents/projects/InProgress/Quill_New/.env", override=True)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 
 from components.orchestrator import Task
 from utilis.model import Agent
@@ -53,6 +56,8 @@ citations = (result.get("citations") or {}).get("summary") or {}
 plagiarism = result.get("plagiarism") or {}
 evidence = result.get("research_evidence") or {}
 gate = result.get("write_gate") or {}
+references = result.get("references") or {}
+structure = result.get("structure") or {}
 summary = {
     "elapsed_s": elapsed,
     "words": words,
@@ -62,6 +67,12 @@ summary = {
     "evidence": evidence,
     "claim_audit": claim,
     "citations": citations,
+    "references": references,
+    "structure": {
+        "ok": structure.get("ok"),
+        "missing": structure.get("missing"),
+        "references_missing": structure.get("references_missing"),
+    },
     "plagiarism": {
         "score": plagiarism.get("score"),
         "verdict": plagiarism.get("verdict"),
@@ -84,3 +95,9 @@ if not words:
     raise SystemExit("smoke failed: no words")
 if int(evidence.get("pdf_sources") or 0) < int(evidence.get("min_pdf_sources") or 1):
     raise SystemExit("smoke failed: PDF evidence below the configured floor")
+if not references.get("appended") and references.get("reason") != "already_present":
+    raise SystemExit(
+        f"smoke failed: no reference list appended ({references.get('reason') or 'unknown'})"
+    )
+if structure and not structure.get("ok"):
+    raise SystemExit(f"smoke failed: structure incomplete: {structure.get('missing')}")

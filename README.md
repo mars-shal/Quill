@@ -214,17 +214,23 @@ silently rewritten or dropped.
   original prose and shows the verdicts alongside it. `QUILL_CLAIM_JUDGE=1`
   adds a model pass (supported / partial / contradicted / not-found) on top of
   the lexical match.
-- **Citation and reference quality.** References are resolved through
-  Crossref (DOI metadata) and OpenAlex (work, authors, institutions), recording
-  the OpenAlex retraction flag and the journal's `2yr_mean_citedness` as an
-  influence signal. `QUILL_CITATION_CHECK=1` enables the check for every report
-  type; thesis and paper runs always run it.
+- **Citation and reference quality.** Report, thesis and paper drafts get a
+  References section built from the deduplicated research sources, preferring
+  DOI-bearing and full-text sources and collapsing mirrors. DOI entries are
+  resolved through Crossref and OpenAlex (work, authors, institutions);
+  URL-only entries are matched by title and reported as probable, separately
+  from resolved DOIs. Both carry the OpenAlex retraction flag and the journal's
+  `2yr_mean_citedness` as an influence signal. `QUILL_CITATION_CHECK=1` enables
+  the check for every report type; thesis and paper runs always run it.
 - **Thinking, not just output.** The library exposes a thought-process trace,
   a prompt inspector for the exact prompt sent to each stage, and a concept
   card summarising what the run understood the brief to be.
 - **Structure validation.** Before writing, the planned report skeleton is
   validated (required sections present, ordering and depth sane) so a
-  malformed plan fails early instead of producing a padded document.
+  malformed plan fails early instead of producing a padded document. After
+  writing, the draft is checked against the same schema; a missing section is
+  recorded in the write gate and shown in the trace, never filled with
+  invented prose.
 - **Research floor.** `QUILL_MIN_PDF_SOURCES` (default `6`) sets how many PDF
   sources research tries to fetch; `QUILL_DORK=0` turns off the dork-style
   query expansion used to reach primary documents.

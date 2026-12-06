@@ -56,6 +56,7 @@ try:
             contradicted_claims=0,
             citations_total=18,
             citations_verified=11,
+            citations_probable=3,
             citations_not_found=6,
             citations_retracted=1,
             high_impact_refs=7,
@@ -77,6 +78,7 @@ try:
             "contradictedClaims": 0,
             "citationsTotal": 18,
             "citationsVerified": 11,
+            "citationsProbable": 3,
             "citationsNotFound": 6,
             "citationsRetracted": 1,
             "highImpactRefs": 7,
@@ -92,8 +94,8 @@ try:
             not any(k in record for k in (
                 "pdf_sources", "source_count", "passage_count", "claim_count",
                 "consensus_claims", "unsupported_claims", "contradicted_claims",
-                "citations_total", "citations_verified", "citations_not_found",
-                "citations_retracted", "high_impact_refs",
+                "citations_total", "citations_verified", "citations_probable",
+                "citations_not_found", "citations_retracted", "high_impact_refs",
             )))
         chk("existing fields untouched",
             record.get("documentId") == "doc-1"
@@ -101,7 +103,8 @@ try:
             and record.get("task") == "WRITE")
         chk("Convex mirror receives the same record",
             bool(_posted) and _posted[-1].get("pdfSources") == 6
-            and _posted[-1].get("citationsVerified") == 11)
+            and _posted[-1].get("citationsVerified") == 11
+            and _posted[-1].get("citationsProbable") == 3)
 finally:
     G._post_to_convex = _prev_post
     for name, prior in (
@@ -156,7 +159,7 @@ try:
             "unsupported": 5, "contradicted": 0,
         }},
         "citations": {"summary": {
-            "total": 18, "verified": 11, "not_found": 6,
+            "total": 18, "verified": 11, "probable": 3, "not_found": 6,
             "retracted": 1, "high_impact": 7,
         }},
     }
@@ -170,8 +173,9 @@ try:
         ("claim_count", 12), ("consensus_claims", 3),
         ("single_source_claims", 4), ("unsupported_claims", 5),
         ("contradicted_claims", 0), ("citations_total", 18),
-        ("citations_verified", 11), ("citations_not_found", 6),
-        ("citations_retracted", 1), ("high_impact_refs", 7),
+        ("citations_verified", 11), ("citations_probable", 3),
+        ("citations_not_found", 6), ("citations_retracted", 1),
+        ("high_impact_refs", 7),
     ):
         chk(f"orchestrator forwards {key}", metrics.get(key) == value,
             repr(metrics.get(key)))
@@ -193,7 +197,8 @@ try:
             "pdf_sources", "source_count", "passage_count", "claim_count",
             "consensus_claims", "single_source_claims", "unsupported_claims",
             "contradicted_claims", "citations_total", "citations_verified",
-            "citations_not_found", "citations_retracted", "high_impact_refs",
+            "citations_probable", "citations_not_found", "citations_retracted",
+            "high_impact_refs",
         )),
         repr({k: v for k, v in empty.items() if k.startswith("citation")}))
 finally:

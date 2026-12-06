@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import time
@@ -243,6 +244,52 @@ def _research_note(research: dict) -> str:
     )
 
 
+def _merge_gap_research(
+    research: dict,
+    pages: list[dict],
+    corpus: str,
+    assessment: dict,
+    min_quality: float,
+    min_pdf_sources: int,
+) -> dict:
+    """Rebuild the research payload after a gap round adds pages.
+
+    The first-pass payload keeps DOI/year/venue only in ``sources``. Rebuilding
+    pages from the merged list without those fields, or copying the old source
+    rows, would leave the rewritten sections citing papers that the reference
+    list and claim audit cannot see.
+    """
+    sources, passages = ResearchEngine._source_rows(pages)
+    merged = dict(research)
+    merged.update({
+        "pages": [
+            {
+                "level": p.get("level"), "query": p.get("query"),
+                "title": p.get("title"), "url": p.get("url"),
+                "snippet": p.get("snippet"), "chars": len(p.get("text") or ""),
+                "doi": str(p.get("doi") or ""), "year": p.get("year"),
+                "venue": str(p.get("venue") or ""),
+                "is_pdf": bool(p.get("is_pdf")), "ocr": bool(p.get("ocr")),
+            }
+            for p in pages
+        ],
+        "sources": sources,
+        "passages": passages,
+        "evidence": {
+            "pdf_sources": ResearchEngine._unique_pdf_count(pages),
+            "pdf_pages": sum(1 for p in pages if p.get("is_pdf")),
+            "source_count": len(sources),
+            "passage_count": len(passages),
+            "min_pdf_sources": min_pdf_sources,
+        },
+        "corpus": corpus,
+        "quality": assessment["quality"],
+        "relevant_pages": assessment["relevant_pages"],
+        "low_research": ResearchEngine._needs_rescue(assessment, min_quality),
+    })
+    return merged
+
+
 def _evidence_of(research: dict) -> dict:
     """The evidence numbers the write gate reads, from a research payload."""
     return {
@@ -280,17 +327,23 @@ You are a formatting editor working on an existing document.
 
 DOCUMENT_TYPE_RULES = {
     "thesis": (
-        "DOCUMENT TYPE — THESIS: write as a formal thesis. Use numbered chapters "
-        "and sections, a literature review, methodology, results, discussion and "
-        "references. Keep a consistent academic register."
+        "DOCUMENT TYPE — THESIS: use these top-level headings, in order: Abstract, "
+        "Introduction, Literature review, Methodology, Results, Discussion, "
+        "Conclusion. Do not write a References section; the bibliography is "
+        "generated from the research sources. Keep a consistent academic register."
     ),
     "paper": (
-        "DOCUMENT TYPE — ACADEMIC PAPER: use an abstract, related work, method, "
-        "results, discussion and references. Write for a specialist reader."
+        "DOCUMENT TYPE — ACADEMIC PAPER: use these top-level headings, in order: "
+        "Abstract, Introduction, Related work, Method, Results, Discussion, "
+        "Limitations, Conclusion. Do not write a References section; the "
+        "bibliography is generated from the research sources. Write for a "
+        "specialist reader."
     ),
     "report": (
-        "DOCUMENT TYPE — REPORT: lead with a summary, then context, findings, "
-        "recommendations and next steps. Prefer clear headings and concrete actions."
+        "DOCUMENT TYPE — REPORT: use these top-level headings, in order: Summary, "
+        "Context, Findings, Recommendations, Next steps. Do not write a References "
+        "section; the bibliography is generated from the research sources. Prefer "
+        "clear headings and concrete actions."
     ),
     "meeting": (
         "DOCUMENT TYPE — MEETING NOTES: capture attendees, agenda, decisions, "
@@ -709,6 +762,7 @@ class Task:
             contradicted_claims=_summary_metric(claim_summary, "contradicted"),
             citations_total=_summary_metric(citation_summary, "total"),
             citations_verified=_summary_metric(citation_summary, "verified"),
+            citations_probable=_summary_metric(citation_summary, "probable"),
             citations_not_found=_summary_metric(citation_summary, "not_found"),
             citations_retracted=_summary_metric(citation_summary, "retracted"),
             high_impact_refs=_summary_metric(citation_summary, "high_impact"),
@@ -813,7 +867,33 @@ class Task:
         research_started = time.monotonic()
         research = research_engine.run(concept["concept"], document_id, prompt=prompt)
         research_ms = round((time.monotonic() - research_started) * 1000)
-        plan = WritingEngine(model=self.agent).planner(concept["concept"])
+        # The style carries the document-type rules, and the planner needs them:
+        # a plan built without the required headings produces a document whose
+        # structure the gate can only report after the whole thing is written.
+        style_parts = []
+        type_style = document_type_style(document_type, str(document.get("kind") or ""), prompt)
+        if type_style:
+            style_parts.append(type_style)
+        if natural_voice:
+            style_parts.append(NATURAL_VOICE_STYLE)
+        profile = writing_profile.strip() or default_writing_profile(
+            document_type, str(document.get("kind") or "")
+        )
+        if profile:
+            # The natural-voice prompt is a default, not a constraint: it asks
+            # for 8-12 word sentences, which directly contradicts the C6
+            # readability profile. Without this precedence note the default
+            # wins and the profile is ignored.
+            style_parts.append(
+                "Where the writing profile below conflicts with the rules above, "
+                "follow the writing profile.\n" + profile
+            )
+        writer = WritingEngine(
+            model=self.agent,
+            style="\n".join(style_parts),
+            plan_requirements=type_style,
+        )
+        plan = writer.planner(concept["concept"])
         # The reader's own headings win over the planner's invented ones. This
         # is the difference between filling in a document and replacing it.
         source_plan = self._source_plan(document, prompt)
@@ -847,28 +927,6 @@ class Task:
                 "error": "No usable sources were found for this subject.",
                 "needs_input": needs_input,
             }
-        style_parts = []
-        type_style = document_type_style(document_type, str(document.get("kind") or ""), prompt)
-        if type_style:
-            style_parts.append(type_style)
-        if natural_voice:
-            style_parts.append(NATURAL_VOICE_STYLE)
-        profile = writing_profile.strip() or default_writing_profile(
-            document_type, str(document.get("kind") or "")
-        )
-        if profile:
-            # The natural-voice prompt is a default, not a constraint: it asks
-            # for 8-12 word sentences, which directly contradicts the C6
-            # readability profile. Without this precedence note the default
-            # wins and the profile is ignored.
-            style_parts.append(
-                "Where the writing profile below conflicts with the rules above, "
-                "follow the writing profile.\n" + profile
-            )
-        writer = WritingEngine(
-            model=self.agent,
-            style="\n".join(style_parts),
-        )
         writing_started = time.monotonic()
         written = writer.writer(
             plan, context, research_note, evidence=evidence, on_draft=on_draft,
@@ -927,6 +985,15 @@ class Task:
             unique_id=document_id,
         )
 
+        # The genre decides two things below: whether a reference section is
+        # required and whether citation checks run by default. Resolve it once,
+        # before the audits, so every gate sees the same answer.
+        resolved_type = str(document_type or "").strip().lower()
+        if resolved_type in ("", "auto"):
+            resolved_type = infer_document_type(prompt) or _KIND_TO_TYPE.get(
+                str(document.get("kind") or "").strip().lower(), ""
+            )
+
         # Claim-level verification is evidence, not an edit: it reports which
         # claims rest on two sources, one source, or none. The audit runs after
         # the humaniser so it sees the text the reader will actually get.
@@ -953,13 +1020,30 @@ class Task:
             except Exception as exc:  # a failed audit must not fail the run
                 logger.warning("claim audit failed: {}: {}", type(exc).__name__, exc)
 
+        # A reader can only verify what the draft cites. The writer often emits
+        # author-year fragments without a bibliography, so append one from the
+        # deduplicated source rows before citation checking. The claim audit
+        # above deliberately ran first: reference lines are not claims.
+        references = None
+        if resolved_type in ("report", "thesis", "paper") and str(written).strip():
+            try:
+                from components.references import append_references
+
+                written, references = append_references(
+                    written, research.get("sources") or [], resolved_type
+                )
+                if references.get("appended"):
+                    logger.info(
+                        "references appended: {} ({} with DOIs)",
+                        references["appended"], references.get("dois", 0),
+                    )
+            except Exception as exc:  # a failed bibliography must not fail the run
+                logger.warning(
+                    "reference list failed: {}: {}", type(exc).__name__, exc
+                )
+
         # Citation checks resolve DOIs over the network, so they are opt-in for
         # most forms but on by default where references are part of the genre.
-        resolved_type = str(document_type or "").strip().lower()
-        if resolved_type in ("", "auto"):
-            resolved_type = infer_document_type(prompt) or _KIND_TO_TYPE.get(
-                str(document.get("kind") or "").strip().lower(), ""
-            )
         citations = None
         if (
             not token_saving
@@ -973,6 +1057,37 @@ class Task:
             except Exception as exc:  # a failed check must not fail the run
                 logger.warning(
                     "citation check failed: {}: {}", type(exc).__name__, exc
+                )
+
+        # Structure is a gate, not a rewrite: a missing section is reported and
+        # recorded, never filled with invented prose. References is the one
+        # section this run can guarantee, because it was just written above.
+        structure = None
+        if resolved_type in ("report", "thesis", "paper"):
+            try:
+                from components.structure import validate as validate_structure
+
+                structure = validate_structure(written, resolved_type)
+                structure["references_missing"] = "References" in structure["missing"]
+                gate = dict(writer.last_gate or {})
+                gate["structure_ok"] = structure["ok"]
+                gate["structure_missing"] = list(structure["missing"])
+                gate["references_appended"] = int(
+                    (references or {}).get("appended") or 0
+                )
+                writer.last_gate = gate
+                if structure["ok"]:
+                    logger.info(
+                        "STRUCTURE {}",
+                        json.dumps(structure, ensure_ascii=False),
+                    )
+                else:
+                    logger.warning(
+                        "STRUCTURE {}", json.dumps(structure, ensure_ascii=False)
+                    )
+            except Exception as exc:  # a failed check must not fail the run
+                logger.warning(
+                    "structure gate failed: {}: {}", type(exc).__name__, exc
                 )
 
         payload = {
@@ -1002,6 +1117,8 @@ class Task:
             "plagiarism": plagiarism,
             "claim_audit": claim_audit,
             "citations": citations,
+            "references": references,
+            "structure": structure,
             "passages": research.get("passages") or [],
             "research_evidence": research.get("evidence") or {},
             "gap_research": gap,
@@ -1150,22 +1267,11 @@ class Task:
                 "re-written sections are grounded in it anyway",
                 merged_drift.get("signal"), concept[:80],
             )
-        merged = dict(research)
-        merged.update({
-            "pages": [
-                {
-                    "level": p["level"], "query": p["query"], "title": p["title"],
-                    "url": p["url"], "snippet": p["snippet"], "chars": len(p["text"]),
-                }
-                for p in merged_pages
-            ],
-            "corpus": merged_corpus,
-            "quality": assessment["quality"],
-            "relevant_pages": assessment["relevant_pages"],
-            "low_research": ResearchEngine._needs_rescue(
-                assessment, research_engine.min_research_quality
-            ),
-        })
+        merged = _merge_gap_research(
+            research, merged_pages, merged_corpus, assessment,
+            research_engine.min_research_quality,
+            research_engine.min_pdf_sources,
+        )
         merged_note = _research_note(merged)
 
         rewritten = writer.rewrite_sections(
@@ -1311,7 +1417,29 @@ class Task:
         research = self.database.get(f"research:{document_id}") or {}
 
         prompt_text = concept.get("concept") or document.get("title") or prompt
-        plan = WritingEngine(model=self.agent).planner(f"{prompt_text}\n\nRewrite guidance: {prompt}")
+        # The style carries the document-type rules, and the planner needs them:
+        # a plan built without the required headings produces a document whose
+        # structure the gate can only report after the whole thing is written.
+        style_parts = []
+        type_style = document_type_style(document_type, str(document.get("kind") or ""), prompt)
+        if type_style:
+            style_parts.append(type_style)
+        if natural_voice:
+            style_parts.append(NATURAL_VOICE_STYLE)
+        profile = writing_profile.strip() or default_writing_profile(
+            document_type, str(document.get("kind") or "")
+        )
+        if profile:
+            style_parts.append(
+                "Where the writing profile below conflicts with the rules above, "
+                "follow the writing profile.\n" + profile
+            )
+        writer = WritingEngine(
+            model=self.agent,
+            style="\n".join(style_parts),
+            plan_requirements=type_style,
+        )
+        plan = writer.planner(f"{prompt_text}\n\nRewrite guidance: {prompt}")
         # A rewrite of a template is still a fill of that template. Without
         # this the planner invents a new outline and the reader's headings --
         # Attendees / Decisions / Action items -- disappear on the rewrite.
@@ -1338,24 +1466,6 @@ class Task:
             "page_titles": [p.get("title", "") for p in (research.get("pages") or [])],
             "source_grounded": bool(source_text),
         }
-        style_parts = []
-        type_style = document_type_style(document_type, str(document.get("kind") or ""), prompt)
-        if type_style:
-            style_parts.append(type_style)
-        if natural_voice:
-            style_parts.append(NATURAL_VOICE_STYLE)
-        profile = writing_profile.strip() or default_writing_profile(
-            document_type, str(document.get("kind") or "")
-        )
-        if profile:
-            style_parts.append(
-                "Where the writing profile below conflicts with the rules above, "
-                "follow the writing profile.\n" + profile
-            )
-        writer = WritingEngine(
-            model=self.agent,
-            style="\n".join(style_parts),
-        )
         written = writer.writer(
             plan, context, evidence=evidence, on_draft=on_draft,
             passages=research.get("passages") or [],

@@ -69,6 +69,9 @@ export function VerificationDialog({ text, documentId, onClose }) {
 
   const checks = [...(result?.citations || []), ...(result?.reference_lines || [])]
   const verified = checks.filter((item) => item.status === 'verified').length
+  // A reference without a DOI resolves by title instead. It is a real match,
+  // but it is not a resolved DOI, and the summary must not blur the two.
+  const probable = checks.filter((item) => item.status === 'probable').length
   const fake = checks.filter((item) => item.status === 'not_found').length
   const scan = result?.plagiarism || {}
   const flagged = Number(scan.flagged_sentences || 0)
@@ -106,7 +109,13 @@ export function VerificationDialog({ text, documentId, onClose }) {
           {state === 'ready' && result && (
             <>
               <div className="verify-summary">
-                <div><span>DOIs resolved</span><strong>{verified}</strong></div>
+                <div>
+                  <span>DOIs resolved</span>
+                  <strong>
+                    {verified}
+                    {probable > 0 && <em> + {probable} by title</em>}
+                  </strong>
+                </div>
                 <div><span>Fabricated / missing</span><strong className={fake ? 'is-bad' : ''}>{fake}</strong></div>
                 <div><span>Passages flagged</span><strong className={flagged ? 'is-bad' : ''}>{flagged}<em> / {checked}</em></strong></div>
                 <div><span>Links reachable</span><strong>{(result.url_checks || []).filter((item) => item.status === 'reachable').length}<em> / {(result.url_checks || []).length}</em></strong></div>

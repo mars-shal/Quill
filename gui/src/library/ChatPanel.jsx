@@ -201,6 +201,7 @@ function stageEntry(payload) {
         : 'Checked the draft against its sources'
     }
     else if (event === 'section') label = `Reviewed “${data?.section || 'a section'}”`
+    else if (event === 'structure') label = 'Checked the document structure'
     else if (event === 'write_gate') label = 'Checked the draft for placeholders'
     else if (event === 'drift') label = `Research drift: ${data?.signal || 'signal'}`
     else if (event === 'entity') label = `Resolved ${data?.detail || 'the subject'}`
@@ -232,6 +233,11 @@ function evidenceText(entry) {
   if (entry.event === 'write_gate') {
     const placeholder = Number(data.placeholder) || 0
     return `${Number(data.written) || 0} written · ${placeholder} placeholder${placeholder === 1 ? '' : 's'}`
+  }
+  if (entry.event === 'structure') {
+    if (data.ok) return 'complete'
+    const missing = Array.isArray(data.missing) ? data.missing : []
+    return missing.length ? `missing: ${missing.join(', ')}` : 'incomplete'
   }
   if (entry.event === 'section') {
     return [

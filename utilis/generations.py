@@ -63,6 +63,7 @@ _FIELD_ALIASES = {
     # Citation check: reference resolution and quality.
     "citations_total": "citationsTotal",
     "citations_verified": "citationsVerified",
+    "citations_probable": "citationsProbable",
     "citations_not_found": "citationsNotFound",
     "citations_retracted": "citationsRetracted",
     "high_impact_refs": "highImpactRefs",

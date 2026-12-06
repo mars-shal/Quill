@@ -199,6 +199,7 @@ _CURRENT = threading.local()
 
 _COHERENCE = re.compile(r"COHERENCE (\{.*\})")
 _GROUNDING = re.compile(r"GROUNDING (\{.*\})")
+_STRUCTURE = re.compile(r"STRUCTURE (\{.*\})")
 _WRITE_GATE = re.compile(r"write gate result: written=(\d+) placeholder=(\d+)")
 _DRIFT = re.compile(r"research gate: DRIFT \((\w+)\)")
 _ENTITY = re.compile(r"entity resolution: (.+)")
@@ -470,6 +471,24 @@ def _sink(message) -> None:
             if step != run.last_stage:
                 run.last_stage = step
                 run.emit("stage", step=step, source="COHERENCE", took=0.0)
+        return
+    if _STRUCTURE.search(text):
+        d = _parse_json_object(text, "STRUCTURE")
+        if d is None:
+            return
+        missing = [str(item) for item in (d.get("missing") or [])]
+        _emit_evidence(
+            run, "structure",
+            step=(
+                "Checked the document structure"
+                if d.get("ok")
+                else f"Structure incomplete: {', '.join(missing)}"
+            ),
+            ok=bool(d.get("ok")),
+            missing=missing,
+            document_type=str(d.get("document_type") or ""),
+            references_missing=bool(d.get("references_missing")),
+        )
         return
     if (m := _WRITE_GATE.search(text)):
         _emit_evidence(

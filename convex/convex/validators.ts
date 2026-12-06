@@ -44,6 +44,7 @@ export const generationFields = {
   contradictedClaims: v.optional(v.number()),
   citationsTotal: v.optional(v.number()),
   citationsVerified: v.optional(v.number()),
+  citationsProbable: v.optional(v.number()),
   citationsNotFound: v.optional(v.number()),
   citationsRetracted: v.optional(v.number()),
   highImpactRefs: v.optional(v.number()),

@@ -1148,7 +1148,7 @@ async fn stream_chat(
                 // of message, so they ride the stage channel with the event name
                 // and its JSON attached. The panel composes the sentence from
                 // the numbers instead of showing a bare "Checked the draft".
-                "grounding" | "section" | "write_gate" | "drift" | "entity" => {
+                "grounding" | "section" | "structure" | "write_gate" | "drift" | "entity" => {
                     let _ = app.emit(
                         "quill://chat-stage",
                         serde_json::json!({

@@ -98,9 +98,15 @@ class WritingEngine:
         max_words_per_section: int = 320,
         dedup_threshold: float = 0.94,
         style: str = "",
+        plan_requirements: str = "",
     ):
         self.model = model if model is not None else Agent()
         self.style = style
+        # What the plan has to satisfy. Kept apart from `style`: the style is
+        # the prose rules for a section (and for a long-form run it carries a
+        # 3k-character readability profile), while the plan only needs the
+        # document-type structure.
+        self.plan_requirements = plan_requirements
         self.embedder = embedder if embedder is not None else Embedder.get()
         self.words_per_section = words_per_section
         self.max_words_per_section = max_words_per_section
@@ -133,6 +139,10 @@ class WritingEngine:
         - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.
         - Order sections so each depends on the previous one.
         - Do not plan a section that only repeats the introduction or conclusion.
+        - If the writing requirements below name top-level headings, each of
+          them MUST be a section of its own, in that order, with the detail
+          carried by its chapters. Never fold two of them into one section, and
+          never rename them.
 
         Return JSON only, in exactly this shape:
         {
@@ -151,9 +161,19 @@ class WritingEngine:
     # --- planning -------------------------------------------------------------
     @timed("WritingEngine.planner")
     def planner(self, research_prompt: str) -> dict:
-        response = self.model.atlas(
-            f"{self._PLANNING_PROMPT}\n\nResearch topic: {research_prompt}"
-        )
+        prompt = f"{self._PLANNING_PROMPT}\n\nResearch topic: {research_prompt}"
+        # The document-type rules carry the required top-level headings. Without
+        # them here the planner invents its own structure (seven thematic
+        # chapters for a report that must lead with a summary and end with
+        # recommendations), and the post-write gate can only report the
+        # mismatch after the whole document has been written.
+        requirements = self.plan_requirements or ""
+        if requirements:
+            prompt = (
+                f"{prompt}\n\nREQUIRED STRUCTURE — the plan must satisfy this:\n"
+                f"{requirements}"
+            )
+        response = self.model.atlas(prompt)
         if isinstance(response, dict):
             return self._normalise_plan(response)
         return self._normalise_plan({"plan": str(response)})

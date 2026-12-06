@@ -86,6 +86,50 @@ def _passage_selection_test(results):
            "[Runoff study]" in selected, selected[:80])
 
 
+def _planner_sees_type_rules(results):
+    """The plan must be built with the document-type rules in hand.
+
+    A plan built without them invents its own structure: a report came out with
+    seven thematic chapters and none of the required headings, so the
+    post-write structure gate could only report the mismatch.
+    """
+    captured = {}
+
+    class _PlannerModel:
+        def atlas(self, prompt):
+            captured["prompt"] = prompt
+            return {"sections": [{"title": "Summary", "claim": "What the evidence shows."}]}
+
+    eng = WritingEngine.__new__(WritingEngine)
+    eng.model = _PlannerModel()
+    eng.style = "C6 readability profile: short sentences."
+    eng.plan_requirements = (
+        "DOCUMENT TYPE — REPORT: use these top-level headings, in order: Summary, Context."
+    )
+    eng._PLANNING_PROMPT = "Produce a structured plan."
+    plan = eng.planner("green roofs")
+    _check(results, "the planner prompt carries the type rules",
+           "DOCUMENT TYPE" in captured["prompt"], captured["prompt"][:120])
+    _check(results, "the planner prompt names the required headings",
+           "Summary" in captured["prompt"] and "Context" in captured["prompt"],
+           captured["prompt"][:120])
+    _check(results, "the prose style stays out of the planner prompt",
+           "C6 readability" not in captured["prompt"], captured["prompt"][:120])
+    _check(results, "the plan is returned unchanged",
+           plan.get("sections", [{}])[0].get("title") == "Summary", str(plan))
+
+    # Without requirements, the prompt must not claim any.
+    captured.clear()
+    eng2 = WritingEngine.__new__(WritingEngine)
+    eng2.model = _PlannerModel()
+    eng2.style = ""
+    eng2.plan_requirements = ""
+    eng2._PLANNING_PROMPT = "Produce a structured plan."
+    eng2.planner("green roofs")
+    _check(results, "no requirements means no requirements block",
+           "REQUIRED STRUCTURE" not in captured["prompt"], captured["prompt"][:120])
+
+
 def main() -> int:
     results: list[bool] = []
     eng = _engine()
@@ -94,6 +138,7 @@ def main() -> int:
     eng.style = NATURAL_VOICE_STYLE
     _context_selection_test(results)
     _passage_selection_test(results)
+    _planner_sees_type_rules(results)
     _check(results, "C6 is the default profile for a report",
            "C6 readability" in default_writing_profile("report"),
            default_writing_profile("report")[:60])

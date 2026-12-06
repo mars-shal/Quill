@@ -454,6 +454,9 @@ class ResearchEngine:
     MIN_PDF_TEXT = 200
     # Extra pages the PDF rescue lane may add beyond the normal ceiling.
     PDF_RESCUE_PAGE_BUDGET = 12
+    # Hits the rescue lane may look at per query. It is a targeted search for
+    # documents, so it may look wider than the general lane does.
+    PDF_RESCUE_HITS_PER_QUERY = 8
 
     def __init__(
         self,
@@ -525,6 +528,8 @@ class ResearchEngine:
         # the same entity without a second resolver call.
         self.last_entity = ""
         self.last_concept = ""
+        # The anchored queries from the current plan, for the PDF rescue lane.
+        self._plan_queries: list[str] = []
 
     @staticmethod
     def corpus_from_pages(pages: Iterable[dict]) -> str:
@@ -698,6 +703,11 @@ class ResearchEngine:
     def run(self, concept: str, unique_id: str = "", prompt: str = "") -> dict:
         self.last_concept = concept
         plan = self.planner(concept, prompt=prompt)
+        # The rescue lane asks for documents with the queries that already
+        # worked, so it needs the anchored plan, not just the concept sentence.
+        self._plan_queries = [
+            strat.query for strat in plan.strategies if strat.query
+        ]
         pages = self.crawl_plan(plan)
 
         # Dork lane: ask the search backends for documents rather than pages.
@@ -1868,14 +1878,44 @@ Respond with JSON only:
             return resp.read()
 
     def _pdf_rescue_queries(self, concept: str, prompt: str = "", attempt: int = 0) -> list[str]:
-        """One focused `filetype:pdf` query per rescue attempt."""
-        base = _DORK_OPERATOR.sub(" ", str(concept or ""))
-        base = re.sub(r"[\"()\[\]]", " ", base)
-        base = " ".join(base.split())
-        if len(base) < 8:
-            return []
+        """`filetype:pdf` queries for one rescue attempt.
+
+        The bases are the queries that already worked -- the plan's own
+        anchored strategies and the resolved entity -- not the distilled
+        concept sentence. "Technical report detailing green roofs as a
+        strategy for mitigating urban heat islands" is a paragraph, and a
+        paragraph with `filetype:pdf` appended matches nothing; the anchored
+        plan queries and the entity name match documents.
+        """
+        bases: list[str] = []
+        for raw in [*getattr(self, "_plan_queries", []), getattr(self, "last_entity", "")]:
+            base = _DORK_OPERATOR.sub(" ", str(raw or ""))
+            base = re.sub(r"[\"()\[\]]", " ", base)
+            base = " ".join(base.split())
+            if len(base) < 8:
+                continue
+            if any(base.lower() == existing.lower() for existing in bases):
+                continue
+            bases.append(base[:90])
+            if len(bases) >= 3:
+                break
+        if not bases:
+            base = _DORK_OPERATOR.sub(" ", str(concept or ""))
+            base = re.sub(r"[\"()\[\]]", " ", base)
+            base = " ".join(base.split())
+            if len(base) < 8:
+                return []
+            bases.append(base[:90])
+
         qualifiers = ("review", "study", "report", "assessment", "journal article")
-        return [f"{base[:110]} {qualifiers[attempt % len(qualifiers)]} filetype:pdf"]
+        qualifier = qualifiers[attempt % len(qualifiers)]
+        queries = [f"{base} {qualifier} filetype:pdf" for base in bases]
+        # A second round asks for the plain document, without a qualifier:
+        # "green roofs report filetype:pdf" and "green roofs filetype:pdf"
+        # return different documents.
+        if attempt >= len(qualifiers):
+            queries.append(f"{bases[0]} filetype:pdf")
+        return queries
 
     def _ensure_pdf_sources(self, pages: list[dict], concept: str, prompt: str = "") -> list[dict]:
         """Best-effort lane that adds PDF sources until the target is met.
@@ -1892,20 +1932,24 @@ Respond with JSON only:
             return pages
         seen = {page.get("url") for page in pages if page.get("url")}
         previous_ceiling = int(getattr(self, "max_pages_total", 32))
+        previous_per_query = int(getattr(self, "pages_per_query", 4))
         budget = int(getattr(self, "PDF_RESCUE_PAGE_BUDGET", 12))
         hard_ceiling = previous_ceiling + budget
         self.max_pages_total = hard_ceiling
+        # The rescue lane is a targeted search for documents, so it may look at
+        # more hits per query than the general lane does. The page cap still
+        # bounds how many are actually fetched.
+        self.pages_per_query = max(previous_per_query, int(self.PDF_RESCUE_HITS_PER_QUERY))
         attempts = 0
         try:
-            while current < target and attempts < 3 and len(pages) < hard_ceiling:
+            while current < target and attempts < 4 and len(pages) < hard_ceiling:
                 queries = self._pdf_rescue_queries(concept, prompt, attempt=attempts)
                 if not queries:
                     break
                 remaining = max(0, hard_ceiling - len(pages))
                 if remaining <= 0:
                     break
-                cap = min(remaining, max(2, (target - current) * 2))
-                before = current
+                cap = min(remaining, max(4, (target - current) * 3))
                 added = self._crawl_within(queries, seen=seen, page_cap=cap)
                 pages.extend(added)
                 seen.update(page.get("url") for page in added if page.get("url"))
@@ -1914,10 +1958,13 @@ Respond with JSON only:
                     "pdf rescue attempt={} pdf_sources={}/{} pages={}",
                     attempts + 1, current, target, len(pages),
                 )
-                if current == before:
-                    attempts += 1
+                # Every round counts against the budget: a round that added
+                # nothing and a round that added a page both cost a query, and
+                # the qualifier only changes with the attempt number.
+                attempts += 1
         finally:
             self.max_pages_total = previous_ceiling
+            self.pages_per_query = previous_per_query
         if current < target:
             logger.warning(
                 "pdf shortfall: {}/{} PDF sources for {!r}; web pages still used",

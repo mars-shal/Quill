@@ -80,6 +80,48 @@ def title_similarity(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, (a or "").lower(), (b or "").lower()).ratio()
 
 
+_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in",
+    "into", "is", "of", "on", "or", "the", "to", "with",
+})
+_LEADING_MARK = re.compile(r"^\s*(?:\[\d+\]|\d+\.)\s*")
+_TRAILING_URL = re.compile(r"\s+https?://\S+\s*$", re.I)
+_TRAILING_DOI = re.compile(r"\s+doi:\s*\S+\s*$", re.I)
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {
+        word
+        for word in re.findall(r"[a-z0-9]+", (text or "").lower())
+        if len(word) > 1 and word not in _STOPWORDS
+    }
+
+
+def reference_query(reference: str) -> str:
+    """Strip list numbering and a trailing URL before a Crossref title search."""
+    text = _LEADING_MARK.sub("", (reference or "").strip())
+    text = _TRAILING_DOI.sub("", text)
+    text = _TRAILING_URL.sub("", text)
+    return text.strip() or (reference or "").strip()
+
+
+def title_match_score(reference: str, title: str) -> float:
+    """Score a candidate title against a full reference line.
+
+    A generated list entry is ``Title. (Year). Venue. URL``, so a plain string
+    ratio against the bare title stays around 0.4 even when the match is exact.
+    Content-word coverage fixes that: every meaningful word of the candidate
+    title appears in the line. Stopwords are ignored so a generic candidate
+    cannot win on "the/of/and" alone.
+    """
+    base = title_similarity(reference, title)
+    wanted = _content_tokens(title)
+    if len(wanted) < 2:
+        return base
+    available = _content_tokens(reference)
+    return max(base, len(wanted & available) / len(wanted))
+
+
 def crossref_lookup(doi: str) -> dict | None:
     data = _json(f"https://api.crossref.org/works/{urllib.parse.quote(doi)}")
     if not data or "message" not in data:
@@ -266,11 +308,14 @@ def verify_citation(doi: str | None = None, reference: str = "") -> dict:
             "osint": osint,
         }
 
-    candidates = search_crossref(reference)
+    candidates = search_crossref(reference_query(reference))
     if not candidates:
         return {"input": reference, "status": "not_found", "reason": "no Crossref match"}
-    best = max(candidates, key=lambda item: title_similarity(reference, item.get("title", "")))
-    similarity = title_similarity(reference, best.get("title", ""))
+    best = max(
+        candidates,
+        key=lambda item: title_match_score(reference, item.get("title", "")),
+    )
+    similarity = title_match_score(reference, best.get("title", ""))
     return {
         "input": reference,
         "status": "probable" if similarity >= 0.75 else "unverified",
@@ -416,22 +461,9 @@ def analyse_document(text: str) -> dict:
     urls = extract_urls(text)
     citations = [verify_citation(doi=doi) for doi in dois]
     # A short "References" line without a DOI can still be checked against
-    # Crossref. Only lines that look like a citation are used.
-    reference_lines = []
-    for line in text.splitlines():
-        stripped = line.strip(" -*\t")
-        words = stripped.split()
-        if len(words) < 8 or len(words) > 60:
-            continue
-        if any(doi.lower() in stripped.lower() for doi in dois):
-            continue
-        lower = stripped.lower()
-        starts_like_reference = bool(
-            re.match(r"^(?:\[\d+\]|\d+\.)\s", stripped)
-            or re.match(r"^[A-Z][^.]{2,80}\(?(?:19|20)\d{2}\)?", stripped)
-        )
-        if ("doi" in lower or "http" in lower or starts_like_reference) and re.search(r"\b(19|20)\d{2}\b", stripped):
-            reference_lines.append(stripped[:300])
+    # Crossref. `_reference_lines` is the shared detector, so the dialog sees
+    # the same entries the run's citation check did.
+    reference_lines = _reference_lines(text, dois)
     probable = [verify_citation(reference=line) for line in reference_lines[:6]]
     url_checks = []
     for url in urls[:8]:
@@ -461,16 +493,28 @@ def _reference_lines(text: str, dois: list[str]) -> list[str]:
     for line in text.splitlines():
         stripped = line.strip(" -*\t")
         words = stripped.split()
-        if len(words) < 8 or len(words) > 60:
-            continue
-        if any(doi.lower() in stripped.lower() for doi in dois):
+        if len(words) > 60:
             continue
         lower = stripped.lower()
+        # DOI entries are resolved directly by extract_dois; treating the same
+        # line as a bibliographic query would verify it twice.
+        if any(doi.lower() in lower for doi in dois):
+            continue
+        marked = bool(re.match(r"^(?:\[\d+\]|\d+\.)\s", stripped))
+        has_year = bool(re.search(r"\b(19|20)\d{2}\b", stripped))
+        # A generated reference list can be undated ("n.d.") when the source
+        # row carried no year. A numbered line with a URL is still a reference,
+        # even when its title is short enough to fail the prose heuristic.
+        if marked and ("http" in lower or "doi" in lower) and (has_year or "(n.d.)" in lower):
+            lines.append(stripped[:300])
+            continue
+        if len(words) < 8:
+            continue
         starts_like_reference = bool(
             re.match(r"^(?:\[\d+\]|\d+\.)\s", stripped)
             or re.match(r"^[A-Z][^.]{2,80}\(?(?:19|20)\d{2}\)?", stripped)
         )
-        if ("doi" in lower or "http" in lower or starts_like_reference) and re.search(r"\b(19|20)\d{2}\b", stripped):
+        if ("doi" in lower or "http" in lower or starts_like_reference) and has_year:
             lines.append(stripped[:300])
     return lines
 
@@ -554,6 +598,10 @@ def annotate_references(text: str) -> dict:
     summary = {
         "total": len(references),
         "verified": sum(1 for item in references if item["status"] == "verified"),
+        # A reference without a DOI can still resolve: Crossref matches it by
+        # title. Counting those separately keeps "verified" meaning "DOI
+        # resolved" while leaving a real number for URL-only bibliographies.
+        "probable": sum(1 for item in references if item["status"] == "probable"),
         "not_found": sum(1 for item in references if item["status"] == "not_found"),
         "retracted": sum(1 for item in references if item["quality"].get("is_retracted")),
         "high_impact": sum(1 for item in references if item["high_impact"]),

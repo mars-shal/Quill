@@ -222,12 +222,16 @@ Report   {sources, passages, claims, references, structure, readability, trace}
   production deployment verified 2026-12-06.
 - **CI:** every `tests/test_*.py` runs with the `ocr` extra on Linux and Windows.
 
-**Open follow-up:** the green-roof report e2e produced no References section,
-so citation verification had nothing to resolve and reported zero. The report
-schema requires references, but the writer does not yet append them. Next
-change: emit a reference list from the research sources, then let
-`annotate_references` verify it. Reports should also fail the structure gate
-when the section is missing.
+**Follow-up closed (2026-12-06):** report/thesis/paper runs now append a
+References section built from the deduplicated research sources before citation
+verification. The list prefers DOI-bearing and full-text sources, collapses
+mirrors, and renders undated entries as `(n.d.)` so they still parse as
+references. `annotate_references` resolves DOI entries directly and title-matches
+the rest; probable title matches are recorded separately from resolved DOIs
+(`citationsProbable`). The structure gate records `structure_ok`,
+`missing` and `references_appended` in the write gate, and typed the result to
+the UI trace. Gap research now rebuilds sources and passages from the merged
+pages, so rewritten sections' citations are auditable too.
 
 ## Acceptance metrics
 

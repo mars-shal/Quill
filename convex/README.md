@@ -7,9 +7,11 @@ queryable in the Convex dashboard.
 
 The record contains **no document text**. It includes the run/session ids, the
 provider and model, status, stage timings, corpus size, source/relevance counts,
-research quality, word/section counts and token usage. The prompt is represented
-by a SHA-256 hash and its length; a short preview is sent only when
-`QUILL_TELEMETRY_PROMPT=1`.
+research quality, word/section counts and token usage. When the audit ran, it
+also carries the evidence volume (PDFs, sources, passages), claim verdict
+counts, and citation outcomes (resolved DOIs, probable title matches, missing
+and retracted references). The prompt is represented by a SHA-256 hash and its
+length; a short preview is sent only when `QUILL_TELEMETRY_PROMPT=1`.
 
 This mirror is optional and configured per installation. Without
 `QUILL_CONVEX_URL` and `QUILL_CONVEX_TOKEN`, Quill still appends every record to
