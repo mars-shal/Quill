@@ -100,6 +100,25 @@ def _run(model, document_type="report", prompt="Write a technical report on gree
          O.PlagiarismEngine) = original
 
 
+class _StubbornModel(_FakeModel):
+    """A planner that ignores the required headings and invents its own."""
+
+    def atlas(self, prompt):
+        self.planner_prompt = prompt
+        return {"sections": [
+            {"title": "Summary", "claim": "What the evidence shows."},
+            {"title": "Key Outcomes", "claim": "The measured outcomes."},
+        ]}
+
+
+class _UnreadableModel(_FakeModel):
+    """A planner that answers with something the writer cannot read."""
+
+    def atlas(self, prompt):
+        self.planner_prompt = prompt
+        return {"plan": "I could not produce JSON this time."}
+
+
 def main() -> int:
     model = _FakeModel()
     result = _run(model)
@@ -137,6 +156,36 @@ def main() -> int:
           str(short.get("markdown"))[:200])
     check("an essay is not put through the structure gate",
           short.get("structure") is None, str(short.get("structure")))
+
+    # A planner that ignores the required headings leaves the document short
+    # of them, and the check that would report it runs only after the whole
+    # document is written. The plan is repaired instead.
+    stubborn = _run(_StubbornModel())
+    stubborn_structure = stubborn.get("structure") or {}
+    check("a plan that ignores the requirements is repaired",
+          stubborn_structure.get("ok") is True, str(stubborn_structure))
+    check("no section is missing after the repair",
+          stubborn_structure.get("missing") == [], str(stubborn_structure))
+    check("the planner's own section is kept",
+          "Key Outcomes" in str(stubborn.get("markdown")),
+          str(stubborn.get("markdown"))[:200])
+    check("the repaired sections are written",
+          all(f"# {name}" in str(stubborn.get("markdown"))
+              for name in ("Context", "Findings", "Recommendations", "Next steps")),
+          str(stubborn.get("markdown"))[:400])
+
+    # A planner that answers with unreadable JSON used to leave the writer
+    # with a generic outline -- Introduction, Historical background -- and the
+    # document with none of the sections the genre needs.
+    unreadable = _run(_UnreadableModel())
+    unreadable_structure = unreadable.get("structure") or {}
+    check("an unreadable plan still yields the required sections",
+          unreadable_structure.get("ok") is True, str(unreadable_structure))
+    check("the required sections are written after a bad plan",
+          all(f"# {name}" in str(unreadable.get("markdown"))
+              for name in ("Summary", "Context", "Findings",
+                           "Recommendations", "Next steps")),
+          str(unreadable.get("markdown"))[:400])
 
     print(f"\n{'ALL PASS' if all(RESULTS) else 'FAILURES'}: {sum(RESULTS)}/{len(RESULTS)}")
     return 0 if all(RESULTS) else 1

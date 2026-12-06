@@ -827,8 +827,10 @@ class WritingEngine:
             prompt += (
                 "\nCITATIONS: cite the numbered sources below in square brackets,"
                 " e.g. [3]. Use only the numbers listed here, always close the"
-                " bracket, and never write a source name that is not on this"
-                " list.\n" + citations + "\n"
+                " bracket, and never write a source name in parentheses at all"
+                " -- no '(Toronto bylaw)', no '(Chicago report)'. The number is"
+                " the citation; a name in brackets is not.\n"
+                + citations + "\n"
             )
         if digests:
             listed = "\n".join(f"  - {d}" for d in digests[-6:])

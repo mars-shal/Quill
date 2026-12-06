@@ -913,6 +913,25 @@ class Task:
                 "writing against source structure: {} section(s)",
                 len(source_plan.get("sections") or []),
             )
+        if resolved_type in ("report", "thesis", "paper"):
+            # A plan that is short of the required sections produces a document
+            # that is short of them too, and the check that would report it
+            # runs only after the whole document is written.
+            try:
+                from components.structure import ensure_sections
+
+                repaired = ensure_sections(plan, resolved_type, concept["concept"])
+                added = len(repaired.get("sections") or []) - len(plan.get("sections") or [])
+                if added:
+                    logger.info(
+                        "plan supplied with {} required section(s) for {}",
+                        added, resolved_type,
+                    )
+                plan = repaired
+            except Exception as exc:  # a repaired plan must not fail the run
+                logger.warning(
+                    "structure repair failed: {}: {}", type(exc).__name__, exc
+                )
         context = (
             f"{concept['concept']}\n\nRESEARCH:\n{research['corpus']}"
             if research.get("corpus")
