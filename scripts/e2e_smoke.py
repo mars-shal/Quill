@@ -114,3 +114,11 @@ if not references.get("appended") and references.get("reason") != "already_prese
     )
 if structure and not structure.get("ok"):
     raise SystemExit(f"smoke failed: structure incomplete: {structure.get('missing')}")
+# A body that cites a number the reference list does not carry is a citation
+# the reader cannot follow, so it fails the run rather than being reported.
+dangling = citations.get("dangling_citations") or []
+if dangling:
+    raise SystemExit(
+        f"smoke failed: {len(dangling)} inline citation(s) point at a number "
+        f"the reference list does not carry: {dangling}"
+    )
