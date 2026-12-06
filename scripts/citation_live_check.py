@@ -120,7 +120,7 @@ task.sessions = types.SimpleNamespace(
 result = task.Write(
     "Write a technical report on green roofs as a strategy for urban heat "
     "island mitigation.",
-    "cite-live", document_type="report", token_saving=True, humanize=False,
+    "cite-live", document_type="report", token_saving=False, humanize=False,
 )
 
 markdown = str(result.get("markdown") or "")

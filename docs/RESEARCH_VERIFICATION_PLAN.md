@@ -260,6 +260,23 @@ with the queries that already worked (the anchored plan queries and the
 resolved entity), orders its hits so documents come first, and skips hits that
 do not look like documents, so the page budget is a document budget.
 
+**CI (2026-12-06):** every build had been red since 2026-11-09, for four
+separate reasons, each found in the runner logs:
+
+- *A test needed a provider credential.* A research engine built with
+  `agent=None` constructs a real `Agent`, which refuses to be built without a
+  key. The tests replaced the agent right after construction, so it was never
+  needed; the stub is now passed in.
+- *A source scan read files with the platform's default codec.* Windows
+  defaults to cp1252, and a curly quote in `components/` is not cp1252. Both
+  scans now say UTF-8, and the test step runs with `PYTHONIOENCODING=utf-8`.
+- *The Windows SearXNG binary had no `.exe`.* Tauri resolves an external
+  binary by name, and on Windows that name carries the suffix.
+- *The build asked Tauri to sign updater artifacts without a key.* The
+  updater has a public key so the app can verify update signatures, and the
+  build was configured to create those artifacts. They are created when a
+  signing key is available and left out when it is not.
+
 ## Acceptance metrics
 
 - **Evidence:** ≥6 PDFs per academic run; ≥2 supporting sources per major claim; 0 unresolved DOIs; 0 retracted-only reference sets.
