@@ -233,6 +233,33 @@ the rest; probable title matches are recorded separately from resolved DOIs
 the UI trace. Gap research now rebuilds sources and passages from the merged
 pages, so rewritten sections' citations are auditable too.
 
+**Structure and citations (2026-12-06):** the first live run of the reference
+work exposed two gaps the plan had not seen.
+
+- *The plan ignored the required sections.* The document-type rules reached the
+  section writer but never the planner, so the plan invented seven thematic
+  chapters and the gate could only report the mismatch after the whole document
+  was written. The rules now reach the planner as `plan_requirements`, kept
+  apart from the prose style (which carries a 3k-character readability profile
+  that has no business in a planning prompt). The writer also states the
+  required top-level headings explicitly, so a section is not folded into
+  another.
+- *The body cited fragments.* With no citation scheme, the writer produced
+  "(Toronto bylaw)" and "(Chicago City Hall report)" -- references to nothing,
+  one of them left unclosed. The reference list is now built before the write,
+  so the body cites the same numbers the bibliography carries. A gap round can
+  add sources afterwards, so a new source joins the end of the list instead of
+  shifting the entries above it. Inline citations pointing at a number the list
+  does not carry are counted as `danglingCitations` and shown in the
+  verification dialog.
+
+**PDF floor (2026-12-06):** the rescue lane built its `filetype:pdf` queries
+from the distilled concept sentence -- a paragraph that matches nothing -- and
+fetched web pages because the search backend ignores the operator. It now asks
+with the queries that already worked (the anchored plan queries and the
+resolved entity), orders its hits so documents come first, and skips hits that
+do not look like documents, so the page budget is a document budget.
+
 ## Acceptance metrics
 
 - **Evidence:** ≥6 PDFs per academic run; ≥2 supporting sources per major claim; 0 unresolved DOIs; 0 retracted-only reference sets.
