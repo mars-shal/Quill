@@ -283,11 +283,18 @@ test('a theme the picker is offered is held to the same pairs as a built-in', ()
   // the knob.
   const lowBody = { ...good, '--text-1': '#bbbbbb' }
   const failures = checkTokens(lowBody)
-  assert.equal(failures.length, 1)
-  assert.equal(failures[0].fg, '--text-1')
-  assert.equal(failures[0].need, 4.5)
-  assert.ok(failures[0].ratio < 4.5)
-  assert.ok(failures[0].ratio > 1, 'a real measurement, not a null')
+  // `--text-1` is the body ink *and* the fill of every solid action, so one
+  // bad value appears in more than one pair. Every failure must still name it,
+  // and the body pair must carry the measurement.
+  assert.ok(failures.length >= 1)
+  assert.ok(
+    failures.every((failure) => failure.fg === '--text-1' || failure.bg === '--text-1'),
+    failures.map((failure) => `${failure.fg} on ${failure.bg}`).join(', '),
+  )
+  const bodyPair = failures.find((failure) => failure.fg === '--text-1' && failure.need === 4.5)
+  assert.ok(bodyPair, 'the body pair must be among the failures')
+  assert.ok(bodyPair.ratio < 4.5)
+  assert.ok(bodyPair.ratio > 1, 'a real measurement, not a null')
 })
 
 test('a theme that only fails over the sidebar is still a failure', () => {

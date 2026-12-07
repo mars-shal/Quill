@@ -207,12 +207,25 @@ export const REQUIRED_PAIRS = [
   ['text-3', '--text-3', 4.5],
   ['text-3 on sidebar', '--text-3', 4.5, '--sidebar'],
   ['text-2 on sidebar', '--text-2', 4.5, '--sidebar'],
+  ['text-1 on sidebar', '--text-1', 4.5, '--sidebar'],
   ['text-3 on chat', '--text-3', 4.5, '--chat'],
+  ['text-2 on chat', '--text-2', 4.5, '--chat'],
+  ['text-1 on chat', '--text-1', 4.5, '--chat'],
   ['prose', '--prose', 4.5],
   ['accent (links)', '--accent', 4.5],
   ['accent on sidebar', '--accent', 4.5, '--sidebar'],
+  ['accent on chat', '--accent', 4.5, '--chat'],
   ['on-accent on accent', '--on-accent', 4.5, '--accent'],
   ['on-publish on publish', '--on-publish', 4.5, '--publish'],
+  // The reader meets `--publish` as text far more often than as a fill: the
+  // "Connected" status, the saved line, the token-saving note. It is only
+  // checked against its own fill above, so a palette could ship a status
+  // colour that vanishes into its page -- Catppuccin Latte did, at 2.96:1.
+  ['publish (status text)', '--publish', 4.5],
+  // The selected row, the send button and every solid action fill the surface
+  // with `--text-1` and print `--main` on it. An unchecked pair here is a
+  // button whose label disappears in exactly the themes a reader builds.
+  ['main on text-1 (solid action)', '--main', 4.5, '--text-1'],
   ['danger', '--danger', 4.5],
   ['danger on sidebar', '--danger', 4.5, '--sidebar'],
   ['highlight ink', '--highlight-ink', 4.5, '--highlight-bg'],
