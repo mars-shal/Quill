@@ -65,6 +65,7 @@ import { notify } from './toast.js'
 const SETTINGS_SECTIONS = [
   {
     id: "settings-assistant",
+    icon: "sparkle",
     label: "Assistant",
     title: "Bring your own provider",
     note: "Use your own key for assistant actions.",
@@ -72,6 +73,7 @@ const SETTINGS_SECTIONS = [
   },
   {
     id: "settings-connectors",
+    icon: "share",
     label: "Connectors",
     title: "Connectors",
     note: "Connect services that provide models, data or an account.",
@@ -79,6 +81,7 @@ const SETTINGS_SECTIONS = [
   },
   {
     id: "settings-usage",
+    icon: "grid",
     label: "Usage",
     title: "Token usage",
     note: "What today's writing has asked the model to do, and what it cost.",
@@ -86,6 +89,7 @@ const SETTINGS_SECTIONS = [
   },
   {
     id: "settings-appearance",
+    icon: "eye",
     label: "Appearance",
     title: "Appearance",
     note: "Keep the writing surface comfortable while you change the mood of the workspace.",
@@ -93,6 +97,7 @@ const SETTINGS_SECTIONS = [
   },
   {
     id: "settings-writing",
+    icon: "draft",
     label: "Writing",
     title: "Writing preferences",
     note: "Small defaults that make a long session feel less noisy.",
@@ -100,6 +105,7 @@ const SETTINGS_SECTIONS = [
   },
   {
     id: "settings-system",
+    icon: "layers",
     label: "System",
     title: "This machine",
     note: "The services Quill needs here, and what to do when one is not answering.",
@@ -880,8 +886,14 @@ function SettingsPage({
                 aria-controls={section.id}
                 tabIndex={section.id === activeTab ? 0 : -1}
                 onClick={() => setActiveTab(section.id)}
+                title={section.label}
               >
-                {section.label}
+                {/* The rail is icons: six words stacked down a 64px column read
+                    as a second table of contents beside the library's own. The
+                    label stays in the DOM for the accessible name and the tests,
+                    and in `title` for the pointer. */}
+                <Icon name={section.icon} size={17} />
+                <span className="visually-hidden">{section.label}</span>
               </button>
             ))}
           </div>
@@ -928,6 +940,13 @@ function SettingsPage({
             };
             return SETTINGS_SECTIONS.map((section) => {
               const Panel = section.Panel;
+              // The tab already names the panel. A heading that repeats the tab
+              // ("Connectors" over the Connectors panel) is one label too many;
+              // only a title that says something the tab does not -- "Bring your
+              // own provider", "This machine" -- earns a heading.
+              const repeated = section.title
+                .toLowerCase()
+                .includes(section.label.toLowerCase());
               return (
                 <section
                   key={section.id}
@@ -937,10 +956,12 @@ function SettingsPage({
                   aria-labelledby={`${section.id}-tab`}
                   hidden={section.id !== activeTab}
                 >
-                  <div className="settings-section-head">
-                    <h3>{section.title}</h3>
-                    <p>{section.note}</p>
-                  </div>
+                  {repeated ? null : (
+                    <div className="settings-section-head">
+                      <h3>{section.title}</h3>
+                      <p>{section.note}</p>
+                    </div>
+                  )}
                   <Panel {...panelProps} active={section.id === activeTab} />
                 </section>
               );

@@ -2949,7 +2949,9 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
    spans both so the title sits above the rail rather than inside it. */
 .settings-page {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  /* The rail is icons, so it is as wide as an icon column. It used to be 232px
+     of words -- a second table of contents next to the library's own. */
+  grid-template-columns: 68px minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
 }
 .settings-page-head {
@@ -2962,7 +2964,7 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
 .settings-tabbar {
   grid-column: 1;
   grid-row: 2;
-  padding: 16px 12px;
+  padding: 16px 0;
   background: var(--sidebar);
   border-right: 1px solid var(--border);
   border-bottom: 0;
@@ -2971,26 +2973,27 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
 .settings-tabs {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
+  align-items: center;
+  gap: 4px;
   padding: 0;
   background: transparent;
   border-radius: 0;
 }
 .settings-tab {
-  width: 100%;
-  justify-content: flex-start;
-  min-height: 34px;
-  padding: 0 10px;
-  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-card);
   color: var(--text-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 .settings-tab:hover { color: var(--text-1); background: var(--hover); }
 .settings-tab.active {
-  color: var(--text-1);
-  background: var(--active);
+  color: var(--main);
+  background: var(--text-1);
   font-weight: 600;
   box-shadow: none;
 }
