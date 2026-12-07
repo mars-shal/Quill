@@ -1923,6 +1923,95 @@ Respond with JSON only:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read()
 
+    # --- scholarly lane --------------------------------------------------------
+    @timed("ResearchEngine._openalex_hits")
+    def _openalex_hits(self, query: str, limit: int = 8) -> list[dict]:
+        """Open-access papers for a query, from an API rather than a scraper.
+
+        The web-search backends are the fragile half of research: when an
+        engine is rate-limited every lane that depends on it returns nothing,
+        and a run reports that the subject has no sources even though the
+        papers exist. OpenAlex answers the same question over a documented
+        JSON API, carries the open-access PDF link, and is the service the
+        citation check already trusts.
+        """
+        try:
+            params = urllib.parse.urlencode({
+                "search": query,
+                "filter": "is_oa:true",
+                "per-page": max(1, min(25, int(limit))),
+                "mailto": "quill@example.com",
+            })
+            data = self._http_get(
+                f"https://api.openalex.org/works?{params}",
+                timeout=20,
+                headers={"Accept": "application/json"},
+            )
+            payload = json.loads(data.decode("utf-8", "replace"))
+        except Exception as exc:  # noqa: BLE001 - a dead lane is not a failed run
+            logger.debug("openalex lane failed: {}: {}", type(exc).__name__, exc)
+            return []
+
+        hits: list[dict] = []
+        for work in payload.get("results") or []:
+            primary = work.get("primary_location") or {}
+            best = work.get("best_oa_location") or {}
+            pdf = str(best.get("pdf_url") or primary.get("pdf_url") or "").strip()
+            landing = str(primary.get("landing_page_url") or "").strip()
+            url = pdf or landing
+            title = " ".join(str(work.get("title") or "").split())
+            if not url or not title:
+                continue
+            source = primary.get("source") or {}
+            venue = str(source.get("display_name") or "")
+            year = work.get("publication_year")
+            hits.append({
+                "title": title,
+                "url": url,
+                "snippet": " ".join(part for part in (venue, str(year or "")) if part),
+                "is_pdf": bool(pdf),
+                "doi": str(work.get("doi") or "").replace("https://doi.org/", ""),
+                "year": year,
+                "venue": venue,
+            })
+        return hits
+
+    @timed("ResearchEngine._scholarly")
+    def _scholarly(self, queries: Iterable[str], seen: set[str], page_cap: int) -> list[dict]:
+        """Fetch open-access papers for the run's own queries."""
+        pages: list[dict] = []
+        if page_cap <= 0:
+            return pages
+        for query in list(queries)[:3]:
+            if not str(query or "").strip():
+                continue
+            for hit in self._openalex_hits(query, limit=max(4, page_cap)):
+                if len(pages) >= page_cap:
+                    return pages
+                if hit["url"] in seen:
+                    continue
+                seen.add(hit["url"])
+                text = self._fetch(hit["url"])
+                fetched = getattr(self, "_last_fetch", {}) or {}
+                if not str(text or "").strip():
+                    continue
+                pages.append({
+                    "level": 1,
+                    "query": query,
+                    "title": hit["title"],
+                    "url": hit["url"],
+                    "snippet": hit["snippet"],
+                    "text": text,
+                    "is_pdf": bool(fetched.get("is_pdf")),
+                    "ocr": bool(fetched.get("ocr")),
+                    "ocr_error": str(fetched.get("ocr_error") or ""),
+                    "content_type": str(fetched.get("content_type") or ""),
+                    "doi": hit["doi"],
+                    "year": hit["year"],
+                    "venue": hit["venue"],
+                })
+        return pages
+
     def _pdf_rescue_queries(self, concept: str, prompt: str = "", attempt: int = 0) -> list[str]:
         """`filetype:pdf` queries for one rescue attempt.
 
@@ -1970,7 +2059,10 @@ Respond with JSON only:
         found documents. Each round is capped, the overflow is bounded by
         `PDF_RESCUE_PAGE_BUDGET`, and a shortfall is logged rather than hidden.
         """
-        if not getattr(self, "dork", False) or getattr(self, "min_pdf_sources", 0) <= 0:
+        # The target is the reason to run; the dork switch only governs the
+        # scraping half. The scholarly lane is an API and is available either
+        # way, so turning dorking off must not turn off document search.
+        if getattr(self, "min_pdf_sources", 0) <= 0:
             return pages
         target = int(getattr(self, "min_pdf_sources", 0))
         current = self._unique_pdf_count(pages)
@@ -1986,9 +2078,33 @@ Respond with JSON only:
         # more hits per query than the general lane does. The page cap still
         # bounds how many are actually fetched.
         self.pages_per_query = max(previous_per_query, int(self.PDF_RESCUE_HITS_PER_QUERY))
+        # The scholarly lane runs first. An API that hands back the open-access
+        # PDF is a better bet than asking a search backend that may be
+        # rate-limited, and a paper is still valid evidence when the web lane
+        # answers nothing.
+        self._document_hunt = True
+        try:
+            scholarly = self._scholarly(
+                list(getattr(self, "_plan_queries", []) or []) or [concept],
+                seen,
+                page_cap=max(2, (target - current) * 2),
+            )
+        finally:
+            self._document_hunt = False
+        if scholarly:
+            pages.extend(scholarly)
+            current = self._unique_pdf_count(pages)
+            logger.info(
+                "scholarly lane added {} page(s): pdf_sources={}/{}",
+                len(scholarly), current, target,
+            )
         attempts = 0
         try:
             while current < target and attempts < 4 and len(pages) < hard_ceiling:
+                # Only the scraping half is optional; without dorking there are
+                # no filetype: queries to run, so the loop has nothing to do.
+                if not getattr(self, "dork", False):
+                    break
                 queries = self._pdf_rescue_queries(concept, prompt, attempt=attempts)
                 if not queries:
                     break

@@ -721,6 +721,10 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
    separates a black book from the page it lies on, and `--sheet-edge` is dark
    ink drawn for a light sheet. */
 .document-cover { position: relative; aspect-ratio: 4 / 5; overflow: hidden; padding: 0; background: color-mix(in srgb, var(--sheet-face) var(--cover-lighten, 0%), color-mix(in srgb, var(--cover-pigment, var(--accent)) var(--cover-tint, 0%), var(--cover-cloth))); border: 1px solid var(--cover-edge); border-radius: var(--sheet-radius); box-shadow: var(--sheet-shadow); }
+/* On a dark shelf the cloth is almost the colour of the space behind it, so the
+   book reads as a hole rather than an object. A hairline of the theme's own ink
+   gives it an edge without recolouring it. */
+[data-mode="dark"] .document-cover { box-shadow: var(--sheet-shadow), inset 0 0 0 1px color-mix(in srgb, var(--text-1) 10%, transparent); }
 /* Cloth and lamplight, in two layers over the face.
 
    The sheen is the reason a cover reads as a solid object rather than as a
@@ -1715,15 +1719,21 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin: 0 -24px; padding: 16px 24px 20px; border-top: 1px solid var(--border); }
 .settings-form { padding-top: 0; }
 .settings-section {
-  /* A card, not a band: the reference system sets each block off the page
-     with a rounded1px edge rather than a full-bleed rule (2026-11-03). */
-  margin: 0 0 14px;
-  padding: 20px 22px;
-  background: var(--main);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  /* A band, not a card. Each section was a rounded card containing rows that
+     were themselves bordered surfaces, and a card inside a card is the shape
+     every settings screen in the category avoids: it makes the page a stack of
+     boxes rather than a list of decisions. The section now separates itself
+     with one hairline, and only the genuinely interactive blocks inside it
+     (a provider, a banner) keep an edge. */
+  margin: 0;
+  padding: 26px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
   box-shadow: none;
 }
+.settings-section:first-child { padding-top: 0; border-top: 0; }
 /* The inactive panels are hidden, not unmounted -- see the note in
    `SettingsPage` about the theme editor's draft -- so this has to hold against
    any `display` a future rule sets on `.settings-section`. The UA's
@@ -1745,8 +1755,8 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
   overscroll-behavior: contain; }
 .settings-section:last-child { border-bottom: none; }
 .settings-section-head { margin-bottom: 14px; }
-.settings-section h3 { margin: 0; font-size: 14px; letter-spacing: -0.01em; }
-.settings-section-head p { margin: 5px 0 0; color: var(--text-2); font-size: 11.5px; line-height: 1.45; }
+.settings-section h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
+.settings-section-head p { max-width: 62ch; margin: 6px 0 0; color: var(--text-2); font-size: var(--text-sm); line-height: 1.5; }
 .settings-status { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; color: var(--text-3); background: var(--sidebar); border-radius: var(--radius-pill); font-family: var(--font-body); font-size: var(--text-xs); white-space: nowrap; }
 .settings-status.connected { color: var(--publish); background: color-mix(in srgb, var(--publish) 10%, transparent); }
 .settings-status.error { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
@@ -1801,7 +1811,8 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
    across. Stacked cells make a page that has to be *scanned* column by column;
    a row makes it a list of things each with a name, which is what a settings
    page is. */
-.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 13px 0; border-top: 1px solid var(--border); }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: var(--hit); padding: var(--space-sm) 0; border-top: 1px solid var(--border); }
+.settings-row:first-of-type { border-top: 0; }
 
 /* Usage table, in the shape of the reference: the model, a segmented spend
    bar against the daily cap, the raw numbers, the list price. The segments
@@ -1861,8 +1872,8 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
   text-align: right;
 }
 .settings-row-copy { min-width: 0; }
-.settings-row-label { display: block; color: var(--text-1); font-size: 12.5px; font-weight: 600; }
-.settings-row-label small { display: inline; margin-left: 5px; color: var(--text-3); font-size: 10px; font-weight: 400; }
+.settings-row-label { display: block; color: var(--text-1); font-size: var(--text-sm); font-weight: 600; }
+.settings-row-label small { display: inline; margin-left: 5px; color: var(--text-3); font-size: var(--text-xs); font-weight: 400; }
 .settings-row-copy small { display: block; margin-top: 3px; color: var(--text-2); font-size: 11.5px; line-height: 1.45; }
 /* 236px is wide enough for the longest value here -- a URL in the endpoint field
    is an input, but `gpt-4o-mini` and `claude-3-5-sonnet` are both longer than
@@ -2983,7 +2994,11 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
   font-weight: 600;
   box-shadow: none;
 }
-.settings-form { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; }
+.settings-form { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; padding: var(--space-lg) var(--space-xl); }
+/* One measure for the whole page. At 1920 the form was 1,376px of label and
+   description, which is a line no eye tracks; the column keeps its width and
+   the space goes to the margins. */
+.settings-form > * { max-width: 980px; }
 
 /* The trust banner at the head of the keys page. */
 .settings-banner {
@@ -3053,10 +3068,10 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
   padding: 8px 12px 8px 8px;
   border-radius: 12px;
 }
-/* The swatch is the theme's own colours as a small tile, the way the reference
-   shows each preset as a piece of its palette rather than a page in miniature.
-   The miniature preview still renders beneath it (opacity: 0) because it is
-   what carries the resolved tokens the theme picker tests read. */
+/* The swatch is the theme's own colours as a small tile. The tokens the
+   preview carries inline are the *option's*, so the tile shows that theme's
+   paper, its sidebar and its accent -- not a gradient built from whichever
+   theme happens to be active, which made every light preset look the same. */
 .theme-card .theme-preview {
   position: relative;
   z-index: 1;
@@ -3065,20 +3080,33 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
   aspect-ratio: auto;
   padding: 0;
   overflow: hidden;
-  border-radius: 9px;
-  opacity: 0;
+  border-radius: var(--radius-card);
+  background: var(--main);
+  box-shadow: inset 0 0 0 1px var(--border);
+  opacity: 1;
   grid-column: 1;
   grid-row: 1;
 }
-.theme-card::before {
-  grid-column: 1;
-  grid-row: 1;
+.theme-card .theme-preview::before {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 16px;
+  height: 16px;
+  background: var(--sidebar);
+  border-radius: var(--radius-nested);
+  box-shadow: inset 0 0 0 1px var(--border);
   content: "";
-  width: 52px;
-  height: 52px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--text-1));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-1) 8%, transparent);
+}
+.theme-card .theme-preview::after {
+  position: absolute;
+  right: 7px;
+  bottom: 8px;
+  left: 7px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  content: "";
 }
 /* The row is a swatch now, not a miniature page: the page blocks come out of
    the layout (they stay in the DOM for the accessible name and the tests). */

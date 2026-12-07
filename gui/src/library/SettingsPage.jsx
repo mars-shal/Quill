@@ -2008,35 +2008,35 @@ function WritingPanel({ draft, update, documents = [] }) {
       <ToggleRow
         id="autosave"
         label="Autosave edits"
-        description="Save document changes automatically after you stop typing."
+        description="Saves shortly after you stop typing."
         checked={draft.autosave}
         onChange={(value) => update("autosave", value)}
       />
       <ToggleRow
         id="spellcheck"
         label="Spellcheck"
-        description="Use the browser spellchecker in the editor."
+        description="Uses the system spellchecker."
         checked={draft.spellcheck}
         onChange={(value) => update("spellcheck", value)}
       />
       <ToggleRow
         id="word-count"
         label="Show word count"
-        description="Keep document counts visible in the editor status bar."
+        description="In the editor status bar."
         checked={draft.wordCount}
         onChange={(value) => update("wordCount", value)}
       />
       <ToggleRow
         id="natural-voice"
         label="Natural voice"
-        description="Generate plainer academic prose: shorter sentences, active voice, concrete examples and no formulaic transitions."
+        description="Shorter sentences, active voice, no formulaic transitions."
         checked={draft.naturalVoice !== false}
         onChange={(value) => update("naturalVoice", value)}
       />
       <ToggleRow
         id="completions"
         label="Inline completions"
-        description="Show a short ghost-text suggestion after a pause. Tab accepts it, Escape dismisses it."
+        description="Ghost text after a pause. Tab accepts, Esc dismisses."
         checked={draft.completions !== false}
         onChange={(value) => update("completions", value)}
       />
@@ -2064,14 +2064,14 @@ function WritingPanel({ draft, update, documents = [] }) {
       <ToggleRow
         id="format-imports"
         label="Tidy imported formatting"
-        description="Clean Word and LaTeX leftovers as a file is imported. Clean up in the editor still works either way."
+        description="Strips Word and LaTeX leftovers on import."
         checked={draft.formatOnImport !== false}
         onChange={(value) => update("formatOnImport", value)}
       />
       <ToggleRow
         id="reduce-motion"
         label="Reduce motion"
-        description="Use quieter transitions throughout the workspace. The Conclave assistant keeps animating."
+        description="Quieter transitions. The assistant keeps animating."
         checked={draft.reduceMotion}
         onChange={(value) => update("reduceMotion", value)}
       />

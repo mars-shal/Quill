@@ -1901,12 +1901,14 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
     const lines = (answers || [])
       .filter((entry) => entry.answers.length)
       .map((entry) => `- ${entry.header}: ${entry.answers.join('; ')}`)
-    dispatch(
-      lines.length
-        ? ['Interview answers:', ...lines].join('\n')
-        : 'Continue with the request as written; no further details.',
-      null,
-    )
+    // The answers are an amendment to the request, not a new request. Sent on
+    // their own they became the prompt, so "Keep the original subject" was read
+    // as a subject and the run lost the thing it was asked to write about.
+    const original = [...messages].reverse().find((message) => message.role === 'user' && message.text)?.text || ''
+    const body = lines.length
+      ? ['Interview answers:', ...lines].join('\n')
+      : 'Continue with the request as written; no further details.'
+    dispatch(original ? `${original}\n\n${body}` : body, null)
   }
 
   const send = () => {
@@ -2342,7 +2344,9 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
                   />
                 </div>
                 {pendingConcept?.concept && (
-                  <div style={{ gridColumn: 2 }}>
+                  /* Own row across both columns: placed in column 2 it shared a
+                     cell with the trace and the two painted over each other. */
+                  <div style={{ gridColumn: '1 / -1', marginTop: 8 }}>
                     <ConceptCard data={pendingConcept} defaultOpen />
                   </div>
                 )}

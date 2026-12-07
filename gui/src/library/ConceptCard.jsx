@@ -21,15 +21,31 @@ const shell = {
   fontSize: 12,
 }
 
-// No `display: flex` here: the native disclosure triangle is the only affordance
-// that says "this opens", and flex on a <summary> hides it in WebKit. The
-// confidence is floated right instead.
-const summaryStyle = {
-  cursor: 'pointer',
-  color: 'var(--text-2)',
-  fontWeight: 600,
-  letterSpacing: '0.01em',
-  lineHeight: 1.5,
+// The summary is not a flex box: WebKit hides the native disclosure triangle
+// when it is. The row inside it is, which keeps the confidence at the far edge
+// without a float -- a float there shared a line with the label, so "What I
+// understood" and the percentage ran into each other.
+const summaryRowStyle = {
+  display: 'flex',
+  alignItems: 'baseline',
+  justifyContent: 'space-between',
+  gap: 8,
+  minWidth: 0,
+}
+
+const labelStyle = {
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}
+
+const confidenceStyle = {
+  flex: 'none',
+  color: 'var(--text-3)',
+  fontFamily: 'var(--mono)',
+  fontSize: 10.5,
+  fontWeight: 500,
 }
 
 const conceptStyle = {
@@ -39,11 +55,14 @@ const conceptStyle = {
   lineHeight: 1.45,
 }
 
+// A long term used to take the `auto` column and leave the definition a sliver,
+// which set the definition one word to a line. The term is bounded, the
+// definition gets the rest, and both may shrink.
 const termRow = {
   display: 'grid',
-  gridTemplateColumns: 'minmax(64px, auto) 1fr',
-  gap: 8,
-  padding: '4px 0',
+  gridTemplateColumns: 'minmax(0, 38%) minmax(0, 1fr)',
+  gap: 10,
+  padding: '5px 0',
   borderTop: '1px solid var(--border)',
 }
 
@@ -51,13 +70,16 @@ const termStyle = {
   color: 'var(--text-1)',
   fontSize: 11.5,
   fontWeight: 600,
+  overflowWrap: 'break-word',
 }
 
 const definitionStyle = {
   margin: 0,
+  minWidth: 0,
   color: 'var(--text-2)',
   fontSize: 11.5,
-  lineHeight: 1.4,
+  lineHeight: 1.45,
+  overflowWrap: 'break-word',
 }
 
 export default function ConceptCard({ data, defaultOpen = false }) {
@@ -67,19 +89,12 @@ export default function ConceptCard({ data, defaultOpen = false }) {
   const confidence = Math.max(0, Math.min(1, Number(data?.confidence) || 0))
   return (
     <details style={shell} open={defaultOpen}>
-      <summary style={summaryStyle}>
-        <span>What I understood</span>
-        <span
-          style={{
-            float: 'right',
-            color: 'var(--text-3)',
-            fontFamily: 'var(--mono)',
-            fontSize: 10.5,
-            fontWeight: 500,
-          }}
-          title="How clearly the request states its own subject"
-        >
-          {Math.round(confidence * 100)}%
+      <summary style={{ cursor: 'pointer', color: 'var(--text-2)', fontWeight: 600, letterSpacing: '0.01em', lineHeight: 1.5 }}>
+        <span style={summaryRowStyle}>
+          <span style={labelStyle}>What I understood</span>
+          <span style={confidenceStyle} title="How clearly the request states its own subject">
+            {Math.round(confidence * 100)}%
+          </span>
         </span>
       </summary>
       <p style={conceptStyle}>{concept}</p>

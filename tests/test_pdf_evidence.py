@@ -143,11 +143,46 @@ def test_document_hits():
     check("nothing is dropped", len(ordered) == 2, str(len(ordered)))
 
 
+def test_scholarly_lane():
+    """The PDF floor is met from an API when no search backend answers.
+
+    The web lane is the fragile half: a rate-limited engine returns nothing and
+    the run reports that a subject has no sources. The scholarly lane asks
+    OpenAlex for open-access papers instead, and it must work with dorking off.
+    """
+    eng = ResearchEngine.__new__(ResearchEngine)
+    eng.min_pdf_sources = 2
+    eng.max_pages_total = 8
+    eng.dork = False
+    eng.PDF_RESCUE_PAGE_BUDGET = 4
+    eng.PDF_RESCUE_HITS_PER_QUERY = 8
+    eng.pages_per_query = 2
+    eng._plan_queries = ["academic records management system"]
+    eng.last_entity = ""
+    eng.last_concept = "academic records"
+    eng._document_hunt = False
+    eng._last_fetch = {"is_pdf": True}
+    eng._fetch = lambda url: "x" * 300
+    eng._openalex_hits = lambda query, limit=8: [
+        {"title": "A records system", "url": "https://example.org/a.pdf", "snippet": "",
+         "is_pdf": True, "doi": "10.1/a", "year": 2020, "venue": "Journal"},
+        {"title": "A transcript system", "url": "https://example.org/b.pdf", "snippet": "",
+         "is_pdf": True, "doi": "10.1/b", "year": 2021, "venue": "Journal"},
+    ]
+    out = eng._ensure_pdf_sources([], "academic records", "")
+    pdfs = [page for page in out if page.get("is_pdf")]
+    check("the scholarly lane meets the floor with dorking off",
+          len(pdfs) >= 2, str([p.get("url") for p in out]))
+    check("the page carries its DOI through the lane",
+          any(p.get("doi") == "10.1/a" for p in out), str(out[:1]))
+
+
 def main() -> int:
     test_source_rows()
     test_pdf_rescue()
     test_ocr_fallback()
     test_document_hits()
+    test_scholarly_lane()
     print(f"\n{'ALL PASS' if all(RESULTS) else 'FAILURES'}: {sum(RESULTS)}/{len(RESULTS)}")
     return 0 if all(RESULTS) else 1
 

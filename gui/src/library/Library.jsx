@@ -345,8 +345,8 @@ const Library = memo(function Library({
                 : query.trim()
                   ? `Nothing in this view matches “${query.trim()}”.`
                   : docs.length === 0
-                    ? 'Create a document from a template, or open a PDF, Word, Markdown or text file from another folder.'
-                    : `No documents in ${filter.value.toLowerCase()}. Try another label, or start something new.`}
+                    ? 'Open a file, or start from a template.'
+                    : `No documents in ${filter.value.toLowerCase()}.`}
             >
               {!isTrash && (
                 <button className="soft-button primary" type="button" onClick={startNew}>
