@@ -84,7 +84,6 @@ export function VerificationDialog({ text, documentId, onClose }) {
       <section className="dialog verify-dialog" role="dialog" aria-modal="true" aria-labelledby="verify-title">
         <header className="dialog-head">
           <div>
-            <div className="eyebrow">Verification</div>
             <h2 id="verify-title">Citations, plagiarism and sources</h2>
           </div>
           <button className="dialog-close" type="button" aria-label="Close verification" onClick={onClose}>

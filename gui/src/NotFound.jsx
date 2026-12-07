@@ -15,7 +15,6 @@ export function NotFound({ onHome }) {
   return (
     <main className="notfound">
       <section className="notfound-card" aria-labelledby="notfound-title">
-        <span className="notfound-code">404</span>
         <h1 id="notfound-title">This page doesn’t exist.</h1>
         <p>You might have taken a wrong turn. The library is still right here.</p>
         <button className="notfound-home" type="button" onClick={goHome}>Back to Quill</button>

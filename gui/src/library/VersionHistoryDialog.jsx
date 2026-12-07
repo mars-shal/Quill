@@ -33,7 +33,6 @@ export function VersionHistoryDialog({ docId, onClose, onRestore, getCurrent }) 
       <section className="dialog version-dialog" role="dialog" aria-modal="true" aria-labelledby="version-title">
         <header className="dialog-head">
           <div>
-            <div className="eyebrow">Local history</div>
             <h2 id="version-title">Version history</h2>
           </div>
           <button className="dialog-close" type="button" aria-label="Close version history" onClick={onClose}>

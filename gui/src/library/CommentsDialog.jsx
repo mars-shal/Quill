@@ -27,7 +27,6 @@ export function CommentsDialog({ docId, quote = '', onClose, onAdd }) {
       <section className="dialog comments-dialog" role="dialog" aria-modal="true" aria-labelledby="comments-title">
         <header className="dialog-head">
           <div>
-            <div className="eyebrow">Review</div>
             <h2 id="comments-title">Comments</h2>
           </div>
           <button className="dialog-close" type="button" aria-label="Close comments" onClick={onClose}>

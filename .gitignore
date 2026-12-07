@@ -78,3 +78,4 @@ test_output/
 artifacts/style-experiment/papers/pdf/
 # Bundled telemetry write token (written from a CI secret, never committed)
 convex_token.txt
+.hallmark/

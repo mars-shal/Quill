@@ -1,0 +1,95 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: brand (quill) · redesign: full
+ * paper: oklch(97.5% 0 0) · accent: oklch(20% 0 0) · display: Funnel Display · body: Inter
+ * nav: kept (shelf / editor / assistant) · signature: the bound-book shelf and the quill mark
+ * states: library loading/empty/full, editor saved/paused, assistant thinking/failed
+ * axes: light/grotesk-sans/neutral · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P the write surface leads · H one ink, one paper, one rule ·
+ * E accent is the action only · S a 4px scale everywhere · R panels differ by role, not by box ·
+ * V labels in the body face, untracked. weakest: the old 14-size scale, replaced by 1.2 */
+:root {
+  /* — surfaces (brand sheet: paper #F9F9F9, ink #0F0F0F, accent #6B7280) — */
+  --color-paper: #F9F9F9;
+  --color-paper-2: #F1F1F1;
+  --color-paper-3: #E9E9E9;
+  --color-paper-raised: #FCFCFC;
+  --color-ink: #0F0F0F;
+  --color-ink-2: #4B5563;
+  --color-muted: #5F6672;
+  --color-rule: rgba(26, 26, 26, 0.12);
+  --color-rule-strong: rgba(26, 26, 26, 0.26);
+  /* The brand has no chromatic accent: the primary action is ink on paper. */
+  --color-accent: #1A1A1A;
+  --color-accent-ink: #F9F9F9;
+  --color-focus: rgba(26, 26, 26, 0.62);
+  --color-success: #2b7d4f;
+  --color-success-ink: #F9F9F9;
+  --color-error: #b3261e;
+  --color-warn: #8a5300;
+
+  /* — type: one family pair, a 1.2 scale, nothing between the steps — */
+  --font-display: "Funnel Display", Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-outlier: "DM Mono", ui-monospace, monospace;
+  --text-2xs: 0.6875rem;   /* 11px  — only for kbd and dense figures */
+  --text-xs: 0.75rem;      /* 12px  — labels, captions, meta */
+  --text-sm: 0.875rem;     /* 14px  — secondary UI, table cells */
+  --text-md: 1rem;         /* 16px  — body and controls */
+  --text-lg: 1.2rem;       /* 19.2  — panel titles */
+  --text-xl: 1.44rem;      /* 23    — screen titles */
+  --text-2xl: 1.728rem;    /* 27.6  — onboarding and empty-state heads */
+  --leading-tight: 1.2;
+  --leading-body: 1.55;
+  --tracking-display: -0.02em;
+  --tracking-body: 0;
+  --display-weight: 600;
+
+  /* — space: the 4px scale, no other value — */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* — controls: 28/32/36 tall, every one with a 44px hit target — */
+  --control-xs: 24px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+  --hit: 44px;
+  --field-height: 32px;
+
+  /* — shape: one radius per nesting level; the pill belongs to chips only — */
+  --radius-card: 3px;
+  --radius-nested: 2px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 1px 2px rgba(16, 18, 22, 0.05);
+  --shadow-pop: 0 10px 28px -12px rgba(16, 18, 22, 0.28);
+
+  /* — layout: the app is full-bleed; the measure belongs to the document — */
+  --container: 1440px;
+  --gutter: 16px;
+  --gap-columns: 16px;
+  --sidebar-width: 256px;
+  --panel-width: 360px;
+  --measure: 68ch;
+
+  /* — device frame (the onboarding's laptop): hardware, not the theme — */
+  --color-device-glass: #0b0c0f;
+  --color-device-base: #1a1c22;
+  --color-device-rim: rgba(255, 255, 255, 0.14);
+
+  /* — motion: state only, never decoration — */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+
+  /* — layers — */
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200;
+  --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+}

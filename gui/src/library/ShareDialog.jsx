@@ -43,8 +43,8 @@ export function ShareDialog({ title, onClose, onExport, getMarkdown, getText }) 
       <section className="dialog share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
         <header className="dialog-head">
           <div>
-            <div className="eyebrow">Share</div>
-            <h2 id="share-title">“{title || 'Untitled document'}”</h2>
+            <h2 id="share-title">Share</h2>
+            <p className="dialog-sub">“{title || 'Untitled document'}”</p>
           </div>
           <button className="dialog-close" type="button" aria-label="Close share dialog" onClick={onClose}>
             <Icon name="close" size={15} />

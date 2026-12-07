@@ -58,7 +58,6 @@ export function TemplatePicker({ onClose, onPick }) {
       >
         <header className="dialog-head">
           <div>
-            <div className="eyebrow">Start something</div>
             <h2 id="template-title">Choose a template</h2>
           </div>
           <button

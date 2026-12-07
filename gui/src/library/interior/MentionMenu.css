@@ -24,10 +24,10 @@
   gap: 8px;
   padding: 4px 8px 6px;
   color: var(--text-3);
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-body);
+  text-transform: none;
 }
 
 .mention-menu__head kbd,

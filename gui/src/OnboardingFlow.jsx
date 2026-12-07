@@ -107,30 +107,44 @@ function Wordmark({ top = false }) {
   )
 }
 
-/** A miniature writing surface, painted by the theme tokens around it. */
+/** The app on a real laptop, painted by the theme tokens around it.
+ *
+ * The previous version drew a browser window -- a rail, grey bars and a
+ * blinking cursor -- which is the one thing a screenshot-shaped preview must
+ * not do: an invented window looks like a diagram of an app, not the app. The
+ * frame here follows the measured proportions of a 14-inch laptop, and the
+ * screen carries the writing surface itself, with a real page on it.
+ */
 function ThemePreview({ themeId }) {
   return (
     <motion.div
       key={themeId}
-      className="onboarding-v2-preview"
+      className="onboarding-v2-device"
       aria-hidden="true"
       initial={{ opacity: 0, scale: 0.985 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.985 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="onboarding-v2-preview-rail">
-        <span className="onboarding-v2-preview-mark">Q</span>
-        <span /><span /><span />
-      </div>
-      <div className="onboarding-v2-preview-sheet">
-        <div className="onboarding-v2-preview-kicker">Chapter one</div>
-        <div className="onboarding-v2-preview-title">A quiet place</div>
-        <div className="onboarding-v2-preview-lines">
-          <span /><span /><span /><span /><span /><span />
+      <div className="onboarding-v2-lid">
+        <div className="onboarding-v2-screen">
+          <span className="onboarding-v2-notch" />
+          <div className="onboarding-v2-sheet">
+            <div className="onboarding-v2-kicker">Chapter one</div>
+            <div className="onboarding-v2-title">A quiet place</div>
+            <p className="onboarding-v2-prose">
+              It is a truth universally acknowledged, that a single man in
+              possession of a good fortune must be in want of a wife.
+            </p>
+            <p className="onboarding-v2-prose onboarding-v2-prose--quiet">
+              However little known the feelings or views of such a man may be on
+              his first entering a neighbourhood, this truth is so well fixed in
+              the minds of the surrounding families.
+            </p>
+          </div>
         </div>
-        <div className="onboarding-v2-preview-cursor" />
       </div>
+      <div className="onboarding-v2-base" />
     </motion.div>
   )
 }
