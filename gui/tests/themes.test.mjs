@@ -481,10 +481,24 @@ test('component ink is borrowed from the theme, not hardcoded to one palette', (
  * predictable in tests. A later migration adds rows; it does not replace the
  * earlier file, because an applied migration is frozen.
  */
-const PRESET_MIGRATIONS = ['0004_curated_themes.sql', '0006_more_curated_themes.sql']
-const seededPresetRows = () => PRESET_MIGRATIONS.flatMap((file) =>
-  parsePresetRows(readFileSync(join(root, 'src-tauri', 'migrations', file), 'utf8')),
-)
+const PRESET_MIGRATIONS = [
+  '0004_curated_themes.sql',
+  '0006_more_curated_themes.sql',
+  '0009_theme_contrast_fix.sql',
+]
+/* Apply the rows the way the database does: in file order, a later row for the
+   same id replacing the earlier one. The last file repairs one row from the
+   second, and checking the superseded row would report a failure the app no
+   longer has. */
+const seededPresetRows = () => {
+  const byId = new Map()
+  for (const file of PRESET_MIGRATIONS) {
+    for (const row of parsePresetRows(readFileSync(join(root, 'src-tauri', 'migrations', file), 'utf8'))) {
+      byId.set(row.theme_id, row)
+    }
+  }
+  return [...byId.values()]
+}
 
 /**
  * The preset rows out of the migration.
@@ -496,7 +510,11 @@ const seededPresetRows = () => PRESET_MIGRATIONS.flatMap((file) =>
  * shape and this extractor needs to know.
  */
 function parsePresetRows(migration) {
-  const body = migration.slice(migration.indexOf('INSERT INTO custom_themes'))
+  // `INSERT OR REPLACE` as well as `INSERT`: a repair migration replaces a row
+  // rather than editing the file it came from, because an applied migration is
+  // frozen by its checksum.
+  const anchor = migration.indexOf('INTO custom_themes')
+  const body = anchor < 0 ? '' : migration.slice(anchor)
   const rows = []
   const pattern = /\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'(light|dark)'\s*\)/g
   let match
