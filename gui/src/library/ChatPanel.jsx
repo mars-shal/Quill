@@ -23,7 +23,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Icon } from '../Icon.jsx'
-import { hasWebGL2 } from '../platform/capabilities.js'
 import { EffectBoundary } from '../ErrorBoundary.jsx'
 import { getFastTransition, getMotionTransition } from './motion.js'
 import { renderChatMarkdown } from './chatMarkdown.js'
@@ -39,6 +38,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from './ui/select.jsx'
+import { hasWebGL2 } from '../platform/capabilities.js'
 import { BorderBeam, BotAvatar, Liquid, LiquidItem, MetalFx, ThinkingOrb } from './chat-effects.js'
 import ThoughtLine from './ui/ThoughtLine.jsx'
 import ConceptCard from './ConceptCard.jsx'
@@ -1964,7 +1964,6 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
   // `border-beam` has no `paused` prop the way the canvas effects do, so reduce
   // motion has to come through `active` instead. Without this the beam kept
   // travelling while the reader asked for stillness.
-  const canUseMetal = hasWebGL2() && live
 
   const stopTurn = () => {
     turnSeq.current += 1
@@ -1984,10 +1983,13 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
       <Icon name="send" size={15} />
     </motion.button>
   )
-  // Chromatic at full strength is the Libraries.dev send-button recipe
-  // (variant circle + innerShadow); silver at 0.62 was so quiet on the dark
-  // theme it read as no effect at all (2026-11-02).
-  const decoratedSendButton = canUseMetal ? (
+  // The effect marks work in progress, not the resting state. It used to wrap
+  // the send button always, so a quiet panel carried a chromatic halo around a
+  // 34px circle -- the brightest thing on screen, decorating the one control
+  // that needs no decoration. Now it is only mounted while a turn is running,
+  // where the button is the Stop control and the halo reads as activity.
+  const canUseMetal = hasWebGL2() && live
+  const decoratedSendButton = canUseMetal && typing ? (
     <MetalFx variant="circle" preset="chromatic" theme={effectTheme} strength={1} innerShadow borderRadius={9} paused={assistantReducedMotion} style={{ pointerEvents: 'none' }}>
       {plainSendButton}
     </MetalFx>

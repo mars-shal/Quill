@@ -16,13 +16,13 @@
      active theme in the `.document-cover` rules below: `cover.js` chooses a
      per-document pigment, and the colour is resolved at paint time so changing
      the theme re-binds every book without React re-rendering the shelf. */
-  --main: #F9F9F9;
-  --sidebar: #F1F1F1;
-  --chat: #FCFCFC;
-  --backdrop: #E9E9E9;
+  --main: #F4F4F4;
+  --sidebar: #EBEBEB;
+  --chat: #F8F8F8;
+  --backdrop: #E2E2E2;
   --text-1: #0F0F0F;
   --text-2: #4B5563;
-  --text-3: #5F6672;
+  --text-3: #5A606C;
   --prose: #0F0F0F;
   --accent: #1A1A1A;
   --accent-soft: rgba(26, 26, 26, 0.10);
@@ -31,8 +31,8 @@
      outside that set left --border-strong undefined for .panel-mark, .new-cover
      and .tag-swatch. Declared here so it resolves in every theme. */
   --border-strong: rgba(26, 26, 26, 0.24);
-  --hover: rgba(26, 26, 26, 0.05);
-  --active: rgba(26, 26, 26, 0.09);
+  --hover: rgba(26, 26, 26, 0.07);
+  --active: rgba(26, 26, 26, 0.12);
   --selection: rgba(26, 26, 26, 0.18);
   --publish: #28744a;
   --publish-hover: #206038;
@@ -40,7 +40,7 @@
      --backdrop-gradient are re-tuned per theme; --scrim sits over any theme;
      --brand-filter inverts the greyscale wordmark and panel marks. */
   --scrollbar-thumb: rgba(0, 0, 0, 0.16);
-  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #efefef, #e9e9e9 53%, #e2e2e2);
+  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #ececec, #e2e2e2 53%, #dadada);
   --scrim: rgba(16, 22, 38, 0.46);
   /* P4-4. How opaque the three panel surfaces are, as a 0-1 alpha the applier
      multiplies into --main, --sidebar and --chat.
@@ -278,21 +278,21 @@ body[data-theme="light"] {
   --highlight-bg: #E5E7EB;
   --highlight-ink: #0F0F0F;
   --focus-ring: rgba(26, 26, 26, 0.62);
-  --main: #F9F9F9;
-  --sidebar: #F1F1F1;
-  --chat: #FCFCFC;
-  --backdrop: #E9E9E9;
+  --main: #F4F4F4;
+  --sidebar: #EBEBEB;
+  --chat: #F8F8F8;
+  --backdrop: #E2E2E2;
   --text-1: #0F0F0F;
   /* Brand ink on the brand paper. The logo black is #1A1A1A; body text uses
      the book's #0F0F0F ink, and the three text weights are grey steps rather
      than a second hue. */
   --text-2: #4B5563;
-  --text-3: #5F6672;
+  --text-3: #5A606C;
   --prose: #0F0F0F;
   --border: rgba(26, 26, 26, 0.10);
   --border-strong: rgba(26, 26, 26, 0.24);
-  --hover: rgba(26, 26, 26, 0.05);
-  --active: rgba(26, 26, 26, 0.09);
+  --hover: rgba(26, 26, 26, 0.07);
+  --active: rgba(26, 26, 26, 0.12);
   --accent: #1A1A1A;
   --accent-soft: rgba(26, 26, 26, 0.10);
   --selection: rgba(26, 26, 26, 0.18);
@@ -302,7 +302,7 @@ body[data-theme="light"] {
   --on-accent: #F9F9F9;
   --on-publish: #FFFFFF;
   --focus-ring: rgba(26, 26, 26, 0.62);
-  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #efefef, #e9e9e9 53%, #e2e2e2);
+  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #ececec, #e2e2e2 53%, #dadada);
 }
 body[data-theme="paper"] {
   color-scheme: light;
@@ -1098,7 +1098,7 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
    edge instead of shrinking it. `!important` is deliberate -- the widths are
    inline custom properties set from JS as the panels open and close, and an
    inline declaration is the one thing a plain rule cannot outrank. */
-@media (max-width: 1200px) {
+@media (max-width: 1500px) {
   .editor-shell { --shell-left: 0px !important; --shell-right: 0px !important; }
   .left-panel { box-shadow: var(--shadow-pop); }
   .right-panel { box-shadow: var(--shadow-pop); }
@@ -1201,7 +1201,7 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
 .publish-button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; color: var(--on-publish); background: var(--publish); border-radius: 999px; font-size: 11px; font-weight: 600; }
 .publish-button:hover { background: var(--publish-hover); }
 .publish-button.published { background: var(--publish); }
-.format-toolbar { position: sticky; top: 0; z-index: 3; padding: 11px 24px 13px; background: linear-gradient(180deg, var(--main) 0%, color-mix(in srgb, var(--main) 98%, transparent) 68%, transparent 100%); transition: opacity 0.2s var(--ease); }
+.format-toolbar { position: sticky; top: 0; z-index: 3; padding: 11px 24px 13px; background: var(--main); transition: opacity 0.2s var(--ease); }
 /* The bar grew from six controls to a full formatting set, so it needs to be
    allowed to scroll rather than wrap: wrapping made the sticky toolbar grow
    over the text on narrow windows. */
@@ -2683,7 +2683,11 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
    `justify-content: flex-start` are unchanged: the first stops the button
    inheriting the grid's row height, the second keeps the name under the square
    rather than centring it. */
-.theme-new { min-height: 0; justify-content: flex-start; border-style: dashed; }
+.theme-new { display: inline-flex; align-items: center; gap: 8px; width: fit-content; min-height: 0; padding: 8px 12px; border-style: solid; border-radius: var(--radius-card); }
+/* It was a dashed placeholder the size of a theme card, which read as an empty
+   slot in the shelf rather than an action. A compact button says the same thing
+   in one row. */
+.theme-new-mark { display: grid; place-items: center; width: 22px; height: 22px; aspect-ratio: auto; color: var(--text-3); background: var(--sidebar); border-radius: var(--radius-nested); }
 /* The dashed placeholder stands in for a card face, so it is the same square for
    the same reason: it occupies one track of the outer grid, the same track a
    card in `.theme-cards-list` occupies, and a fixed height here would drift out
@@ -4006,7 +4010,16 @@ body.reduce-motion .soft-button.primary:active { transform: none; }
   transition: color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 .onboarding-v2-primary:not(:disabled):hover { box-shadow: var(--shadow-3); }
-.onboarding-v2-primary:disabled { opacity: 0.34; cursor: not-allowed; box-shadow: none; }
+.onboarding-v2-primary:disabled {
+  /* Opacity alone turned the label into a ghost on a light page: a dark button
+     at 34% is a pale grey one, and its near-white text went with it. The
+     disabled state names its own three channels instead -- fill, ink, cursor. */
+  color: var(--text-3);
+  background: var(--sidebar);
+  border-color: var(--border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
 .onboarding-v2-arrow { transition: transform 0.2s var(--ease); }
 .onboarding-v2-primary:hover .onboarding-v2-arrow { transform: translateX(4px); }
 .onboarding-v2-skip,
