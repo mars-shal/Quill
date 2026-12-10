@@ -123,7 +123,7 @@ export function EditorMenuBar({
         item('Version history…', onHistory),
         separator,
         item('Verify citations & plagiarism…', onVerify),
-        item('Clean up formatting', onCleanup),
+        item('Format with the assistant', onCleanup),
         item('Accept all suggestions', onAcceptSuggestions),
         item('Reject all suggestions', onRejectSuggestions),
         separator,

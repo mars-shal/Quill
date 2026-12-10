@@ -1090,6 +1090,31 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
 .right-panel { right: 0; width: 430px; background: var(--surface); border-left: 1px solid var(--border); transform: translateX(102%); transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
 .app-shell.left-open .left-panel { transform: translateX(0); }
 .app-shell.right-open .right-panel { transform: translateX(0); }
+/* Below 1200px the two panels stop reserving columns and overlay the page.
+   They reserved 282 + 430 = 712px of a 1,300px window, which left the writing
+   surface narrower than the A4 sheet it draws and squeezed the toolbar and the
+   ruler into a strip. The panels are already absolutely positioned, so the only
+   thing being given back is the grid track: opening one now covers the page
+   edge instead of shrinking it. `!important` is deliberate -- the widths are
+   inline custom properties set from JS as the panels open and close, and an
+   inline declaration is the one thing a plain rule cannot outrank. */
+@media (max-width: 1200px) {
+  .editor-shell { --shell-left: 0px !important; --shell-right: 0px !important; }
+  .left-panel { box-shadow: var(--shadow-pop); }
+  .right-panel { box-shadow: var(--shadow-pop); }
+}
+/* Wrapping beats a scroll strip here: at this width the toolbar is one gesture
+   away from hiding the half a writer is reaching for, and a second line costs
+   40px of a page that is already tall. */
+@media (max-width: 900px) {
+  .format-toolbar-inner { width: 100%; flex-wrap: wrap; row-gap: 4px; overflow-x: visible; }
+  .editor-menubar { overflow-x: auto; scrollbar-width: none; }
+  .editor-menubar::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 720px) {
+  .left-panel, .left-panel .panel-inner { width: min(282px, 86vw); min-width: 0; }
+  .right-panel, .right-panel .panel-inner { width: min(430px, 92vw); min-width: 0; }
+}
 .panel-inner { display: flex; flex-direction: column; width: 282px; height: 100%; min-width: 282px; min-height: 0; padding: 0 13px 16px; overflow: hidden; }
 .right-panel .panel-inner { width: 430px; min-width: 430px; padding: 0; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; height: 48px; min-height: 48px; padding: 0 1px 0 3px; }
@@ -1180,7 +1205,7 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
 /* The bar grew from six controls to a full formatting set, so it needs to be
    allowed to scroll rather than wrap: wrapping made the sticky toolbar grow
    over the text on narrow windows. */
-.format-toolbar-inner { display: flex; align-items: center; gap: 6px; width: min(760px, 100%); min-height: 42px; margin: 0 auto; padding: 5px 6px; overflow-x: auto; scrollbar-width: none; background: var(--main); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 1px 0 color-mix(in srgb, var(--main) 55%, transparent) inset, 0 10px 26px color-mix(in srgb, var(--text-1) 6%, transparent), 0 1px 2px color-mix(in srgb, var(--text-1) 5%, transparent); }
+.format-toolbar-inner { display: flex; align-items: center; gap: 6px; width: min(760px, 100%); min-height: 42px; margin: 0 auto; padding: 5px 6px; overflow-x: auto; scrollbar-width: none; background: var(--main); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 [data-mode="dark"] .format-toolbar-inner { box-shadow: 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent) inset, 0 12px 30px color-mix(in srgb, var(--text-1) 14%, transparent), 0 1px 2px color-mix(in srgb, var(--text-1) 10%, transparent); }
 .format-toolbar-inner::-webkit-scrollbar { display: none; }
 .tool-selects, .tool-group { display: flex; align-items: center; gap: 2px; flex: none; }

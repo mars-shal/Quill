@@ -1635,7 +1635,31 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
    * `send` reads the composer and passes the values explicitly, so `send` stays
    * the zero-argument callback the button and the Enter handler already use.
    */
-  const dispatch = (value, att) => {
+  // The editor's Clean up lives in the topbar, but the turn it starts has to be
+  // this panel's: it owns the transcript, the stream and the write-back. A
+  // window event is the seam -- one listener, no prop drilled through the editor.
+  const dispatchRef = useRef(null)
+  useEffect(() => {
+    const onFormat = () => {
+      const run = dispatchRef.current
+      if (typeof run !== 'function') return
+      run(
+        'Format this document: tidy the Markdown, fix the spacing and keep every fact, name and number exactly as written. Return the formatted document only.',
+        null,
+        'FORMAT',
+      )
+    }
+    window.addEventListener('quill:ai-format', onFormat)
+    return () => window.removeEventListener('quill:ai-format', onFormat)
+  }, [])
+
+  // `forcedTask` is how the editor's Clean up button asks for a FORMAT turn
+  // through this panel rather than a local regex tidy: the panel owns the
+  // conversation, the streaming and the draft write-back, so the request has
+  // to go through it to be seen and undone in the same place.
+  const dispatch = (value, att, forcedTask = '') => {
+    dispatchRef.current = dispatch
+    const effectiveTask = forcedTask || task
     const list = Array.isArray(att) ? att : (att ? [att] : [])
     if (!value && !list.some((item) => item.text)) return
     const attachmentText = attachmentPrompt(list)
@@ -1713,8 +1737,8 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
     chat({
       messages: history,
       draft: typeof getDraft === 'function' ? getDraft() : '',
-      conceptMode: task === 'survey' ? 'survey' : 'reference',
-      task,
+      conceptMode: effectiveTask === 'survey' ? 'survey' : 'reference',
+      task: effectiveTask,
       variant,
       tokenSaving: Boolean(settings?.tokenSaving),
       naturalVoice: settings?.naturalVoice !== false,
@@ -1775,6 +1799,7 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
         // explaining that instead of a document, and the notice stays here in
         // the bubble -- appending it would replace the reader's draft with a
         // warning. An older backend omits the flag, hence `!== false`.
+        // The sidecar's classification wins here: it is the one that ran.
         const writesDocument = task === 'WRITE' || task === 'REWRITE' || task === 'FORMAT'
         // A brand-new document is a placeholder heading. A WRITE turn should
         // replace that, not append a second document underneath it.
