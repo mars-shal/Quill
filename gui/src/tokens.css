@@ -75,6 +75,8 @@
   --gutter: 16px;
   --gap-columns: 16px;
   --sidebar-width: 256px;
+  --panel-left: 282px;
+  --panel-right: 430px;
   --panel-width: 360px;
   --measure: 68ch;
 

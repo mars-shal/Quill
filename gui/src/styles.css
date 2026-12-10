@@ -1078,7 +1078,7 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
    the class is now what actually positions the panel -- and it must be the only
    thing, or a CSS rule and an inline style drift apart exactly as this comment
    used to warn. */
-.left-panel { left: 0; width: 282px; background: var(--surface); border-right: 1px solid var(--border); transform: translateX(-102%); }
+.left-panel { left: 0; width: var(--panel-left); background: var(--surface); border-right: 1px solid var(--border); transform: translateX(-102%); }
 /* The assistant slides; the sections panel does not. The assistant is the one
    surface the reader brings up and dismisses in a single keystroke, so its arrival
    is the one motion in the app worth having -- and it is the surface that already
@@ -1087,7 +1087,7 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
    width used to cost. The in-app reduce-motion toggle still collapses this slide:
    it is the editor's panel wrapper, not the assistant's own subtree, so it does
    not carry `.reduce-motion-exempt` and the panel appears rather than travels. */
-.right-panel { right: 0; width: 430px; background: var(--surface); border-left: 1px solid var(--border); transform: translateX(102%); transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
+.right-panel { right: 0; width: var(--panel-right); background: var(--surface); border-left: 1px solid var(--border); transform: translateX(102%); transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
 .app-shell.left-open .left-panel { transform: translateX(0); }
 .app-shell.right-open .right-panel { transform: translateX(0); }
 /* Below 1200px the two panels stop reserving columns and overlay the page.
@@ -1098,10 +1098,22 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
    edge instead of shrinking it. `!important` is deliberate -- the widths are
    inline custom properties set from JS as the panels open and close, and an
    inline declaration is the one thing a plain rule cannot outrank. */
-@media (max-width: 1500px) {
-  .editor-shell { --shell-left: 0px !important; --shell-right: 0px !important; }
+/* The panels are sized in one place. Before this, the grid track and the
+   panel's own width were two different numbers that had to be kept equal by
+   hand, and the reserved columns (282 + 430) left a 1,500px window with a page
+   narrower than the A4 sheet it draws. At each step both shrink together, so
+   the page keeps its measure instead of being squeezed by its own furniture. */
+@media (max-width: 1600px) {
+  :root { --panel-left: 250px; --panel-right: 370px; }
+}
+@media (max-width: 1280px) {
+  :root { --panel-left: 228px; --panel-right: 330px; }
+}
+@media (max-width: 1040px) {
+  :root { --panel-left: 210px; --panel-right: 300px; }
   .left-panel { box-shadow: var(--shadow-pop); }
   .right-panel { box-shadow: var(--shadow-pop); }
+  .editor-shell { --shell-left: 0px !important; --shell-right: 0px !important; }
 }
 /* Wrapping beats a scroll strip here: at this width the toolbar is one gesture
    away from hiding the half a writer is reaching for, and a second line costs
@@ -1115,8 +1127,8 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
   .left-panel, .left-panel .panel-inner { width: min(282px, 86vw); min-width: 0; }
   .right-panel, .right-panel .panel-inner { width: min(430px, 92vw); min-width: 0; }
 }
-.panel-inner { display: flex; flex-direction: column; width: 282px; height: 100%; min-width: 282px; min-height: 0; padding: 0 13px 16px; overflow: hidden; }
-.right-panel .panel-inner { width: 430px; min-width: 430px; padding: 0; }
+.panel-inner { display: flex; flex-direction: column; width: var(--panel-left); height: 100%; min-width: 0; min-height: 0; padding: 0 13px 16px; overflow: hidden; }
+.right-panel .panel-inner { width: var(--panel-right); min-width: 0; padding: 0; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; height: 48px; min-height: 48px; padding: 0 1px 0 3px; }
 .icon-button, .panel-toggle { position: relative; display: inline-grid; place-items: center; width: var(--control-md); height: var(--control-md); flex: none; color: var(--text-2); background: transparent; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out); }
 .icon-button:hover, .panel-toggle:hover { color: var(--text-1); background: var(--hover); }
