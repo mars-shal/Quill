@@ -1653,6 +1653,12 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
     return () => window.removeEventListener('quill:ai-format', onFormat)
   }, [])
 
+  // The listener above reads the latest dispatch. It used to be stored only
+  // inside `dispatch` itself, so the very first Clean up click found `null`
+  // and did nothing; a message had to be sent by hand before the button
+  // worked. Keeping the ref current on every render closes that gap.
+  useEffect(() => { dispatchRef.current = dispatch })
+
   // `forcedTask` is how the editor's Clean up button asks for a FORMAT turn
   // through this panel rather than a local regex tidy: the panel owns the
   // conversation, the streaming and the draft write-back, so the request has

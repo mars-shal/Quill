@@ -305,6 +305,26 @@ _GENERIC_ENTITY_WORDS = {
 }
 
 
+def _shares_subject(phrase: str, *texts: str) -> bool:
+    """True when a title-derived phrase shares a content word with the request.
+
+    The resolver may adopt a name it finds in result titles, and with an
+    ambiguous concept it adopted *any* of them. A run about a distributed
+    student records system came back anchored on "YouTube TV" because that was
+    the only proper-looking phrase in a page of search junk, and every query
+    after it searched the wrong subject. A phrase that shares no content word
+    with the concept or the prompt is not an answer to the question, whatever
+    its capital letters say.
+    """
+    wanted = _content_tokens(phrase)
+    if not wanted:
+        return False
+    for text in texts:
+        if wanted & _content_tokens(text):
+            return True
+    return False
+
+
 def _usable_entity(text: str) -> bool:
     """Whether a title-derived phrase can stand in as a subject.
 
@@ -1039,6 +1059,13 @@ Respond with JSON only:
             return concept.strip()
 
         attested = self._attested_entity(hits)
+        if attested and not _shares_subject(attested, entity, concept, prompt):
+            logger.info(
+                "entity resolution: rejecting title phrase '{}' for {!r} "
+                "(shares no subject with the request)",
+                _audit_text(attested, 80), concept[:80],
+            )
+            attested = ""
         if attested and not _usable_entity(attested):
             logger.info(
                 "entity resolution: rejecting generic title phrase '{}' (not an entity)",

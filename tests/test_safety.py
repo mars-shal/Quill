@@ -65,6 +65,21 @@ chk("ambiguous + nothing attested -> concept unchanged (no composite)",
 chk("unresolved ambiguous result NOT cached",
     e3.db.get(f"entity:{R.ENTITY_CACHE_VERSION}:thesis on the demolition of the stadium in rome") in (None, ""))
 
+# Search junk must not become the subject. A real run about a distributed
+# student records system was anchored on "YouTube TV" because that was the only
+# proper-looking phrase in its result titles, and every query after it searched
+# the wrong thing.
+e6 = R(agent=_A(), db=SqliteDatabase(os.path.join(tempfile.mkdtemp(), "t.db")))
+e6.search = lambda q: [
+    {"title": "YouTube TV - YouTube", "snippet": "Watch live TV"},
+    {"title": "Google Translate", "snippet": "Translate text"},
+]
+_junk = e6._resolve_entity("distributed student records and transcript management system")
+chk("a title phrase that shares no subject is rejected",
+    "YouTube" not in _junk and "Google" not in _junk, _junk)
+chk("the request survives as its own subject",
+    _junk == "distributed student records and transcript management system", _junk)
+
 try:
     e._http_get("https://es.pornhub.com/pornstars")
     chk("_http_get refuses blocked url", False, "no exception raised")

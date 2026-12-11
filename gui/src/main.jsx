@@ -639,7 +639,33 @@ function App() {
       notify(error instanceof Error ? error.message : String(error))
     }
   }, [settings.formatOnImport])
-  const setPanel = useCallback((side, open) => { if (side === 'left') setLeftOpen(open); else setRightOpen(open) }, [])
+  // At overlay widths two panels plus the sheet cannot share a window: at
+  // 1,100px the pair covered 510px and the prose sat under the right panel.
+  // Below 1,200px the panels are drawers, so opening one closes the other and
+  // entering the width closes both -- the writing surface is the default and
+  // the toggles are one click away.
+  const NARROW_QUERY = '(max-width: 1200px)'
+  const setPanel = useCallback((side, open) => {
+    const narrow = window.matchMedia(NARROW_QUERY).matches
+    if (side === 'left') {
+      setLeftOpen(open)
+      if (open && narrow) setRightOpen(false)
+    } else {
+      setRightOpen(open)
+      if (open && narrow) setLeftOpen(false)
+    }
+  }, [])
+  useEffect(() => {
+    const query = window.matchMedia(NARROW_QUERY)
+    if (query.matches) { setLeftOpen(false); setRightOpen(false) }
+    let wasNarrow = query.matches
+    const onChange = (event) => {
+      if (event.matches && !wasNarrow) { setLeftOpen(false); setRightOpen(false) }
+      wasNarrow = event.matches
+    }
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
   // Library is memoised, and a memo compares props by identity. These were
   // inline arrows, so each App render produced six new function props and the
   // memo never hit -- including on the 250ms stats tick, which is the case that

@@ -1103,22 +1103,28 @@ body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transfor
    hand, and the reserved columns (282 + 430) left a 1,500px window with a page
    narrower than the A4 sheet it draws. At each step both shrink together, so
    the page keeps its measure instead of being squeezed by its own furniture. */
+/* The sheet is 794px wide and the page keeps ~42px of air on each side, so
+   the writing column needs 878px before the sheet starts to shrink. 220/340
+   gives 881px at 1,441; below 1,281 the pair narrows to 210/300. Between
+   1,041 and 1,200 only one drawer is open at a time (see `setPanel`), so one
+   reserved track still leaves the sheet 716-890px. Below 1,041 a single
+   drawer would leave a page too narrow to write on, so the panels become
+   overlays and the sheet keeps its measure. */
 @media (max-width: 1600px) {
-  :root { --panel-left: 250px; --panel-right: 370px; }
+  :root { --panel-left: 220px; --panel-right: 340px; }
 }
 @media (max-width: 1280px) {
-  :root { --panel-left: 228px; --panel-right: 330px; }
+  :root { --panel-left: 210px; --panel-right: 300px; }
 }
 @media (max-width: 1040px) {
-  :root { --panel-left: 210px; --panel-right: 300px; }
   .left-panel { box-shadow: var(--shadow-pop); }
   .right-panel { box-shadow: var(--shadow-pop); }
   .editor-shell { --shell-left: 0px !important; --shell-right: 0px !important; }
 }
-/* Wrapping beats a scroll strip here: at this width the toolbar is one gesture
-   away from hiding the half a writer is reaching for, and a second line costs
-   40px of a page that is already tall. */
-@media (max-width: 900px) {
+/* The toolbar needs ~790px of content. Below 1,280 the page column can be
+   narrower than that, so the tools wrap instead of hiding the half a writer
+   is reaching for. */
+@media (max-width: 1280px) {
   .format-toolbar-inner { width: 100%; flex-wrap: wrap; row-gap: 4px; overflow-x: visible; }
   .editor-menubar { overflow-x: auto; scrollbar-width: none; }
   .editor-menubar::-webkit-scrollbar { display: none; }
@@ -2130,7 +2136,7 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
 .chat-controls { margin-top: auto; padding-top: 8px; }
 .chat-control-left { flex: 1; }
 .chat-control, .chat-mode { min-height: 32px; }
-.send-button { width: 34px; height: 34px; color: var(--main); background: var(--text-1); border-radius: 50%; }
+.send-button { width: 34px; height: 34px; color: var(--on-accent); background: var(--accent); border-radius: 50%; }
 .chat-mode { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 8px; color: var(--text-2); background: transparent; border-radius: 8px; font-size: 11px; }
 .chat-mode:hover, .chat-mode.active { color: var(--text-1); background: var(--hover); }
 .chat-mode svg { color: var(--text-3); }
@@ -4864,12 +4870,15 @@ body.reduce-motion .soft-button.primary:active { transform: none; }
 
 /* Send button states. The MetalFx shader sits above the button, so the wrapper
    is made click-through and the button itself keeps pointer events. */
-.send-button { pointer-events: auto; transition: filter 0.16s var(--ease), box-shadow 0.16s var(--ease), transform 0.16s var(--ease); }
-.send-button:not(:disabled):hover { filter: brightness(1.14); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-2); transform: translateY(-1px); }
+.send-button { pointer-events: auto; transition: background 0.16s var(--ease), box-shadow 0.16s var(--ease), transform 0.16s var(--ease); }
+/* Hover was a 3px accent halo plus a brightness lift: the one control pressed
+   most often was also the only one with a glow. Hover now darkens the ink and
+   lifts the button a pixel, which is legible in both themes without a ring. */
+.send-button:not(:disabled):hover { background: var(--accent-hover); box-shadow: var(--shadow-2); transform: translateY(-1px); }
 .send-button:not(:disabled):active { transform: translateY(0) scale(0.96); }
-.send-button:disabled { opacity: 0.34; cursor: not-allowed; filter: saturate(0.6); }
-.chat-box[data-ready] .send-button { box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-1); }
-.chat-box[data-ready] .send-button:not(:disabled) { filter: brightness(1.08); }
+/* Disabled is not a 34% ghost: named fill and ink stay readable on paper. */
+.send-button:disabled { color: var(--text-3); background: var(--sidebar); cursor: not-allowed; }
+.chat-box[data-ready] .send-button { box-shadow: var(--shadow-1); }
 
 /* Voice capture in the composer. The glow is decorative; the button state and
    the status text carry the meaning. */
