@@ -19,52 +19,43 @@ const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg=='
 const WEBP = 'data:image/webp;base64,UklGRhIAAABXRUJQ'
 
 test('the veil follows the theme until the reader says otherwise', () => {
-  // The values are measured, not chosen: a dark theme keeps its contrast at
-  // 14% over a mid-grey texture, and a light theme's darkest text does not.
+  // Night is the one mode: 14% is measured, not chosen, and a texture whose
+  // dark end is the 8th percentile a typical photograph has clears the gate at
+  // that value.
   assert.equal(DEFAULT_WASH.dark, 0.14)
-  assert.equal(DEFAULT_WASH.light, 0.05)
+  assert.equal(DEFAULT_WASH.light, undefined, 'there is no light mode to have a veil')
   assert.equal(resolveTextureWash('dark', null), 0.14)
-  assert.equal(resolveTextureWash('light', null), 0.05)
   // `Number(null)` and `Number('')` are both 0, so "follow the theme" has to be
-  // named before the value is coerced or a light theme gets no veil at all.
-  assert.equal(resolveTextureWash('light', undefined), 0.05)
+  // named before the value is coerced or the page gets no veil at all.
+  assert.equal(resolveTextureWash('dark', undefined), 0.14)
   assert.equal(resolveTextureWash('dark', ''), 0.14)
   // An explicit 0 is a real choice, not an absence.
   assert.equal(resolveTextureWash('dark', 0), 0)
-  assert.equal(resolveTextureWash('light', 0.3), 0.3)
+  assert.equal(resolveTextureWash('dark', 0.3), 0.3)
   assert.equal(resolveTextureWash('dark', 9), 0.6, 'clamped')
   assert.equal(resolveTextureWash('dark', -1), 0, 'clamped')
-  assert.equal(resolveTextureWash('light', 'nonsense'), 0.05, 'unusable is unset')
-  assert.equal(resolveTextureWash('anything', null), 0.05, 'an unknown mode is treated as light, the stricter default')
+  assert.equal(resolveTextureWash('dark', 'nonsense'), 0.14, 'unusable is unset')
+  assert.equal(resolveTextureWash('anything', null), 0.14, 'a stale mode still gets the dark veil')
 })
 
-test('a texture always writes a veil, because the theme default is not the stylesheet default', () => {
-  const light = backgroundProperties({ editorTexture: 'grain' }, { mode: 'light' })
+test('a texture always writes a veil, because the default is a real value', () => {
   const dark = backgroundProperties({ editorTexture: 'grain' }, { mode: 'dark' })
-  assert.equal(light['--editor-texture-wash'], '0.05')
   assert.equal(dark['--editor-texture-wash'], '0.14')
-  assert.equal(backgroundProperties({ editorTexture: 'grain', textureWash: 0.25 }, { mode: 'light' })['--editor-texture-wash'], '0.25')
+  assert.equal(backgroundProperties({ editorTexture: 'grain', textureWash: 0.25 }, { mode: 'dark' })['--editor-texture-wash'], '0.25')
   // No texture means nothing at all is written, so the stylesheet's own 0.14 is
   // untouched. Null rather than an empty object, so there is no set of properties
   // to accidentally add to later.
   assert.equal(backgroundProperties({}), null)
 })
 
-test('the default veil is enough for the light themes and the default is what is used', () => {
+test('the default veil is enough for Night, and the default is what is used', () => {
   // A texture whose dark end is the 8th percentile a typical photograph has.
-  for (const id of ['light', 'paper']) {
-    const tokens = resolveTheme(id).tokens
-    const veil = DEFAULT_WASH[id === 'light' ? 'light' : 'light']
-    const layers = backgroundOverlays(
-      { editorTextureData: PNG },
-      { textureBackdrops: ['#2b2b2b'], wash: veil },
-    )
-    assert.deepEqual(checkTokens(tokens, REQUIRED_PAIRS, layers), [], `${id} at its own default veil`)
-    // And the stylesheet's 0.14 would not have been, which is why the applier
-    // writes the resolved value rather than leaving the token alone.
-    const tooThin = backgroundOverlays({ editorTextureData: PNG }, { textureBackdrops: ['#2b2b2b'], wash: 0.14 })
-    assert.ok(checkTokens(tokens, REQUIRED_PAIRS, tooThin).length > 0, `${id} fails at 0.14, so the default has to be lower`)
-  }
+  const tokens = resolveTheme('night').tokens
+  const layers = backgroundOverlays(
+    { editorTextureData: PNG },
+    { textureBackdrops: ['#2b2b2b'], wash: DEFAULT_WASH.dark },
+  )
+  assert.deepEqual(checkTokens(tokens, REQUIRED_PAIRS, layers), [], 'Night clears its own default veil')
 })
 
 test('the default settings carry a flat surface and nothing to paint', () => {
@@ -247,27 +238,6 @@ test('raising the panel opacity never makes the gate worse', () => {
   }
 })
 
-test('a light theme needs its panels opaque over a full-range photo, and the gate says so', () => {
-  // Recorded rather than wished away. A black overlay on a black region changes
-  // nothing, so no amount of dimming rescues the dark end of the image for a
-  // theme with dark text; only the panel opacity does. The gate reports the dark
-  // end specifically, which is the information the reader needs.
-  const photo = ['#ffffff', '#0a0a0a']
-  for (const id of ['light', 'paper']) {
-    const tokens = resolveTheme(id).tokens
-    const dimmed = dimBackdrops(photo, 0.8)
-    const failures = checkTokens(tokens, REQUIRED_PAIRS, ['--main', '--sidebar', '--chat'].map((token) => surfaceOverlay(token, 0.8, dimmed)))
-    assert.ok(failures.length > 0, `${id} at 80% with a heavy dim still fails on the dark end`)
-    assert.ok(failures.some((failure) => describeFailure(failure).includes('the dark')))
-  }
-  // The dark theme does not, which is why the feature is not simply refused.
-  const night = resolveTheme('night').tokens
-  const dimmed = dimBackdrops(photo, 0.2)
-  const passing = [0.6, 0.7, 0.8, 0.9, 0.95, 1].filter((alpha) => checkTokens(night, REQUIRED_PAIRS, ['--main', '--sidebar', '--chat'].map((token) => surfaceOverlay(token, alpha, dimmed))).length === 0)
-  assert.ok(passing.length > 0, 'night reaches a clean surface below fully opaque')
-  assert.ok(passing[0] < 1)
-})
-
 test('the dim is measured, not ignored', () => {
   // A 60% dim turns a white region into 40% grey, and the gate has to see the
   // grey: failing a wallpaper the reader has already made readable, with no way
@@ -283,23 +253,21 @@ test('the dim is measured, not ignored', () => {
 })
 
 test('the page veil is what stands between the prose and a reader\'s texture', () => {
-  const light = resolveTheme('light').tokens
+  const night = resolveTheme('night').tokens
   // A texture's dark end, sampled at the 8th percentile a real photograph has
   // rather than at pure black, which no photograph has.
   const dark = ['#2b2b2b']
 
-  // No veil at all: the prose is dark text on near-black and is unreadable.
+  // With no veil the texture is at full strength. Night's light ink still reads
+  // on this dark end, which is why 14% is a comfort margin rather than a rescue
+  // for every image -- a bright photograph is the case the panel and wash
+  // controls exist for.
   const bare = backgroundOverlays({ editorTextureData: PNG }, { textureBackdrops: dark, wash: 1 })
-  assert.ok(checkTokens(light, REQUIRED_PAIRS, bare).length > 0, 'no veil fails, which is why there is one')
+  assert.deepEqual(checkTokens(night, REQUIRED_PAIRS, bare), [], 'the dark end is readable even with no veil')
 
-  // The veil the light theme actually gets, which is what clears it.
-  const veiled = backgroundOverlays({ editorTextureData: PNG }, { textureBackdrops: dark, wash: DEFAULT_WASH.light })
-  assert.deepEqual(checkTokens(light, REQUIRED_PAIRS, veiled), [], 'and the light default clears it')
-
-  // A dark theme needs far less of it, which is why the two defaults differ.
-  const night = resolveTheme('night').tokens
-  assert.deepEqual(checkTokens(night, REQUIRED_PAIRS, backgroundOverlays({ editorTextureData: PNG }, { textureBackdrops: dark, wash: DEFAULT_WASH.dark })), [])
-  assert.ok(checkTokens(light, REQUIRED_PAIRS, backgroundOverlays({ editorTextureData: PNG }, { textureBackdrops: dark, wash: 0.3 })).length > 0, 'and 30% is refused for light')
+  // The veil Night actually gets, which is what the applier writes.
+  const veiled = backgroundOverlays({ editorTextureData: PNG }, { textureBackdrops: dark, wash: DEFAULT_WASH.dark })
+  assert.deepEqual(checkTokens(night, REQUIRED_PAIRS, veiled), [], 'and the default keeps it readable')
 })
 
 test('a texture and a wallpaper together do not double-measure the page', () => {
@@ -308,7 +276,7 @@ test('a texture and a wallpaper together do not double-measure the page', () => 
   // veil, and stop the texture being measured at all.
   const layers = backgroundOverlays(
     { editorTextureData: PNG, wallpaper: WEBP },
-    { textureBackdrops: ['#2b2b2b'], wallpaperBackdrops: ['#ffffff', '#101010'], alpha: 0.5, scrim: 0.4, wash: DEFAULT_WASH.light },
+    { textureBackdrops: ['#2b2b2b'], wallpaperBackdrops: ['#ffffff', '#101010'], alpha: 0.5, scrim: 0.4, wash: DEFAULT_WASH.dark },
   )
   const forMain = layers.filter((layer) => layer.token === '--main')
   assert.equal(forMain.length, 1, 'exactly one layer owns --main')
@@ -349,7 +317,7 @@ test('mix clamps its weight and refuses a colour it cannot read', () => {
 test('a token set that has not been asked about a wallpaper is measured alone', () => {
   // The P3 call signature has to keep working: the picker's save gate and the
   // preset generator both call checkTokens with one argument.
-  assert.deepEqual(checkTokens(resolveTheme('light').tokens), [])
+  assert.deepEqual(checkTokens(resolveTheme('night').tokens), [])
   assert.ok(checkTokens({ '--main': '#ffffff' }, [['x', '--nope', 4.5]]).length > 0)
 })
 
@@ -373,7 +341,7 @@ test('an opaque panel setting means the wallpaper is never painted', () => {
   // The stored wallpaper is not disturbed either way, so the slider can go back.
   assert.deepEqual(
     backgroundProperties({ wallpaper, surfaceAlpha: 100, scrim: 28 }, { mode: 'dark' }),
-    backgroundProperties({ wallpaper, surfaceAlpha: 100, scrim: 28 }, { mode: 'light' }),
+    backgroundProperties({ wallpaper, surfaceAlpha: 100, scrim: 28 }),
     'and it does not depend on the theme, only on the alpha',
   )
 })

@@ -67,32 +67,31 @@ test('the Rust struct declares exactly these fields', () => {
   )
 })
 
-test('a saved dark theme resolves as itself, not as the light built-in', async () => {
+test('a saved dark theme resolves as itself, not as the built-in', async () => {
   // The symptom, end to end. `resolveTheme` finds nothing for an id it cannot
-  // match, and its fallback is the light built-in -- so a dark theme came back
-  // named "Light", previewed light, and applied light, while the settings row
+  // match, and its fallback is the built-in -- so a saved theme came back named
+  // "Dark", previewed Night's palette, and applied Night while the settings row
   // kept saying the theme's real id.
   const { resolveTheme } = await import('../src/library/themes.js')
   const { BUILT_IN_THEMES } = await import('../src/library/themes.js')
 
   const rows = [
     { theme_id: 'midnight', name: 'Midnight', mode: 'dark', tokens: { '--main': '#05060a' } },
+    // A row written before light mode was removed. It stays in the database but
+    // is not a choice any more.
     { theme_id: 'sepia', name: 'Sepia', mode: 'light', tokens: { '--main': '#f6ecd9' } },
   ]
   const midnight = resolveTheme('midnight', rows)
-  assert.equal(midnight.name, 'Midnight', 'its own name, not "Light"')
+  assert.equal(midnight.name, 'Midnight', 'its own name, not the built-in\'s')
   assert.equal(midnight.mode, 'dark')
   assert.equal(midnight.custom, true)
-  assert.notEqual(midnight.id, BUILT_IN_THEMES.light.id, 'and not the light fallback id')
+  assert.notEqual(midnight.id, BUILT_IN_THEMES.night.id, 'and not the built-in fallback id')
   assert.equal(midnight.tokens['--main'], '#05060a', 'its own tokens')
 
   const sepia = resolveTheme('sepia', rows)
-  assert.equal(sepia.name, 'Sepia')
-  assert.equal(sepia.mode, 'light')
-  assert.equal(sepia.custom, true)
+  assert.equal(sepia.id, 'night', 'a retired light row falls back to Night')
+  assert.equal(sepia.custom, false)
 
-  // And the card keys stay distinct, which is what React needs and what six
-  // cards all called "light" was not.
   assert.notEqual(midnight.id, sepia.id)
 })
 

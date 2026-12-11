@@ -66,12 +66,11 @@ pub struct Settings {
     pub scrim: i64,
     /// The reader's own `--editor-texture-wash`, or None to follow the theme.
     ///
-    /// `None` rather than a number because the right value is not a constant:
-    /// a light theme's darkest text clears 4.5:1 on white and about 3.4:1 on
-    /// the grey a 14% veil leaves, so a fixed default would ship a contrast
-    /// failure for every light theme. The applier resolves None against the
-    /// theme's mode, and the two sides of that decision live in
-    /// `backgrounds.js::DEFAULT_WASH`.
+    /// `None` rather than copying the number: the default is measured against
+    /// Night's pale ink, and the applier is the one place that knows it. A
+    /// fixed value here would drift from `backgrounds.js::DEFAULT_WASH` and
+    /// leave the settings layer describing a different veil than the one the
+    /// page paints.
     #[serde(default)]
     pub texture_wash: Option<f64>,
     /// Token-saving mode: a shorter draft, a capped answer and no optional
@@ -96,21 +95,19 @@ pub struct Settings {
 }
 
 fn default_theme() -> String {
-    "light".into()
+    "night".into()
 }
 
 /// The themes `src/styles.css` ships a `body[data-theme=...]` block for.
 ///
-/// A theme id outside this set has to name a row in `custom_themes`; there is no
-/// third possibility. Anything else is a dangling id -- a theme that was deleted
-/// while selected, a record hand-edited, a build that renamed a block -- and it
-/// has to resolve rather than render a document with a dozen undefined custom
-/// properties. The frontend's `resolveTheme` falls back to `light` for the same
-/// id, so the two agree rather than disagreeing about what "no theme" means.
-pub const BUILT_IN_THEMES: [&str; 3] = ["light", "paper", "night"];
+/// Light mode was removed, so Night is the only built-in. Any other id has to
+/// name a dark row in `custom_themes`; a dangling id resolves to Night rather
+/// than painting a document with undefined custom properties. The frontend's
+/// `resolveTheme` falls back to Night for the same id, so the two agree.
+pub const BUILT_IN_THEMES: [&str; 1] = ["night"];
 
 /// The theme to store for an id, which is the id itself when it is one this
-/// build can paint and `light` when it is not.
+/// build can paint and Night when it is not.
 pub async fn normalize_theme(pool: &SqlitePool, theme: &str) -> String {
     let id = theme.trim();
     if BUILT_IN_THEMES.contains(&id) {
@@ -122,12 +119,13 @@ pub async fn normalize_theme(pool: &SqlitePool, theme: &str) -> String {
     // A custom theme is a database row, so this is a query and not a list. The
     // error path falls back rather than propagating: settings are the last thing
     // that should be unreadable.
-    let known =
-        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM custom_themes WHERE theme_id = ?1")
-            .bind(id)
-            .fetch_one(pool)
-            .await
-            .unwrap_or(0);
+    let known = sqlx::query_scalar::<_, i64>(
+        "SELECT COUNT(*) FROM custom_themes WHERE theme_id = ?1 AND mode = 'dark'",
+    )
+    .bind(id)
+    .fetch_one(pool)
+    .await
+    .unwrap_or(0);
     if known > 0 {
         id.to_string()
     } else {
@@ -473,8 +471,9 @@ pub async fn apply_patch(pool: &SqlitePool, update: &SettingsPatch) -> AppResult
 
 pub async fn save(pool: &SqlitePool, settings: &Settings) -> AppResult<Settings> {
     // The stored record is normalised, not just the returned one: a settings row
-    // that keeps a deleted theme's id would keep rendering `light` forever, and
-    // the next build to add a theme called that would silently adopt it.
+    // that keeps a deleted theme's id would keep asking for a palette that no
+    // longer exists, and the next build to add a theme called that would silently
+    // adopt it.
     let mut normalized = settings.clone();
     normalized.theme = normalize_theme(pool, &settings.theme).await;
     let settings = &normalized;
@@ -527,10 +526,10 @@ mod tests {
         }
         // And through a real write, not just the helper.
         let mut settings = Settings::defaults();
-        settings.theme = "paper".into();
+        settings.theme = "night".into();
         let saved = save(&pool, &settings).await.expect("save");
-        assert_eq!(saved.theme, "paper");
-        assert_eq!(load(&pool).await.expect("load").theme, "paper");
+        assert_eq!(saved.theme, "night");
+        assert_eq!(load(&pool).await.expect("load").theme, "night");
     }
 
     #[tokio::test]
@@ -538,7 +537,7 @@ mod tests {
         let pool = test_pool().await;
         // Not there yet: the id is a dangling reference, and it has to resolve
         // rather than paint a document with undefined custom properties.
-        assert_eq!(normalize_theme(&pool, "mine").await, "light");
+        assert_eq!(normalize_theme(&pool, "mine").await, "night");
 
         sqlx::query(
             "INSERT INTO custom_themes (theme_id, name, tokens_json, mode) VALUES (?1, ?2, ?3, ?4)",
@@ -563,38 +562,38 @@ mod tests {
             .execute(&pool)
             .await
             .expect("delete theme");
-        assert_eq!(normalize_theme(&pool, "mine").await, "light");
+        assert_eq!(normalize_theme(&pool, "mine").await, "night");
     }
 
     #[tokio::test]
-    async fn an_unknown_theme_id_falls_back_to_light_on_load_and_on_write() {
+    async fn an_unknown_theme_id_falls_back_to_night_on_load_and_on_write() {
         let pool = test_pool().await;
         let mut settings = Settings::defaults();
         settings.theme = "midnight-navy".into();
         let saved = save(&pool, &settings).await.expect("save");
-        assert_eq!(saved.theme, "light", "the returned record is corrected");
+        assert_eq!(saved.theme, "night", "the returned record is corrected");
         assert_eq!(
             load(&pool).await.expect("load").theme,
-            "light",
+            "night",
             "and so is the stored one"
         );
 
         // A record that reached the table some other way -- hand-edited, or
         // written by a build that knew a theme this one does not -- is corrected
         // on read rather than trusted.
-        sqlx::query("UPDATE settings SET value = replace(value, '\"theme\":\"light\"', '\"theme\":\"ghost\"') WHERE key = ?1")
+        sqlx::query("UPDATE settings SET value = replace(value, '\"theme\":\"night\"', '\"theme\":\"ghost\"') WHERE key = ?1")
             .bind(SETTINGS_KEY)
             .execute(&pool)
             .await
             .expect("corrupt the theme");
-        assert_eq!(load(&pool).await.expect("load").theme, "light");
+        assert_eq!(load(&pool).await.expect("load").theme, "night");
     }
 
     #[tokio::test]
     async fn a_blank_theme_is_the_default() {
         let pool = test_pool().await;
-        assert_eq!(normalize_theme(&pool, "").await, "light");
-        assert_eq!(normalize_theme(&pool, "   ").await, "light");
+        assert_eq!(normalize_theme(&pool, "").await, "night");
+        assert_eq!(normalize_theme(&pool, "   ").await, "night");
     }
 
     #[tokio::test]
@@ -604,11 +603,11 @@ mod tests {
         // lower-casing on one side only would make the two disagree about which
         // theme is active.
         let pool = test_pool().await;
-        assert_eq!(normalize_theme(&pool, "Night").await, "light");
-        assert_eq!(normalize_theme(&pool, "NIGHT").await, "light");
+        assert_eq!(normalize_theme(&pool, "Night").await, "night");
+        assert_eq!(normalize_theme(&pool, "NIGHT").await, "night");
         // Surrounding whitespace is not, and is trimmed: no id can carry it
         // (`slugify` strips it), so the only source would be a hand-edited row,
-        // and falling back to light over a stray space would be the wrong answer.
+        // and falling back over a stray space would be the wrong answer.
         assert_eq!(normalize_theme(&pool, " night ").await, "night");
     }
 
@@ -711,13 +710,24 @@ mod tests {
                 parsed.as_object().expect("object").len() >= 15,
                 "{id} sets too few tokens to be a palette"
             );
-            // Every seeded id has to be selectable, or the picker would offer a
-            // theme that the settings layer silently rewrites to light.
-            assert_eq!(
-                normalize_theme(&pool, id).await,
-                *id,
-                "{id} must resolve to itself"
-            );
+            // The migration still seeds five light rows from before light mode
+            // was removed. They are frozen history: the picker filters them and
+            // the settings layer refuses them, so they are checked as retired.
+            // Every dark row has to be selectable, or the picker would offer a
+            // theme that the settings layer silently rewrites to Night.
+            if mode == "dark" {
+                assert_eq!(
+                    normalize_theme(&pool, id).await,
+                    *id,
+                    "{id} must resolve to itself"
+                );
+            } else {
+                assert_eq!(
+                    normalize_theme(&pool, id).await,
+                    "night",
+                    "{id} is a retired light row"
+                );
+            }
         }
     }
 
@@ -985,7 +995,7 @@ mod tests {
         save(
             &pool,
             &Settings {
-                theme: "paper".into(),
+                theme: "night".into(),
                 font: "Georgia".into(),
                 density: "compact".into(),
                 editor_texture: "linen".into(),
@@ -1011,7 +1021,7 @@ mod tests {
         );
         assert_eq!(updated.font, "Georgia");
         assert_eq!(updated.density, "compact");
-        assert_eq!(updated.theme, "paper");
+        assert_eq!(updated.theme, "night");
     }
 
     #[tokio::test]
@@ -1265,7 +1275,7 @@ mod tests {
     async fn defaults_are_returned_when_unset() {
         let pool = test_pool().await;
         let settings = load(&pool).await.expect("load should succeed");
-        assert_eq!(settings.theme, "light");
+        assert_eq!(settings.theme, "night");
         assert!(settings.autosave);
     }
 
@@ -1294,7 +1304,7 @@ mod tests {
         let loaded = load(&pool)
             .await
             .expect("load should not fail on corrupt data");
-        assert_eq!(loaded.theme, "light");
+        assert_eq!(loaded.theme, "night");
     }
 
     /// A record written before a field existed must load with the other fields
@@ -1363,13 +1373,13 @@ mod tests {
     async fn settings_round_trip_omitting_optional_fields() {
         let pool = test_pool().await;
         let mut settings = Settings::defaults();
-        settings.theme = "paper".into();
+        settings.theme = "night".into();
         settings.editor_texture = "paper-grain".into();
 
         save(&pool, &settings).await.expect("save should succeed");
         let loaded = load(&pool).await.expect("load should succeed");
 
-        assert_eq!(loaded.theme, "paper");
+        assert_eq!(loaded.theme, "night");
         assert_eq!(loaded.editor_texture, "paper-grain");
         // Untouched fields keep their defaults through the JSON round trip.
         assert_eq!(loaded.font, "Arial");
@@ -1379,6 +1389,17 @@ mod tests {
     #[tokio::test]
     async fn patch_leaves_omitted_fields_untouched() {
         let pool = test_pool().await;
+        sqlx::query(
+            "INSERT INTO custom_themes (theme_id, name, tokens_json, mode) VALUES (?1, ?2, ?3, ?4)",
+        )
+        .bind("reader-midnight")
+        .bind("Reader Midnight")
+        .bind(r##"{"--main":"#05060a"}"##)
+        .bind("dark")
+        .execute(&pool)
+        .await
+        .expect("insert theme");
+
         let mut settings = Settings::defaults();
         settings.theme = "night".into();
         settings.font = "Newsreader".into();
@@ -1386,14 +1407,14 @@ mod tests {
         save(&pool, &settings).await.expect("save should succeed");
 
         let patch = SettingsPatch {
-            theme: Some("paper".into()),
+            theme: Some("reader-midnight".into()),
             ..SettingsPatch::default()
         };
         let updated = apply_patch(&pool, &patch)
             .await
             .expect("patch should succeed");
 
-        assert_eq!(updated.theme, "paper");
+        assert_eq!(updated.theme, "reader-midnight");
         assert_eq!(updated.font, "Newsreader");
         assert_eq!(updated.density, "compact");
     }

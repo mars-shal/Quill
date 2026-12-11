@@ -33,7 +33,7 @@ const MAX_IMAGE_LABEL = 'up to 3 MB'
  * draft that only appears on submit makes that impossible. The dialog's Cancel
  * restores whatever was saved, exactly as it does for the theme.
  */
-export default function BackgroundPicker({ settings, onChange, onPreview, themeTokens, themeMode = 'light' }) {
+export default function BackgroundPicker({ settings, onChange, onPreview, themeTokens, themeMode = 'dark' }) {
   const [wallpaperBackdrops, setWallpaperBackdrops] = useState(null)
   const [textureBackdrops, setTextureBackdrops] = useState(null)
   const [busy, setBusy] = useState('')
@@ -126,9 +126,9 @@ export default function BackgroundPicker({ settings, onChange, onPreview, themeT
 
   const hasWallpaper = isUsableImageData(settings.wallpaper)
   const hasTexture = Boolean(textureUrl(settings.editorTexture)) || isUsableImageData(settings.editorTextureData)
-  // Only a reader's own image can be washed for. The bundled textures are drawn
-  // at 5% and there is nothing to tune, so a slider for them would be a control
-  // with no visible effect.
+  // Only a reader's own image can be washed for. The bundled textures are
+  // faint by design and there is nothing to tune, so a slider for them would be
+  // a control with no visible effect.
   const pickedTexture = isUsableImageData(settings.editorTextureData) && !settings.editorTexture
   const wallSlidersVisible = hasWallpaper
 
@@ -136,7 +136,7 @@ export default function BackgroundPicker({ settings, onChange, onPreview, themeT
     <div className="background-picker">
       <fieldset className="background-group">
         <legend className="field-label">Paper texture</legend>
-        <p className="dialog-note">Behind the words in the editor. Bundled textures are drawn at about 5% so they never fight the text.</p>
+        <p className="dialog-note">Behind the words in the editor. Bundled textures are faint, so they never fight the text.</p>
         <RadioGroup
           className="texture-row"
           aria-label="Paper texture"
@@ -184,7 +184,7 @@ export default function BackgroundPicker({ settings, onChange, onPreview, themeT
           </label>
         )}
         {pickedTexture && (
-          <p className="dialog-note">A light theme needs a low strength: its text is dark, and a dark image behind dark text is not readable at any opacity. The check below says so if it is too high.</p>
+          <p className="dialog-note">Night's text is light, and a bright image behind it is what makes the page unreadable. The check below says so if the strength is too high.</p>
         )}
         {isUsableImageData(settings.editorTextureData) && (
           <div className="picked-row">
@@ -278,8 +278,8 @@ export default function BackgroundPicker({ settings, onChange, onPreview, themeT
               </ul>
               <p className="dialog-note">
                 {pickedTexture
-                  ? 'Lower the texture strength until this is clear. A black overlay cannot rescue the dark end of an image for a theme with dark text, so the strength is the only lever here.'
-                  : 'Raise the panel opacity or the dim until this is clear. The change is not saved until you save the dialog.'}
+                  ? 'Lower the texture strength until this is clear. A texture has no dim of its own, so the strength is the only lever here.'
+                  : 'Raise the panel opacity or the dim until this is clear. The change is applied as you move the controls.'}
               </p>
             </>
           )}

@@ -190,12 +190,12 @@ test('a bundled texture writes its URL and a veil sized for the theme', async ()
   await openSettings()
   await click(chipNamed('Paper grain', 'Paper texture'))
   assert.equal(html.style.getPropertyValue('--editor-texture'), 'url("/textures/grain.svg")')
-  // Light is the theme, and a light theme's default veil is 0.05, not the 0.14
-  // in the stylesheet. The stylesheet value would put four colours under 4.5:1
-  // over a dark texture, so it is written rather than inherited.
-  assert.equal(html.style.getPropertyValue('--editor-texture-wash'), '0.05')
-  // No texture strength slider for a bundled one: it is drawn at 5% and there is
-  // nothing to tune, so the control would have no visible effect.
+  // Night's default veil is 0.14, and it is written explicitly rather than
+  // inherited from the stylesheet: a custom dark theme gets the same number
+  // from the applier, so there is one source for it.
+  assert.equal(html.style.getPropertyValue('--editor-texture-wash'), '0.14')
+  // No texture strength slider for a bundled one: it is faint by design and
+  // there is nothing to tune, so the control would have no visible effect.
   assert.equal(root.querySelector('#texture-wash'), null)
   await closeSettings()
   // Closing keeps it, because it was saved rather than drafted. That is the whole
@@ -235,18 +235,18 @@ test("a reader's own image replaces the bundled id rather than layering under it
 })
 
 test('the texture strength is a control, and it is the only lever there is', () => {
-  // A light theme's darkest text is 4.5:1 on white and about 3.4:1 on the grey a
-  // thin veil leaves, so the light default is deliberately thin. Turning the
-  // strength up is how a reader makes a texture visible -- and it is also how
-  // they lose the text, which the gate has to say while they do it.
+  // Night's pale text is comfortable on a dark page. A bright texture lifts the
+  // page toward the ink, so the dark default is deliberately restrained.
+  // Turning the strength up is how a reader makes a texture visible -- and it is
+  // also how they lose the text, which the gate has to say while they do it.
   return (async () => {
     await openSettings()
-    pixels = [43, 43, 43, 255]
+    pixels = [224, 224, 224, 255]
     dialogFixtures.open = '/home/reader/dark.png'
     imageFixtures.next = { dataUrl: PNG, mediaType: 'image/png', byteLength: 68, fileName: 'dark.png' }
     await click(chipNamed('Choose…', 'Paper texture'))
 
-    assert.equal(html.style.getPropertyValue('--editor-texture-wash'), '0.05', 'the light theme default')
+    assert.equal(html.style.getPropertyValue('--editor-texture-wash'), '0.14', 'the dark default')
     assert.ok(root.querySelector('.background-check-ok'), 'which is safe over a dark texture')
 
     await setRange('texture-wash', 40)
@@ -254,9 +254,9 @@ test('the texture strength is a control, and it is the only lever there is', () 
     assert.ok(root.querySelector('.background-check-bad'), 'a 40% strength is not, and it is reported')
     assert.match(root.querySelector('.background-check-list').textContent, /of your image/)
 
-    // And the note says which control to reach for, because a black overlay
-    // cannot rescue the dark end of an image for a theme with dark text: no
-    // amount of dimming helps here, and the reader should not go looking.
+    // And the note says which control to reach for: a texture has no dim of
+    // its own, so strength is the only lever and the reader should not go
+    // looking for another one.
     assert.match(root.querySelector('.background-check').textContent, /texture strength/i)
 
     imageFixtures.next = null
@@ -289,7 +289,7 @@ test('a wallpaper writes the panels translucent, and the gate measures the wallp
   )
 
   // Now the reader asks for translucent panels over that photo, and the gate
-  // has to notice that the light theme's text cannot survive it.
+  // has to notice that Night's pale text cannot survive the bright end.
   await setRange('surface-alpha', 60)
   assert.equal(html.style.getPropertyValue('--surface-alpha-pct'), '60%')
   assert.equal(html.style.getPropertyValue('--wallpaper'), `url("${WEBP}")`, 'now it is painted')
@@ -312,9 +312,11 @@ test('a wallpaper writes the panels translucent, and the gate measures the wallp
 })
 
 test('the dim is measured rather than assumed away', async () => {
-  // A black overlay on a black region changes nothing, so the dim only helps the
-  // light end. A gate that ignored it would fail a wallpaper the reader has
-  // already made readable, with no way to clear the failure.
+  // The dim darkens the image itself rather than the text. For Night it helps
+  // the bright end of a photograph, which is the end the pale ink struggles
+  // with. A gate that ignored it would report the same failure at every dim
+  // value, and no amount of dimming could clear a wallpaper the reader has
+  // already made readable.
   await openSettings()
   pixels = [255, 255, 255, 255, 10, 10, 10, 255]
   dialogFixtures.open = '/home/reader/photo.webp'
@@ -326,9 +328,15 @@ test('the dim is measured rather than assumed away', async () => {
   await setRange('wallpaper-scrim', 40)
   assert.equal(html.style.getPropertyValue('--wallpaper-dim'), '0.4')
   const text = root.querySelector('.background-check-list')?.textContent || ''
-  // Whatever survives is the dark end, and the sentence says so, which is the
-  // information the reader needs to know that more dimming will not help.
-  if (text) assert.match(text, /the dark of your image/)
+  assert.ok(text, 'a 40% dim is measured, and does not pretend the image is clear')
+  // Whatever survives is the bright end, and the sentence says so, which is the
+  // information the reader needs to know that more dimming is what will help.
+  assert.match(text, /the light of your image/)
+
+  // Enough dim clears it, which is the proof that the number was measured
+  // rather than assumed away.
+  await setRange('wallpaper-scrim', 60)
+  assert.equal(root.querySelector('.background-check-list'), null, 'a strong enough dim makes the image readable')
 
   await setRange('wallpaper-scrim', 0)
   assert.equal(html.style.getPropertyValue('--wallpaper-dim'), '', 'a zero dim is the absence of a dim')

@@ -107,7 +107,7 @@ export function contrast(foreground, background) {
  * The more legible of two inks on a filled surface.
  *
  * Filled controls used to assume `--on-accent` was correct for every theme.
- * When a custom theme changed `--accent` but inherited the light theme's ink,
+ * When a custom theme changed `--accent` but inherited the base palette's ink,
  * the label could become black on a dark accent -- or vanish into the surface
  * the button was drawn on. This chooses by measured contrast, so the label
  * follows the fill rather than the theme's mode.

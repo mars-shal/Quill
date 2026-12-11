@@ -313,37 +313,28 @@ function App() {
     () => resolveTheme(settings.theme, customThemes),
     [settings.theme, customThemes],
   )
-  // The onboarding picker offers the same themes Settings does: the three
-  // built-ins plus whatever the reader has saved. A first-run screen that hid
-  // custom themes made the choice look like a different, smaller list.
+  // The onboarding picker offers the same themes Settings does: the shipped
+  // Night theme plus whatever dark themes the reader has saved.
   const onboardingThemes = useMemo(() => {
     const builtIn = THEME_IDS.map((id) => {
       const resolved = resolveTheme(id)
       return { id, name: resolved.name, mode: resolved.mode, tokens: resolved.tokens }
     })
-    const custom = customThemes.map((entry) => {
-      const resolved = resolveTheme(entry.theme_id, customThemes)
-      return { id: resolved.id, name: resolved.name, mode: resolved.mode, tokens: resolved.tokens }
-    })
+    const custom = customThemes
+      .filter((entry) => entry.mode === 'dark')
+      .map((entry) => {
+        const resolved = resolveTheme(entry.theme_id, customThemes)
+        return { id: resolved.id, name: resolved.name, mode: resolved.mode, tokens: resolved.tokens }
+      })
     return [...builtIn, ...custom.filter((entry) => !THEME_IDS.includes(entry.id))]
   }, [customThemes])
 
-  // "System" follows the operating system's light/dark preference. The switch
-  // happens in memory only: the saved choice stays "system", so the next launch
-  // reads the OS again instead of freezing whatever it said today.
-  const [systemDark, setSystemDark] = useState(() => Boolean(window.matchMedia?.('(prefers-color-scheme: dark)')?.matches))
+  // Light mode was removed. The app is dark-only, so there is no OS preference
+  // to follow and no palette to switch to; Night is the one shipped theme.
   useEffect(() => {
-    const query = window.matchMedia?.('(prefers-color-scheme: dark)')
-    if (!query) return undefined
-    const onChange = (event) => setSystemDark(event.matches)
-    query.addEventListener?.('change', onChange)
-    return () => query.removeEventListener?.('change', onChange)
-  }, [])
-  useEffect(() => {
-    if (settings.colorMode !== 'system') return
-    if ((theme.mode === 'dark') === systemDark) return
-    setSettingsState((current) => ({ ...current, theme: systemDark ? 'night' : 'light' }))
-  }, [settings.colorMode, systemDark, theme.mode])
+    if (theme.mode === 'dark') return
+    setSettingsState((current) => ({ ...current, theme: 'night' }))
+  }, [theme.mode])
 
   // Load settings + documents from the platform store on mount. In the Tauri
   // runtime this reads SQLite; in the browser it reads the localStorage
@@ -488,17 +479,23 @@ function App() {
       }
     }
 
-    // Filled controls take their label from `--on-accent`, but a theme can
-    // change `--accent` without changing the ink that was chosen for the old
-    // fill -- and a custom theme that inherited the light theme's near-black
-    // label on a dark accent becomes unreadable. Measure the accent the theme
-    // actually resolved and write the legible ink over it. A value this module
-    // cannot measure (`color-mix()`, a keyword) is left to the stylesheet.
-    const accentInk = readableInk(theme.tokens['--accent'])
-    const themeInk = String(theme.tokens['--on-accent'] || '').toLowerCase()
-    if (accentInk && accentInk.toLowerCase() !== themeInk) {
-      root.style.setProperty('--on-accent', accentInk)
-      written.push('--on-accent')
+    // Filled controls take their label from `--on-accent`, but a custom theme
+    // can change `--accent` without changing the ink that was chosen for the
+    // old fill -- and that label can become unreadable. Measure the accent the
+    // theme actually resolved and write the legible ink over it. A value this
+    // module cannot measure (`color-mix()`, a keyword) is left to the
+    // stylesheet.
+    //
+    // Only a custom theme gets this treatment. Night's own pair is measured and
+    // already correct, and writing an inline token for it would leave a value
+    // on <html> that the built-in is supposed to be painted by CSS.
+    if (theme.custom) {
+      const accentInk = readableInk(theme.tokens['--accent'])
+      const themeInk = String(theme.tokens['--on-accent'] || '').toLowerCase()
+      if (accentInk && accentInk.toLowerCase() !== themeInk) {
+        root.style.setProperty('--on-accent', accentInk)
+        written.push('--on-accent')
+      }
     }
 
     // Cleanup is not optional. Every property written above is removed, so

@@ -72,7 +72,7 @@ test('the second step is the theme, and picking one persists it', async () => {
   await clickAndSettle(next())
 
   const themes = [...root.querySelectorAll('.onboarding-theme')]
-  assert.ok(themes.length >= 2, 'the look step should offer the built-in themes')
+  assert.equal(themes.length, 1, 'Night is the one shipped look')
 
   const before = settingsCalls.length
   const dark = themes.find((node) => /moon|night|dark/i.test(node.textContent))

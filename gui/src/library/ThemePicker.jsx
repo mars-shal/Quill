@@ -21,7 +21,7 @@
  * a per-knob check would clear the knob that caused it.
  */
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '../Icon.jsx'
 
 /** The reference's Select/Selected pill, with the badge doing the announcing. */
@@ -42,32 +42,24 @@ import { Button } from './ui/button.jsx'
 /**
  * What each built-in is actually for, in the one line under its card.
  *
- * The names are not enough and the mode is not the point either: "Light" and
- * "Dark" describe the switch, not the choice. A card that only says Dark is
- * asking the reader to pick a mood from a word, which is the thing a thumbnail is
- * supposed to answer.
+ * The names are not enough: a card that only says Dark is asking the reader to
+ * pick a mood from a word, which is the thing a thumbnail is supposed to
+ * answer.
  */
 const THEME_NOTES = {
-  light: 'Cool white page, plain and bright.',
-  paper: 'Warm greys, so the page feels like stock.',
   night: 'Four dark greys, which keeps the panels apart.',
   midnight: 'Deep blue-black with a cool ink.',
   nord: 'Arctic greys and a frost-blue accent.',
   dracula: 'Purple night, high-contrast ink.',
   'rose-pine': 'Muted plum and rose, soft on the eyes.',
-  sepia: 'Warm paper with brown ink.',
-  solar: 'Sunlit cream and burnt orange.',
-  'catppuccin-latte': 'Soft pastels on a cool light base.',
   'catppuccin-mocha': 'Aubergine dark with pastel ink.',
   'tokyo-night': 'City-night blues and neon accents.',
   'gruvbox-dark': 'Retro warm dark with amber ink.',
-  'rose-pine-dawn': 'Rose-pine light, gentle and warm.',
-  'everforest-light': 'Forest greens on warm cream.',
 }
 
 /** A saved theme gets a sentence about where it came from instead of a review. */
 const noteFor = (option) =>
-  THEME_NOTES[option.id] ?? `Your own ${option.mode === 'dark' ? 'dark' : 'light'} palette.`
+  THEME_NOTES[option.id] ?? 'Your own dark palette.'
 
 
 /**
@@ -118,11 +110,11 @@ function toHex(value, fallback) {
  * short form, because a 10px line long enough to ellipsis would be showing the
  * reader their own truncation rule instead of their theme.
  */
-function ThemePreview({ tokens, mode = 'light', compact = false }) {
-  const main = toHex(tokens['--main'], mode === 'dark' ? '#1a1a1a' : '#ffffff')
-  const ink = toHex(tokens['--text-1'], mode === 'dark' ? '#f5f5f5' : '#1a1a1a')
-  const faint = toHex(tokens['--text-3'], mode === 'dark' ? '#9a9a9a' : '#6b6b6b')
-  const accent = toHex(tokens['--accent'], '#2b5fd4')
+function ThemePreview({ tokens, mode = 'dark', compact = false }) {
+  const main = toHex(tokens['--main'], '#1a1a1a')
+  const ink = toHex(tokens['--text-1'], '#f5f5f5')
+  const faint = toHex(tokens['--text-3'], '#9a9a9a')
+  const accent = toHex(tokens['--accent'], '#f9f9f9')
   const sidebar = toHex(tokens['--sidebar'], main)
   return (
     <span
@@ -169,7 +161,7 @@ export default function ThemePicker({ theme, customThemes, onApply, onCustomThem
   // last so a theme they just made is where their eye lands.
   const options = useMemo(() => [
     ...THEME_IDS.map((id) => ({ id, name: BUILT_IN_THEMES[id].name, builtIn: true, mode: BUILT_IN_THEMES[id].mode, tokens: BUILT_IN_THEMES[id].tokens })),
-    ...customThemes.map((entry) => ({
+    ...customThemes.filter((entry) => entry.mode === 'dark').map((entry) => ({
       id: entry.theme_id,
       name: entry.name,
       builtIn: false,
@@ -179,16 +171,6 @@ export default function ThemePicker({ theme, customThemes, onApply, onCustomThem
       ...resolveTheme(entry.theme_id, customThemes),
     })),
   ], [customThemes])
-
-  // The shelf reads as two sides, because the side is the first decision:
-  // a reader scanning for something easy on the eyes at night does not want
-  // the light palettes between the dark ones. Built-in order is preserved
-  // inside each group, then saved themes follow.
-  const groups = useMemo(() => [
-    { mode: 'light', label: 'Light' },
-    { mode: 'dark', label: 'Dark' },
-  ].map((group) => ({ ...group, options: options.filter((option) => option.mode === group.mode) }))
-    .filter((group) => group.options.length > 0), [options])
 
   const reload = useCallback(async () => {
     const rows = await store.listCustomThemes()
@@ -206,7 +188,7 @@ export default function ThemePicker({ theme, customThemes, onApply, onCustomThem
       // A built-in starts as a copy, never as an edit in place: saving over
       // "Night" would change a theme every other reader of this build shares.
       name: BUILT_IN_THEMES[id] ? `${source.name} copy` : source.name,
-      mode: source.mode,
+      mode: 'dark',
       tokens: Object.fromEntries(KNOBS.map(({ token }) => [token, toHex(source.tokens[token], '#888888')])),
       originalId: BUILT_IN_THEMES[id] ? null : id,
     })
@@ -221,7 +203,7 @@ export default function ThemePicker({ theme, customThemes, onApply, onCustomThem
       // The applier drops the deleted theme's tokens on the next resolve, but the
       // setting still names it, and `resolveTheme` would silently paint light.
       // Say so here rather than letting the page change under the pointer.
-      if (!rows.some((row) => row.theme_id === theme.id)) onApply(theme.custom ? 'light' : theme.id)
+      if (!rows.some((row) => row.theme_id === theme.id)) onApply(theme.custom ? 'night' : theme.id)
       setEditing((current) => (current?.originalId === id ? null : current))
     } catch (error) {
       setProblem(error instanceof Error ? error.message : String(error))
@@ -294,29 +276,21 @@ export default function ThemePicker({ theme, customThemes, onApply, onCustomThem
           value={theme.id}
           onValueChange={onApply}
         >
-          {groups.map((group) => (
-            <Fragment key={group.mode}>
-              <div className="theme-group-heading">
-                <span>{group.label}</span>
-                <span className="theme-group-count">{group.options.length}</span>
-              </div>
-              {group.options.map((option) => (
-                <RadioGroupItem
-                  key={option.id}
-                  value={option.id}
-                  indicator={false}
-                  className="choice-card theme-card"
-                >
-                  <ThemePreview tokens={option.tokens} mode={option.mode} compact />
-                  <span className="choice-card-text">
-                    <span className="choice-card-name">{option.name}</span>
-                    <span className="choice-card-note">{noteFor(option)}</span>
-                  </span>
-                  <SelectPill selected={option.id === theme.id} />
-                  <ThemeBadge />
-                </RadioGroupItem>
-              ))}
-            </Fragment>
+          {options.map((option) => (
+            <RadioGroupItem
+              key={option.id}
+              value={option.id}
+              indicator={false}
+              className="choice-card theme-card"
+            >
+              <ThemePreview tokens={option.tokens} mode={option.mode} compact />
+              <span className="choice-card-text">
+                <span className="choice-card-name">{option.name}</span>
+                <span className="choice-card-note">{noteFor(option)}</span>
+              </span>
+              <SelectPill selected={option.id === theme.id} />
+              <ThemeBadge />
+            </RadioGroupItem>
           ))}
         </RadioGroup>
 
@@ -424,26 +398,6 @@ function ThemeEditor({ draft, customThemes, onChange, onCancel, onSave, busy }) 
             maxLength={60}
             onChange={(event) => onChange((current) => ({ ...current, name: event.target.value }))}
           />
-        </div>
-        <div>
-          <span className="field-label">Mode</span>
-          <RadioGroup
-            className="segmented"
-            aria-label="Theme mode"
-            value={draft.mode}
-            onValueChange={(mode) => onChange((current) => ({ ...current, mode }))}
-          >
-            {['light', 'dark'].map((mode) => (
-              <RadioGroupItem
-                key={mode}
-                indicator={false}
-                value={mode}
-                className={draft.mode === mode ? 'on' : ''}
-              >
-                {mode === 'light' ? 'Light' : 'Dark'}
-              </RadioGroupItem>
-            ))}
-          </RadioGroup>
         </div>
       </div>
 

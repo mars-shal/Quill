@@ -17,16 +17,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Icon } from "../Icon.jsx";
 import { ModalLayer } from "../ModalLayer.jsx";
 import { getProviderSecretStatus, isLocalEndpoint, listProviderModels, slugify, usageStats, systemStatus, pipelineStatus, pipelineStart } from "../platform/store.js";
-import { resolveTheme } from "./themes.js";
 
-// The three appearance choices from the Paper reference. "System" is the OS
-// preference; the other two are explicit. Each note is one short line, the way
-// the reference writes them.
-const COLOR_MODES = [
-  { id: "system", label: "System preference", note: "Use your system's settings." },
-  { id: "light", label: "Light mode", note: "Light and bright for readability." },
-  { id: "dark", label: "Dark mode", note: "Reduced glare and blue light." },
-];
 import BackgroundPicker from "./BackgroundPicker.jsx";
 import { UsagePanel } from "./UsagePanel.jsx";
 import { UsageChart } from "./UsageChart.jsx";
@@ -1765,59 +1756,8 @@ function AppearancePanel({
   onApplyTheme,
   onCustomThemesChange,
 }) {
-  // `null` means the mode follows the theme, so the card for the theme's own
-  // mode is the one that reads as selected.
-  const pickedMode = draft.colorMode ?? theme.mode;
-  const chooseMode = (id) => {
-    update("colorMode", id);
-    if (id === "system") {
-      onApplyTheme({ colorMode: id });
-      return;
-    }
-    const wantDark = id === "dark";
-    if ((theme.mode === "dark") !== wantDark) {
-      const target = wantDark ? "night" : "light";
-      update("theme", target);
-      onApplyTheme({ colorMode: id, theme: target });
-      return;
-    }
-    onApplyTheme({ colorMode: id });
-  };
-
   return (
     <>
-      <div className="settings-block">
-        <span className="field-label" id="mode-label">
-          Appearance
-        </span>
-        <div className="mode-cards" role="radiogroup" aria-labelledby="mode-label">
-          {COLOR_MODES.map((choice) => {
-            const selected =
-              choice.id === "system"
-                ? draft.colorMode === "system"
-                : draft.colorMode !== "system" && pickedMode === choice.id;
-            return (
-              <button
-                key={choice.id}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                className={`mode-card${selected ? " is-selected" : ""}${choice.id === "dark" ? " is-dark" : ""}`}
-                onClick={() => chooseMode(choice.id)}
-              >
-                <span className="mode-card-text">
-                  <span className="mode-card-name">{choice.label}</span>
-                  <span className="mode-card-note">{choice.note}</span>
-                </span>
-                <span className="mode-card-state">
-                  {selected && <Icon name="check" size={12} />}
-                  {selected ? "Selected" : "Select"}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
       {/* Full width and first: it is the one control here that cannot be judged
           from a list of words. */}
       <div className="settings-block">
@@ -1832,12 +1772,11 @@ function AppearancePanel({
           theme={theme}
           customThemes={customThemes}
           onApply={(id) => {
-            // Picking a theme is an explicit choice of its mode too, so the
-            // mode cards and the theme never disagree about what is showing.
-            const mode = resolveTheme(id, customThemes).mode;
+            // The app is dark-only, so picking a theme is just naming the
+            // palette. `colorMode` stays 'dark' for older records.
             update("theme", id);
-            update("colorMode", mode);
-            onApplyTheme({ theme: id, colorMode: mode });
+            update("colorMode", "dark");
+            onApplyTheme({ theme: id, colorMode: "dark" });
           }}
           onCustomThemesChange={onCustomThemesChange}
         />

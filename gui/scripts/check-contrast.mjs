@@ -73,51 +73,6 @@ export function readThemes() {
  */
 const SUITES = [
   {
-    theme: 'light',
-    pairs: [
-      ['text-1', '--text-1', 4.5],
-      ['text-2', '--text-2', 4.5],
-      ['text-3', '--text-3', 4.5],
-      ['text-3 on sidebar', '--text-3', 4.5, '--sidebar'],
-      ['text-2 on sidebar', '--text-2', 4.5, '--sidebar'],
-      // `--backdrop` is not decorative. `.boot-screen` sets
-      // `color: var(--text-2); background: var(--backdrop)`, so it is the one
-      // plane text is painted on with no panel between. It was absent from
-      // every suite here, which is how light's --text-2 sat at 4.30:1 behind a
-      // green gate.
-      ['text-2 on backdrop', '--text-2', 4.5, '--backdrop'],
-      ['text-3 on backdrop', '--text-3', 4.5, '--backdrop'],
-      ['prose', '--prose', 4.5],
-      ['accent (links)', '--accent', 4.5],
-      ['accent on sidebar', '--accent', 4.5, '--sidebar'],
-      ['on-accent on accent', '--on-accent', 4.5, '--accent'],
-      ['on-publish on publish', '--on-publish', 4.5, '--publish'],
-      ['danger', '--danger', 4.5],
-      ['danger on sidebar', '--danger', 4.5, '--sidebar'],
-      ['highlight ink', '--highlight-ink', 4.5, '--highlight-bg'],
-      ['accent focus ring', '--focus-ring', 3, '--main'],
-    ],
-  },
-  {
-    theme: 'paper',
-    pairs: [
-      ['text-1', '--text-1', 4.5],
-      ['text-2', '--text-2', 4.5],
-      ['text-3', '--text-3', 4.5],
-      ['text-3 on sidebar', '--text-3', 4.5, '--sidebar'],
-      ['text-2 on sidebar', '--text-2', 4.5, '--sidebar'],
-      ['text-2 on backdrop', '--text-2', 4.5, '--backdrop'],
-      ['text-3 on backdrop', '--text-3', 4.5, '--backdrop'],
-      ['prose', '--prose', 4.5],
-      ['accent (links)', '--accent', 4.5],
-      ['on-accent on accent', '--on-accent', 4.5, '--accent'],
-      ['on-publish on publish', '--on-publish', 4.5, '--publish'],
-      ['danger', '--danger', 4.5],
-      ['highlight ink', '--highlight-ink', 4.5, '--highlight-bg'],
-      ['accent focus ring', '--focus-ring', 3, '--main'],
-    ],
-  },
-  {
     theme: 'night',
     pairs: [
       ['text-1', '--text-1', 4.5],
@@ -392,7 +347,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // The suite must read the stylesheet, not a frozen copy: a token that exists
   // only in CSS has to be visible here.
   const themes = readThemes()
-  for (const name of ['light', 'paper', 'night']) {
+  for (const name of ['night']) {
     if (!themes.get(name)?.has('--text-3')) throw new Error(`theme ${name} has no --text-3 in the stylesheet`)
   }
   console.log('==> checker self-test passed')

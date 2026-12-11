@@ -88,13 +88,13 @@ test('a corrupt stored value does not take the library down', async () => {
 
 test('settings round-trip and fall back to defaults', async () => {
   const defaults = await store.getSettings()
-  assert.equal(defaults.theme, 'light')
+  assert.equal(defaults.theme, 'night')
 
   await store.setSettings({ ...defaults, theme: 'night' })
   assert.equal((await store.getSettings()).theme, 'night')
 
   localStorage.setItem('quill:settings', 'not json')
-  assert.equal((await store.getSettings()).theme, 'light', 'a corrupt value falls back to defaults')
+  assert.equal((await store.getSettings()).theme, 'night', 'a corrupt value falls back to defaults')
 })
 
 test('a partial settings write leaves the other keys alone', async () => {
@@ -102,9 +102,9 @@ test('a partial settings write leaves the other keys alone', async () => {
 
   // Only `theme`. Before the Rust side merged its payload, a partial write
   // reset every field the caller did not name.
-  const after = await store.setSettings({ theme: 'paper' })
+  const after = await store.setSettings({ theme: 'midnight' })
 
-  assert.equal(after.theme, 'paper')
+  assert.equal(after.theme, 'midnight')
   assert.equal(after.font, 'Newsreader', 'an omitted key must survive the write')
   assert.equal(after.density, 'compact', 'an omitted key must survive the write')
   assert.ok(
@@ -114,7 +114,7 @@ test('a partial settings write leaves the other keys alone', async () => {
 
   const reloaded = await store.getSettings()
   assert.equal(reloaded.font, 'Newsreader', 'and must be what a reload reads back')
-  assert.equal(reloaded.theme, 'paper')
+  assert.equal(reloaded.theme, 'midnight')
 })
 
 test('a partial settings write can turn a true default off', async () => {
@@ -175,27 +175,28 @@ test('a saved theme is listed, and its id is the slug of its name', async () => 
 
 test('saving the same name again updates the theme rather than duplicating it', async () => {
   storage.delete('quill:custom-themes')
-  const first = await store.saveCustomTheme({ name: 'Paper', tokens: { '--main': '#fff' }, mode: 'light' })
+  const first = await store.saveCustomTheme({ name: 'Paper', tokens: { '--main': '#101010' }, mode: 'dark' })
   const [firstCreated] = (await store.listCustomThemes()).map((t) => t.created_at)
-  const second = await store.saveCustomTheme({ name: 'paper', tokens: { '--main': '#faf8f2' }, mode: 'light' })
+  const second = await store.saveCustomTheme({ name: 'paper', tokens: { '--main': '#141414' }, mode: 'dark' })
 
   assert.equal(second.theme_id, first.theme_id, 'the id is derived from the name, so case cannot fork it')
   const listed = await store.listCustomThemes()
   assert.equal(listed.length, 1, 'a re-save must not leave two rows the reader cannot tell apart')
-  assert.equal(listed[0].tokens['--main'], '#faf8f2')
+  assert.equal(listed[0].tokens['--main'], '#141414')
   assert.equal(listed[0].created_at, firstCreated, 'the creation time survives an update')
 })
 
-test('a theme with no name, no tokens or no mode is refused before it is stored', async () => {
+test('a theme with no name, no tokens or a non-dark mode is refused before it is stored', async () => {
   storage.delete('quill:custom-themes')
   // The same three rules `account::save_theme` enforces. If the browser accepted
   // something the Tauri build rejects, the same theme would behave differently
   // depending on the runtime, which is the whole reason this fallback exists.
   for (const [input, because] of [
-    [{ name: '   ', tokens: { '--main': '#fff' }, mode: 'light' }, 'a blank name'],
-    [{ name: 'Nameless', tokens: null, mode: 'light' }, 'a missing token set'],
-    [{ name: 'Nameless', tokens: ['#fff'], mode: 'light' }, 'an array of tokens'],
+    [{ name: '   ', tokens: { '--main': '#fff' }, mode: 'dark' }, 'a blank name'],
+    [{ name: 'Nameless', tokens: null, mode: 'dark' }, 'a missing token set'],
+    [{ name: 'Nameless', tokens: ['#fff'], mode: 'dark' }, 'an array of tokens'],
     [{ name: 'Nameless', tokens: { '--main': '#fff' } }, 'no mode'],
+    [{ name: 'Nameless', tokens: { '--main': '#fff' }, mode: 'light' }, 'light mode, which was removed'],
     [{ name: 'Nameless', tokens: { '--main': '#fff' }, mode: 'auto' }, 'a mode that is neither'],
   ]) {
     await assert.rejects(() => store.saveCustomTheme(input), /./, `${because} must be rejected`)
@@ -220,7 +221,7 @@ test('an empty token set is stored, and resolves to its base theme', async () =>
 
 test('deleting a theme removes it, and deleting a missing one is not an error', async () => {
   storage.delete('quill:custom-themes')
-  await store.saveCustomTheme({ name: 'Temporary', tokens: { '--main': '#fff' }, mode: 'light' })
+  await store.saveCustomTheme({ name: 'Temporary', tokens: { '--main': '#fff' }, mode: 'dark' })
   await store.deleteCustomTheme('temporary')
   assert.deepEqual(await store.listCustomThemes(), [])
 

@@ -45,28 +45,29 @@ export function isUsableImageData(value) {
 }
 
 /**
- * The veil each mode gets when the reader has not chosen one.
+ * The veil the shipped theme gets when the reader has not chosen one.
  *
- * The veil is the theme's own surface laid over the texture, and how much of it
- * is needed depends on which way the text runs. A dark theme keeps its contrast
- * over a mid-grey texture at 14%, because near-white text on 19-grey is still
- * 16:1. A light theme does not: its darkest text is 4.5:1 on white and about
- * 3.4:1 on the 225-grey a 14% veil leaves behind, so the same number would ship
- * a failure the reader did not cause and cannot see the cause of.
- *
- * Measured, not guessed -- these are the values at which the composited gate
- * comes back clean for a texture whose dark end is the 8th percentile a typical
+ * The veil is the theme's own surface laid over the texture. Night keeps its
+ * contrast over a mid-grey texture at 14%, because near-white text on 19-grey
+ * is still 16:1. Measured, not guessed: 14% is where the composited gate comes
+ * back clean for a texture whose dark end is the 8th percentile a typical
  * photograph has.
  */
-export const DEFAULT_WASH = { light: 0.05, dark: 0.14 }
+export const DEFAULT_WASH = { dark: 0.14 }
 
-/** The veil for a mode, from a stored value or the mode's default. */
+/**
+ * The veil, from a stored value or the default.
+ *
+ * The mode argument is retained because callers still pass the resolved
+ * theme mode, but light mode was removed and every theme is dark, so it is only
+ * the default that matters.
+ */
 export function resolveTextureWash(mode, stored) {
-  const base = mode === 'dark' ? DEFAULT_WASH.dark : DEFAULT_WASH.light
+  const base = DEFAULT_WASH.dark
   // `Number(null)` and `Number('')` are both 0, so a stored null -- which means
-  // "follow the theme" -- would arrive here as a deliberate zero and every light
-  // theme would get no veil at all. The empty cases are named before the number
-  // is coerced.
+  // "follow the theme" -- would arrive here as a deliberate zero and the page
+  // would get no veil at all. The empty cases are named before the number is
+  // coerced.
   if (stored === null || stored === undefined || stored === '') return base
   const value = Number(stored)
   if (!Number.isFinite(value)) return base
@@ -130,7 +131,7 @@ export function editorTextureValue({ editorTexture = '', editorTextureData = '' 
  * that the stylesheet is supposed to own, and the next person to change the
  * default has to find this file.
  */
-export function backgroundProperties(settings = {}, { mode = 'light' } = {}) {
+export function backgroundProperties(settings = {}, { mode = 'dark' } = {}) {
   const texture = editorTextureValue(settings)
   const wallpaper = isUsableImageData(settings.wallpaper) ? settings.wallpaper.trim() : null
 
@@ -140,8 +141,8 @@ export function backgroundProperties(settings = {}, { mode = 'light' } = {}) {
   if (texture) {
     properties['--editor-texture'] = texture
     // Written even when the reader has never touched the slider, because the
-    // mode's default is a real value the stylesheet's 0.14 is not: a light
-    // theme's 0.14 is a contrast failure waiting to happen.
+    // resolved default is a real value and the applier should own it rather
+    // than relying on the stylesheet coinciding with it.
     properties['--editor-texture-wash'] = String(resolveTextureWash(mode, settings.textureWash))
   }
   if (wallpaper) {

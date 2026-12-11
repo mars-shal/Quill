@@ -11,36 +11,37 @@
 @import './fonts.css';
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   /* The library's bound books. Their cloth, ribbon and ink come from the
      active theme in the `.document-cover` rules below: `cover.js` chooses a
      per-document pigment, and the colour is resolved at paint time so changing
-     the theme re-binds every book without React re-rendering the shelf. */
-  --main: #F4F4F4;
-  --sidebar: #EBEBEB;
-  --chat: #F8F8F8;
-  --backdrop: #E2E2E2;
-  --text-1: #0F0F0F;
-  --text-2: #4B5563;
-  --text-3: #5A606C;
-  --prose: #0F0F0F;
-  --accent: #1A1A1A;
-  --accent-soft: rgba(26, 26, 26, 0.10);
-  --border: rgba(26, 26, 26, 0.10);
-  /* Was declared only inside the three theme blocks, so a `data-theme` value
-     outside that set left --border-strong undefined for .panel-mark, .new-cover
-     and .tag-swatch. Declared here so it resolves in every theme. */
-  --border-strong: rgba(26, 26, 26, 0.24);
-  --hover: rgba(26, 26, 26, 0.07);
-  --active: rgba(26, 26, 26, 0.12);
-  --selection: rgba(26, 26, 26, 0.18);
-  --publish: #28744a;
-  --publish-hover: #206038;
+     the theme re-binds every book without React re-rendering the shelf.
+
+     Night is the one shipped palette, so this is the app's base coat as well as
+     its fallback. A custom dark theme writes its own values inline on <html>,
+     which outranks every declaration here. */
+  --main: #1A1A1A;
+  --sidebar: #0F0F0F;
+  --chat: #181818;
+  --backdrop: #0A0A0A;
+  --text-1: #F9F9F9;
+  --text-2: #D1D5DB;
+  --text-3: #9CA3AF;
+  --prose: #F1F1F1;
+  --accent: #F9F9F9;
+  --accent-soft: rgba(249, 249, 249, 0.12);
+  --border: rgba(249, 249, 249, 0.14);
+  --border-strong: rgba(249, 249, 249, 0.32);
+  --hover: rgba(249, 249, 249, 0.07);
+  --active: rgba(249, 249, 249, 0.12);
+  --selection: rgba(249, 249, 249, 0.22);
+  --publish: #52B788;
+  --publish-hover: #63C496;
   /* Surfaces that were hardcoded per rule. --scrollbar-thumb and
      --backdrop-gradient are re-tuned per theme; --scrim sits over any theme;
      --brand-filter inverts the greyscale wordmark and panel marks. */
-  --scrollbar-thumb: rgba(0, 0, 0, 0.16);
-  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #ececec, #e2e2e2 53%, #dadada);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(48, 48, 48, 0.6), rgba(10, 10, 10, 0) 72%), linear-gradient(180deg, #151515, #0A0A0A 56%, #060606);
   --scrim: rgba(16, 22, 38, 0.46);
   /* P4-4. How opaque the three panel surfaces are, as a 0-1 alpha the applier
      multiplies into --main, --sidebar and --chat.
@@ -59,9 +60,9 @@
      nothing, which is a trap: it looked like the control and was not. */
   --surface-alpha-pct: 100%;
   /* The three panel surfaces live in the `body` rule below, not here. On `:root`
-     they would compute their `color-mix` against `:root`'s own light `--main`
-     and no theme block could reach the substitution. The reasoning is written
-     out there. */
+     they would compute their `color-mix` against `:root`'s base `--main`
+     and a custom theme could not reach the substitution. The reasoning is
+     written out there. */
   /* The wallpaper image itself, empty by default. A bare url() would be
      "invalid" and paint nothing, but the empty value lets the applier skip the
      declaration entirely rather than leave a broken-image request in the
@@ -86,14 +87,13 @@
      Declared as tokens rather than as raw hex in twenty rules so the palette is
      one readable block and `npm run check`'s colour-token guard still holds.
 
-     `:root` itself is a complete, LIGHT token set that coexists with the three
-     `body[data-theme="…"]` blocks. That is deliberate rather than an oversight:
-     it is the fallback for a surface painted before `data-theme` lands, and it is
-     what a reader-authored theme inherits from before its own values are
-     written on. The hazard is that a *new* surface added without a theme block
-     silently renders light in night mode, so `tests/themes.test.mjs` asserts
-     that every token these themes reference is defined here. Adding a token to a
-     theme without adding it to `:root` fails that test. */
+     `:root` itself is the complete Night palette. That is deliberate rather
+     than an oversight: it is the fallback for a surface painted before
+     `data-theme` lands, and it is what a reader-authored theme inherits from
+     before its own values are written on. The hazard is that a token a theme
+     references is missing here, so `tests/themes.test.mjs` asserts that every
+     token these themes reference is defined -- and adding one without adding it
+     to `:root` fails that test. */
   --screen-veil: linear-gradient(180deg, rgba(9, 11, 16, 0.62), rgba(9, 11, 16, 0.78));
   --screen-card: #14161b;
   --screen-card-edge: rgba(255, 255, 255, 0.1);
@@ -117,41 +117,41 @@
      over it. `none` by default, so .editor-page paints nothing extra.
 
      The veil is the part that makes a reader's own photo safe. The bundled
-     textures are drawn at about 5% black and need nothing; a photo the reader
-     picked can be any brightness in any corner, and body text at 17px over an
+     textures are faint by design and need no tuning; a photo the reader picked
+     can be any brightness in any corner, and body text at 17px over an
      arbitrary image is unreadable in a way no amount of --surface-alpha fixes,
      because the texture is inside the page, not behind a panel. So the veil is
      on by default and the image is under it. */
   --editor-texture: none;
   --editor-texture-wash: 0.14;
-  --brand-filter: none;
+  --brand-filter: invert(1);
+  --brand-filter-opacity: 0.94;
   /* The primary button's hover was a stale blue (#326fe7) that no theme token
      agreed with. Derived from --accent so every theme gets its own shade --
      which it does not, from here: a `color-mix` of `--accent` declared on
-     `:root` resolves `:root`'s light accent, so every theme was hovering with
-     the light shade. It now lives in the `body` rule below, beside the other
+     `:root` resolves the base accent, so every custom theme would hover with
+     the base shade. It now lives in the `body` rule below, beside the other
      derived tokens, for the same reason. */
   /* Highlight swatches. The tag palette writes these as inline
      background-color, which outranks any stylesheet rule, so a highlight is
      always a light swatch and the ink is always dark. See .document-prose mark. */
-  --highlight-bg: #f6e9a8;
+  --highlight-bg: #E5E7EB;
   --highlight-ink: #0F0F0F;
-  --focus-ring: rgba(26, 26, 26, 0.62);
-  --danger: #b3261e;
-  --on-accent: #F9F9F9;
-  --on-publish: #ffffff;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 3px 8px -3px rgba(0, 0, 0, 0.08);
-  --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
-  --shadow-3: 0 40px 90px -25px rgba(20, 30, 50, 0.28);
+  --focus-ring: rgba(249, 249, 249, 0.62);
+  --danger: #FF8A80;
+  --on-accent: #1A1A1A;
+  --on-publish: #0D1117;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 40px 90px -25px rgba(0, 0, 0, 0.7);
 
   /* --sheet-* is the library's document tiles as a material: a warm off-white
      face, a cut edge, a single ink the shadows are mixed from, and the shadow
      itself (composed on `body`, below).
 
-     `--sheet-` and not `--paper-` on purpose. The "paper" theme is one of the
-     three built-in ones, and a token family named after it would mean two
-     different things a few hundred lines apart: the one warm theme, and every
-     sheet in the app.
+     `--sheet-` and not `--paper-` on purpose. "Paper" is a material here,
+     not a theme: a token family named after it would mean two different things
+     a few hundred lines apart -- the surface, and every sheet in the app.
 
      The face is a fixed material rather than a themed one, and that is the whole
      idea. The same sheet under every lamp is what "paper" means -- the desk
@@ -160,11 +160,10 @@
      twenty other surfaces that all inherit from --main.
 
      The edge is heavier than --border on purpose. --border is an 8-10% black
-     hairline doing one job: stopping two panels reading as a single field, and
-     in the light themes it did that next to a near-white panel. A white sheet
-     on a near-white page is a different problem -- the only two things that can
-     separate those planes are this edge and the shadow, so the edge carries the
-     plane separation the colour cannot.
+     hairline doing one job: stopping two panels reading as a single field.
+     A sheet on a page of nearly the same colour is a different problem -- the
+     only two things that can separate those planes are this edge and the
+     shadow, so the edge carries the plane separation the colour cannot.
 
      A reader-authored theme inherits all of it: `resolveTheme`'s tokenSubset
      writes only the names it knows, so a custom dark theme gets the same sheet
@@ -188,11 +187,11 @@
   --sheet-control: rgba(58, 45, 28, 0.06);
   --sheet-control-hover: rgba(58, 45, 28, 0.13);
   /* A cover is bound in cloth, and cloth is cloth in every theme: the shelf
-     does not turn cream because the reader picked a light theme. So the whole
+     does not turn cream because the desk is dark. So the whole
      cover family is fixed here rather than per theme, unlike the sheet it is
      printed on. `--cover-cloth` is near-black with a trace of warmth; the
      document's pigment is dyed into it at the ratio `cover.js` emits, and the
-     per-document ladder lifts it back toward `--sheet-face`. The light inks and
+     per-document ladder lifts it back toward `--sheet-face`. The pale inks and
      the white plate are the only inks that carry text on a black book. */
   --cover-cloth: #171412;
   --cover-edge: rgba(255, 255, 255, 0.17);
@@ -221,7 +220,7 @@ body {
      These MUST be declared here rather than on `:root`. A custom property
      resolves `var()` against the element it is declared on, so a `--surface` on
      `:root` computes its `color-mix` using `:root`'s own `--main` -- which is
-     the light base -- and no theme block on body can reach back up to it. The
+     the base coat -- and no theme block on body can reach back up to it. The
      panels then paint light in every theme, while the text on them, which
      references `--text-1` directly from body, resolves correctly and goes dark:
      light panels under light text.
@@ -247,7 +246,7 @@ body {
      `--surface` is: these are derived values, and a derived token on `:root`
      would compute against `:root`'s own `--sheet-shade` where no theme block
      could reach back up to it -- so every sheet, night included, would be
-     lifted with the light themes' warm shadow.
+     lifted with the base palette's warm shadow.
 
      Two layers, tight first, and the order is the trick. The 1-2px layer is
      contact: the dark line where the sheet is *touching* the page, which is
@@ -263,93 +262,10 @@ body {
   font-family: "Funnel Display", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-/* The app sets data-theme on <body> for every theme, including "light", so
-   each one needs its own rule. Leaving light to :root defaults made the
-   cascade order-dependent.
-
-   It also sets data-mode to "light" or "dark", alongside data-theme. Anything
-   that is a property of *darkness* rather than of one particular theme keys on
-   data-mode: the wordmark inversion, dark scrollbars, dark code blocks, the
-   dark blockquote rule and the status tints. Keying those
-   on the night theme id meant a custom dark theme inherited none of them and
-   rendered a black wordmark on a black background. */
-body[data-theme="light"] {
-  color-scheme: light;
-  --highlight-bg: #E5E7EB;
-  --highlight-ink: #0F0F0F;
-  --focus-ring: rgba(26, 26, 26, 0.62);
-  --main: #F4F4F4;
-  --sidebar: #EBEBEB;
-  --chat: #F8F8F8;
-  --backdrop: #E2E2E2;
-  --text-1: #0F0F0F;
-  /* Brand ink on the brand paper. The logo black is #1A1A1A; body text uses
-     the book's #0F0F0F ink, and the three text weights are grey steps rather
-     than a second hue. */
-  --text-2: #4B5563;
-  --text-3: #5A606C;
-  --prose: #0F0F0F;
-  --border: rgba(26, 26, 26, 0.10);
-  --border-strong: rgba(26, 26, 26, 0.24);
-  --hover: rgba(26, 26, 26, 0.07);
-  --active: rgba(26, 26, 26, 0.12);
-  --accent: #1A1A1A;
-  --accent-soft: rgba(26, 26, 26, 0.10);
-  --selection: rgba(26, 26, 26, 0.18);
-  --publish: #28744a;
-  --publish-hover: #206038;
-  --danger: #B3261E;
-  --on-accent: #F9F9F9;
-  --on-publish: #FFFFFF;
-  --focus-ring: rgba(26, 26, 26, 0.62);
-  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #ececec, #e2e2e2 53%, #dadada);
-}
-body[data-theme="paper"] {
-  color-scheme: light;
-  --highlight-bg: #f6e9a8;
-  --highlight-ink: #262320;
-  --main: #fbfaf7;
-  --sidebar: #f2f0eb;
-  --chat: #f8f7f2;
-  --backdrop: #e5e3dd;
-  --text-1: #22201d;
-  --text-2: #67635b;
-  /* Was #a09b91, which reached only 2.65:1 on this theme's own --main and
-     2.43:1 on --sidebar. The stale contrast script listed #77736b here, so it
-     checked a colour the stylesheet never used. Then darkened again for
-     --backdrop, which `.boot-screen` paints text on directly; see the light
-     theme's --text-2 for the full reasoning. */
-  --text-3: #69625a;
-  --prose: #36332e;
-  --border: rgba(35, 30, 22, 0.1);
-  --border-strong: rgba(35, 30, 22, 0.24);
-  --hover: rgba(35, 30, 22, 0.05);
-  --active: rgba(35, 30, 22, 0.08);
-  /* Paper inherited :root's --accent (#3d7dff), which reached 3.61:1 on
-     --main. Declared here so the warm theme has an accent that is legible. */
-  --accent: #2b5fd4;
-  --accent-soft: rgba(43, 95, 212, 0.14);
-  --selection: rgba(43, 95, 212, 0.22);
-  --focus-ring: rgba(43, 95, 212, 0.75);
-  --publish: #28744a;
-  --publish-hover: #206038;
-  --danger: #b3261e;
-  --on-accent: #ffffff;
-  --on-publish: #ffffff;
-  --backdrop-gradient: radial-gradient(ellipse 55% 34% at 50% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #ece9e2, #e5e1d9 53%, #dfdbd2);
-
-  /* The sheets get brighter, and the cut edge gets heavier.
-
-     This theme's page is already warm and its panels are #fbfaf7, so a sheet
-     carrying :root's #fbf8f2 would sit at 1.03:1 against --main: the grid would
-     stop reading as sheets on a desk and become one warm field. A sheet lighter
-     than the page it is resting on is what keeps the two planes apart -- 1.26:1
-     here, the weakest separation of the three themes -- so the edge is firmed
-     to 1.55:1 against that page, because a 1px line is the only cue a near-white
-     plane can be given. */
-  --sheet-face: #fffdf7;
-  --sheet-edge: rgba(58, 45, 28, 0.24);
-}
+/* Night is the one theme this build ships. A saved dark theme is not painted by
+   a block: the applier writes its tokens inline on <html>, which outranks
+   everything here. Light and Paper were removed, so `:root` above carries the
+   same dark base this block refines. */
 body[data-theme="night"] {
   /* Without this, native controls, scrollbars and form widgets stay light. */
   color-scheme: dark;
@@ -634,9 +550,9 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .library-main-tools { display: flex; align-items: center; gap: 8px; }
 .soft-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--control-md); padding: 0 var(--space-sm); color: var(--text-1); background: var(--main); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); font-size: var(--text-sm); font-weight: 600; transition: color var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .soft-button:hover { color: var(--text-1); background: var(--hover); border-color: var(--border-strong); }
-/* The primary action's hover used to be a 12% darkening of the accent. On the
-   near-black light theme that is two greys, and on a custom theme whose accent
-   is already dark it is invisible. The lift and the coloured shadow are the
+/* The primary action's hover used to be a 12% darkening of the accent. On Night
+   that is two greys, and on a custom theme whose accent is already dark it is
+   invisible. The lift and the coloured shadow are the
    state; the shade only deepens it. The button keeps its measured ink, so the
    label cannot fall below the pair the theme was checked against. */
 .soft-button.primary { color: var(--on-accent); background: var(--accent); border-color: var(--accent); transition: color 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.16s var(--ease), transform 0.16s var(--ease); }
@@ -828,9 +744,9 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 body.reduce-motion .library-grid:not(.list-view) .document-tile,
 body.reduce-motion .library-grid:not(.list-view) .document-tile:hover { transform: none; }
 /* The blank sheet. Same family, and still unprinted: transparent rather than
-   `--main`, because `--main` in the light themes is a white fill that would
-   make this the one tile in the grid reading as a document rather than as an
-   invitation to start one. It keeps the resting shadow, which is the part that
+   `--main`, because `--main` is the page fill and using it would make this the
+   one tile in the grid reading as a document rather than as an invitation to
+   start one. It keeps the resting shadow, which is the part that
    puts it in the same plane as its neighbours -- a blank sheet lying where the
    others lie, unprinted.
 
@@ -3234,60 +3150,6 @@ kbd { padding: 2px 4px; color: var(--text-2); background: var(--sidebar); border
   border-radius: 10px;
   font-weight: 500;
 }
-
-/* Appearance mode cards: the Paper reference's three-up choice. Each card is a
-   radio, so its selected state is the same signal the presets use. */
-.mode-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-.mode-card {
-  display: grid;
-  gap: 8px;
-  padding-block: 12px;
-  padding-inline: 14px;
-  text-align: left;
-  color: var(--text-1);
-  background: var(--main);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-1);
-  cursor: pointer;
-}
-.mode-card:hover { border-color: var(--border-strong); }
-.mode-card.is-dark { color: #f5f6f8; background: #1d2026; border-color: #2a2e36; }
-.mode-card.is-selected { box-shadow: 0 0 0 1px var(--accent) inset; border-color: var(--accent); }
-.mode-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-/* The reference's mode card: name and one line of explanation on the left, a
-   Select/Selected pill on the right, and the dark card a specimen of the dark
-   theme rather than a description of one. */
-.mode-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.mode-card-text { display: grid; gap: 4px; min-width: 0; }
-.mode-card-name { font-size: 12.5px; font-weight: 600; }
-.mode-card-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex: none;
-  min-height: 28px;
-  padding: 0 11px;
-  color: var(--text-1);
-  background: var(--main);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.mode-card.is-selected .mode-card-state {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.mode-card.is-dark .mode-card-state { color: #1d2026; background: #f5f6f8; border-color: #f5f6f8; }
-/* The selected pill keeps the theme's accent, so its ink has to be the theme's
-   measured `--on-accent` -- not the dark card's own #1d2026. In the light theme
-   the accent is near-black, and dark-on-dark made the word "Selected" vanish;
-   in paper it was a dark label on the blue accent. */
-.mode-card.is-dark.is-selected .mode-card-state { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
-.mode-card-note { color: var(--text-3); font-size: 11.5px; line-height: 1.45; }
-.mode-card.is-dark .mode-card-note { color: #9aa0ab; }
 
 /* Keys page, taken from the reference artboard: a heading with a single filled
    action, two tinted note panels side by side, then cards on the page surface.

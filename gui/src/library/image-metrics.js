@@ -158,8 +158,8 @@ export function dimBackdrops(backdrops, scrim) {
  * or null when nothing could be sampled. A null means the layer is omitted
  * rather than checked against a guess.
  *
- * A bundled texture contributes no layer at all. It is drawn by us at about 5%
- * black over the surface, so its effect on contrast is a rounding step, and
+ * A bundled texture contributes no layer at all. It is a faint monochrome
+ * asset at about 5% opacity, so its effect on contrast is a rounding step, and
  * inventing a backdrop for it would put a fake failure in front of the reader.
  */
 export function backgroundOverlays(

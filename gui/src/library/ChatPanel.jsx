@@ -1474,7 +1474,7 @@ function ChatPanel({ documentId, assistantReducedMotion, settings, theme, onSett
   // mode comes from the *resolved* theme rather than from `settings.theme`: a
   // custom dark theme is called whatever its author called it, and asking
   // whether it is named "night" answers the wrong question.
-  const effectTheme = theme?.mode === 'dark' ? 'dark' : 'light'
+  const effectTheme = 'dark'
   // Every effect here is decorative motion, so the Reduce motion setting has to
   // freeze all of them, not just the CSS transitions.
   const still = assistantReducedMotion ? { paused: true } : {}

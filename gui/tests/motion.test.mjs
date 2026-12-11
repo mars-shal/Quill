@@ -284,7 +284,7 @@ test('the flash halo has a visible colour in every theme', () => {
   // `--accent-soft` is what the halo is painted in, so a theme that left it
   // transparent or unset would make the highlight invisible in that theme only.
   const themes = [...css.matchAll(/body\[data-theme="([a-z]+)"\]\s*\{([\s\S]*?)\n\}/g)]
-  assert.ok(themes.length >= 3, `expected the built-in themes, found ${themes.length}`)
+  assert.equal(themes.length, 1, `expected the one built-in theme, found ${themes.length}`)
   for (const [, name, body] of themes) {
     const token = body.match(/--accent-soft:\s*([^;]+);/)
     assert.ok(token, `the ${name} theme does not define --accent-soft`)

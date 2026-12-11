@@ -28,15 +28,15 @@ import { openExternal } from './platform/store.js'
 
 const STEPS = 4
 
-const THEME_FACE = { light: 'Sun', paper: 'Paper', night: 'Moon' }
-const THEME_NOTE = { light: 'Bright room', paper: 'Warm paper', night: 'Low light' }
+const THEME_FACE = { night: 'Moon' }
+const THEME_NOTE = { night: 'Low light' }
 
 function themeFace(option) {
   return THEME_FACE[option.id] || option.name
 }
 
 function themeNote(option) {
-  return THEME_NOTE[option.id] || (option.mode === 'dark' ? 'Low light' : 'Bright room')
+  return THEME_NOTE[option.id] || 'Low light'
 }
 
 /** The feather strokes itself when the welcome step mounts. */

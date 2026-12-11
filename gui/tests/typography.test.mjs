@@ -32,7 +32,7 @@ const source = await readFile(join(root, 'src', 'styles.css'), 'utf8')
 const css = source.replace(/\/\*[\s\S]*?\*\//g, '')
 
 /** The built-in ids, from the module the applier resolves against. */
-const BUILT_IN_THEMES = ['light', 'paper', 'night']
+const BUILT_IN_THEMES = ['night']
 
 /**
  * The curated presets, read out of the migration.
@@ -151,8 +151,8 @@ test('body text size and leading are defined once and stay in a readable range',
   )
 })
 
-test('every theme declares colour-scheme and the surfaces it paints', () => {
-  for (const theme of ['light', 'paper', 'night']) {
+test('the shipped theme declares colour-scheme and the surfaces it paints', () => {
+  for (const theme of ['night']) {
     const rules = rulesFor(`body[data-theme="${theme}"]`)
     assert.ok(rules.length > 0, `${theme} theme must exist`)
     const body = rules.join(';')

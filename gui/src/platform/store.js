@@ -296,11 +296,10 @@ export async function restoreDocument(id) {
 // ---------------------------------------------------------------------------
 
 export const defaultSettings = {
-  theme: 'light',
-  // null: the mode follows the chosen theme. 'system' follows the OS light/dark
-  // preference; 'light' and 'dark' are explicit choices made in the Appearance
-  // mode cards (or implied by picking a theme of that mode).
-  colorMode: null,
+  theme: 'night',
+  // Retained for records written before light mode was removed. The app is
+  // dark-only now, so nothing reads this to choose a mode.
+  colorMode: 'dark',
   font: 'Arial',
   density: 'comfortable',
   autosave: true,
@@ -316,8 +315,8 @@ export const defaultSettings = {
   wallpaper: '',
   surfaceAlpha: 100,
   scrim: 0,
-  // null means "whatever this theme needs", which is 0.05 for a light theme and
-  // 0.14 for a dark one. A number is the reader's own choice, and it wins.
+  // null means "the measured dark default", 0.14. A number is the reader's own
+  // choice, and it wins.
   textureWash: null,
   // Whether Settings scans this machine for CLIs and local servers (Ollama,
   // opencode, Codex, ...). Off means: no detection, no "On this machine" rows
@@ -666,7 +665,10 @@ export async function saveCustomTheme({ name, tokens, mode }) {
   if (!tokens || typeof tokens !== 'object' || Array.isArray(tokens)) {
     throw new Error('a theme must be a set of colour tokens')
   }
-  if (mode !== 'light' && mode !== 'dark') throw new Error('a theme is either light or dark')
+  // Light mode was removed, so a theme is dark. Refusing anything else here
+  // matches `account::save_theme` rather than letting the browser build accept
+  // a palette the desktop build would reject.
+  if (mode !== 'dark') throw new Error('light mode was removed; a theme is dark')
 
   if (isTauri) {
     return (await tauriInvoke())('save_custom_theme', { name: trimmed, tokens, mode })

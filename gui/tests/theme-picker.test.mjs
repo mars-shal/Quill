@@ -9,8 +9,8 @@
  * them leaves them for the rest of the session. The previous version of this
  * effect did exactly that with `--reading-font`, and a theme switch would have
  * done it with all thirty-odd of a theme's tokens -- switch to a custom dark
- * theme, switch back to Light, and the page keeps the dark palette while
- * `data-theme="light"` says otherwise. Every test here that changes the theme
+ * theme, switch back to the built-in, and the page keeps the custom palette
+ * while the settings row says otherwise. Every test here that changes the theme
  * twice is checking for that.
  *
  * The save-time contrast gate. A theme is applied by the applier on the next
@@ -156,42 +156,39 @@ const inlineTokens = () => new Set(
 // the picker
 // ---------------------------------------------------------------------------
 
-test('the picker separates light and dark themes', async () => {
+test('the picker is one list with no mode groups', async () => {
   await openSettings()
-  const list = root.querySelector('.theme-cards-list')
-  const children = [...list.children]
-  const headings = children.filter((node) => node.classList.contains('theme-group-heading'))
-  assert.deepEqual(
-    headings.map((node) => node.firstElementChild.textContent.trim()),
-    ['Light', 'Dark'],
-    'the shelf reads as a light group and a dark group',
+  assert.equal(
+    root.querySelectorAll('.theme-group-heading').length,
+    0,
+    'there is no light side to separate from the dark one',
   )
-
-  const split = children.indexOf(headings[1])
-  const modeOf = (card) => card.querySelector('.theme-preview').dataset.mode
-  for (const [index, node] of children.entries()) {
-    if (node.getAttribute('role') !== 'radio') continue
-    assert.equal(modeOf(node), index < split ? 'light' : 'dark', `${cardLabel(node)} sits on the wrong side of the rule`)
+  for (const card of themeCards()) {
+    assert.equal(
+      card.querySelector('.theme-preview').dataset.mode,
+      'dark',
+      `${cardLabel(card)} must preview a dark palette`,
+    )
   }
   await closeSettings()
 })
 
-test('the picker offers the three built-ins and every saved theme', async () => {
+test('the picker offers the built-in and every saved dark theme', async () => {
   await openSettings()
   const names = themeCards().map(cardLabel)
 
-  // The three answers every reader has, first, in the order the tab bar implies.
-  assert.deepEqual(names.slice(0, 3), ['Light', 'Paper', 'Dark'], 'the built-ins come first')
+  // Night is the one answer every reader has, first.
+  assert.deepEqual(names.slice(0, 1), ['Dark'], 'the built-in comes first')
   assert.ok(names.includes('Midnight'), `the saved theme is listed, got ${names.join(', ')}`)
   // The reader's own themes follow rather than interleave: a card grid has no
-  // optgroup to put them under, so their position after the three built-ins is
-  // what stops six of them reading as six more built-ins that cannot be edited.
+  // optgroup to put them under, so their position after the built-in is what
+  // stops them reading as more built-ins that cannot be edited.
   assert.ok(
     names.indexOf('Midnight') > names.indexOf('Dark'),
-    `a saved theme sits after the built-ins, got ${names.join(', ')}`,
+    `a saved theme sits after the built-in, got ${names.join(', ')}`,
   )
   // And each card carries the sentence the dropdown used to have to spell out in
-  // the option text: a thumbnail shows the mode, a name does not.
+  // the option text: a thumbnail shows the palette, a name does not.
   for (const card of themeCards()) {
     const note = card.querySelector('.choice-card-note')
     assert.ok(note?.textContent.trim(), `the ${cardLabel(card)} card has a one-line description`)
@@ -249,15 +246,16 @@ test('a custom theme writes its tokens and a built-in takes them back off', asyn
   assert.ok(written.includes('--main'), `a custom theme writes --main, got ${written.join(', ')}`)
   assert.ok(written.includes('--text-1'))
 
-  await choose('Light')
-  assert.equal(body.dataset.theme, 'light')
+  await choose('Dark')
+  assert.equal(body.dataset.theme, 'night')
   assert.deepEqual(
     [...inlineTokens()],
     // --reading-font is set by the reading-font setting, not by the theme, and
     // is re-applied on every settings change. Everything else has to be gone:
-    // a leftover Midnight token is a dark page that claims to be light.
+    // a leftover Midnight token is a custom palette that the built-in must
+    // replace rather than inherit.
     ['--reading-font'],
-    'switching back to a built-in must leave no theme token on the document element',
+    'switching back to the built-in must leave no theme token on the document element',
   )
   await closeSettings()
 })
@@ -273,16 +271,12 @@ test('the effects follow the resolved mode, not the theme name', async () => {
     join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'library', 'ChatPanel.jsx'),
     'utf8',
   )
-  assert.match(
-    source,
-    /const effectTheme = theme\?\.mode === 'dark' \? 'dark' : 'light'/,
-    'effectTheme must read the resolved mode',
-  )
+  assert.match(source, /const effectTheme = 'dark'/, 'the effects are given the one mode directly')
   assert.ok(
-    !/theme === 'night' \? 'dark'/.test(source),
-    "asking whether the theme is named 'night' is the bug this replaced",
+    !/effectTheme = theme\?\.mode/.test(source),
+    'there is no second mode to infer any more',
   )
-  // And the observable half: a custom dark theme does set the mode.
+  // And the observable half: a saved theme still lands on the dark mode.
   await openSettings()
   await choose('Midnight')
   assert.equal(body.dataset.mode, 'dark')
@@ -291,11 +285,11 @@ test('the effects follow the resolved mode, not the theme name', async () => {
 
 test('making a theme offers the current one as a starting point, renamed', async () => {
   await openSettings()
-  await choose('Light')
+  await choose('Dark')
   await click(root.querySelector('.theme-new'))
   const nameInput = root.querySelector('#theme-name')
   assert.ok(nameInput, 'the editor opened')
-  assert.equal(nameInput.value, 'Light copy', 'a built-in starts as a copy, never as an edit in place')
+  assert.equal(nameInput.value, 'Dark copy', 'a built-in starts as a copy, never as an edit in place')
   await closeSettings()
 })
 
@@ -317,7 +311,7 @@ test('an unreadable theme cannot be saved, and says which pair failed', async ()
   const before = calls.filter((call) => call.command === 'save_custom_theme').length
 
   // Drag the body text down until it is unreadable on the page.
-  await setColor(root.querySelector('input[aria-label="Body text"]'), '#bbbbbb')
+  await setColor(root.querySelector('input[aria-label="Body text"]'), '#333333')
   const verdict = root.querySelector('.theme-verdict')
   assert.ok(verdict, 'there is a verdict line')
   assert.ok(verdict.classList.contains('failing'), 'an unreadable theme is a failure, not a warning')
@@ -340,6 +334,7 @@ test('a theme that fails only over the sidebar still cannot be saved', async () 
   // is fine; the same ink on the sidebar is not.
   await openSettings()
   await click(root.querySelector('.theme-new'))
+  await setColor(root.querySelector('input[aria-label="Sidebar"]'), '#666666')
   await setColor(root.querySelector('input[aria-label="Faint text"]'), '#8f8f8f')
   const verdict = root.querySelector('.theme-verdict')
   assert.ok(
@@ -359,9 +354,9 @@ test('a readable theme saves, becomes selectable, and is applied', async () => {
   nameInput.dispatchEvent(new window.Event('input', { bubbles: true }))
   await settle()
 
-  await setColor(root.querySelector('input[aria-label="Body text"]'), '#1a1a1a')
+  await setColor(root.querySelector('input[aria-label="Body text"]'), '#f9f9f9')
   const verdict = root.querySelector('.theme-verdict')
-  assert.ok(!verdict.classList.contains('failing'), `a fresh light copy should be readable: ${verdict.textContent}`)
+  assert.ok(!verdict.classList.contains('failing'), `a fresh dark copy should be readable: ${verdict.textContent}`)
 
   const save = [...root.querySelectorAll('.theme-editor-actions button')].find((b) => b.textContent.includes('Save theme'))
   assert.ok(!save.disabled, `Save should be enabled: ${verdict.textContent}`)
@@ -372,7 +367,7 @@ test('a readable theme saves, becomes selectable, and is applied', async () => {
   const saveCall = calls.find((call) => call.command === 'save_custom_theme')
   assert.ok(saveCall, 'the store was asked to save it')
   assert.equal(saveCall.args.name, 'Ash')
-  assert.equal(saveCall.args.mode, 'light')
+  assert.equal(saveCall.args.mode, 'dark')
   await closeSettings()
 })
 
@@ -401,7 +396,7 @@ test('a built-in cannot be deleted, and the actions follow the selection', async
   // and applies one of the reader's own themes, so "the selected theme" is not a
   // fixed starting point here -- and an assertion about a built-in that depends
   // on whatever ran before is a test that passes or fails by luck.
-  await choose('Light')
+  await choose('Dark')
   assert.equal(themeAction('Delete'), undefined, 'on a built-in there is nothing to delete')
   assert.equal(themeAction('Edit'), undefined)
 
@@ -419,7 +414,7 @@ test('deleting the selected theme falls back rather than leaving a dangling id',
   await click(themeAction('Delete'))
 
   assert.ok(!themeCards().some((c) => cardLabel(c) === 'Midnight'), 'the theme is gone from the grid')
-  assert.equal(body.dataset.theme, 'light', 'a deleted theme does not leave the setting pointing at nothing')
+  assert.equal(body.dataset.theme, 'night', 'a deleted theme does not leave the setting pointing at nothing')
   assert.deepEqual([...inlineTokens()], ['--reading-font'], 'and leaves no tokens behind')
   await closeSettings()
 })
@@ -450,23 +445,21 @@ test('the cards are one single-choice control that says what is in use', async (
   await openSettings()
   const group = root.querySelector('.theme-cards-list')
   assert.equal(group.getAttribute('role'), 'radiogroup', 'announced as one control')
-  assert.ok(themeCards().length >= 4, `expected the three built-ins and a card for the preset, got ${themeCards().length}`)
+  assert.ok(themeCards().length >= 1, `expected at least the built-in card, got ${themeCards().length}`)
 
   // Established, not inherited: earlier tests save, apply and delete themes, so
   // the current one is whatever they left behind.
-  await choose('Light')
+  await choose('Dark')
   assert.equal(themeCards().filter((c) => c.getAttribute('aria-checked') === 'true').length, 1, 'exactly one card is the value')
-  assert.equal(cardLabel(checkedCard()), 'Light', 'and it is the theme in use')
+  assert.equal(cardLabel(checkedCard()), 'Dark', 'and it is the theme in use')
   assert.equal(
     picker().querySelector('.choice-card-badge').parentElement.getAttribute('aria-checked'),
     'true',
     'the badge rides on the selected card',
   )
 
-  // 'Dark' rather than a saved theme: the delete test above removes 'Midnight'
-  // from the store, and this is about the control, not about any one theme.
   await choose('Dark')
-  assert.equal(body.dataset.theme, 'night', 'changing it applies the theme')
-  assert.equal(cardLabel(checkedCard()), 'Dark', 'and the group follows it')
+  assert.equal(body.dataset.theme, 'night', 'the built-in is the applied theme')
+  assert.equal(cardLabel(checkedCard()), 'Dark', 'and the group reports it')
   await closeSettings()
 })

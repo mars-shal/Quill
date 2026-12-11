@@ -109,10 +109,9 @@ test('canvas effects are told the theme explicitly', () => {
   // `data-theme="dark|light"` ancestor. Quill's dark theme is called "night",
   // so leaving it on "auto" renders the dark theme with the light palette.
   //
-  // The mode comes from the resolved theme rather than from `settings.theme`,
-  // because asking whether the theme is *named* "night" answers the wrong
-  // question once a reader can call their own dark theme anything they like.
-  assert.match(jsx, /const effectTheme = theme\?\.mode === 'dark' \? 'dark' : 'light'/)
+  // Light mode was removed and every theme resolves dark, so the mode is given
+  // directly rather than inferred from a name that a custom theme can change.
+  assert.match(jsx, /const effectTheme = 'dark'/)
   for (const component of ['ThinkingOrb', 'BotAvatar', 'BorderBeam', 'MetalFx']) {
     const usage = jsx.match(new RegExp(`<${component}[\\s\\S]*?/>`))
     assert.ok(usage, `${component} usage not found`)

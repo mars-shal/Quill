@@ -334,9 +334,9 @@ pub async fn save_theme(
             "a theme must be a set of colour tokens".into(),
         ));
     }
-    if mode != "light" && mode != "dark" {
+    if mode != "dark" {
         return Err(AppError::Validation(
-            "a theme is either light or dark".into(),
+            "light mode was removed; a theme is dark".into(),
         ));
     }
     let theme_id = slugify(name);

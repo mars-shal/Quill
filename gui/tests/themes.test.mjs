@@ -38,15 +38,10 @@ const stylesheet = readFileSync(join(root, 'src', 'styles.css'), 'utf8')
 // themes.js
 // ---------------------------------------------------------------------------
 
-test('every built-in theme is a light or dark mode with a name', () => {
-  assert.deepEqual(THEME_IDS, ['light', 'paper', 'night'])
-  for (const id of THEME_IDS) {
-    const theme = BUILT_IN_THEMES[id]
-    assert.ok(theme.name, `${id} needs a display name`)
-    assert.ok(['light', 'dark'].includes(theme.mode), `${id} mode must be light or dark`)
-  }
+test('the only built-in theme is Night, and it is dark', () => {
+  assert.deepEqual(THEME_IDS, ['night'])
+  assert.equal(BUILT_IN_THEMES.night.name, 'Dark')
   assert.equal(BUILT_IN_THEMES.night.mode, 'dark')
-  assert.equal(BUILT_IN_THEMES.paper.mode, 'light')
 })
 
 test('every built-in theme carries the full required token set', () => {
@@ -87,16 +82,16 @@ test('a non-colour token is never part of a theme', () => {
   }
 })
 
-test('an unknown theme id resolves to light rather than to nothing', () => {
+test('an unknown theme id resolves to Night rather than to nothing', () => {
   const resolved = resolveTheme('midnight-navy', [])
-  assert.equal(resolved.id, 'light')
-  assert.equal(resolved.mode, 'light')
+  assert.equal(resolved.id, 'night')
+  assert.equal(resolved.mode, 'dark')
   assert.equal(resolved.custom, false)
-  assert.deepEqual(resolved.tokens, BUILT_IN_THEMES.light.tokens)
+  assert.deepEqual(resolved.tokens, BUILT_IN_THEMES.night.tokens)
   // Also for the shapes a corrupted settings row can hold.
-  for (const value of ['', undefined, null, 42, {}, 'night ', 'NIGHT']) {
+  for (const value of ['', undefined, null, 42, {}, 'night ', 'NIGHT', 'light', 'paper']) {
     const fallback = resolveTheme(value, [])
-    assert.ok(['light', 'paper', 'night'].includes(fallback.id), `${JSON.stringify(value)} should fall back`)
+    assert.equal(fallback.id, 'night', `${JSON.stringify(value)} should fall back to Night`)
   }
 })
 
@@ -124,13 +119,16 @@ test('a custom dark theme inherits from night and is marked custom', () => {
   assert.deepEqual(missingTokens(resolved.tokens), [])
 })
 
-test('a custom light theme inherits from light', () => {
+test('a stored light theme is not selectable and resolves to Night', () => {
+  // Light mode was removed. A row written by an older build is left in the
+  // database rather than deleted, but it cannot come back into the shelf.
   const resolved = resolveTheme('sage', [
     { theme_id: 'sage', name: 'Sage', mode: 'light', tokens: { '--main': '#f4f7f2' } },
   ])
-  assert.equal(resolved.mode, 'light')
-  assert.equal(resolved.tokens['--sidebar'], BUILT_IN_THEMES.light.tokens['--sidebar'])
-  assert.notEqual(resolved.tokens['--sidebar'], BUILT_IN_THEMES.night.tokens['--sidebar'])
+  assert.equal(resolved.id, 'night')
+  assert.equal(resolved.mode, 'dark')
+  assert.equal(resolved.custom, false)
+  assert.equal(resolved.tokens['--main'], BUILT_IN_THEMES.night.tokens['--main'])
 })
 
 test('an unrecognised token name in a stored theme is dropped, not written', () => {
@@ -141,9 +139,9 @@ test('an unrecognised token name in a stored theme is dropped, not written', () 
     {
       theme_id: 'hostile',
       name: 'Hostile',
-      mode: 'light',
+      mode: 'dark',
       tokens: {
-        '--main': '#fff',
+        '--main': '#101010',
         '--not-a-token': 'red',
         '--reading-font': 'Comic Sans',
         '--ease': 'linear',
@@ -156,21 +154,22 @@ test('an unrecognised token name in a stored theme is dropped, not written', () 
   assert.equal(resolved.tokens['--not-a-token'], undefined)
   assert.equal(resolved.tokens['--reading-font'], undefined, 'a theme must not set the reading font')
   assert.equal(resolved.tokens['--ease'], undefined)
-  assert.equal(resolved.tokens['--text-1'], BUILT_IN_THEMES.light.tokens['--text-1'], 'a non-string is ignored')
+  assert.equal(resolved.tokens['--text-1'], BUILT_IN_THEMES.night.tokens['--text-1'], 'a non-string is ignored')
   // A stored value is trimmed, so a stray space cannot break a declaration.
   assert.equal(resolved.tokens['--text-2'], '#333')
-  assert.equal(resolved.tokens['--text-3'], BUILT_IN_THEMES.light.tokens['--text-3'], 'an empty value is ignored')
+  assert.equal(resolved.tokens['--text-3'], BUILT_IN_THEMES.night.tokens['--text-3'], 'an empty value is ignored')
 })
 
-test('a stored theme with no mode is treated as light', () => {
+test('a stored theme with no mode resolves to Night', () => {
   const resolved = resolveTheme('modes-less', [{ theme_id: 'modes-less', name: 'M', tokens: {} }])
-  assert.equal(resolved.mode, 'light')
-  assert.equal(resolved.tokens['--main'], BUILT_IN_THEMES.light.tokens['--main'])
+  assert.equal(resolved.id, 'night')
+  assert.equal(resolved.mode, 'dark')
+  assert.equal(resolved.tokens['--main'], BUILT_IN_THEMES.night.tokens['--main'])
 })
 
 test('missingTokens names what a partial theme lacks', () => {
   assert.deepEqual(missingTokens({}), REQUIRED_TOKENS)
-  const complete = { ...BUILT_IN_THEMES.light.tokens }
+  const complete = { ...BUILT_IN_THEMES.night.tokens }
   assert.deepEqual(missingTokens(complete), [])
   const oneShort = { ...complete }
   delete oneShort['--danger']
@@ -275,13 +274,13 @@ test('every built-in theme passes the check the picker runs on a save', () => {
 test('a theme the picker is offered is held to the same pairs as a built-in', () => {
   // The seeded presets are saved through the same validation as a reader's own
   // theme, so if one of them could not be saved the picker would be lying.
-  const good = { ...BUILT_IN_THEMES.light.tokens, '--main': '#ffffff' }
+  const good = { ...BUILT_IN_THEMES.night.tokens, '--main': '#1A1A1A' }
   assert.deepEqual(checkTokens(good), [])
 
   // One token below its floor, everything else untouched: the failure has to
   // name the token and the threshold, because that string is the message under
   // the knob.
-  const lowBody = { ...good, '--text-1': '#bbbbbb' }
+  const lowBody = { ...good, '--text-1': '#404040' }
   const failures = checkTokens(lowBody)
   // `--text-1` is the body ink *and* the fill of every solid action, so one
   // bad value appears in more than one pair. Every failure must still name it,
@@ -298,12 +297,12 @@ test('a theme the picker is offered is held to the same pairs as a built-in', ()
 })
 
 test('a theme that only fails over the sidebar is still a failure', () => {
-  const good = BUILT_IN_THEMES.light.tokens
+  const good = BUILT_IN_THEMES.night.tokens
   // This is the case a main-surface-only check cannot see.
   // The surface the pair is measured over is the point: this `--text-3` clears
   // 4.5:1 on `--main` and fails over `--sidebar`, so a check that only looked at
   // the main surface would pass the theme.
-  const main = contrast(flattenToken(good, '--text-3', '#ffffff'), flattenToken(good, '--main', '#ffffff'))
+  const main = contrast(flattenToken(good, '--text-3', '#1A1A1A'), flattenToken(good, '--main', '#1A1A1A'))
   const tokens = { ...good, '--sidebar': '#ffffff', '--text-3': '#8f8f8f' }
   const overSidebar = contrast(flattenToken(tokens, '--text-3', '#ffffff'), flattenToken(tokens, '--sidebar', '#ffffff'))
   assert.ok(main >= 4.5, `precondition: ${main} should clear 4.5 on --main`)
@@ -316,7 +315,7 @@ test('a theme that only fails over the sidebar is still a failure', () => {
 })
 
 test('an unmeasurable token fails the check rather than passing it', () => {
-  const tokens = { ...BUILT_IN_THEMES.light.tokens, '--text-1': 'var(--not-a-token)' }
+  const tokens = { ...BUILT_IN_THEMES.night.tokens, '--text-1': 'var(--not-a-token)' }
   const failures = checkTokens(tokens)
   const one = failures.find((f) => f.fg === '--text-1')
   assert.ok(one, 'an unparseable value has to be reported')
@@ -337,8 +336,6 @@ test('a theme with no measurable surface reports one failure, not thirty', () =>
 function effectiveTokens() {
   const out = {}
   const rootTokens = block(':root')
-  out.light = { ...rootTokens, ...block('body[data-theme="light"]') }
-  out.paper = { ...rootTokens, ...block('body[data-theme="paper"]') }
   out.night = { ...rootTokens, ...block('body[data-theme="night"]') }
   return out
 }
@@ -367,34 +364,31 @@ function block(selector) {
 // the seeded presets
 // ---------------------------------------------------------------------------
 
-test('every seeded preset passes the check the picker enforces on a save', () => {
+test('every seeded preset the picker offers passes the save check', () => {
   // Read out of the migrations rather than a fixture, because the two drifting
   // apart is the failure: a preset row that the picker would refuse to save, or
   // a palette the app can never actually select. `scripts/author-presets.mjs`
   // writes the first set and is where its palettes are authored.
+  //
+  // The migrations still carry the five light rows they seeded before light
+  // mode was removed. They are frozen history, not choices: the picker and
+  // `resolveTheme` both refuse a light row, so only the seven dark presets are
+  // held to the save check here.
   const presets = seededPresetRows()
+  const offered = presets.filter((preset) => preset.mode === 'dark')
+  const retired = presets.filter((preset) => preset.mode === 'light')
 
-  assert.equal(presets.length, 12, `expected twelve curated themes, found ${presets.map((p) => p.theme_id).join(', ')}`)
+  assert.equal(presets.length, 12, `expected twelve curated rows, found ${presets.map((p) => p.theme_id).join(', ')}`)
   assert.deepEqual(
-    presets.map((p) => p.theme_id).sort(),
-    [
-      'catppuccin-latte', 'catppuccin-mocha', 'dracula', 'everforest-light',
-      'gruvbox-dark', 'midnight', 'nord', 'rose-pine', 'rose-pine-dawn',
-      'sepia', 'solar', 'tokyo-night',
-    ],
-  )
-  // Seven dark, five light: the two sides of the pair table, and the side
-  // decides which base a custom theme inherits and which ink the effects use.
-  assert.deepEqual(
-    presets.filter((p) => p.mode === 'dark').map((p) => p.theme_id).sort(),
+    offered.map((p) => p.theme_id).sort(),
     ['catppuccin-mocha', 'dracula', 'gruvbox-dark', 'midnight', 'nord', 'rose-pine', 'tokyo-night'],
   )
   assert.deepEqual(
-    presets.filter((p) => p.mode === 'light').map((p) => p.theme_id).sort(),
+    retired.map((p) => p.theme_id).sort(),
     ['catppuccin-latte', 'everforest-light', 'rose-pine-dawn', 'sepia', 'solar'],
   )
 
-  for (const preset of presets) {
+  for (const preset of offered) {
     const stored = { theme_id: preset.theme_id, name: preset.name, mode: preset.mode, tokens: preset.tokens }
     const resolved = resolveTheme(preset.theme_id, [stored])
     assert.equal(resolved.id, preset.theme_id, `${preset.theme_id} did not resolve to itself`)
@@ -407,12 +401,21 @@ test('every seeded preset passes the check the picker enforces on a save', () =>
     // under one name and store it under another.
     assert.equal(slugify(preset.name), preset.theme_id, `${preset.theme_id} is not the slug of "${preset.name}"`)
   }
+
+  for (const preset of retired) {
+    const stored = { theme_id: preset.theme_id, name: preset.name, mode: preset.mode, tokens: preset.tokens }
+    assert.equal(
+      resolveTheme(preset.theme_id, [stored]).id,
+      'night',
+      `${preset.theme_id} is a light row and must not resolve as a theme`,
+    )
+  }
 })
 
 test('a seeded preset sets no token the app does not know', () => {
   // A typo in a token name in the migration is invisible at runtime: the
   // stylesheet falls back to the base and the preset quietly looks like a
-  // recolour of light or night with one stubborn surface.
+  // recolour of Night with one stubborn surface.
   for (const preset of seededPresetRows()) {
     for (const name of Object.keys(preset.tokens)) {
       assert.ok(
@@ -443,33 +446,26 @@ test('no seeded token value would break a CSS declaration', () => {
 })
 
 test('component ink is borrowed from the theme, not hardcoded to one palette', () => {
-  // These two rules were written for the dark card's own colours and then
-  // reused where the theme's accent had replaced its background. The result was
-  // dark ink on a dark accent in the light theme, and on the near-black accent
-  // in Paper. The rule has to name the measured pair instead of either literal.
+  // These rules were written for one card's own colours and then reused where
+  // the theme's accent had replaced its background. The rule has to name the
+  // measured pair instead of either literal.
   const css = stylesheet.replace(/\/\*[\s\S]*?\*\//g, '')
   const rule = (selector) => css.match(
     new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`),
   )?.[1] || ''
 
-  const modePill = rule('.mode-card.is-dark.is-selected .mode-card-state')
-  assert.ok(modePill, 'the selected dark mode-card pill must have a rule')
-  assert.match(modePill, /color:\s*var\(--on-accent\)/, 'the pill label must use the theme ink')
-  assert.doesNotMatch(modePill, /color:\s*#1d2026/, 'the pill label must not be the dark card ink')
-
   const primary = rule('.soft-button.primary')
   assert.match(primary, /color:\s*var\(--on-accent\)/, 'a primary button label is the measured ink')
   assert.match(primary, /background:\s*var\(--accent\)/, 'and sits on the theme accent')
 
-  // The pointer state has to be visible on a near-black accent as well as a
-  // pastel one; the lift is the part that does not depend on the accent value.
+  // The pointer state has to be visible on the accent; the lift is the part
+  // that does not depend on the accent value.
   const primaryHover = rule('.soft-button.primary:hover')
   assert.match(primaryHover, /background:\s*var\(--accent-hover\)/)
   assert.match(primaryHover, /transform:\s*translateY\(-1px\)/)
 
-  // The same class of leak, in two older rules: a focus border and a portrait
-  // glow pinned to the default blue, and a hover border that assumed a light
-  // surface. None of them can be judged from the light theme alone.
+  // A focus border and a portrait glow pinned to the default blue, and a hover
+  // border that assumed a white page. Neither can be judged from one palette.
   assert.doesNotMatch(css, /rgba\(61,\s*125,\s*255/, 'focus and portrait colours must follow --accent')
   assert.doesNotMatch(css, /border-color:\s*rgba\(0,\s*0,\s*0,\s*0\.16\)/, 'hover borders must not assume a white page')
 })
