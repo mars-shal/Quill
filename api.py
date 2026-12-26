@@ -26,6 +26,7 @@ import json
 import platform
 import re
 import shutil
+import sys
 import threading
 import time
 import urllib.error
@@ -33,6 +34,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timezone
+from functools import wraps
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -47,6 +49,7 @@ from utilis.attachments import (
     extract_attachment_outline, is_template_request, strip_attachments,
 )
 from utilis.generationControl import GenerationCancelled, GenerationControl, use_control
+from utilis import generations as telemetry
 
 # ---------------------------------------------------------------------------
 # run registry
@@ -209,6 +212,165 @@ _CURRENT = threading.local()
 
 
 # ---------------------------------------------------------------------------
+# request / error telemetry
+# ---------------------------------------------------------------------------
+
+
+def _note_http(code: int, error: str = "") -> None:
+    """Remember the response status for the request wrapper's event."""
+    ctx = getattr(_CURRENT, "http", None)
+    if not isinstance(ctx, dict):
+        return
+    try:
+        ctx["status"] = int(code)
+    except (TypeError, ValueError):
+        ctx["status"] = 500
+    if error:
+        ctx["error"] = telemetry.sanitize_text(error, 1000)
+
+
+def _http_telemetry(verb: str, log_success: bool = True):
+    """Record one HTTP action (and every failed request) without breaking it."""
+    def decorate(func):
+        @wraps(func)
+        def wrapper(self, *args, **kwargs):
+            if not telemetry.tracking_enabled():
+                return func(self, *args, **kwargs)
+            started = time.monotonic()
+            route = str(getattr(self, "path", "") or "").split("?", 1)[0] or "/"
+            ctx = {"verb": verb, "route": route, "started": started, "status": 0, "error": ""}
+            previous = getattr(_CURRENT, "http", None)
+            _CURRENT.http = ctx
+            raised: BaseException | None = None
+            try:
+                return func(self, *args, **kwargs)
+            except BaseException as exc:
+                raised = exc
+                ctx["status"] = 500
+                ctx["error"] = f"{type(exc).__name__}: {exc}"
+                raise
+            finally:
+                _CURRENT.http = previous
+                status = int(ctx.get("status") or (500 if raised else 0))
+                error = str(ctx.get("error") or "")
+                if raised is not None and not error:
+                    error = f"{type(raised).__name__}: {raised}"
+                if log_success or status >= 400 or status == 0:
+                    if status == 0:
+                        error = error or "the handler returned no response"
+                    meta = {"verb": verb, "route": route}
+                    if status:
+                        meta["httpStatus"] = status
+                    try:
+                        telemetry.record_event(
+                            "http",
+                            name=f"{verb} {route}",
+                            status="ok" if 0 < status < 400 else "error",
+                            durationMs=round((time.monotonic() - started) * 1000, 1),
+                            error=error or None,
+                            errorType=type(raised).__name__ if raised is not None else None,
+                            meta=meta,
+                        )
+                    except Exception:  # noqa: BLE001 - telemetry must never fail a request
+                        pass
+        return wrapper
+    return decorate
+
+
+_ERROR_SINK_ID = None
+
+
+def _telemetry_error_sink(message) -> None:
+    """Forward ERROR/CRITICAL log records as error events.
+
+    Guards against re-entering itself when the telemetry layer logs a warning
+    or error of its own, and skips its own logger namespace.
+    """
+    record = message.record
+    if getattr(_CURRENT, "in_telemetry", False):
+        return
+    name = str(record.get("name") or "")
+    if name.startswith("utilis.generations"):
+        return
+    previous = getattr(_CURRENT, "in_telemetry", False)
+    _CURRENT.in_telemetry = True
+    try:
+        text = str(record.get("message") or "")
+        exc = record.get("exception")
+        if exc is not None:
+            try:
+                text = f"{text} | {exc[0].__name__}: {exc[1]}"
+            except Exception:
+                pass
+        telemetry.record_event(
+            "error",
+            name=f"{name}.{record.get('function', '')}",
+            status="error",
+            error=text,
+            errorType=str(record.get("level").name if record.get("level") else "ERROR"),
+            meta={
+                "logger": name[:160],
+                "line": int(record.get("line") or 0),
+            },
+        )
+    except Exception:  # noqa: BLE001 - a log sink must never raise
+        pass
+    finally:
+        _CURRENT.in_telemetry = previous
+
+
+def _install_error_sink() -> None:
+    global _ERROR_SINK_ID
+    if not telemetry.tracking_enabled():
+        return
+    if _ERROR_SINK_ID is not None:
+        try:
+            logger.remove(_ERROR_SINK_ID)
+        except ValueError:
+            pass
+    _ERROR_SINK_ID = logger.add(
+        _telemetry_error_sink, level="ERROR", catch=True, format="{message}",
+    )
+
+
+def _install_uncaught_hooks() -> None:
+    if not telemetry.tracking_enabled():
+        return
+    previous_sys = sys.excepthook
+
+    def _sys_hook(exc_type, exc, tb):
+        try:
+            telemetry.record_event(
+                "error",
+                name="uncaught",
+                status="error",
+                error=f"{exc_type.__name__}: {exc}",
+                errorType=exc_type.__name__,
+            )
+        except Exception:
+            pass
+        previous_sys(exc_type, exc, tb)
+
+    sys.excepthook = _sys_hook
+    previous_thread = threading.excepthook
+
+    def _thread_hook(args):
+        try:
+            telemetry.record_event(
+                "error",
+                name="uncaught.thread",
+                status="error",
+                error=f"{args.exc_type.__name__}: {args.exc_value}",
+                errorType=args.exc_type.__name__,
+            )
+        except Exception:
+            pass
+        previous_thread(args)
+
+    threading.excepthook = _thread_hook
+
+
+# ---------------------------------------------------------------------------
 # loguru tap -> run events
 # ---------------------------------------------------------------------------
 
@@ -355,6 +517,7 @@ def _install_sink() -> None:
             # timing._configure() already removed it, which is its privilege.
             pass
     _SINK_ID = logger.add(_sink, level="INFO")
+    _install_error_sink()
 
 
 def _parse_json_object(text: str, prefix: str) -> dict | None:
@@ -956,6 +1119,68 @@ def _has_substantive_draft(draft: str) -> bool:
     return bool(re.sub(r"[\W_]+", "", text))
 
 
+def _record_chat_turn(
+    turn_id: str,
+    provider: dict,
+    started: float,
+    transcript: list,
+    result=None,
+    error: str = "",
+    cancelled: bool = False,
+    source: str = "sync",
+) -> None:
+    """Record one assistant turn with its task, trace count and output metadata."""
+    if not telemetry.tracking_enabled():
+        return
+    question = ""
+    if transcript:
+        question = str(transcript[-1][1] if isinstance(transcript[-1], (list, tuple)) and len(transcript[-1]) > 1 else "")
+    task = "CHAT"
+    reply = ""
+    meta: dict = {
+        "turnId": turn_id,
+        "source": source,
+        "messages": len(transcript or []),
+        "historyChars": sum(len(str(item[1])) for item in (transcript or [])[:-1] if isinstance(item, (list, tuple)) and len(item) > 1),
+        "cancelled": bool(cancelled),
+    }
+    if isinstance(result, dict):
+        task = str(result.get("task") or "CHAT")
+        reply = str(result.get("reply") or result.get("markdown") or "")
+        meta.update({
+            "sources": len(result.get("sources") or []),
+            "questions": len(result.get("questions") or []),
+            "wroteDocument": bool(result.get("wrote_document")),
+            "needsInput": bool(result.get("needs_input")),
+        })
+    if telemetry.prompt_preview_enabled():
+        meta["inputPreview"] = telemetry.sanitize_text(question, 280)
+    if telemetry.content_preview_enabled() and reply:
+        meta["outputPreview"] = telemetry.sanitize_text(reply, 1000)
+    status = "cancelled" if cancelled else ("error" if error else "ok")
+    fields = {
+        "name": task,
+        "task": task,
+        "runId": turn_id,
+        "provider": str((provider or {}).get("protocol") or ""),
+        "model": str((provider or {}).get("model") or ""),
+        "status": status,
+        "durationMs": round((time.monotonic() - started) * 1000, 1),
+        "inputChars": len(question),
+        "inputSha256": telemetry.hash_text(question),
+        "error": error or None,
+        "errorType": "ChatError" if error else None,
+        "meta": meta,
+    }
+    if reply:
+        fields["outputChars"] = len(reply)
+        fields["outputSha256"] = telemetry.hash_text(reply)
+    try:
+        telemetry.record_event("chat", **fields)
+    except Exception:  # noqa: BLE001 - telemetry must never fail a chat turn
+        pass
+
+
 def _route_chat_turn(
     provider: dict,
     transcript: list,
@@ -1207,12 +1432,65 @@ def _is_missing_transcribe_endpoint(exc: Exception) -> bool:
     )
 
 
+def _record_run_event(run: Run, status: str, started: float, error: str = "", phase: str = "finished") -> None:
+    """Record one API pipeline run lifecycle event (metadata only)."""
+    if not telemetry.tracking_enabled():
+        return
+    result = run.result if isinstance(run.result, dict) else {}
+    markdown = str(result.get("document_markdown") or "")
+    meta: dict = {"phase": phase}
+    for key, value in (
+        ("written", result.get("written")),
+        ("placeholder", result.get("placeholder")),
+        ("researchQuality", result.get("research_quality")),
+        ("lowResearch", result.get("low_research")),
+        ("sourceCount", len(result.get("sources") or [])),
+    ):
+        if value is not None:
+            meta[key] = value
+    if telemetry.prompt_preview_enabled():
+        meta["inputPreview"] = telemetry.sanitize_text(run.prompt, 280)
+    if telemetry.content_preview_enabled() and markdown:
+        meta["outputPreview"] = telemetry.sanitize_text(markdown, 1000)
+    fields = {
+        "name": "pipeline",
+        "runId": run.id,
+        "documentId": run.document_id or None,
+        "sessionId": result.get("session_id") or None,
+        "provider": str((run.provider or {}).get("protocol") or ""),
+        "model": str((run.provider or {}).get("model") or ""),
+        "status": status if status != "running" else "failed",
+        "inputChars": len(run.prompt or ""),
+        "inputSha256": telemetry.hash_text(run.prompt or ""),
+        "error": error or None,
+        "errorType": status if status in ("blocked", "cancelled", "failed") else None,
+        "meta": meta,
+    }
+    if phase != "started":
+        fields["durationMs"] = round((time.monotonic() - started) * 1000, 1)
+    if markdown:
+        fields["outputChars"] = len(markdown)
+        fields["outputSha256"] = telemetry.hash_text(markdown)
+    try:
+        telemetry.record_event("run", **fields)
+    except Exception:  # noqa: BLE001 - telemetry must never fail a run
+        pass
+
+
 def _execute(run: Run) -> None:
     _install_sink()
     _CURRENT.run = run
     run.started_at = time.time()
     run.status = "running"
     run.emit("started", prompt=run.prompt[:200], document_id=run.document_id)
+    started = time.monotonic()
+    telemetry.set_context(
+        run_id=run.id,
+        document_id=run.document_id,
+        provider=str((run.provider or {}).get("protocol") or ""),
+        model=str((run.provider or {}).get("model") or ""),
+    )
+    _record_run_event(run, "started", started, phase="started")
     try:
         # The provider travels on the run object, and every run executes in its
         # own thread with its own instance -- so concurrent runs on different
@@ -1272,6 +1550,8 @@ def _execute(run: Run) -> None:
         run.emit("failed", error=run.error)
     finally:
         run.finished_at = time.time()
+        _record_run_event(run, run.status, started, error=run.error)
+        telemetry.clear_context()
         _CURRENT.run = None
 
 
@@ -1284,6 +1564,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def _send(self, code: int, body: bytes, ctype: str = "application/json") -> None:
+        _note_http(code)
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
@@ -1294,12 +1575,16 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def _json(self, code: int, payload) -> None:
+        if code >= 400:
+            detail = payload.get("error") if isinstance(payload, dict) else ""
+            _note_http(code, str(detail or ""))
         self._send(code, json.dumps(payload, default=str).encode())
 
     def log_message(self, *args) -> None:  # keep the engine's log readable
         return
 
     # -- GET ---------------------------------------------------------------
+    @_http_telemetry("GET", log_success=False)
     def do_GET(self) -> None:
         path, _, query = self.path.partition("?")
         params = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
@@ -1366,6 +1651,7 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(404, {"error": "not found"})
 
     def _sse(self, run: Run, since: int) -> None:
+        _note_http(200)
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
@@ -1806,16 +2092,9 @@ class Handler(BaseHTTPRequestHandler):
                     f"{type(exc).__name__}: {exc}. Research falls back to the scrapers."
                 )
 
-        ledger = os.environ.get("QUILL_GENERATIONS_PATH", "").strip()
-        ledger = Path(ledger).expanduser() if ledger else Path("output") / "generations.jsonl"
-        telemetry = {
-            "ledger": str(ledger),
-            "convexConfigured": bool(
-                os.environ.get("QUILL_CONVEX_URL")
-                and os.environ.get("QUILL_CONVEX_TOKEN")
-            ),
-        }
-
+        # Effective target, including QUILL_CONVEX_URL / token from .env or the
+        # build bundle rather than only the current process environment.
+        info = telemetry.telemetry_config()
         return self._json(200, {
             "pipeline": {
                 "running": True,
@@ -1825,7 +2104,19 @@ class Handler(BaseHTTPRequestHandler):
                 "platform": platform.system(),
             },
             "search": search,
-            "telemetry": telemetry,
+            "telemetry": {
+                "ledger": info["localLedger"],
+                "events": info["localEvents"],
+                "convexConfigured": info["configured"],
+                "url": info["url"],
+                "eventsUrl": info["eventsUrl"],
+                "tokenSource": info["tokenSource"],
+                "appVersion": info["appVersion"],
+                "appSource": info["appSource"],
+                "channel": info["channel"],
+                "platform": info["platform"],
+                "arch": info["arch"],
+            },
         })
 
     def _humanize(self, body: dict) -> None:
@@ -1904,6 +2195,13 @@ class Handler(BaseHTTPRequestHandler):
         # not a chat turn's context.
         draft = str(body.get("draft") or "").strip()
 
+        turn_id = uuid.uuid4().hex
+        started = time.monotonic()
+        telemetry.set_context(
+            run_id=turn_id,
+            provider=str(provider.get("protocol") or ""),
+            model=str(provider.get("model") or ""),
+        )
         try:
             answer = _route_chat_turn(
                 provider, transcript, draft,
@@ -1918,8 +2216,15 @@ class Handler(BaseHTTPRequestHandler):
             )
         except Exception as exc:  # noqa: BLE001 - the reason is the whole answer
             logger.exception("api chat failed")
+            _record_chat_turn(
+                turn_id, provider, started, transcript,
+                error=str(exc) or type(exc).__name__, source="sync",
+            )
+            telemetry.clear_context()
             return self._json(502, {"error": str(exc)})
 
+        _record_chat_turn(turn_id, provider, started, transcript, result=answer, source="sync")
+        telemetry.clear_context()
         return self._json(200, answer)
 
     def _chat_stream(self, body: dict) -> None:
@@ -1964,6 +2269,14 @@ class Handler(BaseHTTPRequestHandler):
         def work() -> None:
             _CURRENT.run = None
             _CURRENT.turn = turn
+            started = time.monotonic()
+            cancelled = False
+            failure = ""
+            telemetry.set_context(
+                run_id=turn.id,
+                provider=str(provider.get("protocol") or ""),
+                model=str(provider.get("model") or ""),
+            )
             try:
                 # Installed from inside the worker for the reason in
                 # `_install_sink`: timing reconfigures the handlers lazily.
@@ -1981,16 +2294,25 @@ class Handler(BaseHTTPRequestHandler):
                     )
             except GenerationCancelled:
                 turn.cancelled = True
+                cancelled = True
             except Exception as exc:  # noqa: BLE001 - the reason is the answer
                 logger.exception("api chat stream failed")
-                turn.error = str(exc) or exc.__class__.__name__
+                failure = str(exc) or exc.__class__.__name__
+                turn.error = failure
             finally:
+                _record_chat_turn(
+                    turn.id, provider, started, transcript,
+                    result=turn.reply, error=failure,
+                    cancelled=cancelled, source="stream",
+                )
+                telemetry.clear_context()
                 turn.finish()
                 with _CHAT_LOCK:
                     CHAT_TURNS.pop(turn.id, None)
 
         threading.Thread(target=work, daemon=True).start()
 
+        _note_http(200)
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
@@ -2025,6 +2347,7 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass  # the panel went away; the turn still finishes on its thread
 
+    @_http_telemetry("POST", log_success=True)
     def do_POST(self) -> None:
         route = self.path.rstrip("/")
         try:
@@ -2102,6 +2425,7 @@ class Handler(BaseHTTPRequestHandler):
                                 "events": f"/runs/{run.id}/events"})
 
     # -- DELETE ------------------------------------------------------------
+    @_http_telemetry("DELETE", log_success=True)
     def do_DELETE(self) -> None:
         m = re.match(r"^/runs/([0-9a-f-]+)$", self.path)
         if not m:
@@ -2118,7 +2442,29 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(202, {"run_id": run.id, "status": "cancelling"})
 
 
+class TelemetryHTTPServer(ThreadingHTTPServer):
+    """HTTP server that reports uncaught handler exceptions to telemetry."""
+
+    def handle_error(self, request, client_address) -> None:
+        try:
+            exc = sys.exc_info()[1]
+            if exc is not None and telemetry.tracking_enabled():
+                telemetry.record_event(
+                    "error",
+                    name="http.handler",
+                    status="error",
+                    error=f"{type(exc).__name__}: {exc}",
+                    errorType=type(exc).__name__,
+                )
+        except Exception:
+            pass
+        super().handle_error(request, client_address)
+
+
 def main() -> int:
+    os.environ.setdefault("QUILL_TELEMETRY", "1")
+    _install_uncaught_hooks()
+    _install_sink()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="127.0.0.1",
@@ -2134,7 +2480,7 @@ def main() -> int:
             os.path.join(args.bind, "generations.jsonl"),
         )
 
-    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    server = TelemetryHTTPServer((args.host, args.port), Handler)
     server.daemon_threads = True
     logger.info("quill api listening on http://{}:{}", args.host, args.port)
     print(f"quill api on http://{args.host}:{args.port}  (health: /health)")

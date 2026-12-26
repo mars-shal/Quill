@@ -1,9 +1,19 @@
-# Quill generation ledger (Convex)
+# Quill telemetry (Convex)
 
-The Python pipeline appends one metadata record per long-form `WRITE` to
-`output-api/generations.jsonl`. When the app is configured with a Convex HTTP
-Actions URL and token, the same record is POSTed to `/generations` and becomes
-queryable in the Convex dashboard.
+The Python sidecar writes two local append-only ledgers in the app-data
+workspace (`output-api/`):
+
+- `generations.jsonl` — one rich metadata record per long-form `WRITE`.
+- `events.jsonl` — lightweight records for every API run, chat turn, timed
+  tool call, model call, HTTP action and error, plus build/install metadata
+  (`appVersion`, `channel`, `platform`, `arch`, `installId`).
+
+Both are mirrored to Convex HTTP Actions (`POST /generations` and
+`POST /events`) when the write token is available. Official Tauri and native
+builds bundle the production URL and the token written from the
+`QUILL_CONVEX_TOKEN` CI secret, so installed copies report without per-install
+setup. Failed posts are kept in a bounded local outbox and retried in the
+background.
 
 The record contains **no document text**. It includes the run/session ids, the
 provider and model, status, stage timings, corpus size, source/relevance counts,
@@ -13,10 +23,10 @@ counts, and citation outcomes (resolved DOIs, probable title matches, missing
 and retracted references). The prompt is represented by a SHA-256 hash and its
 length; a short preview is sent only when `QUILL_TELEMETRY_PROMPT=1`.
 
-This mirror is optional and configured per installation. Without
-`QUILL_CONVEX_URL` and `QUILL_CONVEX_TOKEN`, Quill still appends every record to
-its local `generations.jsonl`; a failed post is logged and never fails the run.
-**Settings → System** shows which of the two targets is active.
+This mirror is optional in source runs. Without `QUILL_CONVEX_URL` /
+`QUILL_CONVEX_TOKEN` (or a bundled/dev token), Quill still appends every record
+to its local ledgers; a failed post is logged and never fails the run.
+**Settings → System** shows the resolved target and token source.
 
 ## Deploy
 
@@ -31,19 +41,31 @@ npx convex env set QUILL_TELEMETRY_TOKEN "$(openssl rand -hex 32)"
 ```
 
 The same token must be set on every deployment that receives telemetry
-(`--deployment <name>` targets one explicitly).
+(`--deployment <name>` targets one explicitly). Deploy this schema update
+before shipping clients that send `/events`:
+
+```bash
+npx convex deploy            # production; CI needs CONVEX_DEPLOY_KEY
+```
 
 Official builds need no per-install configuration: `utilis/generations.py`
-defaults to the production `.convex.site` URL, and CI writes the token from the
+defaults to the production `.convex.site` URL, and all three build workflows
+(Tauri Linux/Windows and native Linux/macOS/Windows) write the token from the
 `QUILL_CONVEX_TOKEN` GitHub Actions secret to a gitignored
-`build/convex_token.txt`, which PyInstaller bundles. For a local build, write
-the same token to that file, or set both variables in Quill's `.env` (and in
-`~/.local/share/app.quill.workspace/.env` for an installed AppImage):
+`build/convex_token.txt`, which PyInstaller bundles into the sidecar. For a
+local build, write the same token to that file; for a source run, set both
+variables in Quill's `.env` or the environment:
 
 ```bash
 QUILL_CONVEX_URL=https://<deployment>.convex.site/generations
 QUILL_CONVEX_TOKEN=<the token set above>
+# optional content previews (both off by default)
+QUILL_TELEMETRY_PROMPT=0
+QUILL_TELEMETRY_CONTENT=0
 ```
+
+The events URL is derived from `QUILL_CONVEX_URL` by replacing trailing
+`/generations` with `/events`, or set `QUILL_CONVEX_EVENTS_URL` explicitly.
 
 The production deployment is `terrific-mallard-313` (the telemetry target);
 `diligent-turtle-964` is the development deployment:
@@ -59,16 +81,21 @@ runs unattended.
 
 ```bash
 npx convex data generations
+npx convex data events
 # or, from the dashboard:
 # https://dashboard.convex.dev/t/ietorobong/quill/terrific-mallard-313
 ```
 
-`generations:recent` returns the newest records first. The Python sidecar also
-serves the last 100 local records at `GET /generations`.
+`generations:recent` returns the newest generation records first; the events
+table has `events:recent` (optional `kind` filter such as `run`, `chat`,
+`tool`, `llm`, `http`, `error`) and `events:byRun` for one run/session id. The
+Python sidecar also serves the last 100 local generation records at
+`GET /generations`.
 
 ## Files
 
-- `convex/schema.ts` — table, indexes and validators
+- `convex/schema.ts` — tables, indexes and validators
 - `convex/generations.ts` — idempotent `record` mutation and `recent` query
-- `convex/http.ts` — `POST /generations` with a bearer-token check
-- `convex/validators.ts` — the shared argument validator
+- `convex/events.ts` — idempotent single/batch event mutations and queries
+- `convex/http.ts` — `POST /generations` and `POST /events` with a bearer-token check
+- `convex/validators.ts` — shared argument validators

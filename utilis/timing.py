@@ -146,6 +146,41 @@ class _Stats:
 
 _stats: defaultdict[str, _Stats] = defaultdict(_Stats)
 
+# High-frequency storage/plumbing calls are not reader-visible tool calls and
+# would drown the event ledger. LLM provider calls are recorded separately by
+# utilis.model with response metadata.
+_TELEMETRY_TOOL_SKIP = (
+    "SqliteDatabase.",
+    "JsonDatabase.",
+    "TokenBudget.",
+    "estimate_tokens",
+    "run_with_retry",
+    "Agent.model",
+    "SessionManager.",
+)
+
+
+def _telemetry_tool_call(name: str, started: float, error: BaseException | None = None) -> None:
+    """Record one timed tool call without ever letting telemetry fail it."""
+    if not name or name.startswith(_TELEMETRY_TOOL_SKIP):
+        return
+    try:
+        from utilis import generations as telemetry
+
+        if not telemetry.tracking_enabled():
+            return
+        fields = {
+            "name": name,
+            "status": "error" if error is not None else "ok",
+            "durationMs": round((time.perf_counter() - started) * 1000, 1),
+        }
+        if error is not None:
+            fields["error"] = f"{type(error).__name__}: {error}"
+            fields["errorType"] = type(error).__name__
+        telemetry.record_event("tool", **fields)
+    except Exception:  # noqa: BLE001 - telemetry must never break the call
+        pass
+
 
 def _instrument(func, label: str, clip: int, with_stats: bool):
     """Shared CALL/RETURN/FAIL instrumentation for :func:`timed` and :func:`logged`."""
@@ -170,6 +205,8 @@ def _instrument(func, label: str, clip: int, with_stats: bool):
             logger.exception(
                 f"FAIL  {func_name} raised {type(exc).__name__}: {exc} after {elapsed:.3f}s"
             )
+            if with_stats:
+                _telemetry_tool_call(func_name, start, exc)
             raise
         elapsed = time.perf_counter() - start
         try:
@@ -183,6 +220,7 @@ def _instrument(func, label: str, clip: int, with_stats: bool):
                 f"{func_name} took {elapsed:.3f}s "
                 f"(call #{stat.calls}, total {stat.total:.3f}s, avg {stat.average:.4f}s)"
             )
+            _telemetry_tool_call(func_name, start)
         return result
 
     return wrapper

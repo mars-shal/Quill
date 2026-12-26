@@ -124,9 +124,9 @@ Documents, settings and keys live in the per-user app-data directory.
    and points the pipeline at it.
 4. **Settings > System** reports the writing service, the search backend and
    the generation ledger separately, and offers the one action that fixes each.
-5. Official builds report generation metrics to Convex. Development runs can
-   set `QUILL_CONVEX_URL` and `QUILL_CONVEX_TOKEN`; without them, every run is
-   still recorded to `generations.jsonl` locally.
+5. Official builds report generation metrics and events to Convex. Development
+   runs can set `QUILL_CONVEX_URL` and `QUILL_CONVEX_TOKEN`; without them,
+   every run is still recorded locally to `generations.jsonl` / `events.jsonl`.
 
 A machine without the bundled search binary but with Docker gets a
 `quill-searxng` container, started on demand. With neither, research falls back
@@ -149,13 +149,22 @@ took, what evidence it had and how much it produced. The prompt is never
 copied. The record stores its SHA-256 hash and length, and includes a
 280-character preview only when `QUILL_TELEMETRY_PROMPT=1`.
 
-The same record is posted to the Convex HTTP action in
-[`convex/convex/http.ts`](../convex/convex/http.ts). Official builds carry the production URL
-and a write token injected from the `QUILL_CONVEX_TOKEN` CI secret.
-Development runs fall back to `build/convex_token.txt` (gitignored) or the two
-environment variables. See [`convex/README.md`](../convex/README.md). Without a
-token the ledger stays local, and a failed POST is logged and never fails the
-generation.
+Alongside that ledger, `events.jsonl` records every run lifecycle, chat turn,
+timed tool call, model/provider attempt, HTTP action and error. Each event
+carries the app version/source (Tauri or native), build channel, platform,
+architecture and a per-install id, so installed copies are attributable to the
+build that produced them. Model and chat events use SHA-256 hashes and lengths
+instead of text; `QUILL_TELEMETRY_PROMPT=1` and `QUILL_TELEMETRY_CONTENT=1`
+opt into short previews.
+
+Both ledgers are posted to the Convex HTTP actions in
+[`convex/convex/http.ts`](../convex/convex/http.ts) (`POST /generations`,
+`POST /events`). Official Tauri and native build workflows carry the production
+URL and bundle a write token injected from the `QUILL_CONVEX_TOKEN` CI secret
+into the PyInstaller sidecar. Development runs fall back to
+`build/convex_token.txt` (gitignored), `.env`, or the two environment
+variables. See [`convex/README.md`](../convex/README.md). Failed posts go to a
+bounded local outbox and retry in the background; telemetry never fails a run.
 
 A real run (2026-11-23, a distributed student-records book):
 

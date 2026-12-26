@@ -13,6 +13,7 @@
 
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 use tokio::process::{Child, Command};
@@ -39,6 +40,30 @@ const OUTPUT_DIR: &str = "output-api";
 const ENV_PYTHON: &str = "QUILL_PIPELINE_PYTHON";
 const ENV_ROOT: &str = "QUILL_PIPELINE_ROOT";
 const ENV_BIN: &str = "QUILL_SIDECAR_BIN";
+
+/// Build identity handed to the Python child so telemetry can attribute runs
+/// to the exact desktop build, whichever app (Tauri or native) launched it.
+static BUILD_INFO: OnceLock<(String, String)> = OnceLock::new();
+
+/// Record the calling app's version and source (`native` or `tauri`).
+///
+/// Called once from each desktop entry point. The sidecar reads these through
+/// `QUILL_APP_VERSION` / `QUILL_APP_SOURCE`; the source-tree `quill-core`
+/// version would otherwise misreport every installed build as 0.35.8.
+pub fn set_build_info(version: &str, source: &str) {
+    let _ = BUILD_INFO.set((version.to_string(), source.to_string()));
+}
+
+fn apply_build_env(cmd: &mut Command) {
+    if let Some((version, source)) = BUILD_INFO.get() {
+        cmd.env("QUILL_APP_VERSION", version)
+            .env("QUILL_APP_SOURCE", source)
+            .env(
+                "QUILL_BUILD_CHANNEL",
+                if cfg!(debug_assertions) { "dev" } else { "release" },
+            );
+    }
+}
 
 /// The only interface this sidecar may be reached on.
 ///
@@ -323,6 +348,7 @@ fn spawn_python(python: &Path, root: &Path, port: &str) -> std::io::Result<Child
         // mode has nobody to answer a questionnaire.
         .stdin(Stdio::null())
         .env("QUILL_NONINTERACTIVE", "1");
+    apply_build_env(&mut cmd);
     #[cfg(windows)]
     {
         cmd.stdout(Stdio::null()).stderr(Stdio::null());
@@ -351,6 +377,7 @@ fn spawn_binary(binary: &Path, root: &Path, port: &str) -> std::io::Result<Child
         // mode has nobody to answer a questionnaire.
         .stdin(Stdio::null())
         .env("QUILL_NONINTERACTIVE", "1");
+    apply_build_env(&mut cmd);
     #[cfg(windows)]
     {
         cmd.stdout(Stdio::null()).stderr(Stdio::null());

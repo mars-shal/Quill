@@ -141,6 +141,14 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+      - name: Write Convex telemetry token
+        env:
+          QUILL_CONVEX_TOKEN: ${{ secrets.QUILL_CONVEX_TOKEN }}
+        run: |
+          if [ -n "$QUILL_CONVEX_TOKEN" ]; then
+            mkdir -p "$GITHUB_WORKSPACE/build"
+            printf '%s' "$QUILL_CONVEX_TOKEN" > "$GITHUB_WORKSPACE/build/convex_token.txt"
+          fi
       - name: Build the pipeline sidecar
         run: |
           uv python install 3.14

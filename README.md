@@ -142,7 +142,7 @@ web/                 Marketing site
 components/          Python long-form generation pipeline
 api.py               HTTP and SSE wrapper around the pipeline
 main.py              CLI entry point for a generated thesis run
-convex/              Generation metrics endpoint
+convex/              Telemetry (generations + events) endpoint
 brand/               Brand book, logo kit and mockups
 docs/                Developer docs and launch media
 ```
@@ -153,17 +153,17 @@ against it.
 
 ## Tests and benchmarks
 
-Latest offline verification run (2026-12-25): see
-[`artifacts/benchmarks/2026-12-25/REPORT.md`](artifacts/benchmarks/2026-12-25/REPORT.md) and raw
-[`results.json`](artifacts/benchmarks/2026-12-25/results.json).
+Offline verification run (2026-12-26); benchmark artifacts are from 2026-12-25
+([`REPORT.md`](artifacts/benchmarks/2026-12-25/REPORT.md),
+[`results.json`](artifacts/benchmarks/2026-12-25/results.json)).
 
 ### Tests
 
 | Suite | Result |
 | --- | --- |
-| Python offline tests (`tests/test_*.py`, 32 files) | **1004 / 1004 checks passed**, all exit 0 |
+| Python offline tests (`tests/test_*.py`, 33 files) | **1029 / 1029 checks passed**, all exit 0 |
 | Native Rune tests (`cargo test --bin quill-native`) | **247 passed, 1 ignored, 0 failed** |
-| Total passing checks/tests | **1251** |
+| Total passing checks/tests | **1276** |
 
 ### Pipeline benchmark
 

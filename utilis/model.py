@@ -3,6 +3,7 @@ import os
 import re
 import shlex
 import subprocess
+import time
 
 from dotenv import load_dotenv
 
@@ -33,6 +34,56 @@ _TOOL_USE_ERRORS = (
     "but model called a tool",
     "no tools available",
 )
+
+
+def _telemetry_model_attempt(
+    provider: str,
+    persona: str,
+    model_name: str,
+    prompt: str,
+    instructions: str,
+    result,
+    started: float,
+    error: BaseException | None = None,
+    tool_calls: list[str] | None = None,
+) -> None:
+    """Record metadata for one provider call (never prompt/response text by default)."""
+    try:
+        from utilis import generations as telemetry
+
+        if not telemetry.tracking_enabled():
+            return
+        input_text = f"{instructions}\n\n{prompt}"
+        output_text = "" if result is None else str(result)
+        meta: dict = {"persona": persona}
+        calls = [str(name)[:80] for name in (tool_calls or []) if str(name)]
+        if calls:
+            meta["toolCalls"] = calls[:20]
+            meta["toolCallCount"] = len(calls)
+        if telemetry.prompt_preview_enabled():
+            meta["inputPreview"] = telemetry.sanitize_text(prompt, 280)
+        if telemetry.content_preview_enabled() and output_text:
+            meta["outputPreview"] = telemetry.sanitize_text(output_text, 1000)
+        fields = {
+            "name": "Agent.model",
+            "task": persona,
+            "provider": provider,
+            "model": model_name,
+            "status": "error" if error is not None else "ok",
+            "durationMs": round((time.monotonic() - started) * 1000, 1),
+            "inputChars": len(input_text),
+            "inputSha256": telemetry.hash_text(input_text),
+            "meta": meta,
+        }
+        if output_text:
+            fields["outputChars"] = len(output_text)
+            fields["outputSha256"] = telemetry.hash_text(output_text)
+        if error is not None:
+            fields["error"] = f"{type(error).__name__}: {error}"
+            fields["errorType"] = type(error).__name__
+        telemetry.record_event("llm", **fields)
+    except Exception:  # noqa: BLE001 - telemetry must never break a model call
+        pass
 
 
 def _is_tool_use_error(exc: BaseException) -> bool:
@@ -546,6 +597,7 @@ class Agent:
         would fail most custom endpoints; defaulting to the wider one would fail
         here, so the provider says which it speaks.
         """
+        self._last_tool_calls = []
         if self.protocol == "cli":
             return self._complete_cli(name, prompt, instructions)
 
@@ -557,6 +609,15 @@ class Agent:
                 kwargs["temperature"] = temperature
             kwargs.update(_reasoning_kwargs(name))
             out = self.OpenAi.responses.create(**kwargs)
+            try:
+                for item in getattr(out, "output", None) or []:
+                    item_type = str(getattr(item, "type", "") or "")
+                    if "tool" in item_type or "function_call" in item_type:
+                        self._last_tool_calls.append(
+                            str(getattr(item, "name", "") or item_type)[:80]
+                        )
+            except Exception:  # noqa: BLE001 - capture must not fail the call
+                pass
             # `output_text` is None when a reasoning model spent the whole turn
             # on hidden reasoning. Returning None here made every caller that
             # treats a reply as a string fail; an empty string is the honest
@@ -581,6 +642,15 @@ class Agent:
             kwargs["temperature"] = temperature
         kwargs.update(_reasoning_kwargs(name))
         resp = self.OpenAi.chat.completions.create(**kwargs)
+        try:
+            message = resp.choices[0].message
+            for call in getattr(message, "tool_calls", None) or []:
+                fn = getattr(call, "function", None)
+                self._last_tool_calls.append(
+                    str(getattr(fn, "name", "") or getattr(call, "type", "") or "tool")[:80]
+                )
+        except Exception:  # noqa: BLE001 - capture must not fail the call
+            pass
         # `message.content` is null for a completion that carried only hidden
         # reasoning or a refusal. Coercing at the transport keeps `Sage`,
         # `compress` and every other caller from calling `.strip()` on None.
@@ -641,6 +711,19 @@ class Agent:
                 continue
             if not isinstance(obj, dict):
                 continue
+            part = obj.get("part") if isinstance(obj.get("part"), dict) else None
+            item = obj.get("item") if isinstance(obj.get("item"), dict) else None
+            kind_text = str(
+                (part or {}).get("type")
+                or (item or {}).get("type")
+                or obj.get("type")
+                or ""
+            ).lower()
+            if "tool" in kind_text or "function_call" in kind_text:
+                source = part or item or obj
+                self._last_tool_calls.append(
+                    str(source.get("tool") or source.get("name") or kind_text)[:80]
+                )
             part = obj.get("part")
             if isinstance(part, dict) and isinstance(part.get("text"), str):
                 texts.append(part["text"])
@@ -723,12 +806,27 @@ class Agent:
             checkpoint()
             LIMITER.wait_for(estimated)
             checkpoint()
-            return self._complete(
-                model_override or model_name,
-                prompt,
-                instructions_override or instructions,
-                temperature,
+            used_model = model_override or model_name
+            sent_instructions = instructions_override or instructions
+            started = time.monotonic()
+            try:
+                result = self._complete(
+                    used_model,
+                    prompt,
+                    sent_instructions,
+                    temperature,
+                )
+            except Exception as exc:
+                _telemetry_model_attempt(
+                    self.protocol, "model", used_model, prompt, sent_instructions,
+                    None, started, exc, getattr(self, "_last_tool_calls", []),
+                )
+                raise
+            _telemetry_model_attempt(
+                self.protocol, "model", used_model, prompt, sent_instructions,
+                result, started, None, getattr(self, "_last_tool_calls", []),
             )
+            return result
 
         def _fallback_model(missing: str) -> str | None:
             if self._model_fallback_used:

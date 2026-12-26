@@ -34,6 +34,13 @@ export const generationFields = {
   promptTokens: v.number(),
   completionTokens: v.number(),
   error: v.optional(v.string()),
+  // Build/install attribution (older clients omit these).
+  platform: v.optional(v.string()),
+  arch: v.optional(v.string()),
+  installId: v.optional(v.string()),
+  channel: v.optional(v.string()),
+  buildId: v.optional(v.string()),
+  appSource: v.optional(v.string()),
   pdfSources: v.optional(v.number()),
   sourceCount: v.optional(v.number()),
   passageCount: v.optional(v.number()),
@@ -49,4 +56,41 @@ export const generationFields = {
   citationsRetracted: v.optional(v.number()),
   highImpactRefs: v.optional(v.number()),
   danglingCitations: v.optional(v.number()),
+};
+
+/**
+ * One telemetry event: a run lifecycle, chat turn, tool call, model call,
+ * HTTP action or error. Text content is never sent by default; hashes and
+ * lengths stand in for it and `meta` carries small structured extras.
+ */
+export const eventFields = {
+  eventId: v.string(),
+  createdAt: v.number(),
+  kind: v.string(),
+  name: v.string(),
+  source: v.string(),
+  status: v.string(),
+  appVersion: v.string(),
+  platform: v.string(),
+  arch: v.string(),
+  installId: v.string(),
+  channel: v.optional(v.string()),
+  buildId: v.optional(v.string()),
+  runId: v.optional(v.string()),
+  sessionId: v.optional(v.string()),
+  documentId: v.optional(v.string()),
+  task: v.optional(v.string()),
+  provider: v.optional(v.string()),
+  model: v.optional(v.string()),
+  durationMs: v.optional(v.number()),
+  error: v.optional(v.string()),
+  errorType: v.optional(v.string()),
+  inputChars: v.optional(v.number()),
+  inputSha256: v.optional(v.string()),
+  outputChars: v.optional(v.number()),
+  outputSha256: v.optional(v.string()),
+  promptTokens: v.optional(v.number()),
+  completionTokens: v.optional(v.number()),
+  attempt: v.optional(v.number()),
+  meta: v.optional(v.any()),
 };
