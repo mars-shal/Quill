@@ -1601,7 +1601,8 @@ class Task:
     def ReWrite(
         self, prompt: str, document_id: str = "", natural_voice: bool = False,
         writing_profile: str = "", on_draft=None, document_type: str = "auto",
-        clarify: bool = False,
+        clarify: bool = False, token_saving: bool = False,
+        humanize: bool | None = None,
     ):
         document_id = document_id or self._last_document_id
         if not document_id:

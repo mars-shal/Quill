@@ -832,6 +832,7 @@ def _chat_dispatch(
                 result = executor.ReWrite(
                     question or task, ephemeral_id, natural_voice=natural_voice,
                     writing_profile=writing_profile, document_type=document_type,
+                    token_saving=token_saving,
                     on_draft=lambda text: _emit_draft(text, "REWRITE"),
                     clarify=True,
                 )

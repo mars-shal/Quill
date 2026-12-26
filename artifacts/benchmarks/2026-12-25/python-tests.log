@@ -1,0 +1,317 @@
+=== tests/test_aidetect.py ===
+PASS  no call for a low-risk document
+PASS  the text is unchanged
+PASS  the skip says why
+PASS  unparseable reply changes nothing
+PASS  the score is not worsened
+PASS  zero paragraphs means no work
+
+ALL PASS: 19/19
+EXIT:0
+=== tests/test_chat_routing.py ===
+15:03:22.028 | INFO    | utilis.timing:wrapper 182 - SqliteDatabase.delete took 0.000s (call #16, total 0.011s, avg 0.0007s)
+15:03:22.029 | INFO    | utilis.timing:wrapper 182 - SqliteDatabase.get took 0.000s (call #40, total 0.019s, avg 0.0005s)
+15:03:22.029 | INFO    | utilis.timing:wrapper 182 - SqliteDatabase.get took 0.000s (call #41, total 0.019s, avg 0.0005s)
+PASS  the reader's own document is untouched by a chat turn
+15:03:22.030 | INFO    | utilis.timing:wrapper 182 - SqliteDatabase.list_keys took 0.000s (call #26, total 0.007s, avg 0.0003s)
+PASS  no chat: scratch row survives the turn
+
+ALL PASS: 34/34
+EXIT:0
+=== tests/test_claim_audit_eval.py ===
+consensus        3   3   0   0    1.00    1.00    1.00
+single_source    3   3   0   0    1.00    1.00    1.00
+unsupported      2   2   0   0    1.00    1.00    1.00
+contradicted     4   4   0   0    1.00    1.00    1.00
+overall (micro) 12                1.00    1.00    1.00
+overall (macro)                   1.00    1.00    1.00
+
+ALL PASS: 3/3
+EXIT:0
+=== tests/test_claim_audit.py ===
+PASS  a mismatched number is not support
+PASS  the judge can override the verdict
+PASS  judge_with_agent parses the verdict
+PASS  judge_with_agent puts the passage in the prompt
+PASS  judge_with_agent flips the audit to contradicted
+PASS  judge_with_agent returns None on unparseable output
+
+ALL PASS: 13/13
+EXIT:0
+=== tests/test_concept.py ===
+PASS  default profile is non-empty
+PASS  meeting is inferred
+PASS  meeting has no long-form profile
+PASS  kind resolves to type
+PASS  custom profile wins
+PASS  custom profile is labelled
+
+25/25 checks passed
+EXIT:0
+=== tests/test_convex_config.py ===
+PASS  a default Convex URL is bundled
+PASS  the URL is https
+PASS  no bundled token in dev
+PASS  bundled token is read from _MEIPASS
+
+ALL PASS: 4/4
+EXIT:0
+=== tests/test_document_search.py ===
+PASS  the model only sees matching excerpts
+PASS  Search returns no web sources
+15:03:30.245 | INFO    | utilis.timing:wrapper 182 - Task.Search took 0.002s (call #2, total 0.002s, avg 0.0012s)
+PASS  a structural question is answered without the model
+15:03:30.248 | INFO    | utilis.timing:wrapper 182 - Task.Search took 0.002s (call #3, total 0.004s, avg 0.0015s)
+PASS  a halt stub pasted into the chat is diagnosed too
+
+ALL PASS: 26/26
+EXIT:0
+=== tests/test_dorking.py ===
+PASS  near-identical bases collapse
+PASS  dork off returns no queries
+PASS  zero cap returns no queries
+PASS  a two-word concept is not a dork base
+--- pdf ---
+PASS  a bad PDF returns empty text instead of raising
+
+ALL PASS: 10/10
+EXIT:0
+=== tests/test_drift.py ===
+PASS  drift fires before the payload is returned
+PASS  drift result is carried on the payload
+PASS  existing gate warning is untouched
+PASS  existing low_research behaviour is untouched
+PASS  the quality gate still decides pass/fail
+PASS  corpus text is reused, not rebuilt
+
+ALL PASS: 71/71
+EXIT:0
+=== tests/test_gap_merge.py ===
+PASS  evidence counts the merged sources
+PASS  evidence counts the merged passages
+PASS  the configured floor survives the merge
+PASS  the merged corpus replaces the first pass
+PASS  the assessment replaces quality
+PASS  first-pass keys survive
+
+ALL PASS: 14/14
+EXIT:0
+=== tests/test_generation_ledger.py ===
+PASS  orchestrator forwards citations_not_found   [6]
+PASS  orchestrator forwards citations_retracted   [1]
+PASS  orchestrator forwards high_impact_refs   [7]
+PASS  orchestrator forwards dangling_citations   [2]
+PASS  orchestrator keeps existing fields
+PASS  missing evidence blocks become zero   [{'citations_total': 0, 'citations_verified': 0, 'citations_probable': 0, 'citations_not_found': 0, 'citations_retracted': 0}]
+
+ALL PASS: 38/38
+EXIT:0
+=== tests/test_ocr_integration.py ===
+[INFO] 2026-12-25 15:03:43,669 [RapidOCR] base.py:23: Using engine_name: onnxruntime
+[INFO] 2026-12-25 15:03:43,808 [RapidOCR] download_file.py:60: File exists and is valid: /home/marshall/Documents/projects/InProgress/Quill_New/.venv/lib/python3.14/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx
+[INFO] 2026-12-25 15:03:43,809 [RapidOCR] main.py:63: Using /home/marshall/Documents/projects/InProgress/Quill_New/.venv/lib/python3.14/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx
+PASS  the backend is named
+PASS  the scan produces text
+PASS  the scan is not empty
+
+ALL PASS: 3/3
+EXIT:0
+=== tests/test_ocr.py ===
+PASS  RapidOCR 1.x tuple
+PASS  RapidOCR 3.x object
+PASS  dict payload
+PASS  empty payload
+PASS  missing backend raises
+PASS  non-PDF rejected
+
+ALL PASS: 7/7
+EXIT:0
+=== tests/test_passages.py ===
+PASS  empty text has no chunks
+PASS  passages carry the source ID
+PASS  passage IDs are stable
+PASS  ordinals are contiguous
+PASS  offsets are inside the text
+PASS  PDF metadata survives
+
+ALL PASS: 12/12
+EXIT:0
+=== tests/test_pause_resume.py ===
+PASS  the chat pause route pauses the live turn
+PASS  pause emits a control event
+PASS  the chat resume route wakes the paused turn
+PASS  resume emits a running control event
+PASS  stop still cancels a paused turn
+PASS  pause for an ended turn answers 404
+
+ALL PASS: 25/25
+EXIT:0
+=== tests/test_pdf_evidence.py ===
+PASS  documents come first
+PASS  nothing is dropped
+15:04:35.025 | INFO    | utilis.timing:wrapper 182 - ResearchEngine._scholarly took 0.000s (call #3, total 46.819s, avg 15.6062s)
+15:04:35.025 | INFO    | components.researchEngine:_ensure_pdf_sources 2124 - scholarly lane added 2 page(s): pdf_sources=2/2
+PASS  the scholarly lane meets the floor with dorking off
+PASS  the page carries its DOI through the lane
+
+ALL PASS: 21/21
+EXIT:0
+=== tests/test_pipeline_flags.py ===
+PASS  _env_flag('true') is True
+PASS  _env_flag('YES') is True
+PASS  _env_flag('on') is True
+PASS  _env_flag('0') is False
+PASS  _env_flag('') is False
+PASS  _env_flag(unset) is False
+
+ALL PASS: 15/15
+EXIT:0
+=== tests/test_plagiarism.py ===
+PASS  prompt states TASK
+PASS  prompt forbids asking user
+PASS  prompt pins decision
+PASS  prompt carries score
+PASS  prompt includes passage
+PASS  assistant decision coerced to done
+
+ALL PASS: 10/10
+EXIT:0
+=== tests/test_provider_wiring.py ===
+2026-12-25 15:04:41.390 | INFO     | utilis.ratelimit:<module>:150 - [ratelimit] budget 6000 TPM / 30 RPM + 1200 output reserve (built at import: LIMITER = TokenBudget(...))
+PASS  WritingEngine keeps the agent it is handed
+PASS  a provider's key is enough on its own, with the environment empty
+PASS  no provider and no environment key is reported, not run unauthenticated
+PASS  no engine is built without an agent in components/
+PASS  no call resolves its model from the environment instead of the provider
+
+ALL PASS: 5/5
+EXIT:0
+=== tests/test_readability.py ===
+PASS  simple prose is easier than dense prose
+PASS  empty text is zero
+PASS  headings and lists are excluded
+PASS  the dense paragraph is flagged
+PASS  the simple paragraph is not flagged
+
+ALL PASS: 5/5
+EXIT:0
+=== tests/test_readability_repair.py ===
+PASS  the accepted rewrite is easier to read
+PASS  facts are preserved in the accepted rewrite
+PASS  the citation is preserved
+PASS  a compressed rewrite is rejected
+PASS  a rejected rewrite leaves the original
+PASS  clean prose is a no-op
+
+ALL PASS: 11/11
+EXIT:0
+=== tests/test_reference_quality.py ===
+PASS  summary high impact
+PASS  summary not_found empty
+PASS  missing DOI not_found
+PASS  missing DOI summary
+PASS  missing DOI quality None metrics
+PASS  missing DOI not high impact
+
+ALL PASS: 28/28
+EXIT:0
+=== tests/test_references.py ===
+PASS  probable references are summarised
+PASS  a title match is not counted as a resolved DOI
+PASS  the guide numbers the entries
+PASS  citations that resolve are not dangling
+PASS  a citation with no entry is dangling
+PASS  a markdown link is not a citation
+
+ALL PASS: 26/26
+EXIT:0
+=== tests/test_regressions.py ===
+PASS  a real subject survives the filter
+PASS  a no-evidence run asks one subject question
+PASS  the question offers the analogous subject   [[{'label': 'Use “Suspension bridge” instead', 'description': 'Research this real subject and write the report.'}, {'label': 'Use “Cable-stayed bridge” instead', 'description': 'Research this real subject and write the report.'}]]
+PASS  the question keeps a free choice
+PASS  the chat reply carries the questions
+PASS  a question is not treated as a document
+
+ALL PASS: 153/153
+EXIT:0
+=== tests/test_safety.py ===
+PASS  prompt/document gate never blocks on an empty prompt
+PASS  prompt/document gate never blocks on a tiny document
+PASS  extract_claims finds quoted phrase   [[('quote', 'Laboratorium ferrum')]]
+PASS  quote absent from corpus stays unverified   [absent]
+PASS  strip_unverified removes absent-quote sentence   [('The stadium stood near the forum.', 1)]
+PASS  quote present in corpus corroborated   [corroborated]
+
+ALL PASS: 47 checks, 0 failed
+EXIT:0
+=== tests/test_searxng.py ===
+PASS  the rewritten rule block stays under 1.8x the 382-char block it replaces   [680]
+PASS  each dropped question is logged with its exact text and the rule that fired   [["questionnaire dropped: rule=date/year question='When was it demolished?' (search answers this, not the user; an all-dropped set falls through to Oracle research)\n", "questionnaire dropped: rule=rea]
+PASS  the date/year drop is logged as date/year, on the exact question text   [["questionnaire dropped: rule=date/year question='When was it demolished?' (search answers this, not the user; an all-dropped set falls through to Oracle research)\n", "questionnaire dropped: rule=rea]
+PASS  the kept naming question produces no drop line   [2]
+PASS  the drop line says the search answers it, not the user   [questionnaire dropped: rule=date/year question='When was it demolished?' (search answers this, not the user; an all-dropped set falls through to Oracle research)]
+PASS  this section left urllib.request.urlopen untouched (no network)
+
+ALL PASS: 276/276
+EXIT:0
+=== tests/test_structure.py ===
+PASS  the present sections are listed
+PASS  a complete report passes
+PASS  report summary accepts an executive summary
+PASS  '1. Introduction' matches Introduction
+PASS  numbering and case are ignored
+PASS  every document type has requirements
+
+ALL PASS: 8/8
+EXIT:0
+=== tests/test_style.py ===
+PASS  metrics carry sentence variation
+PASS  report is explicit that it is not an authorship score
+PASS  markdown artifact renders
+PASS  profile counts the documents it studied
+PASS  profile records a sentence-length signal
+PASS  profile prompt carries the rhythm
+
+ALL PASS: 12/12
+EXIT:0
+=== tests/test_template_format.py ===
+PASS  the rewrite reproduces the template headings in order
+PASS  the template style drives the writer
+PASS  no generic proposal type rule replaces the template
+PASS  the payload records the template source structure
+PASS  the existing draft's evidence is not replaced by placeholders
+PASS  the rewritten document is persisted
+
+ALL PASS: 19/19
+EXIT:0
+=== tests/test_transcribe.py ===
+PASS  codec parameters are stripped from the upload MIME
+PASS  OpenAI falls back to the next STT model on model-not-found
+PASS  fallback tried both candidate models in order
+PASS  OGG filename and MIME stay in step
+PASS  CLI provider is refused before any upstream request
+PASS  empty audio is rejected with a clear validation error
+
+ALL PASS: 8/8
+EXIT:0
+=== tests/test_write_structure.py ===
+15:06:31.565 | INFO    | components.writingEngine:writer 351 - write gate result: written=0 placeholder=5 retried=0
+15:06:31.565 | INFO    | utilis.timing:wrapper 182 - WritingEngine.writer took 0.457s (call #4, total 3.063s, avg 0.7657s)
+15:06:31.565 | INFO    | components.orchestrator:_write 1149 - references appended: 1 (1 with DOIs)
+15:06:31.566 | INFO    | components.orchestrator:_write 1193 - STRUCTURE {"document_type": "report", "present": ["Summary", "Context", "Findings", "Recommendations", "Next steps", "References"], "missing": [], "ok": true, "references_missing": false}
+PASS  an unreadable plan still yields the required sections
+PASS  the required sections are written after a bad plan
+
+ALL PASS: 17/17
+EXIT:0
+=== tests/test_writing.py ===
+PASS  a source-grounded rewrite still needs text
+15:06:37.085 | INFO    | components.writingEngine:writer 270 - write gate input: corpus_chars=0 relevant_pages=0 quality=0.0 page_titles=0 sections=2
+15:06:37.085 | INFO    | components.writingEngine:writer 351 - write gate result: written=2 placeholder=0 retried=0
+15:06:37.086 | INFO    | utilis.timing:wrapper 182 - WritingEngine.writer took 0.001s (call #1, total 0.001s, avg 0.0010s)
+PASS  a live draft grows one section at a time
+PASS  the last live draft contains the whole document
+
+ALL PASS: 39/39
+EXIT:0

@@ -35,11 +35,11 @@ hosted provider with your own key.
 ## Features
 
 - **Library.** Documents sit in a shelf with labels, status filters, search, grid and list views. Every page that starts empty says what it is for and offers its one next step.
-- **Editor.** Headings, lists, quotes, tables, images, formulas, a document outline, and Editing, Suggesting and Viewing modes, with a toolbar grouped like Word's: font colour and highlight palettes, superscript and subscript, change case, alignment, line spacing, indent and a format painter.
+- **Editor.** Headings, lists, quotes, tables, images, formulas, a document outline, and Editing, Suggesting and Viewing modes with icon-only controls, with a toolbar grouped like Word's: font colour and highlight palettes, superscript and subscript, change case, alignment, line spacing, indent and a format painter, centred when it fits and scrollable when narrow.
 - **Markdown.** Edit any document as Markdown, or keep it in step with a `.md` file on disk.
 - **Boards and mind maps.** Each document has a board of cards with notes, links, colours and pictures, and mind maps lay ideas out around a central thought.
 - **Links and knowledge.** Save references and notes, sources and quotes, per document or shared, and the assistant draws on them as it writes.
-- **Assistant.** Per-document conversations that see the current draft, accept attachments and voice notes, write in your own writing style and can write back into the page.
+- **Assistant.** Per-document conversations that see the current draft, accept attachments and voice notes, write in your own writing style and can write back into the page. Replies render Markdown, suggest edits through a word-level RewriteDiff review with accept, reject and undo, show sources as a collapsible SourceStack, offer smart insert that compares the draft and adds only missing blocks, and show dimmed GhostComplete suggestions inline next to the caret in both the editor and composer. While a turn runs, Send morphs into Stop.
 - **Agents and collaboration.** A built-in MCP server lets outside agents read and edit your library. When one edits the open document you see its cursor, its changes as they land, and a word-by-word review to keep or undo them.
 - **Any provider.** Local CLIs and servers such as Ollama, or hosted keys for OpenAI, Groq, OpenRouter, Puter, DeepSeek and Mistral, each set up step by step. Keys are kept in the operating system's credential store.
 - **Connectors.** Zotero, ORCID and Dropbox.
@@ -150,6 +150,84 @@ docs/                Developer docs and launch media
 [`gui/README.md`](gui/README.md) covers the Tauri app's export pipeline and data
 model. [`native/docs/parity.md`](native/docs/parity.md) tracks the native app
 against it.
+
+## Tests and benchmarks
+
+Latest offline verification run (2026-12-25): see
+[`artifacts/benchmarks/2026-12-25/REPORT.md`](artifacts/benchmarks/2026-12-25/REPORT.md) and raw
+[`results.json`](artifacts/benchmarks/2026-12-25/results.json).
+
+### Tests
+
+| Suite | Result |
+| --- | --- |
+| Python offline tests (`tests/test_*.py`, 32 files) | **1004 / 1004 checks passed**, all exit 0 |
+| Native Rune tests (`cargo test --bin quill-native`) | **247 passed, 1 ignored, 0 failed** |
+| Total passing checks/tests | **1251** |
+
+### Pipeline benchmark
+
+Offline local run on 12 logical CPUs (pinned to CPUs 8–11), bundled ONNX
+MiniLM embedder, no network or remote LLM calls. Best-of-runs wall time is
+listed first, with median in parentheses.
+
+| Stage | Workload | Time |
+| --- | --- | ---: |
+| Embedding cold load | ONNX model load + first embed | **1208 ms** |
+| Embedding batch 1 | 1 text | **8.5 ms** (11.2 ms) |
+| Embedding batch 32 | 32 texts | **212.5 ms** (271.6 ms) |
+| Embedding batch 64 | 64 texts | **444.5 ms** (481.7 ms) |
+| Sequential embedding | 32 calls to `embed_one` | **348.9 ms** (382.4 ms) |
+| One batched call | 32 texts, batch 32 | **212.5 ms** (271.6 ms) |
+| Passage chunking | 20 sources · 68,540 chars → 20 passages | **46.3 ms** (50.2 ms) |
+| Deterministic parser | 17 KB Markdown → 13 sections | **41.5 ms** (42.1 ms) |
+| Claim audit | 8 claims · 8 passages · warm embedder | **346.2 ms** (347.9 ms) |
+| Plagiarism document check | 14 paragraphs · warm embedder | **404.7 ms** (476.6 ms) |
+| Writing planner | 6 sections, stubbed model | **0.13 ms** (0.17 ms) |
+| Writing writer | 6 sections, stubbed LLM, warm embedder | **708.8 ms** (941.7 ms) |
+
+Batching 32 embedding calls is **1.64× faster** than embedding one-by-one
+(348.9 ms → 212.5 ms) and reaches **~150 texts/sec** at batch 32.
+
+### Native speed comparison
+
+| Metric | Release binary | Debug binary | Installed AppImage |
+| --- | ---: | ---: | ---: |
+| `--version` startup, median | **16.0 ms** | **19.3 ms** | **120.4 ms** |
+| `--version` startup, best | 12.4 ms | 16.1 ms | 114.3 ms |
+| Binary / bundle size | 122.7 MB | 189.8 MB | 327.3 MB |
+| Headless render + startup (`--snap 1280×840`) | — | **2555 ms** median (1880 ms best) | — |
+
+Headless `--snap` is a debug-tooling feature; the release binary ships the app
+UI without those devtools flags. The AppImage adds ~100 ms of mount/extraction
+startup and bundles the Python sidecar and SearXNG.
+
+<p align="center">
+  <img src="artifacts/benchmarks/2026-12-25/pipeline_stage_latency.png" alt="Local pipeline stage timings by median wall time" width="620">
+  <img src="artifacts/benchmarks/2026-12-25/embedding_batch_scaling.png" alt="Embedding latency and throughput by batch size" width="720">
+</p>
+<p align="center">
+  <img src="artifacts/benchmarks/2026-12-25/native_speed_comparison.png" alt="Native kahku CLI startup, headless render and package size comparison" width="720">
+  <img src="artifacts/benchmarks/2026-12-25/test_suite_results.png" alt="Python offline test suite check counts by file" width="520">
+</p>
+
+Reproduce:
+
+```bash
+# Tests
+for f in tests/test_*.py; do uv run --frozen python "$f"; done
+(cd native && RUSTUP_TOOLCHAIN=1.99.1 cargo test --bin quill-native)
+
+# Benchmarks and graphs
+taskset -c 8-11 .venv/bin/python scripts/benchmark_pipeline.py
+python3 scripts/plot_benchmarks.py
+```
+
+The benchmark host was shared and heavily loaded (load average ~17–19), so
+absolute wall times vary; raw runs are in `results.json` and the comparison
+measurements were interleaved. Claim audit and plagiarism currently call
+`embed_one` sequentially per passage/claim, so batching those stages is the
+clearest next optimization.
 
 ## Roadmap
 

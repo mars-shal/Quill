@@ -541,6 +541,12 @@ fn an_assistant_turn_streams_its_stages_and_writes_into_the_document() {
     assert!(crate::assistant::messages(&h.rt.state.assistant)[1].thoughts_open, "the trace opens");
     assert_eq!(reply.sources, vec![("Survey".to_string(), "https://example.org/s".to_string())]);
     assert!(reply.wrote_document && !reply.error);
+    assert!(h.rt.find("source-stack-1").is_some(), "sources render as a SourceStack");
+    h.click("source-toggle-1");
+    assert!(h.rt.find("source-card-1").is_some(), "opening the stack shows the source card");
+    assert!(crate::assistant::messages(&h.rt.state.assistant)[1].sources_open);
+    h.click("source-toggle-1");
+    assert!(!crate::assistant::messages(&h.rt.state.assistant)[1].sources_open);
 
     h.click("insert-1");
     let content = h.body()["content"].as_array().cloned().unwrap_or_default();
@@ -551,6 +557,9 @@ fn an_assistant_turn_streams_its_stages_and_writes_into_the_document() {
                 == &json!({"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Tides"}]})),
         "{content:?}"
     );
+    let once = h.body();
+    h.click("insert-1");
+    assert_eq!(h.body(), once, "smart insert does not duplicate text already in the document");
     drop(dir);
 }
 
@@ -3578,6 +3587,9 @@ fn a_running_turn_draws_its_clock_and_orb_at_the_frame_time() {
         elements.iter().filter(|e| e.path.starts_with(&path)).count()
     };
     assert!(dots(&h) > 100, "the searching globe is drawn as the package's dots: {}", dots(&h));
+    assert!(h.rt.find("assistant-stop").is_some(), "Send morphs to Stop while the turn runs");
+    assert!(h.rt.find("assistant-send").is_none());
+    assert!(h.rt.find("assistant-pause").is_none(), "Pause is gone from the thought line");
     for _ in 0..90 {
         h.step(1.0 / 30.0);
     }
@@ -5256,5 +5268,124 @@ fn document_actions_show_only_on_document_pages_and_empty_pages_offer_one_way_fo
     }
     h.click("nav-trash");
     assert!(h.rt.find("new-doc").is_none(), "Trash has no document actions");
+    drop(dir);
+}
+
+const REWRITE_EVENTS: &str = concat!(
+    "event: stage\ndata: {\"step\": \"Writing the section\", \"took\": 0.25}\n\n",
+    "event: reply\ndata: {\"reply\": \"## Tides\\n\\nThe **band** follows the new route.\", \"task\": \"WRITE\", \"wroteDocument\": true, \"sources\": []}\n\n",
+);
+
+#[test]
+fn a_write_reply_renders_markdown_and_review_applies_the_edits_as_one_version() {
+    let dir = tempfile::tempdir().expect("temp dir");
+    let (_sidecar, _requests) =
+        fake_sidecar(dir.path(), &[("/chat/stream", "200 OK", "text/event-stream", REWRITE_EVENTS)]);
+    let mut h = Harness::new(dir.path(), false);
+    h.click("new-doc");
+    h.click("template-blank");
+    h.until("the document to open", editable);
+    h.rt.update(|app, tx| crate::editor::insert_markdown(app, "The band follows the old route.", tx));
+    let before_versions = h.rt.state.editor.as_ref().map(|e| e.versions.len()).unwrap_or_default();
+    h.rt.state.assistant.composer = rune::TextEdit::new("Rewrite this section");
+    h.click("assistant-send");
+    h.until("the turn to finish", |a| {
+        crate::assistant::messages(&a.assistant).last().is_some_and(|m| m.live == crate::assistant::Live::Done)
+    });
+    assert!(h.rt.find("reply-markdown-1").is_some(), "the reply is rendered as Markdown, not raw asterisks");
+    assert!(h.rt.find("reply-copy-1").is_some(), "the copy action row");
+    assert!(h.rt.find("rewrite-diff-1").is_some(), "the suggested edits card");
+    let (count, original) = {
+        let reply = crate::assistant::messages(&h.rt.state.assistant).last().cloned().expect("reply");
+        let original = reply.original.clone().expect("the draft before the write is kept");
+        (crate::diff::compare(&original, &reply.text).count, original)
+    };
+    assert!(original.contains("The band follows the old route."), "{original}");
+    assert!(count >= 1);
+    assert!(
+        serde_json::to_string(&h.body()).is_ok_and(|body| body.contains("old route")),
+        "nothing applied yet"
+    );
+    for _ in 0..count {
+        h.click("rewrite-accept-1");
+    }
+    assert!(h.rt.find("rewrite-undo-1").is_some(), "the completed card offers Undo");
+    let reply = crate::assistant::messages(&h.rt.state.assistant).last().cloned().expect("reply");
+    assert_eq!(reply.review.as_ref().map(|r| r.applied), Some(true));
+    let body = serde_json::to_string(&h.body()).expect("body json");
+    assert!(body.contains("Tides") && body.contains("new route."), "{body}");
+    let after_versions = h.rt.state.editor.as_ref().map(|e| e.versions.len()).unwrap_or_default();
+    assert!(after_versions >= before_versions + 1, "replacing the reviewed draft records a version");
+    h.click("rewrite-undo-1");
+    assert_eq!(
+        crate::assistant::messages(&h.rt.state.assistant).last().and_then(|m| m.review.as_ref()).map(|r| r.applied),
+        Some(true),
+        "undoing a decision keeps the document in step with the review"
+    );
+    drop(dir);
+}
+
+#[test]
+fn smart_insert_adds_only_blocks_missing_from_the_document() {
+    let dir = tempfile::tempdir().expect("temp dir");
+    let mut h = Harness::new(dir.path(), false);
+    h.click("new-doc");
+    h.click("template-blank");
+    h.until("the document to open", editable);
+    h.rt.update(|app, tx| crate::editor::insert_markdown(app, "## Intro\n\nExisting paragraph.", tx));
+    h.rt.update(|app, tx| {
+        crate::editor::smart_insert_markdown(
+            app,
+            "## Intro\n\nExisting paragraph.\n\n## Results\n\nFresh result.",
+            tx,
+        );
+    });
+    let body = serde_json::to_string(&h.body()).expect("body");
+    assert!(body.contains("Results") && body.contains("Fresh result."), "{body}");
+    assert_eq!(body.matches("Existing paragraph.").count(), 1, "existing text is not duplicated");
+    let once = h.body();
+    h.rt.update(|app, tx| {
+        let changed = crate::editor::smart_insert_markdown(app, "## Intro\n\nExisting paragraph.", tx);
+        assert!(!changed, "nothing new means no edit");
+    });
+    assert_eq!(h.body(), once);
+    drop(dir);
+}
+
+#[test]
+fn composer_ghost_complete_suggests_accepts_word_by_word_and_undoes() {
+    let dir = tempfile::tempdir().expect("temp dir");
+    let (_sidecar, request) = fake_sidecar(
+        dir.path(),
+        &[("/complete", "200 OK", "application/json", "{\"completion\": \"Hello world again\"}")],
+    );
+    let mut h = Harness::new(dir.path(), false);
+    h.rt.state.writing.completion_delay = 0.2;
+    h.click("new-doc");
+    h.click("template-blank");
+    h.until("the document to open", editable);
+    h.click("assistant-input");
+    h.type_text("Hello wo");
+    h.until("a composer suggestion after the pause", |a| a.assistant.ghost.is_some());
+    let asked = request.recv_timeout(std::time::Duration::from_secs(5)).expect("the sidecar was asked");
+    assert!(asked.starts_with("POST /complete") && asked.contains("Hello wo"), "{asked}");
+    assert!(h.rt.find("assistant-ghost").is_some());
+    assert_eq!(h.rt.state.assistant.ghost.as_ref().map(|g| g.suffix.as_str()), Some("rld again"));
+    h.key(Key::Right, Mods::default());
+    assert_eq!(h.rt.state.assistant.composer.text, "Hello world", "Right Arrow takes one word");
+    assert_eq!(h.rt.state.assistant.ghost.as_ref().map(|g| g.suffix.as_str()), Some(" again"));
+    h.key(Key::Tab, Mods::default());
+    assert_eq!(h.rt.state.assistant.composer.text, "Hello world again", "Tab takes the rest");
+    assert!(h.rt.state.assistant.ghost.is_none());
+    assert!(h.rt.find("assistant-ghost-undo").is_some());
+    h.primary('z');
+    assert_eq!(h.rt.state.assistant.composer.text, "Hello wo", "Ctrl/Cmd+Z reverts the completion");
+    assert_eq!(
+        h.rt.state.assistant.ghost.as_ref().map(|g| g.suffix.as_str()),
+        Some("rld again"),
+        "the suggestion comes back after undo"
+    );
+    h.key(Key::Escape, Mods::default());
+    assert!(h.rt.state.assistant.ghost.is_none(), "Escape dismisses it");
     drop(dir);
 }

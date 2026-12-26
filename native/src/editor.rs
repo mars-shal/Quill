@@ -13,6 +13,7 @@ use crate::app::{App, Screen};
 use crate::assistant;
 use crate::doc::flow::{self, Kind, Outcome, Piece, Segment};
 use crate::doc::{QuillDoc, html};
+use crate::ghost;
 use crate::readonly;
 use crate::theme::Theme;
 use crate::ui;
@@ -113,6 +114,8 @@ pub struct Editor {
     pub mode: Mode,
     /// The suggestion shown at a caret, until Tab takes it or anything moves.
     pub ghost: Option<Ghost>,
+    /// The accepted suggestion, until an edit makes the Undo hint stale.
+    pub ghost_undo: Option<GhostUndo>,
     /// This document's version history, newest first.
     pub versions: Vec<crate::versions::Version>,
     /// This document's comment threads, newest first.
@@ -200,6 +203,13 @@ pub struct Ghost {
     pub text: String,
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct GhostUndo {
+    pub index: usize,
+    pub before: String,
+    pub after: String,
+}
+
 pub fn client_id() -> &'static str {
     static ID: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     ID.get_or_init(|| {
@@ -255,6 +265,7 @@ pub fn open(app: &mut App, id: String) {
         font_menu: None,
         mode: Mode::Editing,
         ghost: None,
+        ghost_undo: None,
         mention: None,
         completion_wanted: false,
         completion_due: None,
@@ -1521,6 +1532,7 @@ fn after_edit(app: &mut App, index: usize, tx: &mut Tx) {
         return;
     }
     ed.ghost = None;
+    ed.ghost_undo = None;
     ed.completion_wanted = true;
     let kept = pieces.get(index).and_then(|p| match p {
         PieceView::Flow { edit, .. } if edit.focused => Some(edit.range()),
@@ -2781,22 +2793,44 @@ fn seg_key(app: &mut App, index: usize, ev: &KeyEvent, tx: &mut Tx) -> bool {
         }
         return true;
     }
+    let ghost_at_caret = app.editor.as_ref().is_some_and(|ed| {
+        ed.ghost.as_ref().filter(|g| g.index == index).is_some_and(|g| match &ed.body {
+            Body::Editable { pieces, .. } => matches!(
+                pieces.get(index),
+                Some(PieceView::Flow { edit, .. }) if edit.range() == (g.caret, g.caret)
+            ),
+            _ => false,
+        })
+    });
+    if plain {
+        if ev.key == Key::Escape {
+            let dismissed = app.editor.as_mut().is_some_and(|ed| {
+                let here = ed.ghost.as_ref().is_some_and(|g| g.index == index);
+                if here {
+                    ed.ghost = None;
+                }
+                here
+            });
+            if dismissed {
+                return true;
+            }
+        }
+        if ghost_at_caret {
+            match ev.key {
+                Key::Tab => {
+                    accept_editor_ghost(app, index, tx, false);
+                    return true;
+                }
+                Key::Right => {
+                    accept_editor_ghost(app, index, tx, true);
+                    return true;
+                }
+                _ => {}
+            }
+        }
+    }
     if arrows::in_run(app, index, ev, tx) {
         return true;
-    }
-    if matches!(ev.key, Key::Tab | Key::Escape) && !ev.mods.shift && !ev.mods.cmd && !ev.mods.ctrl {
-        let ghost = app.editor.as_mut().and_then(|ed| ed.ghost.take());
-        if let Some(ghost) = ghost.filter(|g| g.index == index) {
-            if ev.key == Key::Tab
-                && let Some(Editor { body: Body::Editable { pieces, .. }, .. }) = app.editor.as_mut()
-                && let Some(PieceView::Flow { edit, .. }) = pieces.get_mut(index)
-                && edit.range() == (ghost.caret, ghost.caret)
-            {
-                edit.insert(&ghost.text);
-                after_edit(app, index, tx);
-            }
-            return true;
-        }
     }
     if ev.key == Key::Escape && app.zen.is_some() {
         app.toggle_zen();
@@ -2833,6 +2867,10 @@ fn completion_tick(app: &mut App, now: f64, tx: &mut Tx) {
         (ed.completion_wanted, ed.completion_due) = (false, None);
         return;
     }
+    if ed.ghost.is_some() {
+        (ed.completion_wanted, ed.completion_due) = (false, None);
+        return;
+    }
     if std::mem::take(&mut ed.completion_wanted) {
         ed.completion_due = Some(now + delay);
     }
@@ -2857,8 +2895,62 @@ pub fn suggest_completion(app: &mut App) {
     }
 }
 
+/// Takes the whole GhostComplete suggestion, or just its next word, into the run.
+/// A word acceptance keeps the remaining suffix as a new ghost at the new caret.
+fn accept_editor_ghost(app: &mut App, index: usize, tx: &mut Tx, one: bool) {
+    let Some(ghost) = app.editor.as_mut().and_then(|ed| {
+        let here = ed.ghost.as_ref().is_some_and(|g| g.index == index);
+        if here { ed.ghost.take() } else { None }
+    }) else {
+        return;
+    };
+    let Some(ed) = app.editor.as_mut() else { return };
+    let Body::Editable { pieces, .. } = &mut ed.body else { return };
+    let Some(PieceView::Flow { edit, .. }) = pieces.get_mut(index) else {
+        ed.ghost = Some(ghost);
+        return;
+    };
+    if edit.range() != (ghost.caret, ghost.caret) {
+        return;
+    }
+    let part = if one { ghost::word(&ghost.text).to_string() } else { ghost.text.clone() };
+    if part.is_empty() {
+        return;
+    }
+    let before = edit.text.clone();
+    let prior_before = ed
+        .ghost_undo
+        .take()
+        .filter(|u| u.index == index && u.after == before)
+        .map_or(before, |u| u.before);
+    edit.insert(&part);
+    let expected = edit.text.clone();
+    let caret = edit.range().0;
+    let rest = ghost.text.get(part.len()..).unwrap_or_default().to_string();
+    after_edit(app, index, tx);
+    let Some(ed) = app.editor.as_mut() else { return };
+    let text_ok = match &ed.body {
+        Body::Editable { pieces, .. } => {
+            matches!(pieces.get(index), Some(PieceView::Flow { edit, .. }) if edit.text == expected)
+        }
+        _ => false,
+    };
+    if !text_ok {
+        return;
+    }
+    ed.completion_wanted = false;
+    ed.completion_due = None;
+    ed.ghost = if one && !rest.is_empty() { Some(Ghost { index, caret, text: rest }) } else { None };
+    ed.ghost_undo = Some(GhostUndo { index, before: prior_before, after: expected });
+}
+
 fn request_completion(app: &mut App, now: f64, manual: bool) {
     let Some(ed) = app.editor.as_mut() else { return };
+    if ed.ghost.is_some() && !manual {
+        ed.completion_wanted = false;
+        ed.completion_due = None;
+        return;
+    }
     ed.last_completion = now;
     let Some(index) = ed.focused_flow() else { return };
     let Body::Editable { pieces, .. } = &ed.body else { return };
@@ -3040,6 +3132,59 @@ pub fn insert_markdown(app: &mut App, markdown: &str, tx: &mut Tx) {
     ed.mark_dirty(tx);
 }
 
+/// Smart insert: compares the reply with the open document and inserts only the
+/// blocks that are not already there, so a rewritten draft is not duplicated.
+/// Returns whether the document changed.
+pub fn smart_insert_markdown(app: &mut App, source: &str, tx: &mut Tx) -> bool {
+    let current = markdown(app);
+    let current_trim = current.trim();
+    let source_trim = source.trim();
+    if current_trim.is_empty() {
+        insert_markdown(app, source, tx);
+        return true;
+    }
+    let normalized = |s: &str| s.split_whitespace().collect::<Vec<_>>().join(" ");
+    if normalized(current_trim) == normalized(source_trim) {
+        app.toast("Already in the document.", false);
+        return false;
+    }
+    // A reply that continues the document verbatim only needs its new tail.
+    if let Some(rest) = source_trim.strip_prefix(current_trim) {
+        let rest = rest.trim_start_matches(['\n', '\r', ' ', '\t']);
+        if !rest.trim().is_empty() {
+            insert_markdown(app, rest, tx);
+            return true;
+        }
+    }
+    let cur_norm = current.replace("\r\n", "\n").replace('\r', "\n");
+    let src_norm = source.replace("\r\n", "\n").replace('\r', "\n");
+    let cur_flat = normalized(&cur_norm);
+    let mut seen: HashSet<String> = cur_norm
+        .split("\n\n")
+        .map(normalized)
+        .filter(|block| !block.is_empty())
+        .collect();
+    let mut missing: Vec<String> = Vec::new();
+    for block in src_norm.split("\n\n") {
+        let clean = block.trim();
+        if clean.is_empty() {
+            continue;
+        }
+        let flat = normalized(clean);
+        if flat.is_empty() || seen.contains(&flat) || cur_flat.contains(&flat) {
+            continue;
+        }
+        seen.insert(flat);
+        missing.push(clean.to_string());
+    }
+    if missing.is_empty() {
+        app.toast("Nothing new to insert — the document already has this text.", false);
+        return false;
+    }
+    insert_markdown(app, &missing.join("\n\n"), tx);
+    true
+}
+
 pub fn replace_body(app: &mut App, body: &serde_json::Value, tx: &mut Tx) {
     record_now(app, true);
     let Some(ed) = app.editor.as_mut() else { return };
@@ -3176,6 +3321,7 @@ fn document_history(app: &mut App, index: usize, back: bool, tx: &mut Tx) {
         edit.focused = true;
     }
     ed.ghost = None;
+    ed.ghost_undo = None;
     ed.mention = None;
     ed.words = count_words(ydoc);
     ed.mark_dirty(tx);
@@ -3323,43 +3469,30 @@ fn topbar(app: &App, ed: &Editor) -> El {
     if app.writing.word_count && !compact {
         bar = bar.child(text(format!("{} words", ed.words)).key("word-count").font(ui::SMALL).color(t.text3).pl(8.0));
     }
-    if tight {
-        bar.child(ui::icon_toggle(
-            t,
-            "toggle-zen",
-            &crate::icons::ARROWS_OUT,
-            "Zen mode (press Escape to leave)",
-            app.zen.is_some(),
-            zen,
-        ))
-        .child(ui::icon_toggle(
-            t,
-            "toggle-sections",
-            &crate::icons::SIDEBAR,
-            "Show sections (Ctrl+\\)",
-            app.show_sections,
-            sections,
-        ))
-        .child(ui::icon_toggle(
-            t,
-            "toggle-assistant",
-            &crate::icons::SPARKLE,
-            "Show the assistant (Ctrl+J)",
-            app.show_assistant,
-            assistant,
-        ))
-    } else {
-        bar.child(ui::toggle(t, "toggle-zen", "Zen", "Zen mode (press Escape to leave)", app.zen.is_some(), zen))
-            .child(ui::toggle(t, "toggle-sections", "Sections", "Show sections (Ctrl+\\)", app.show_sections, sections))
-            .child(ui::toggle(
-                t,
-                "toggle-assistant",
-                "Assistant",
-                "Show the assistant (Ctrl+J)",
-                app.show_assistant,
-                assistant,
-            ))
-    }
+    bar.child(ui::icon_toggle(
+        t,
+        "toggle-zen",
+        &crate::icons::ARROWS_OUT,
+        "Zen mode (press Escape to leave)",
+        app.zen.is_some(),
+        zen,
+    ))
+    .child(ui::icon_toggle(
+        t,
+        "toggle-sections",
+        &crate::icons::SIDEBAR,
+        "Show sections (Ctrl+\\)",
+        app.show_sections,
+        sections,
+    ))
+    .child(ui::icon_toggle(
+        t,
+        "toggle-assistant",
+        &crate::icons::SPARKLE,
+        "Show the assistant (Ctrl+J)",
+        app.show_assistant,
+        assistant,
+    ))
 }
 
 fn sections(app: &App, ed: &Editor) -> El {
@@ -3474,6 +3607,7 @@ fn page(app: &App, ed: &Editor) -> El {
                             inline_formulas(t, prose, edit, &app.images),
                             span_styles(seg),
                             spell,
+                            ed.ghost_undo.as_ref().is_some_and(|u| u.index == i && edit.text == u.after),
                         ),
                     ),
                     PieceView::Table { rows, .. } => table_grid(t, prose, i, rows, spell),
@@ -3561,6 +3695,7 @@ type Inline<'a> = (
     std::collections::HashMap<String, rune::InlineImage>,
     Vec<rune::SpanStyle>,
     bool,
+    bool,
 );
 
 /// Each line's alignment from its paragraph's `textAlign` and the space above it, as the
@@ -3589,7 +3724,7 @@ fn segment_view(
     (seg, edit): (&Segment, &TextEdit),
     (spans, marks): (&[Span], Vec<rune::TextHighlight>),
     only_empty: bool,
-    (ghost, mention, formulas, styles, spell): Inline<'_>,
+    (_ghost, mention, formulas, styles, spell, show_undo): Inline<'_>,
 ) -> El {
     let style = rune::edit::RichStyle {
         link: t.link(),
@@ -3660,16 +3795,61 @@ fn segment_view(
             pick_mention,
         ));
     }
-    if let Some(suggestion) = ghost {
-        piece = piece.child(
-            row()
-                .key("ghost-text")
-                .gap(8.0)
-                .child(text(suggestion.trim_start().to_string()).font(prose).color(t.text3).wrap().grow(1.0))
-                .child(text("Tab").font(ui::SMALL).color(t.text3).px(6.0).radius(3.0).border(1.0, t.border)),
-        );
+    if show_undo && !_ghost.is_some() {
+        piece = piece.child(crate::ghost::accepted(t, "ghost-undo", move |app, tx| {
+            document_history(app, index, true, tx);
+        }));
     }
     piece
+}
+
+/// Draws the document's GhostComplete suggestion inline at the caret, in the
+/// document's own reading face but dimmed, with a compact floating Tab/Word pill.
+fn push_editor_ghost(app: &App, cx: &mut Cx<App>, layer: &mut Vec<El>) {
+    let Some(ghost) = app.editor.as_ref().and_then(|ed| ed.ghost.as_ref()) else { return };
+    if ghost.text.trim().is_empty() {
+        return;
+    }
+    let key = format!("seg-{}", ghost.index);
+    let Some(caret) = cx.caret(&key) else { return };
+    let field = cx.window_layout(&key);
+    let t = &app.theme;
+    let prose = ui::prose(app.writing.reading);
+    let [x, y, w, h] = caret;
+    let left = x + w.max(1.0);
+    let field_right = field.map_or(left + 360.0, |f| f[0] + f[2] - 6.0);
+    let available = (field_right - left).max(80.0);
+    let pill_width = 178.0_f32;
+    let inline = available >= pill_width + 90.0;
+    let ghost_width = if inline { (available - pill_width - 8.0).max(80.0) } else { available };
+    let suggestion = ghost.text.clone();
+    let index = ghost.index;
+    layer.push(
+        text(suggestion.clone())
+            .key("ghost-text")
+            .font(prose)
+            .color(t.text3.alpha(0.78))
+            .w(ghost_width)
+            .wrap()
+            .inert()
+            .absolute(left, y),
+    );
+    let px = (field_right - pill_width).max(left);
+    let py = if inline { y - 1.0 } else { y + h + 2.0 };
+    let hints = crate::ghost::hints(
+        t,
+        "ghost-text",
+        move |app, tx| accept_editor_ghost(app, index, tx, false),
+        move |app, tx| accept_editor_ghost(app, index, tx, true),
+        move |app, _| {
+            if let Some(ed) = app.editor.as_mut()
+                && ed.ghost.as_ref().is_some_and(|g| g.index == index)
+            {
+                ed.ghost = None;
+            }
+        },
+    );
+    layer.push(crate::ghost::hints_pill(t, hints).key("ghost-hints").absolute(px, py));
 }
 
 /// What the open document shows beside the assistant.
@@ -3706,18 +3886,13 @@ fn view_switch(app: &App) -> El {
         (DocView::Notes, "notes", "Notes", &crate::icons::BOOK),
     ];
     let reviewing = app.collab.session.is_some() || app.doc_view == DocView::Review;
-    let compact = app.width < 1100.0;
     let segments: Vec<El> = options
         .into_iter()
         .chain(reviewing.then_some((DocView::Review, "review", "Review", &crate::icons::DIFF)))
         .map(|(v, id, name, icon)| {
             let key = format!("doc-view-{id}");
             let on = app.doc_view == v;
-            if compact {
-                ui::icon_segment(t, "doc-view", &key, icon, name, on, move |app, _| show(app, v))
-            } else {
-                ui::segment(t, "doc-view", &key, name, on, move |app, _| show(app, v))
-            }
+            ui::icon_segment(t, "doc-view", &key, icon, name, on, move |app, _| show(app, v))
         })
         .collect();
     ui::segmented(t, "doc-view", "Document view", segments)
@@ -3791,5 +3966,6 @@ pub fn view(app: &App, cx: &mut Cx<App>, layer: &mut Vec<El>) -> El {
         editor = editor.child(topbar(app, ed)).child(menu_bar(app, ed, layer)).child(toolbar(app, ed, layer));
     }
     layer.extend(crate::collab::caret_tag(app));
+    push_editor_ghost(app, cx, layer);
     editor.child(middle)
 }

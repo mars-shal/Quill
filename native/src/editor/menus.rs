@@ -165,14 +165,17 @@ pub fn bar(app: &App, ed: &Editor, layer: &mut Vec<El>) -> El {
         .menu(MenubarMenu::new("Tools", tools()))
         .menu(MenubarMenu::new("Help", help()))
         .build(&Kit::neutral(app.theme.dark), layer);
-    let modes = row().key("editor-mode-switch").role("group").label("Editing mode").gap(2.0).children(
+    let modes = ui::segmented(
+        t,
+        "editor-mode-switch",
+        "Editing mode",
         [
-            ("mode-editing", "Editing", Mode::Editing),
-            ("mode-suggesting", "Suggesting", Mode::Suggesting),
-            ("mode-viewing", "Viewing", Mode::Viewing),
+            ("mode-editing", "Editing mode", &crate::icons::PEN, Mode::Editing),
+            ("mode-suggesting", "Suggesting mode", &crate::icons::WAND, Mode::Suggesting),
+            ("mode-viewing", "Viewing mode", &crate::icons::EYE, Mode::Viewing),
         ]
-        .map(|(key, label, mode)| {
-            ui::toggle(t, key, label, &format!("{label} mode"), ed.mode == mode, move |app, _| set_mode(app, mode))
+        .map(|(key, help, icon, mode)| {
+            ui::icon_segment(t, "editor-mode", key, icon, help, ed.mode == mode, move |app, _| set_mode(app, mode))
         }),
     );
     let mut bar = row()

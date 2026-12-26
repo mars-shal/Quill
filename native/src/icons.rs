@@ -139,3 +139,16 @@ pub static SEARCH: rune::Icon = rune::Icon::svg(
     "kahku:search",
     r#"<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>"#,
 );
+
+glyph!(COPY, "copy", r#"<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>"#);
+glyph!(UNDO, "undo", r#"<path d="M9 7 5 11l4 4"/><path d="M5 11h8a6 6 0 0 1 6 6v1"/>"#);
+glyph!(STOP, "stop", r#"<rect x="6.5" y="6.5" width="11" height="11" rx="1.8" fill="currentColor" stroke="none"/>"#);
+glyph!(EYE, "eye", r#"<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>"#);
+glyph!(WAND, "wand", r#"<path d="m4 20 11-11M14 4l1 2.5L17.5 8 15 9l-1 2.5L13 9l-2.5-1L13 6z"/><path d="M19 14v4M17 16h4"/>"#);
+glyph!(CARET_UP, "caret-up", r#"<path d="m6 15 6-6 6 6"/>"#);
+glyph!(ARROW_UP_RIGHT, "arrow-up-right", r#"<path d="M7 17 17 7M8 7h9v9"/>"#);
+glyph!(
+    MIC,
+    "microphone",
+    r#"<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>"#
+);

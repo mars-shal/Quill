@@ -1,0 +1,534 @@
+{
+  "generated_at": "2026-12-25T15:23:01+0100",
+  "host": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.14.3",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "cpu_affinity": [
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "embeddings": {
+    "cold_model_load_plus_first_embed_ms": 1208.29,
+    "batches": {
+      "1": {
+        "runs_ms": [
+          13.592,
+          8.858,
+          8.454,
+          18.448
+        ],
+        "median_ms": 11.225,
+        "min_ms": 8.454,
+        "mean_ms": 12.338,
+        "max_ms": 18.448,
+        "texts": 1,
+        "texts_per_sec": 89.09,
+        "texts_per_sec_best": 118.29
+      },
+      "4": {
+        "runs_ms": [
+          28.189,
+          28.244,
+          39.154,
+          36.787
+        ],
+        "median_ms": 32.515,
+        "min_ms": 28.189,
+        "mean_ms": 33.094,
+        "max_ms": 39.154,
+        "texts": 4,
+        "texts_per_sec": 123.02,
+        "texts_per_sec_best": 141.9
+      },
+      "8": {
+        "runs_ms": [
+          48.791,
+          53.764,
+          61.258,
+          67.55
+        ],
+        "median_ms": 57.511,
+        "min_ms": 48.791,
+        "mean_ms": 57.841,
+        "max_ms": 67.55,
+        "texts": 8,
+        "texts_per_sec": 139.1,
+        "texts_per_sec_best": 163.96
+      },
+      "16": {
+        "runs_ms": [
+          115.005,
+          124.657,
+          117.746,
+          154.562
+        ],
+        "median_ms": 121.201,
+        "min_ms": 115.005,
+        "mean_ms": 127.992,
+        "max_ms": 154.562,
+        "texts": 16,
+        "texts_per_sec": 132.01,
+        "texts_per_sec_best": 139.12
+      },
+      "32": {
+        "runs_ms": [
+          380.725,
+          279.648,
+          263.577,
+          212.547
+        ],
+        "median_ms": 271.613,
+        "min_ms": 212.547,
+        "mean_ms": 284.124,
+        "max_ms": 380.725,
+        "texts": 32,
+        "texts_per_sec": 117.81,
+        "texts_per_sec_best": 150.55
+      },
+      "64": {
+        "runs_ms": [
+          462.73,
+          510.627,
+          500.679,
+          444.491
+        ],
+        "median_ms": 481.704,
+        "min_ms": 444.491,
+        "mean_ms": 479.632,
+        "max_ms": 510.627,
+        "texts": 64,
+        "texts_per_sec": 132.86,
+        "texts_per_sec_best": 143.98
+      }
+    },
+    "embedding_32_single_ms": {
+      "runs_ms": [
+        348.876,
+        358.358,
+        406.452,
+        409.826
+      ],
+      "median_ms": 382.405,
+      "min_ms": 348.876,
+      "mean_ms": 380.878,
+      "max_ms": 409.826,
+      "texts": 32
+    },
+    "embedding_32_batch_ms": {
+      "runs_ms": [
+        380.725,
+        279.648,
+        263.577,
+        212.547
+      ],
+      "median_ms": 271.613,
+      "min_ms": 212.547,
+      "mean_ms": 284.124,
+      "max_ms": 380.725,
+      "texts": 32,
+      "texts_per_sec": 117.81,
+      "texts_per_sec_best": 150.55
+    },
+    "batch_32_speedup": 1.64
+  },
+  "chunking": {
+    "runs_ms": [
+      47.483,
+      46.325,
+      47.76,
+      52.258,
+      54.81,
+      50.197,
+      52.154
+    ],
+    "median_ms": 50.197,
+    "min_ms": 46.325,
+    "mean_ms": 50.141,
+    "max_ms": 54.81,
+    "cpu_min_ms": 49.534,
+    "cpu_median_ms": 51.56,
+    "sources": 20,
+    "passages": 20,
+    "chars": 68540
+  },
+  "document_parser": {
+    "runs_ms": [
+      42.671,
+      41.521,
+      42.084
+    ],
+    "median_ms": 42.084,
+    "min_ms": 41.521,
+    "mean_ms": 42.092,
+    "max_ms": 42.671,
+    "cpu_min_ms": 63.552,
+    "cpu_median_ms": 173.487,
+    "parser_init_ms": 144.48,
+    "input_chars": 16989,
+    "sections_parsed": 13
+  },
+  "claim_audit": {
+    "runs_ms": [
+      349.608,
+      346.175
+    ],
+    "median_ms": 347.892,
+    "min_ms": 346.175,
+    "mean_ms": 347.892,
+    "max_ms": 349.608,
+    "cpu_min_ms": 1930.357,
+    "cpu_median_ms": 1932.41,
+    "claims": 8,
+    "passages": 8,
+    "consensus": 0,
+    "single_source": 8,
+    "unsupported": 0
+  },
+  "plagiarism_check": {
+    "runs_ms": [
+      548.417,
+      404.734
+    ],
+    "median_ms": 476.576,
+    "min_ms": 404.734,
+    "mean_ms": 476.576,
+    "max_ms": 548.417,
+    "cpu_min_ms": 2058.671,
+    "cpu_median_ms": 2340.505,
+    "paragraphs": 14,
+    "words": 394,
+    "near_duplicates": 13
+  },
+  "writing_stubbed_llm": {
+    "planner": {
+      "runs_ms": [
+        0.46,
+        0.206,
+        0.201,
+        0.179,
+        0.169,
+        0.179,
+        0.17,
+        0.177,
+        0.236,
+        0.207,
+        0.25,
+        0.157,
+        0.139,
+        0.135,
+        0.146,
+        0.135,
+        0.131,
+        0.135,
+        0.131,
+        0.131
+      ],
+      "median_ms": 0.169,
+      "min_ms": 0.131,
+      "mean_ms": 0.184,
+      "max_ms": 0.46,
+      "cpu_min_ms": 0.132,
+      "cpu_median_ms": 0.176
+    },
+    "planner_sections": 6,
+    "writer": {
+      "runs_ms": [
+        1164.048,
+        941.705,
+        708.767
+      ],
+      "median_ms": 941.705,
+      "min_ms": 708.767,
+      "mean_ms": 938.174,
+      "max_ms": 1164.048,
+      "cpu_min_ms": 3496.725,
+      "cpu_median_ms": 4694.204
+    },
+    "draft_words": 163,
+    "gate_written": 6,
+    "gate_placeholder": 0
+  },
+  "native": {
+    "binaries": {
+      "release": {
+        "size_mb": 122.7,
+        "location": "native/target/release/quill-native"
+      },
+      "debug": {
+        "size_mb": 189.8,
+        "location": "native/target/debug/quill-native"
+      },
+      "appimage": {
+        "size_mb": 327.3,
+        "location": "installed desktop AppImage"
+      }
+    },
+    "version": {
+      "release": {
+        "runs_ms": [
+          15.782,
+          17.651,
+          16.039,
+          12.42,
+          16.01,
+          17.931,
+          17.023
+        ],
+        "median_ms": 16.039,
+        "min_ms": 12.42,
+        "mean_ms": 16.122,
+        "max_ms": 17.931
+      },
+      "debug": {
+        "runs_ms": [
+          19.843,
+          19.274,
+          16.086,
+          16.36,
+          20.199,
+          33.155,
+          17.633
+        ],
+        "median_ms": 19.274,
+        "min_ms": 16.086,
+        "mean_ms": 20.364,
+        "max_ms": 33.155
+      },
+      "appimage": {
+        "runs_ms": [
+          114.812,
+          120.418,
+          164.916,
+          114.342,
+          116.439,
+          216.787,
+          169.231
+        ],
+        "median_ms": 120.418,
+        "min_ms": 114.342,
+        "mean_ms": 145.278,
+        "max_ms": 216.787
+      }
+    },
+    "headless_snapshot": {
+      "debug": {
+        "runs_ms": [
+          3104.111,
+          1880.188,
+          2554.96
+        ],
+        "median_ms": 2554.96,
+        "min_ms": 1880.188,
+        "mean_ms": 2513.086,
+        "max_ms": 3104.111
+      }
+    }
+  },
+  "python_tests": {
+    "source_log": "artifacts/benchmarks/2026-12-25/python-tests.log",
+    "suite_count": 32,
+    "checks_total": 1004,
+    "checks_passed": 1004,
+    "all_exit_zero": true,
+    "suites": [
+      {
+        "file": "tests/test_aidetect.py",
+        "checks": 19,
+        "passed": 19,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_chat_routing.py",
+        "checks": 34,
+        "passed": 34,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_claim_audit_eval.py",
+        "checks": 3,
+        "passed": 3,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_claim_audit.py",
+        "checks": 13,
+        "passed": 13,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_concept.py",
+        "checks": 25,
+        "passed": 25,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_convex_config.py",
+        "checks": 4,
+        "passed": 4,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_document_search.py",
+        "checks": 26,
+        "passed": 26,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_dorking.py",
+        "checks": 10,
+        "passed": 10,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_drift.py",
+        "checks": 71,
+        "passed": 71,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_gap_merge.py",
+        "checks": 14,
+        "passed": 14,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_generation_ledger.py",
+        "checks": 38,
+        "passed": 38,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_ocr_integration.py",
+        "checks": 3,
+        "passed": 3,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_ocr.py",
+        "checks": 7,
+        "passed": 7,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_passages.py",
+        "checks": 12,
+        "passed": 12,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_pause_resume.py",
+        "checks": 25,
+        "passed": 25,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_pdf_evidence.py",
+        "checks": 21,
+        "passed": 21,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_pipeline_flags.py",
+        "checks": 15,
+        "passed": 15,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_plagiarism.py",
+        "checks": 10,
+        "passed": 10,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_provider_wiring.py",
+        "checks": 5,
+        "passed": 5,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_readability.py",
+        "checks": 5,
+        "passed": 5,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_readability_repair.py",
+        "checks": 11,
+        "passed": 11,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_reference_quality.py",
+        "checks": 28,
+        "passed": 28,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_references.py",
+        "checks": 26,
+        "passed": 26,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_regressions.py",
+        "checks": 153,
+        "passed": 153,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_safety.py",
+        "checks": 47,
+        "passed": 47,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_searxng.py",
+        "checks": 276,
+        "passed": 276,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_structure.py",
+        "checks": 8,
+        "passed": 8,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_style.py",
+        "checks": 12,
+        "passed": 12,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_template_format.py",
+        "checks": 19,
+        "passed": 19,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_transcribe.py",
+        "checks": 8,
+        "passed": 8,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_write_structure.py",
+        "checks": 17,
+        "passed": 17,
+        "exit": 0
+      },
+      {
+        "file": "tests/test_writing.py",
+        "checks": 39,
+        "passed": 39,
+        "exit": 0
+      }
+    ]
+  },
+  "elapsed_s": 28.22
+}

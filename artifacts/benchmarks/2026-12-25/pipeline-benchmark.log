@@ -1,0 +1,43 @@
+== embedding benchmark ==
+== chunking / parser ==
+[INIT] Initialising DocumentParser...
+[INIT] DocumentParser dependencies loaded.
+[NORM] Normalising document markdown (fence-aware, clean escapes)...
+[NORM] Normalisation done. Paragraphs: 301 -> 301
+[STAGE 2] Building heading tree with synchronized content pairing...
+[STAGE 2.5] Skipped (llm_restructuring=False): deterministic tree only
+[FINISH] Tree built (not persisted): 13 root sections
+
+[NORM] Normalising document markdown (fence-aware, clean escapes)...
+[NORM] Normalisation done. Paragraphs: 301 -> 301
+[STAGE 2] Building heading tree with synchronized content pairing...
+[STAGE 2.5] Skipped (llm_restructuring=False): deterministic tree only
+[FINISH] Tree built (not persisted): 13 root sections
+
+[NORM] Normalising document markdown (fence-aware, clean escapes)...
+[NORM] Normalisation done. Paragraphs: 301 -> 301
+[STAGE 2] Building heading tree with synchronized content pairing...
+[STAGE 2.5] Skipped (llm_restructuring=False): deterministic tree only
+[FINISH] Tree built (not persisted): 13 root sections
+
+[NORM] Normalising document markdown (fence-aware, clean escapes)...
+[NORM] Normalisation done. Paragraphs: 301 -> 301
+[STAGE 2] Building heading tree with synchronized content pairing...
+[STAGE 2.5] Skipped (llm_restructuring=False): deterministic tree only
+[FINISH] Tree built (not persisted): 13 root sections
+
+== pipeline stages ==
+== native speed ==
+wrote /home/marshall/Documents/projects/InProgress/Quill_New/artifacts/benchmarks/2026-12-25/results.json
+{
+  "cold_embed_ms": 1208.29,
+  "batch_32_speedup": 1.64,
+  "chunking_ms": 50.197,
+  "parser_ms": 42.084,
+  "claim_audit_ms": 347.892,
+  "plagiarism_ms": 476.576,
+  "writer_ms": 941.705,
+  "native_version_release_ms": 16.039,
+  "native_snapshot_debug_ms": 2554.96,
+  "python_checks": "1004/1004"
+}

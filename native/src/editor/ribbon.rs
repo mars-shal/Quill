@@ -556,10 +556,12 @@ pub(super) fn toolbar(app: &App, ed: &Editor, layer: &mut Vec<El>) -> El {
         .key("format-toolbar")
         .role("toolbar")
         .label("Formatting")
-        .w_full()
+        .w_fit()
+        .min_w_frac(1.0)
         .h(40.0)
         .px(16.0)
         .center_y()
+        .justify_center()
         .border_sides([0.0, 0.0, 1.0, 0.0], t.border)
         .child(styles)
         .child(divider(t))
@@ -579,11 +581,13 @@ pub(super) fn toolbar(app: &App, ed: &Editor, layer: &mut Vec<El>) -> El {
         .key("table-tools")
         .role("toolbar")
         .label("Table")
-        .w_full()
+        .w_fit()
+        .min_w_frac(1.0)
         .h(36.0)
         .px(16.0)
         .gap(2.0)
         .center_y()
+        .justify_center()
         .border_sides([0.0, 0.0, 1.0, 0.0], t.border)
         .child(text("Table").font(ui::SMALL).color(t.text2))
         .child(el().w(8.0))
@@ -607,5 +611,6 @@ pub(super) fn toolbar(app: &App, ed: &Editor, layer: &mut Vec<El>) -> El {
         ),
         None => tools,
     };
+    let tools = row().key("table-tools-scroll").w_full().scroll_x().scroll_edge_fade(16.0).child(tools);
     col().w_full().child(toolbar).child(tools)
 }

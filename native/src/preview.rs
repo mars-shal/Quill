@@ -63,9 +63,112 @@ fn words_of(node: &Value) -> String {
     }
 }
 
+/// Inline text with the marks ProseMirror stores (`bold`, `italic`, `code`, links,
+/// highlights and underlines) as Rune [`Span`](rune::Span)s.
+fn inline_into(t: &Theme, node: &Value, out: &mut String, spans: &mut Vec<rune::Span>) {
+    match node["type"].as_str().unwrap_or_default() {
+        "text" => {
+            let text = node["text"].as_str().unwrap_or_default();
+            let start = out.len();
+            out.push_str(text);
+            let end = out.len();
+            if end == start {
+                return;
+            }
+            let mut span = rune::Span::new(start, end);
+            let mut styled = false;
+            for mark in node["marks"].as_array().into_iter().flatten() {
+                match mark["type"].as_str().unwrap_or_default() {
+                    "bold" => {
+                        span.weight = Some(700.0);
+                        styled = true;
+                    }
+                    "italic" => {
+                        span.italic = true;
+                        styled = true;
+                    }
+                    "code" => {
+                        span.mono = true;
+                        span.bg = Some(t.hover);
+                        span.bg_pad = 3.0;
+                        styled = true;
+                    }
+                    "link" => {
+                        span.color = Some(t.link());
+                        span.underline = Some(t.link());
+                        styled = true;
+                    }
+                    "underline" => {
+                        span.underline = Some(t.text1);
+                        styled = true;
+                    }
+                    "highlight" => {
+                        let color = mark["attrs"]["color"].as_str().and_then(crate::theme::css).unwrap_or(t.highlight_bg);
+                        span.bg = Some(color);
+                        span.bg_pad = ui::MARK_PAD;
+                        styled = true;
+                    }
+                    "strike" => {
+                        span.color = Some(t.text3);
+                        styled = true;
+                    }
+                    _ => {}
+                }
+            }
+            if styled {
+                spans.push(span);
+            }
+        }
+        "hardBreak" => out.push('\n'),
+        "inlineMath" => {
+            out.push('$');
+            out.push_str(node["attrs"]["latex"].as_str().unwrap_or_default());
+            out.push('$');
+        }
+        "mention" => {
+            let attrs = &node["attrs"];
+            let label = format!("@{}", attrs["label"].as_str().or(attrs["id"].as_str()).unwrap_or_default());
+            let start = out.len();
+            out.push_str(&label);
+            let end = out.len();
+            if end > start {
+                let mut span = rune::Span::new(start, end);
+                span.color = Some(t.text2);
+                span.weight = Some(500.0);
+                spans.push(span);
+            }
+        }
+        "image" => {
+            let alt = node["attrs"]["alt"].as_str().filter(|a| !a.is_empty()).unwrap_or("image");
+            let label = format!("[{alt}]");
+            let start = out.len();
+            out.push_str(&label);
+            let end = out.len();
+            if end > start {
+                spans.push(rune::Span::new(start, end).color(t.text3));
+            }
+        }
+        _ => {
+            for child in node["content"].as_array().into_iter().flatten() {
+                inline_into(t, child, out, spans);
+            }
+        }
+    }
+}
+
+fn rich_line(t: &Theme, node: &Value, style: rune::TextStyle, colour: rune::Color) -> El {
+    let (mut content, mut spans) = (String::new(), Vec::new());
+    inline_into(t, node, &mut content, &mut spans);
+    if spans.is_empty() {
+        text(content).font(style).color(colour).wrap()
+    } else {
+        rune::rich(content, spans).font(style).color(colour).wrap()
+    }
+}
+
 fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
     let body = sized(reading, 16.0 * scale, 400.0);
-    let line = |s: String, style: rune::TextStyle, colour: rune::Color| text(s).font(style).color(colour).wrap();
+    let line = |node: &Value, style: rune::TextStyle, colour: rune::Color| rich_line(t, node, style, colour);
     match node["type"].as_str().unwrap_or_default() {
         "heading" => {
             let level = node["attrs"]["level"].as_u64().unwrap_or(2);
@@ -74,7 +177,7 @@ fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
                 2 => 21.0,
                 _ => 18.0,
             };
-            line(words_of(node), sized(reading, size * scale, 700.0), t.text1).pt(6.0 * scale)
+            line(node, sized(reading, size * scale, 700.0), t.text1).pt(6.0 * scale)
         }
         "bulletList" | "orderedList" => {
             let ordered = node["type"] == "orderedList";
@@ -87,7 +190,7 @@ fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
                         .w_full()
                         .gap(8.0 * scale)
                         .child(text(mark).font(body).color(t.text3).w(18.0 * scale))
-                        .child(line(words_of(item), body, t.prose).grow(1.0).min_w(0.0)),
+                        .child(line(item, body, t.prose).grow(1.0).min_w(0.0)),
                 );
             }
             list
@@ -96,7 +199,7 @@ fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
             .w_full()
             .gap(12.0 * scale)
             .child(el().w(3.0 * scale).h_full().min_h(18.0 * scale).radius(2.0).fill(t.border_strong))
-            .child(line(words_of(node), body, t.text2).grow(1.0).min_w(0.0)),
+            .child(line(node, body, t.text2).grow(1.0).min_w(0.0)),
         "codeBlock" => {
             col().w_full().padding(10.0 * scale).radius(6.0).fill(t.hover).child(
                 text(words_of(node)).font(rune::TextStyle { size: 13.0 * scale, ..ui::MONO }).color(t.text1).wrap(),
@@ -118,7 +221,7 @@ fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
                             .border_sides([if r == 0 { 0.0 } else { 1.0 }, 0.0, 0.0, 0.0], t.border)
                             .fill(if head { t.hover } else { rune::Color::TRANSPARENT })
                             .child(line(
-                                words_of(cell),
+                                cell,
                                 sized(reading, 14.0 * scale, if head { 600.0 } else { 400.0 }),
                                 t.text1,
                             )),
@@ -132,7 +235,7 @@ fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
         "blockMath" => placeholder(t, "Formula", node["attrs"]["latex"].as_str().unwrap_or_default(), scale),
         _ => {
             let words = words_of(node);
-            if words.trim().is_empty() { el().h(4.0 * scale) } else { line(words, body, t.prose) }
+            if words.trim().is_empty() { el().h(4.0 * scale) } else { line(node, body, t.prose) }
         }
     }
 }
