@@ -1,0 +1,54 @@
+{
+  "batchcomplete": "",
+  "continue": { "sroffset": 5, "continue": "-||" },
+  "query": {
+    "searchinfo": { "totalhits": 41873 },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Rust (programming language)",
+        "pageid": 29414838,
+        "size": 154219,
+        "wordcount": 13804,
+        "snippet": "<span class=\"searchmatch\">Rust</span> is a general-purpose <span class=\"searchmatch\">programming</span> <span class=\"searchmatch\">language</span> emphasizing performance, type safety, and concurrency. It enforces memory safety&quot;",
+        "timestamp": "2026-12-01T10:22:31Z"
+      },
+      {
+        "ns": 0,
+        "title": "Rust",
+        "pageid": 25445,
+        "size": 21003,
+        "wordcount": 2411,
+        "snippet": "<span class=\"searchmatch\">Rust</span> is an iron oxide, a usually reddish-brown oxide formed by the reaction of iron and oxygen &amp; moisture",
+        "timestamp": "2026-11-18T03:09:44Z"
+      },
+      {
+        "ns": 0,
+        "title": "C++",
+        "pageid": 4156,
+        "size": 190331,
+        "wordcount": 17001,
+        "snippet": "C++ is a high-level, general-purpose <span class=\"searchmatch\">programming</span> <span class=\"searchmatch\">language</span> created by Danish computer scientist Bjarne Stroustrup",
+        "timestamp": "2026-12-10T19:00:02Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ada Lovelace's notes",
+        "pageid": 1234567,
+        "size": 1203,
+        "wordcount": 150,
+        "snippet": "",
+        "timestamp": "2026-10-01T00:00:00Z"
+      },
+      {
+        "ns": 0,
+        "title": "",
+        "pageid": 7,
+        "size": 1,
+        "wordcount": 1,
+        "snippet": "A page with no title is dropped.",
+        "timestamp": "2026-10-01T00:00:00Z"
+      }
+    ]
+  }
+}

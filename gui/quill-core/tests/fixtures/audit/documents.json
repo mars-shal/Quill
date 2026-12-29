@@ -1,0 +1,1634 @@
+[
+ {
+  "body": {
+   "document_id": "doc1",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [
+    {
+     "citations": [],
+     "id": "claim_3875deb35506",
+     "numbers": [
+      "5"
+     ],
+     "section": "Cooling",
+     "source_count": 2,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.993,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      },
+      {
+       "passage_id": "p2",
+       "score": 0.939,
+       "source_id": "s2",
+       "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+       "title": "A July study",
+       "url": "https://example.org/july"
+      }
+     ],
+     "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer.",
+     "top_score": 0.993,
+     "verdict": "consensus"
+    },
+    {
+     "citations": [],
+     "id": "claim_d4369003ccdc",
+     "numbers": [],
+     "section": "Cooling",
+     "source_count": 2,
+     "support": [
+      {
+       "passage_id": "p3",
+       "score": 0.966,
+       "source_id": "s3",
+       "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+       "title": "Running costs",
+       "url": "https://example.org/costs"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.896,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      }
+     ],
+     "text": "The annual maintenance cost of an intensive green roof is high every season.",
+     "top_score": 0.966,
+     "verdict": "consensus"
+    },
+    {
+     "citations": [],
+     "id": "claim_4f7315781d3b",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.984,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "Toronto requires green roofs on new commercial buildings through a municipal bylaw.",
+     "top_score": 0.984,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_00b8bdc778aa",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p5",
+       "score": 0.933,
+       "source_id": "s4",
+       "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      },
+      {
+       "passage_id": "p4",
+       "score": 0.757,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "The bylaw applies to large roofs and owners may pay a cash-in-lieu fee.",
+     "top_score": 0.933,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_5477e72cd8ea",
+     "numbers": [
+      "60"
+     ],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Stormwater runoff falls by 60 percent when a green roof absorbs rainfall.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_5ac9c2f4d381",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Bananas orbit the moon every Tuesday according to the lunar survey committee.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_43c4528a5b80",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 3,
+     "support": [
+      {
+       "passage_id": "p6",
+       "score": 0.956,
+       "source_id": "s5",
+       "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+       "title": "Extensive roofs",
+       "url": "https://example.org/extensive"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.904,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      },
+      {
+       "passage_id": "p1",
+       "score": 0.798,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Extensive green roofs use shallow soil and are cheaper than intensive roofs.",
+     "top_score": 0.956,
+     "verdict": "consensus"
+    }
+   ],
+   "passages": 11,
+   "summary": {
+    "claims": 7,
+    "consensus": 3,
+    "contradicted": 0,
+    "single_source": 2,
+    "unsupported": 2
+   }
+  },
+  "name": "research only",
+  "records": {
+   "research:doc1": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc2",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [
+    {
+     "citations": [],
+     "id": "claim_3875deb35506",
+     "numbers": [
+      "5"
+     ],
+     "section": "Cooling",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.993,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer.",
+     "top_score": 0.993,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_d4369003ccdc",
+     "numbers": [],
+     "section": "Cooling",
+     "source_count": 0,
+     "support": [],
+     "text": "The annual maintenance cost of an intensive green roof is high every season.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_4f7315781d3b",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.984,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "Toronto requires green roofs on new commercial buildings through a municipal bylaw.",
+     "top_score": 0.984,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_00b8bdc778aa",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.757,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "The bylaw applies to large roofs and owners may pay a cash-in-lieu fee.",
+     "top_score": 0.757,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_5477e72cd8ea",
+     "numbers": [
+      "60"
+     ],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Stormwater runoff falls by 60 percent when a green roof absorbs rainfall.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_5ac9c2f4d381",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Bananas orbit the moon every Tuesday according to the lunar survey committee.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_43c4528a5b80",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.798,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Extensive green roofs use shallow soil and are cheaper than intensive roofs.",
+     "top_score": 0.798,
+     "verdict": "single_source"
+    }
+   ],
+   "passages": 2,
+   "summary": {
+    "claims": 7,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 4,
+    "unsupported": 3
+   }
+  },
+  "name": "written wins over research",
+  "records": {
+   "research:doc2": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   },
+   "written:doc2": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc3",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [
+    {
+     "citations": [],
+     "id": "claim_3875deb35506",
+     "numbers": [
+      "5"
+     ],
+     "section": "Cooling",
+     "source_count": 2,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.993,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      },
+      {
+       "passage_id": "p2",
+       "score": 0.939,
+       "source_id": "s2",
+       "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+       "title": "A July study",
+       "url": "https://example.org/july"
+      }
+     ],
+     "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer.",
+     "top_score": 0.993,
+     "verdict": "consensus"
+    },
+    {
+     "citations": [],
+     "id": "claim_d4369003ccdc",
+     "numbers": [],
+     "section": "Cooling",
+     "source_count": 2,
+     "support": [
+      {
+       "passage_id": "p3",
+       "score": 0.966,
+       "source_id": "s3",
+       "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+       "title": "Running costs",
+       "url": "https://example.org/costs"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.896,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      }
+     ],
+     "text": "The annual maintenance cost of an intensive green roof is high every season.",
+     "top_score": 0.966,
+     "verdict": "consensus"
+    },
+    {
+     "citations": [],
+     "id": "claim_4f7315781d3b",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.984,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "Toronto requires green roofs on new commercial buildings through a municipal bylaw.",
+     "top_score": 0.984,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_00b8bdc778aa",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p5",
+       "score": 0.933,
+       "source_id": "s4",
+       "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      },
+      {
+       "passage_id": "p4",
+       "score": 0.757,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "The bylaw applies to large roofs and owners may pay a cash-in-lieu fee.",
+     "top_score": 0.933,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_5477e72cd8ea",
+     "numbers": [
+      "60"
+     ],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Stormwater runoff falls by 60 percent when a green roof absorbs rainfall.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_5ac9c2f4d381",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Bananas orbit the moon every Tuesday according to the lunar survey committee.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_43c4528a5b80",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 3,
+     "support": [
+      {
+       "passage_id": "p6",
+       "score": 0.956,
+       "source_id": "s5",
+       "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+       "title": "Extensive roofs",
+       "url": "https://example.org/extensive"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.904,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      },
+      {
+       "passage_id": "p1",
+       "score": 0.798,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Extensive green roofs use shallow soil and are cheaper than intensive roofs.",
+     "top_score": 0.956,
+     "verdict": "consensus"
+    }
+   ],
+   "passages": 11,
+   "summary": {
+    "claims": 7,
+    "consensus": 3,
+    "contradicted": 0,
+    "single_source": 2,
+    "unsupported": 2
+   }
+  },
+  "name": "written without passages falls back to research",
+  "records": {
+   "research:doc3": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   },
+   "written:doc3": {
+    "text": "x"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc4",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [],
+   "passages": 0,
+   "summary": {
+    "claims": 7,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 0,
+    "unsupported": 7
+   }
+  },
+  "name": "nothing stored",
+  "records": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [],
+   "passages": 0,
+   "summary": {
+    "claims": 7,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 0,
+    "unsupported": 7
+   }
+  },
+  "name": "no document id",
+  "records": {
+   "research:doc1": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "  doc1  ",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [
+    {
+     "citations": [],
+     "id": "claim_3875deb35506",
+     "numbers": [
+      "5"
+     ],
+     "section": "Cooling",
+     "source_count": 2,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.993,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      },
+      {
+       "passage_id": "p2",
+       "score": 0.939,
+       "source_id": "s2",
+       "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+       "title": "A July study",
+       "url": "https://example.org/july"
+      }
+     ],
+     "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer.",
+     "top_score": 0.993,
+     "verdict": "consensus"
+    },
+    {
+     "citations": [],
+     "id": "claim_d4369003ccdc",
+     "numbers": [],
+     "section": "Cooling",
+     "source_count": 2,
+     "support": [
+      {
+       "passage_id": "p3",
+       "score": 0.966,
+       "source_id": "s3",
+       "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+       "title": "Running costs",
+       "url": "https://example.org/costs"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.896,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      }
+     ],
+     "text": "The annual maintenance cost of an intensive green roof is high every season.",
+     "top_score": 0.966,
+     "verdict": "consensus"
+    },
+    {
+     "citations": [],
+     "id": "claim_4f7315781d3b",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.984,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "Toronto requires green roofs on new commercial buildings through a municipal bylaw.",
+     "top_score": 0.984,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_00b8bdc778aa",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p5",
+       "score": 0.933,
+       "source_id": "s4",
+       "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      },
+      {
+       "passage_id": "p4",
+       "score": 0.757,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "The bylaw applies to large roofs and owners may pay a cash-in-lieu fee.",
+     "top_score": 0.933,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_5477e72cd8ea",
+     "numbers": [
+      "60"
+     ],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Stormwater runoff falls by 60 percent when a green roof absorbs rainfall.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_5ac9c2f4d381",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Bananas orbit the moon every Tuesday according to the lunar survey committee.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_43c4528a5b80",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 3,
+     "support": [
+      {
+       "passage_id": "p6",
+       "score": 0.956,
+       "source_id": "s5",
+       "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+       "title": "Extensive roofs",
+       "url": "https://example.org/extensive"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.904,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      },
+      {
+       "passage_id": "p1",
+       "score": 0.798,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Extensive green roofs use shallow soil and are cheaper than intensive roofs.",
+     "top_score": 0.956,
+     "verdict": "consensus"
+    }
+   ],
+   "passages": 11,
+   "summary": {
+    "claims": 7,
+    "consensus": 3,
+    "contradicted": 0,
+    "single_source": 2,
+    "unsupported": 2
+   }
+  },
+  "name": "a padded document id",
+  "records": {
+   "research:doc1": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc1",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by   "
+  },
+  "expect": {
+   "error": "text is too short to audit"
+  },
+  "name": "a draft that is too short",
+  "records": {},
+  "status": 400
+ },
+ {
+  "body": {
+   "document_id": "doc1",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx."
+  },
+  "expect": {
+   "claims": [],
+   "passages": 11,
+   "summary": {
+    "claims": 0,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 0,
+    "unsupported": 0
+   }
+  },
+  "name": "a draft of exactly 80 characters",
+  "records": {
+   "research:doc1": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc1",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx."
+  },
+  "expect": {
+   "error": "text is too short to audit"
+  },
+  "name": "a draft of 79 characters",
+  "records": {},
+  "status": 400
+ },
+ {
+  "body": {
+   "document_id": "doc5",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [
+    {
+     "citations": [],
+     "id": "claim_3875deb35506",
+     "numbers": [
+      "5"
+     ],
+     "section": "Cooling",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.993,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer.",
+     "top_score": 0.993,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_d4369003ccdc",
+     "numbers": [],
+     "section": "Cooling",
+     "source_count": 0,
+     "support": [],
+     "text": "The annual maintenance cost of an intensive green roof is high every season.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_4f7315781d3b",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.984,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "Toronto requires green roofs on new commercial buildings through a municipal bylaw.",
+     "top_score": 0.984,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_00b8bdc778aa",
+     "numbers": [],
+     "section": "Policy",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p4",
+       "score": 0.757,
+       "source_id": "s4",
+       "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+       "title": "Toronto bylaw",
+       "url": "https://example.org/bylaw"
+      }
+     ],
+     "text": "The bylaw applies to large roofs and owners may pay a cash-in-lieu fee.",
+     "top_score": 0.757,
+     "verdict": "single_source"
+    },
+    {
+     "citations": [],
+     "id": "claim_5477e72cd8ea",
+     "numbers": [
+      "60"
+     ],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Stormwater runoff falls by 60 percent when a green roof absorbs rainfall.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_5ac9c2f4d381",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 0,
+     "support": [],
+     "text": "Bananas orbit the moon every Tuesday according to the lunar survey committee.",
+     "top_score": 0.0,
+     "verdict": "unsupported"
+    },
+    {
+     "citations": [],
+     "id": "claim_43c4528a5b80",
+     "numbers": [],
+     "section": "Stormwater",
+     "source_count": 1,
+     "support": [
+      {
+       "passage_id": "p1",
+       "score": 0.798,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Extensive green roofs use shallow soil and are cheaper than intensive roofs.",
+     "top_score": 0.798,
+     "verdict": "single_source"
+    }
+   ],
+   "passages": 2,
+   "summary": {
+    "claims": 7,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 4,
+    "unsupported": 3
+   }
+  },
+  "name": "non-object passages are dropped",
+  "records": {
+   "research:doc5": {
+    "passages": [
+     "junk",
+     5,
+     null,
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc6",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [],
+   "passages": 0,
+   "summary": {
+    "claims": 7,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 0,
+    "unsupported": 7
+   }
+  },
+  "name": "an empty research record falls back to written",
+  "records": {
+   "research:doc6": {},
+   "written:doc6": {
+    "passages": "not a list"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc7",
+   "text": "# Cooling\n\nGreen roofs reduce rooftop surface temperature by 5 degrees in summer. The annual maintenance cost of an intensive green roof is high every season. Why do roofs matter for cities and their residents in summer?\n\n# Policy\n\nToronto requires green roofs on new commercial buildings through a municipal bylaw. The bylaw applies to large roofs and owners may pay a cash-in-lieu fee. This section describes the policy in more detail for readers.\n\n## Stormwater\n\nStormwater runoff falls by 60 percent when a green roof absorbs rainfall. Bananas orbit the moon every Tuesday according to the lunar survey committee. Extensive green roofs use shallow soil and are cheaper than intensive roofs.\n"
+  },
+  "expect": {
+   "claims": [],
+   "passages": 0,
+   "summary": {
+    "claims": 7,
+    "consensus": 0,
+    "contradicted": 0,
+    "single_source": 0,
+    "unsupported": 7
+   }
+  },
+  "name": "a written record without a list and no research",
+  "records": {
+   "written:doc7": {
+    "passages": {
+     "a": 1
+    }
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "document_id": "doc1",
+   "text": "Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler line. Short filler The annual maintenance cost of an intensive green roof is high and keeps growing every year. Toronto requires green roofs on new commercial buildings through a municipal bylaw."
+  },
+  "expect": {
+   "claims": [
+    {
+     "citations": [],
+     "id": "claim_a259e4848e93",
+     "numbers": [],
+     "section": "(preamble)",
+     "source_count": 4,
+     "support": [
+      {
+       "passage_id": "p3",
+       "score": 0.81,
+       "source_id": "s3",
+       "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+       "title": "Running costs",
+       "url": "https://example.org/costs"
+      },
+      {
+       "passage_id": "s8",
+       "score": 0.795,
+       "source_id": "s8",
+       "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+       "title": "No passage id",
+       "url": "https://example.org/noid"
+      },
+      {
+       "passage_id": "p6",
+       "score": 0.721,
+       "source_id": "s5",
+       "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+       "title": "Extensive roofs",
+       "url": "https://example.org/extensive"
+      },
+      {
+       "passage_id": "p1",
+       "score": 0.625,
+       "source_id": "s1",
+       "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+       "title": "Field measurements",
+       "url": "https://example.org/field"
+      }
+     ],
+     "text": "Short filler The annual maintenance cost of an intensive green",
+     "top_score": 0.81,
+     "verdict": "consensus"
+    }
+   ],
+   "passages": 11,
+   "summary": {
+    "claims": 1,
+    "consensus": 1,
+    "contradicted": 0,
+    "single_source": 0,
+    "unsupported": 0
+   }
+  },
+  "name": "a draft past 40000 characters is cut",
+  "records": {
+   "research:doc1": {
+    "passages": [
+     {
+      "id": "p1",
+      "source_id": "s1",
+      "text": "Green roofs reduce rooftop surface temperature by 5 degrees in summer, according to field measurements on several intensive roofs.",
+      "title": "Field measurements",
+      "url": "https://example.org/field"
+     },
+     {
+      "id": "p2",
+      "source_id": "s2",
+      "text": "A field study found that a green roof lowered the roof surface temperature by 5 degrees during July, compared with a conventional roof.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p3",
+      "source_id": "s3",
+      "text": "The annual maintenance cost of an intensive green roof is high, because irrigation, weeding and inspections are needed every season.",
+      "title": "Running costs",
+      "url": "https://example.org/costs"
+     },
+     {
+      "id": "p4",
+      "source_id": "s4",
+      "text": "Toronto's municipal bylaw requires green roofs on new commercial buildings above a minimum floor area.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p5",
+      "source_id": "s4",
+      "text": "The bylaw applies to large roofs, and owners may pay a cash-in-lieu fee when installing a green roof is impractical.",
+      "title": "Toronto bylaw",
+      "url": "https://example.org/bylaw"
+     },
+     {
+      "id": "p6",
+      "source_id": "s5",
+      "text": "Extensive green roofs use shallow soil and hardy sedum plants, so they are lighter and cheaper than intensive roofs.",
+      "title": "Extensive roofs",
+      "url": "https://example.org/extensive"
+     },
+     {
+      "id": "p7",
+      "source_id": "s6",
+      "text": "The medieval poet wrote ballads about knights and dragons in the courts of southern France.",
+      "title": "Ballads",
+      "url": "https://example.org/ballads"
+     },
+     {
+      "id": "p8",
+      "source_id": "s2",
+      "text": "Stormwater runoff falls by half when a green roof absorbs rainfall before it reaches the drain.",
+      "title": "A July study",
+      "url": "https://example.org/july"
+     },
+     {
+      "id": "p9",
+      "source_id": "s7",
+      "text": "   ",
+      "title": "Blank",
+      "url": ""
+     },
+     {
+      "source_id": "s8",
+      "text": "Intensive green roofs need irrigation and regular weeding, which keeps the annual maintenance cost high.",
+      "title": "No passage id",
+      "url": "https://example.org/noid"
+     },
+     {
+      "id": "p11",
+      "text": "Roof gardens cool the roof surface by several degrees in the summer months.",
+      "title": "No source id"
+     }
+    ]
+   }
+  },
+  "status": 200
+ }
+]

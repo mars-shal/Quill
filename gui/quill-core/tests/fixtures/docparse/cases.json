@@ -1,0 +1,708 @@
+[
+ {
+  "name": "structure",
+  "text": "# Harbour cranes of Port Verdana\n\nOpening words under the title, with an escaped \\_underscore and a ![logo](x.png) image.\n\n## 1.2 Origins 12\n\nThe first cranes went up in 1931.\n\n- steam winch\n\n- iron jib\n\n1. order the cranes\n\n2) raise them\n\n> A quoted line from the harbour log.\n\n### Mechanism\n\n| Part | Role |\n|------|------|\n| jib | reach |\n| winch | lift |\n\n[IMG]\n\nFigure 2: The eastern quay in 1932\n\n\\`\\`\\`python\nprint('hi')\n\\`\\`\\`\n\n**Decline**\n\nDECLINE OF THE CRANES\n\nCHAPTER 3: LATER YEARS\n\nContainer ships arrived in the 1970s.\n\nAPPENDIX B: Tonnage tables\n\nTable of Contents\n\n2.1 Overview 4\n\n2.1.1 Detail 5\n\n# Closing\n\nThe end.\n\nThe end.",
+  "replies": null,
+  "sent": [],
+  "entry": {
+   "title": "Harbour cranes of Port Verdana",
+   "markdown": "# Harbour cranes of Port Verdana\n\n\n\nOpening words under the title, with an escaped _underscore and a [IMG] image.\n\n\n\n## 1.2 Origins 12\n\n\n\nThe first cranes went up in 1931.\n\n\n\n- steam winch\n\n\n\n- iron jib\n\n\n\n1. order the cranes\n\n\n\n2) raise them\n\n\n\n> A quoted line from the harbour log.\n\n\n\n### Mechanism\n\n\n\n| Part | Role |\n\n|------|------|\n\n| jib | reach |\n\n| winch | lift |\n\n\n\n[IMG]\n\n\n\nFigure 2: The eastern quay in 1932\n\n\n\n```python\n\nprint('hi')\n\n```\n\n\n\n**Decline**\n\n\n\nDECLINE OF THE CRANES\n\n\n\nCHAPTER 3: LATER YEARS\n\n\n\nContainer ships arrived in the 1970s.\n\n\n\nAPPENDIX B: Tonnage tables\n\n\n\nTable of Contents\n\n\n\n2.1 Overview 4\n\n\n\n2.1.1 Detail 5\n\n\n\n# Closing\n\n\n\nThe end.\n\n\n\nThe end.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Harbour cranes of Port Verdana",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "Opening words under the title, with an escaped _underscore and a [IMG] image.",
+       "metadata": {}
+      }
+     ],
+     "children": [
+      {
+       "level": 2,
+       "no": "1.2",
+       "title": "Origins",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "content": "The first cranes went up in 1931.",
+         "metadata": {}
+        },
+        {
+         "type": "bullets",
+         "content": "- steam winch",
+         "metadata": {}
+        },
+        {
+         "type": "bullets",
+         "content": "- iron jib",
+         "metadata": {}
+        },
+        {
+         "type": "numbered_list",
+         "content": "1. order the cranes",
+         "metadata": {}
+        },
+        {
+         "type": "numbered_list",
+         "content": "2) raise them",
+         "metadata": {}
+        },
+        {
+         "type": "quote",
+         "content": "> A quoted line from the harbour log.",
+         "metadata": {}
+        }
+       ],
+       "children": [
+        {
+         "level": 3,
+         "no": null,
+         "title": "Mechanism",
+         "blocks": [
+          {
+           "type": "table",
+           "content": "| Part | Role |\n|------|------|\n| jib | reach |\n| winch | lift |",
+           "metadata": {
+            "headers": [
+             "Part",
+             "Role"
+            ],
+            "rows": [
+             [
+              "jib",
+              "reach"
+             ],
+             [
+              "winch",
+              "lift"
+             ]
+            ]
+           }
+          },
+          {
+           "type": "figure",
+           "content": "[IMG]\nFigure 2: The eastern quay in 1932",
+           "metadata": {
+            "placeholder": true,
+            "figure_number": 2,
+            "caption": "Figure 2: The eastern quay in 1932"
+           }
+          },
+          {
+           "type": "code",
+           "content": "print('hi')",
+           "metadata": {
+            "lang": "python"
+           }
+          },
+          {
+           "type": "paragraph",
+           "content": "**Decline**",
+           "metadata": {}
+          },
+          {
+           "type": "paragraph",
+           "content": "DECLINE OF THE CRANES",
+           "metadata": {}
+          }
+         ],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "level": 1,
+     "no": "3",
+     "title": "LATER YEARS",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "Container ships arrived in the 1970s.",
+       "metadata": {}
+      }
+     ],
+     "children": []
+    },
+    {
+     "level": 1,
+     "no": "B",
+     "title": "Tonnage tables",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "Table of Contents",
+       "metadata": {}
+      }
+     ],
+     "children": [
+      {
+       "level": 2,
+       "no": "2.1",
+       "title": "Overview",
+       "blocks": [],
+       "children": [
+        {
+         "level": 3,
+         "no": "2.1.1",
+         "title": "Detail",
+         "blocks": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "level": 1,
+     "no": null,
+     "title": "Closing",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "The end.",
+       "metadata": {}
+      },
+      {
+       "type": "paragraph",
+       "content": "The end.",
+       "metadata": {}
+      }
+     ],
+     "children": []
+    }
+   ],
+   "heading_candidates": {
+    "bold": 1,
+    "allcaps": 1
+   }
+  }
+ },
+ {
+  "name": "preamble and duplicates",
+  "text": "Words before any heading.\n\nWords before any heading.\n\n## First\n\nBody of the first section.\n\n## Second\n\nBody of the second.",
+  "replies": null,
+  "sent": [],
+  "entry": {
+   "title": "First",
+   "markdown": "Words before any heading.\n\n\n\nWords before any heading.\n\n\n\n## First\n\n\n\nBody of the first section.\n\n\n\n## Second\n\n\n\nBody of the second.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Preamble",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "Words before any heading.",
+       "metadata": {}
+      },
+      {
+       "type": "paragraph",
+       "content": "Words before any heading.",
+       "metadata": {}
+      }
+     ],
+     "children": [
+      {
+       "level": 2,
+       "no": null,
+       "title": "First",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "content": "Body of the first section.",
+         "metadata": {}
+        }
+       ],
+       "children": []
+      },
+      {
+       "level": 2,
+       "no": null,
+       "title": "Second",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "content": "Body of the second.",
+         "metadata": {}
+        }
+       ],
+       "children": []
+      }
+     ]
+    }
+   ],
+   "heading_candidates": {}
+  }
+ },
+ {
+  "name": "fence-less code",
+  "text": "# Firmware\n\nThe sketch reads the sensor.\n\n#define SENSOR_PIN A0\nint state = 0;\nvoid setup() {\n  pinMode(SENSOR_PIN, INPUT);\n}\n\nAfter the code comes prose again.\n\n# **define LED_PIN 13**\n\nMore words.",
+  "replies": null,
+  "sent": [],
+  "entry": {
+   "title": "Firmware",
+   "markdown": "# Firmware\n\n\n\nThe sketch reads the sensor.\n\n\n\n```cpp\n\n#define SENSOR_PIN A0\n\nint state = 0;\n\nvoid setup() {\n\npinMode(SENSOR_PIN, INPUT);\n\n}\n\n```\n\nAfter the code comes prose again.\n\n\n\n# **define LED_PIN 13**\n\n\n\nMore words.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Firmware",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "The sketch reads the sensor.",
+       "metadata": {}
+      },
+      {
+       "type": "code",
+       "content": "#define SENSOR_PIN A0\nint state = 0;\nvoid setup() {\npinMode(SENSOR_PIN, INPUT);\n}",
+       "metadata": {
+        "lang": "cpp"
+       }
+      },
+      {
+       "type": "paragraph",
+       "content": "After the code comes prose again.",
+       "metadata": {}
+      }
+     ],
+     "children": []
+    },
+    {
+     "level": 1,
+     "no": null,
+     "title": "define LED_PIN 13",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "content": "More words.",
+       "metadata": {}
+      }
+     ],
+     "children": []
+    }
+   ],
+   "heading_candidates": {}
+  }
+ },
+ {
+  "name": "empty",
+  "text": "",
+  "replies": null,
+  "sent": [],
+  "entry": {
+   "title": "chat draft",
+   "markdown": "",
+   "sections": [],
+   "heading_candidates": {}
+  }
+ },
+ {
+  "name": "only code and no title",
+  "text": "int main() {\n  return 0;\n}\n\nA closing sentence.",
+  "replies": null,
+  "sent": [],
+  "entry": {
+   "title": "chat draft",
+   "markdown": "```cpp\n\nint main() {\n\nreturn 0;\n\n}\n\n```\n\nA closing sentence.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Preamble",
+     "blocks": [
+      {
+       "type": "code",
+       "content": "int main() {\nreturn 0;\n}",
+       "metadata": {
+        "lang": "cpp"
+       }
+      },
+      {
+       "type": "paragraph",
+       "content": "A closing sentence.",
+       "metadata": {}
+      }
+     ],
+     "children": []
+    }
+   ],
+   "heading_candidates": {}
+  }
+ },
+ {
+  "name": "restructure flat section",
+  "text": "# Port Verdana\n\n## Cranes\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 7.",
+  "replies": [
+   "{\"children\": [{\"title\": \"Early years.\", \"block_indices\": [0, 1, 2]}, {\"title\": \"Later years\", \"block_indices\": [3, 4, 99, 5]}, {\"title\": \"\", \"block_indices\": [6]}, {\"title\": \"Never assigned\", \"block_indices\": \"x\"}]}"
+  ],
+  "sent": [
+   {
+    "model": "doc-model",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a structural document reconstruction agent. Rebuild the internal hierarchy (blocks and subsections) of unformatted or partially formatted document fragments. Preserve all text VERBATIM: never paraphrase, summarize, or omit any content, including code, tables, and paragraphs. Reply with ONLY a valid JSON object matching the requested schema - no markdown code fences, no prose, no schema echo."
+     },
+     {
+      "role": "user",
+      "content": "Group the blocks below into logical subsections of 'Cranes'.\nThis is part 1 of 1. Each block is listed as [index] (type) short stem (approximate length) -- ONLY the stem is shown, not the full text.\n\n--- BLOCKS ---\n[0] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[1] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[2] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[3] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[4] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[5] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[6] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[7] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n---\n\nReturn ONLY valid JSON in this exact shape:\n{\n    \"children\": [\n        {\n            \"title\": \"Subsection heading\",\n            \"block_indices\": [0, 2, 3]\n        }\n    ]\n}\n\nRULES:\n- \"block_indices\" may reference ONLY indices that exist in the list above.\n- Group consecutive blocks covering the same topic; you MAY return an empty \"children\" list if the blocks form one cohesive section.\n- Choose headings that genuinely reflect the material; never invent numbered section numbers.\n- Blocks you do not assign to any child stay at the parent level automatically -- assign them only when a real subsection boundary exists.\n- Respond with ONLY the JSON object; no prose, no fences, no block content.\n"
+     }
+    ],
+    "temperature": 0
+   }
+  ],
+  "entry": {
+   "title": "Port Verdana",
+   "markdown": "# Port Verdana\n\n\n\n## Cranes\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 7.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Port Verdana",
+     "blocks": [],
+     "children": [
+      {
+       "level": 2,
+       "no": null,
+       "title": "Cranes",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 7.",
+         "metadata": {}
+        }
+       ],
+       "children": [
+        {
+         "level": 3,
+         "no": null,
+         "title": "Early years",
+         "blocks": [
+          {
+           "type": "paragraph",
+           "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.",
+           "metadata": {}
+          },
+          {
+           "type": "paragraph",
+           "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.",
+           "metadata": {}
+          },
+          {
+           "type": "paragraph",
+           "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.",
+           "metadata": {}
+          }
+         ],
+         "children": []
+        },
+        {
+         "level": 3,
+         "no": null,
+         "title": "Later years",
+         "blocks": [
+          {
+           "type": "paragraph",
+           "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.",
+           "metadata": {}
+          },
+          {
+           "type": "paragraph",
+           "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.",
+           "metadata": {}
+          },
+          {
+           "type": "paragraph",
+           "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.",
+           "metadata": {}
+          }
+         ],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading_candidates": {}
+  }
+ },
+ {
+  "name": "restructure retries a reply that is not JSON",
+  "text": "# Port Verdana\n\n## Cranes\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.",
+  "replies": [
+   "I would group them like this: first, then second.",
+   "Here you go: {\"children\": [{\"title\": \"Cranes\", \"block_indices\": [0, 1]}, {\"title\": \"Subsection 2.2\", \"block_indices\": [2, 3]}, {\"title\": \"Quay work\", \"block_indices\": [4, 5, 6]},]}"
+  ],
+  "sent": [
+   {
+    "model": "doc-model",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a structural document reconstruction agent. Rebuild the internal hierarchy (blocks and subsections) of unformatted or partially formatted document fragments. Preserve all text VERBATIM: never paraphrase, summarize, or omit any content, including code, tables, and paragraphs. Reply with ONLY a valid JSON object matching the requested schema - no markdown code fences, no prose, no schema echo."
+     },
+     {
+      "role": "user",
+      "content": "Group the blocks below into logical subsections of 'Cranes'.\nThis is part 1 of 1. Each block is listed as [index] (type) short stem (approximate length) -- ONLY the stem is shown, not the full text.\n\n--- BLOCKS ---\n[0] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[1] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[2] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[3] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[4] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[5] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[6] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n---\n\nReturn ONLY valid JSON in this exact shape:\n{\n    \"children\": [\n        {\n            \"title\": \"Subsection heading\",\n            \"block_indices\": [0, 2, 3]\n        }\n    ]\n}\n\nRULES:\n- \"block_indices\" may reference ONLY indices that exist in the list above.\n- Group consecutive blocks covering the same topic; you MAY return an empty \"children\" list if the blocks form one cohesive section.\n- Choose headings that genuinely reflect the material; never invent numbered section numbers.\n- Blocks you do not assign to any child stay at the parent level automatically -- assign them only when a real subsection boundary exists.\n- Respond with ONLY the JSON object; no prose, no fences, no block content.\n"
+     },
+     {
+      "role": "assistant",
+      "content": "I would group them like this: first, then second."
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     }
+    ],
+    "temperature": 0
+   },
+   {
+    "model": "doc-model",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a structural document reconstruction agent. Rebuild the internal hierarchy (blocks and subsections) of unformatted or partially formatted document fragments. Preserve all text VERBATIM: never paraphrase, summarize, or omit any content, including code, tables, and paragraphs. Reply with ONLY a valid JSON object matching the requested schema - no markdown code fences, no prose, no schema echo."
+     },
+     {
+      "role": "user",
+      "content": "Group the blocks below into logical subsections of 'Cranes'.\nThis is part 1 of 1. Each block is listed as [index] (type) short stem (approximate length) -- ONLY the stem is shown, not the full text.\n\n--- BLOCKS ---\n[0] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[1] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[2] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[3] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[4] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[5] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[6] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n---\n\nReturn ONLY valid JSON in this exact shape:\n{\n    \"children\": [\n        {\n            \"title\": \"Subsection heading\",\n            \"block_indices\": [0, 2, 3]\n        }\n    ]\n}\n\nRULES:\n- \"block_indices\" may reference ONLY indices that exist in the list above.\n- Group consecutive blocks covering the same topic; you MAY return an empty \"children\" list if the blocks form one cohesive section.\n- Choose headings that genuinely reflect the material; never invent numbered section numbers.\n- Blocks you do not assign to any child stay at the parent level automatically -- assign them only when a real subsection boundary exists.\n- Respond with ONLY the JSON object; no prose, no fences, no block content.\n"
+     },
+     {
+      "role": "assistant",
+      "content": "I would group them like this: first, then second."
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     }
+    ],
+    "temperature": 0
+   }
+  ],
+  "entry": {
+   "title": "Port Verdana",
+   "markdown": "# Port Verdana\n\n\n\n## Cranes\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Port Verdana",
+     "blocks": [],
+     "children": [
+      {
+       "level": 2,
+       "no": null,
+       "title": "Cranes",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.",
+         "metadata": {}
+        }
+       ],
+       "children": []
+      }
+     ]
+    }
+   ],
+   "heading_candidates": {}
+  }
+ },
+ {
+  "name": "restructure gives up after three bad replies",
+  "text": "# Port Verdana\n\n## Cranes\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.",
+  "replies": [
+   "no",
+   "still no",
+   "{\"children\": 3}"
+  ],
+  "sent": [
+   {
+    "model": "doc-model",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a structural document reconstruction agent. Rebuild the internal hierarchy (blocks and subsections) of unformatted or partially formatted document fragments. Preserve all text VERBATIM: never paraphrase, summarize, or omit any content, including code, tables, and paragraphs. Reply with ONLY a valid JSON object matching the requested schema - no markdown code fences, no prose, no schema echo."
+     },
+     {
+      "role": "user",
+      "content": "Group the blocks below into logical subsections of 'Cranes'.\nThis is part 1 of 1. Each block is listed as [index] (type) short stem (approximate length) -- ONLY the stem is shown, not the full text.\n\n--- BLOCKS ---\n[0] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[1] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[2] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[3] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[4] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[5] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[6] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n---\n\nReturn ONLY valid JSON in this exact shape:\n{\n    \"children\": [\n        {\n            \"title\": \"Subsection heading\",\n            \"block_indices\": [0, 2, 3]\n        }\n    ]\n}\n\nRULES:\n- \"block_indices\" may reference ONLY indices that exist in the list above.\n- Group consecutive blocks covering the same topic; you MAY return an empty \"children\" list if the blocks form one cohesive section.\n- Choose headings that genuinely reflect the material; never invent numbered section numbers.\n- Blocks you do not assign to any child stay at the parent level automatically -- assign them only when a real subsection boundary exists.\n- Respond with ONLY the JSON object; no prose, no fences, no block content.\n"
+     },
+     {
+      "role": "assistant",
+      "content": "no"
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     },
+     {
+      "role": "assistant",
+      "content": "still no"
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     }
+    ],
+    "temperature": 0
+   },
+   {
+    "model": "doc-model",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a structural document reconstruction agent. Rebuild the internal hierarchy (blocks and subsections) of unformatted or partially formatted document fragments. Preserve all text VERBATIM: never paraphrase, summarize, or omit any content, including code, tables, and paragraphs. Reply with ONLY a valid JSON object matching the requested schema - no markdown code fences, no prose, no schema echo."
+     },
+     {
+      "role": "user",
+      "content": "Group the blocks below into logical subsections of 'Cranes'.\nThis is part 1 of 1. Each block is listed as [index] (type) short stem (approximate length) -- ONLY the stem is shown, not the full text.\n\n--- BLOCKS ---\n[0] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[1] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[2] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[3] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[4] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[5] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[6] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n---\n\nReturn ONLY valid JSON in this exact shape:\n{\n    \"children\": [\n        {\n            \"title\": \"Subsection heading\",\n            \"block_indices\": [0, 2, 3]\n        }\n    ]\n}\n\nRULES:\n- \"block_indices\" may reference ONLY indices that exist in the list above.\n- Group consecutive blocks covering the same topic; you MAY return an empty \"children\" list if the blocks form one cohesive section.\n- Choose headings that genuinely reflect the material; never invent numbered section numbers.\n- Blocks you do not assign to any child stay at the parent level automatically -- assign them only when a real subsection boundary exists.\n- Respond with ONLY the JSON object; no prose, no fences, no block content.\n"
+     },
+     {
+      "role": "assistant",
+      "content": "no"
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     },
+     {
+      "role": "assistant",
+      "content": "still no"
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     }
+    ],
+    "temperature": 0
+   },
+   {
+    "model": "doc-model",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are a structural document reconstruction agent. Rebuild the internal hierarchy (blocks and subsections) of unformatted or partially formatted document fragments. Preserve all text VERBATIM: never paraphrase, summarize, or omit any content, including code, tables, and paragraphs. Reply with ONLY a valid JSON object matching the requested schema - no markdown code fences, no prose, no schema echo."
+     },
+     {
+      "role": "user",
+      "content": "Group the blocks below into logical subsections of 'Cranes'.\nThis is part 1 of 1. Each block is listed as [index] (type) short stem (approximate length) -- ONLY the stem is shown, not the full text.\n\n--- BLOCKS ---\n[0] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[1] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[2] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[3] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[4] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[5] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n[6] (paragraph) The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragra  <165 chars>\n---\n\nReturn ONLY valid JSON in this exact shape:\n{\n    \"children\": [\n        {\n            \"title\": \"Subsection heading\",\n            \"block_indices\": [0, 2, 3]\n        }\n    ]\n}\n\nRULES:\n- \"block_indices\" may reference ONLY indices that exist in the list above.\n- Group consecutive blocks covering the same topic; you MAY return an empty \"children\" list if the blocks form one cohesive section.\n- Choose headings that genuinely reflect the material; never invent numbered section numbers.\n- Blocks you do not assign to any child stay at the parent level automatically -- assign them only when a real subsection boundary exists.\n- Respond with ONLY the JSON object; no prose, no fences, no block content.\n"
+     },
+     {
+      "role": "assistant",
+      "content": "no"
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     },
+     {
+      "role": "assistant",
+      "content": "still no"
+     },
+     {
+      "role": "user",
+      "content": "Your previous response was not valid JSON. Return ONLY the JSON object matching the schema {\"children\": [{\"title\": \"...\", \"block_indices\": [0, 2]}]} - no prose, no fences."
+     }
+    ],
+    "temperature": 0
+   }
+  ],
+  "entry": {
+   "title": "Port Verdana",
+   "markdown": "# Port Verdana\n\n\n\n## Cranes\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.\n\n\n\nThe harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.",
+   "sections": [
+    {
+     "level": 1,
+     "no": null,
+     "title": "Port Verdana",
+     "blocks": [],
+     "children": [
+      {
+       "level": 2,
+       "no": null,
+       "title": "Cranes",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 0.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 1.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 2.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 3.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 4.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 5.",
+         "metadata": {}
+        },
+        {
+         "type": "paragraph",
+         "content": "The harbour cranes of Port Verdana lifted six tonnes each and moved cargo along the eastern quay for almost fifty years before the container ships came. Paragraph 6.",
+         "metadata": {}
+        }
+       ],
+       "children": []
+      }
+     ]
+    }
+   ],
+   "heading_candidates": {}
+  }
+ }
+]

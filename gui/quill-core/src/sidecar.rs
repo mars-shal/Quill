@@ -60,7 +60,11 @@ fn apply_build_env(cmd: &mut Command) {
             .env("QUILL_APP_SOURCE", source)
             .env(
                 "QUILL_BUILD_CHANNEL",
-                if cfg!(debug_assertions) { "dev" } else { "release" },
+                if cfg!(debug_assertions) {
+                    "dev"
+                } else {
+                    "release"
+                },
             );
     }
 }

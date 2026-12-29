@@ -1,0 +1,342 @@
+[
+ {
+  "input": {
+   "prompt": "Write my thesis on tidal light",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "thesis",
+   "inferred_type": "thesis",
+   "type_rule": "DOCUMENT TYPE — THESIS: use these top-level headings, in order: Abstract, Introduction, Literature review, Methodology, Results, Discussion, Conclusion. Do not write a References section; the bibliography is generated from the research sources. Keep a consistent academic register.",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Write my thesis on tidal light"
+ },
+ {
+  "input": {
+   "prompt": "Draft the meeting minutes for Tuesday",
+   "document_type": "",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "meeting",
+   "inferred_type": "meeting",
+   "type_rule": "DOCUMENT TYPE — MEETING NOTES: capture attendees, agenda, decisions, open questions and action items with owners. Keep it terse and scannable.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Draft the meeting minutes for Tuesday"
+ },
+ {
+  "input": {
+   "prompt": "A short report on estuary birds",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "report",
+   "inferred_type": "report",
+   "type_rule": "DOCUMENT TYPE — REPORT: use these top-level headings, in order: Summary, Context, Findings, Recommendations, Next steps. Do not write a References section; the bibliography is generated from the research sources. Prefer clear headings and concrete actions.",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "A short report on estuary birds"
+ },
+ {
+  "input": {
+   "prompt": "Summarise these papers for me",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "paper",
+   "inferred_type": "paper",
+   "type_rule": "DOCUMENT TYPE — ACADEMIC PAPER: use these top-level headings, in order: Abstract, Introduction, Related work, Method, Results, Discussion, Limitations, Conclusion. Do not write a References section; the bibliography is generated from the research sources. Write for a specialist reader.",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Summarise these papers for me"
+ },
+ {
+  "input": {
+   "prompt": "Clip the newspaper article",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "auto",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Clip the newspaper article"
+ },
+ {
+  "input": {
+   "prompt": "Notes from our daily stand up",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "meeting",
+   "inferred_type": "meeting",
+   "type_rule": "DOCUMENT TYPE — MEETING NOTES: capture attendees, agenda, decisions, open questions and action items with owners. Keep it terse and scannable.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Notes from our daily stand up"
+ },
+ {
+  "input": {
+   "prompt": "Notes from the standups",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "auto",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Notes from the standups"
+ },
+ {
+  "input": {
+   "prompt": "Plan for my master's degree application",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "thesis",
+   "inferred_type": "thesis",
+   "type_rule": "DOCUMENT TYPE — THESIS: use these top-level headings, in order: Abstract, Introduction, Literature review, Methodology, Results, Discussion, Conclusion. Do not write a References section; the bibliography is generated from the research sources. Keep a consistent academic register.",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Plan for my master's degree application"
+ },
+ {
+  "input": {
+   "prompt": "Help me write something",
+   "document_type": "auto",
+   "kind": "notes",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "meeting",
+   "inferred_type": "",
+   "type_rule": "DOCUMENT TYPE — MEETING NOTES: capture attendees, agenda, decisions, open questions and action items with owners. Keep it terse and scannable.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Help me write something"
+ },
+ {
+  "input": {
+   "prompt": "Help me write something",
+   "document_type": "auto",
+   "kind": "letter",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "letter",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Help me write something"
+ },
+ {
+  "input": {
+   "prompt": "Help me write something",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "auto",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Help me write something"
+ },
+ {
+  "input": {
+   "prompt": "Write the intro",
+   "document_type": "Essay",
+   "kind": "report",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "essay",
+   "inferred_type": "",
+   "type_rule": "DOCUMENT TYPE — ESSAY: state a claim, develop it in movements, answer the strongest objection and return to the claim in a conclusion.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Write the intro"
+ },
+ {
+  "input": {
+   "prompt": "Write the intro",
+   "document_type": "proposal",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "proposal",
+   "inferred_type": "",
+   "type_rule": "DOCUMENT TYPE — PROPOSAL: describe the problem, approach, scope, deliverables, timeline, risks and budget. Be concrete and decision-ready.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Write the intro"
+ },
+ {
+  "input": {
+   "prompt": "Write the intro",
+   "document_type": "auto",
+   "kind": "chapter",
+   "writing_profile": "Short sentences. No adverbs."
+  },
+  "expected": {
+   "document_type": "chapter",
+   "inferred_type": "",
+   "type_rule": "DOCUMENT TYPE — BOOK CHAPTER: write in scenes or movements, carry voice and continuity, and end somewhere the next chapter can begin.",
+   "writing_profile": "Short sentences. No adverbs.",
+   "profile_source": "custom",
+   "natural_voice": false
+  },
+  "stripped": "Write the intro"
+ },
+ {
+  "input": {
+   "prompt": "Rewrite this\n\nAttached file: report.docx\nThe budget findings and methodology...\n--- end of report.docx ---\n\nkeep it warm",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "auto",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": "Rewrite this\n\nkeep it warm"
+ },
+ {
+  "input": {
+   "prompt": "Attached file: notes.pdf (could not be read: encrypted)\nTurn this into a scene",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "chapter",
+   "inferred_type": "chapter",
+   "type_rule": "DOCUMENT TYPE — BOOK CHAPTER: write in scenes or movements, carry voice and continuity, and end somewhere the next chapter can begin.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Turn this into a scene"
+ },
+ {
+  "input": {
+   "prompt": "Attached: 2 files\n\n\n\nWrite an ESSAY about light",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "essay",
+   "inferred_type": "essay",
+   "type_rule": "DOCUMENT TYPE — ESSAY: state a claim, develop it in movements, answer the strongest objection and return to the claim in a conclusion.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Write an ESSAY about light"
+ },
+ {
+  "input": {
+   "prompt": "Écris un rapport: the PROTAGONIST waits",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "chapter",
+   "inferred_type": "chapter",
+   "type_rule": "DOCUMENT TYPE — BOOK CHAPTER: write in scenes or movements, carry voice and continuity, and end somewhere the next chapter can begin.",
+   "writing_profile": "",
+   "profile_source": "none",
+   "natural_voice": false
+  },
+  "stripped": "Écris un rapport: the PROTAGONIST waits"
+ },
+ {
+  "input": {
+   "prompt": "",
+   "document_type": "auto",
+   "kind": "",
+   "writing_profile": ""
+  },
+  "expected": {
+   "document_type": "auto",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": ""
+ },
+ {
+  "input": {
+   "prompt": "   ",
+   "document_type": "",
+   "kind": "   ",
+   "writing_profile": "  "
+  },
+  "expected": {
+   "document_type": "auto",
+   "inferred_type": "",
+   "type_rule": "",
+   "writing_profile": "\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n",
+   "profile_source": "default",
+   "natural_voice": false
+  },
+  "stripped": ""
+ }
+]

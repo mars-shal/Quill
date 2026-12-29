@@ -1,7 +1,7 @@
 # gui/quill-core/ - shared Rust core (crate `quill_core`)
 
 ## OVERVIEW
-UI-free library for persistence (SQLite/sqlx), keyring secrets, export, import, providers, sidecar supervision and connectors. Consumed by BOTH `gui/src-tauri` (feature `tauri`) and `native/` (`quill-core = { path = "../gui/quill-core" }`). Earned this file: 33 files, own Cargo.toml, `error` referenced from 27 files; score 17.
+UI-free library for persistence (SQLite/sqlx), keyring secrets, export, import, providers, the Rust assistant pipeline (used by native), sidecar supervision (used by Tauri) and connectors. Consumed by BOTH `gui/src-tauri` (feature `tauri`) and `native/` (`quill-core = { path = "../gui/quill-core" }`). Earned this file: 33 files, own Cargo.toml, `error` referenced from 27 files; score 17.
 
 ## STRUCTURE
 ```
@@ -22,10 +22,19 @@ quill-core/
 | Settings load/patch/normalise theme | `settings.rs` (1599) |
 | Tags, links, boards, knowledge, mind maps, styles | `workspace.rs` (1510, ~20 referencing files) |
 | HTML/PDF/DOCX/EPUB export, atomic writes | `export.rs` (1842; `export()` at ~1123) |
-| Chat/sidecar HTTP wrappers (36 pub fns) | `chat.rs` |
+| Chat/sidecar HTTP wrappers (36 pub fns; Tauri only, native does not call the sidecar) | `chat.rs` |
+| Assistant turns and routing (write, survey, rewrite, critique, research, explain, search, format, small talk) | `pipeline/` |
+| Research, writing, concepts, claim audit, knowledge graph, prose | `research/`, `writing/`, `concepts.rs`, `audit.rs`, `knowledge_graph.rs`, `prose/` |
+| Completion, questionnaire, concept card, transcription | `assist.rs` |
+| Provider call | `llm.rs` |
+| Prompt inspector, writing profile, citation check | `doctype.rs`, `style/`, `verify.rs` |
+| Web search (DuckDuckGo, Bing, Wikipedia, OpenAlex) | `websearch.rs` (the older SearXNG client for Tauri is `search.rs`) |
+| Attachment conversion (text, Markdown, HTML, DOCX, PDF, CSV, JSON, PPTX, XLSX, EPUB, ODT/ODS/ODP; legacy .doc/.ppt/.xls refused) | `convert.rs` |
+| Token usage per day and model (`usage_daily`, native only) | `usage.rs` |
+| Embeddings and OCR traits (ONNX impls live in `native/src/embed.rs`, `ocr.rs`) | `embed.rs`, `ocr.rs` |
 | Provider registry, env seeding | `providers.rs`, `model_catalog.rs`, `openrouter.rs` |
 | Keyring | `secrets.rs` |
-| Python sidecar process | `sidecar.rs` (`Supervisor`, `ensure_started`, `bundled_binary`) |
+| Python sidecar process (Tauri only) | `sidecar.rs` (`Supervisor`, `ensure_started`, `bundled_binary`) |
 | Legacy `database.json` import | `legacy.rs` (`scan`, `run`, `summarise`) |
 | Zip backup/restore (`"kahku-backup"` v1) | `backup.rs` |
 | Dropbox/ORCID/Zotero | `connectors_*.rs` |
@@ -37,7 +46,7 @@ quill-core/
 - `tauri` is an optional feature (only adds `From<tauri::Error>`); native builds without it, so no WebKitGTK. Never import tauri outside that cfg.
 - Pure-Rust deps only (rustls, printpdf, docx-rs, zip deflate) so all desktop targets share one lockfile.
 - Yjs updates append-only, id = hash of (document_id, bytes), `ON CONFLICT DO NOTHING`; order by `rowid`, not `created_at` (second resolution ties).
-- `AppError::Offline` = expected local-first state (sync server or sidecar down), never a dialog-worthy error.
+- `AppError::Offline` = expected local-first state (sync server down, or sidecar down in the Tauri app), never a dialog-worthy error.
 - Tests inline `#[cfg(test)]` per module; bigger suites in `<mod>/tests.rs`.
 - Known drift: `export::export` and `chat::convert_document` return `Result<_, String>`, not `AppResult`.
 

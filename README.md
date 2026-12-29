@@ -45,7 +45,7 @@ hosted provider with your own key.
 - **Connectors.** Zotero, ORCID and Dropbox.
 - **Version history, comments and suggestions.**
 - **Local-first storage.** SQLite and Yjs, with export to PDF, EPUB, DOCX, HTML and Markdown, and whole-library backups you can restore.
-- **Long-form generation.** An optional Python pipeline researches sources, plans sections, writes a draft and audits its claims and citations.
+- **Long-form generation.** A research and writing pipeline searches the web, reads sources (scanned PDFs too), plans sections, writes a draft and audits its claims and citations. The native app runs it in Rust; the Tauri app runs the Python version.
 - **Themes.** Light, dark or system, with curated presets (Paper, Sepia, Nord, Dracula, Catppuccin, Rose Pine and more) and your own themes, made with a live preview.
 
 The native app adds five interface languages, including right-to-left Arabic, and works down to a 600-point window.
@@ -107,9 +107,11 @@ QUILL_DATA_DIR=/tmp/quill-try RUSTUP_TOOLCHAIN=1.99.1 cargo run -- --seed-demo
 The second command opens a throwaway library with sample documents. Leave out
 `QUILL_DATA_DIR` and `--seed-demo` to open your real library.
 
-**Python sidecar.** The assistant and the long-form pipeline run behind
-`api.py`. Packaged builds bundle it, and the desktop apps start it when they
-need it. To build it yourself, run `npm run sidecar:build` in `gui/`.
+**The pipeline.** The native app runs the assistant and the long-form pipeline
+in Rust (`gui/quill-core`), with its embedding and OCR models staged by
+`native/scripts/build-tools.sh`, and needs no Python. The Tauri app runs the
+Python version behind `api.py` as a bundled sidecar; to build it yourself, run
+`npm run sidecar:build` in `gui/`.
 
 [`docs/development.md`](docs/development.md) has every command, the sidecar and
 search setup, Docker, generation metrics and the verification checks.
@@ -126,8 +128,8 @@ written in either opens in the other.
 | Editor | Tiptap 3 and ProseMirror, bound to a Yjs document |
 | Storage | SQLite through `gui/quill-core`, with an append-only Yjs update log |
 | Export | A Rust renderer for PDF, EPUB, DOCX and HTML; Markdown through Tiptap |
-| Long-form pipeline | Python 3.14 behind `api.py`, packaged with PyInstaller |
-| Search | A bundled [SearXNG](https://github.com/searxng/searxng) |
+| Long-form pipeline | Rust in `gui/quill-core` for the native app, with MiniLM embeddings and PaddleOCR through ONNX Runtime; Python 3.14 behind `api.py`, packaged with PyInstaller, for the Tauri app |
+| Search | DuckDuckGo, Bing, Wikipedia and OpenAlex queried directly (native app); a bundled [SearXNG](https://github.com/searxng/searxng) (Tauri app) |
 | Marketing site | Vue 3 and Vite |
 
 ```text
@@ -200,7 +202,7 @@ Batching 32 embedding calls is **1.64× faster** than embedding one-by-one
 
 Headless `--snap` is a debug-tooling feature; the release binary ships the app
 UI without those devtools flags. The AppImage adds ~100 ms of mount/extraction
-startup and bundles the Python sidecar and SearXNG.
+startup and bundles the embedding and OCR models.
 
 <p align="center">
   <img src="artifacts/benchmarks/2026-12-25/pipeline_stage_latency.png" alt="Local pipeline stage timings by median wall time" width="620">
@@ -255,7 +257,8 @@ Please don't open a public issue for them.
 
 [Apache-2.0](LICENSE), copyright 2026 kahku contributors. kahku began as a fork
 of Quill, whose code stays under its [MIT licence](LICENSE-MIT); [`NOTICE`](NOTICE)
-has the details. Packaged builds also bundle SearXNG under AGPL-3.0-or-later; see
+has the details. Packaged Tauri builds also bundle SearXNG under AGPL-3.0-or-later
+(native builds do not); see
 [`docs/development.md`](docs/development.md#third-party-licenses).
 
 ## Acknowledgements

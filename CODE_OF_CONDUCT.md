@@ -59,9 +59,14 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD]. All complaints will be reviewed and investigated
-promptly and fairly.
+reported privately to the community leaders responsible for enforcement through
+the repository's private reporting form: open the
+[Security tab](https://github.com/mars-shal/Quill/security), choose
+**Report a vulnerability** and start the title with "Conduct report". Only the
+maintainers can read it. You can also use GitHub's own
+[content reporting](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)
+for a comment, issue or pull request. All complaints will be reviewed and
+investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.

@@ -1,0 +1,1730 @@
+[
+ {
+  "name": "verdana",
+  "concept": "the harbour cranes of Port Verdana",
+  "prompt": "Write a short history of the harbour cranes of Port Verdana",
+  "options": {
+   "max_iterations": 3,
+   "pages_per_query": 4,
+   "max_pages_total": 12,
+   "dork": true,
+   "dork_queries": 1,
+   "min_pdf_sources": 1
+  },
+  "site": {
+   "search": {
+    "Port Verdana the harbour cranes of Port Verdana": [
+     {
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "path": "/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history"
+     },
+     {
+      "title": "Port Verdana Harbour Authority history",
+      "path": "/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes"
+     },
+     {
+      "title": "Crane statistics for Port Verdana",
+      "path": "/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana"
+     },
+     {
+      "title": "Crane rental offers",
+      "path": "/pages/ads",
+      "snippet": "Cheap crane rental near you"
+     },
+     {
+      "title": "Port Verdana harbour cranes archive",
+      "path": "/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes"
+     }
+    ],
+    "harbour cranes history Port Verdana": [
+     {
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "path": "/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history"
+     },
+     {
+      "title": "Port Verdana Harbour Authority history",
+      "path": "/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes"
+     },
+     {
+      "title": "Crane statistics for Port Verdana",
+      "path": "/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana"
+     },
+     {
+      "title": "Crane rental offers",
+      "path": "/pages/ads",
+      "snippet": "Cheap crane rental near you"
+     },
+     {
+      "title": "Port Verdana harbour cranes archive",
+      "path": "/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes"
+     }
+    ],
+    "crane construction engineering Port Verdana": [
+     {
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "path": "/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history"
+     },
+     {
+      "title": "Port Verdana Harbour Authority history",
+      "path": "/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes"
+     },
+     {
+      "title": "Crane statistics for Port Verdana",
+      "path": "/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana"
+     },
+     {
+      "title": "Crane rental offers",
+      "path": "/pages/ads",
+      "snippet": "Cheap crane rental near you"
+     },
+     {
+      "title": "Port Verdana harbour cranes archive",
+      "path": "/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes"
+     }
+    ],
+    "Port Verdana crane capacity statistics data": [
+     {
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "path": "/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history"
+     },
+     {
+      "title": "Port Verdana Harbour Authority history",
+      "path": "/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes"
+     },
+     {
+      "title": "Crane statistics for Port Verdana",
+      "path": "/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana"
+     },
+     {
+      "title": "Crane rental offers",
+      "path": "/pages/ads",
+      "snippet": "Cheap crane rental near you"
+     },
+     {
+      "title": "Port Verdana harbour cranes archive",
+      "path": "/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes"
+     }
+    ],
+    "harbour cranes history Port Verdana filetype:pdf": [
+     {
+      "title": "Port Verdana crane report (PDF)",
+      "path": "/docs/verdana-cranes.pdf",
+      "snippet": "Technical report on the Port Verdana harbour cranes"
+     }
+    ],
+    "the harbour cranes of Port Verdana process mechanism method": [
+     {
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "path": "/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history"
+     },
+     {
+      "title": "Port Verdana Harbour Authority history",
+      "path": "/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes"
+     },
+     {
+      "title": "Crane statistics for Port Verdana",
+      "path": "/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana"
+     },
+     {
+      "title": "Crane rental offers",
+      "path": "/pages/ads",
+      "snippet": "Cheap crane rental near you"
+     },
+     {
+      "title": "Port Verdana harbour cranes archive",
+      "path": "/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes"
+     }
+    ],
+    "the harbour cranes of Port Verdana criticism limitations debate": [
+     {
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "path": "/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history"
+     },
+     {
+      "title": "Port Verdana Harbour Authority history",
+      "path": "/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes"
+     },
+     {
+      "title": "Crane statistics for Port Verdana",
+      "path": "/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana"
+     },
+     {
+      "title": "Crane rental offers",
+      "path": "/pages/ads",
+      "snippet": "Cheap crane rental near you"
+     },
+     {
+      "title": "Port Verdana harbour cranes archive",
+      "path": "/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes"
+     }
+    ]
+   },
+   "pages": {
+    "/wiki/verdana-cranes": {
+     "html": "<html><head><title>Port Verdana harbour cranes</title><style>p { margin: 0 }</style></head><body><nav>Menu Home About</nav><script>var tracking = 1;</script><aside>Related links</aside><h1>Port Verdana harbour cranes</h1><p>The harbour cranes of Port Verdana lifted cargo onto ships from the 1950s. Port Verdana is a harbour town &amp; the cranes stood on its quay.</p><p>History of the cranes: built in 1952 and extended in 1961 by the harbour authority.</p><footer>Copyright notice</footer><noscript>enable scripts</noscript></body></html>"
+    },
+    "/pages/authority": {
+     "html": "<html><head><title>Port Verdana Harbour Authority history</title><style>p { margin: 0 }</style></head><body><nav>Menu Home About</nav><script>var tracking = 1;</script><aside>Related links</aside><h1>Port Verdana Harbour Authority history</h1><p>The Port Verdana Harbour Authority ordered six cranes. The history of the harbour cranes shows steady growth in cargo handled at Port Verdana.</p><footer>Copyright notice</footer><noscript>enable scripts</noscript></body></html>"
+    },
+    "/pages/stats": {
+     "html": "<html><head><title>Crane statistics for Port Verdana</title><style>p { margin: 0 }</style></head><body><nav>Menu Home About</nav><script>var tracking = 1;</script><aside>Related links</aside><h1>Crane statistics for Port Verdana</h1><p>Statistics and data on the harbour cranes of Port Verdana: capacity, throughput and annual lifts. The study of crane capacity at Port Verdana covers 1952 to 2004.</p><footer>Copyright notice</footer><noscript>enable scripts</noscript></body></html>"
+    },
+    "/pages/ads": {
+     "html": "<html><head><title>Crane rental offers</title><style>p { margin: 0 }</style></head><body><nav>Menu Home About</nav><script>var tracking = 1;</script><aside>Related links</aside><h1>Crane rental offers</h1><p>Cheap crane rental near you. Call now.</p><footer>Copyright notice</footer><noscript>enable scripts</noscript></body></html>"
+    },
+    "/docs/verdana-cranes.pdf": {
+     "pdf_b64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA0OTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAxNCBUTCA3MiA3MjAgVGQKKFBvcnQgVmVyZGFuYSBjcmFuZSByZXBvcnQpIFRqIFQqCihUaGUgaGFyYm91ciBjcmFuZXMgb2YgUG9ydCBWZXJkYW5hIHdlcmUgaW5zdGFsbGVkIGJldHdlZW4gMTk1MiBhbmQgMTk2MS4pIFRqIFQqCihFYWNoIGNyYW5lIGxpZnRlZCA0MCB0b25uZXMgYW5kIHRoZSBxdWF5IGNhcnJpZWQgc2l4IGNyYW5lcyBpbiB0b3RhbC4pIFRqIFQqCihUaGUgUG9ydCBWZXJkYW5hIEhhcmJvdXIgQXV0aG9yaXR5IHJlcG9ydGVkIGFubnVhbCB0aHJvdWdocHV0IGZpZ3VyZXMgZm9yIHRoZSBjcmFuZXMuKSBUaiBUKgooTWFpbnRlbmFuY2UgcmVjb3JkcyBzaG93IHRoZSBjcmFuZXMgd2VyZSByZWZ1cmJpc2hlZCBpbiAxOTg4IGFuZCBhZ2FpbiBpbiAyMDA0LikgVGogVCoKKFRoZSByZXBvcnQgY29tcGFyZXMgY3JhbmUgY2FwYWNpdHkgYXQgUG9ydCBWZXJkYW5hIHdpdGggbmVpZ2hib3VyaW5nIGhhcmJvdXJzLikgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA3ODUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo4NTUKJSVFT0YK"
+    }
+   }
+  },
+  "python": {
+   "llm": [
+    {
+     "kind": "entity",
+     "prompt": "the harbour cranes of Port Verdana",
+     "system": "You are an entity resolver. Name the one entity a researcher should search for.\n\nRules:\n- If the text NAMES a specific place, structure, work, person or thing, give its\n  standard proper name only. No qualifiers.\n- If the text DESCRIBES a class or role, or several distinct entities plausibly\n  fit, do NOT invent a proper name: return the class phrase from the text with\n  ambiguous=true. That is correct and safe - never guess.\n\nRespond with JSON only:\n{\"entity\": \"<NAME OR CLASS PHRASE>\", \"ambiguous\": <true|false>}\n",
+     "model": "test-model",
+     "reply": "{\"entity\": \"Port Verdana\", \"ambiguous\": false}"
+    },
+    {
+     "kind": "plan",
+     "prompt": "the harbour cranes of Port Verdana\n\nThe subject is: Port Verdana\n\nOriginal request:\nWrite a short history of the harbour cranes of Port Verdana",
+     "system": "You are a research planner. Build a nested search-query plan for researching a concept.\nReturn ONLY valid JSON in this exact shape:\n{\n  \"strategies\": [\n    {\n      \"level\": 1,\n      \"query\": \"<main search query>\",\n      \"goal\": \"<what this query should establish>\",\n      \"sub_queries\": [\n        {\n          \"level\": 2,\n          \"query\": \"<first sub-search query>\",\n          \"goal\": \"<what to go deeper on>\",\n          \"sub_queries\": [\n            {\"level\": 3, \"query\": \"<second sub-search query>\", \"goal\": \"<deepest detail>\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\nRules:\n- 4-6 strategies. Together they MUST cover: definition/overview, historical or\n  contextual background, mechanism/how it works, evidence or quantitative data,\n  applications/impact, limitations/criticism, and recent developments. Skip a\n  facet only when it is genuinely irrelevant to the subject.\n- Each level drills one level deeper toward concrete facts. Give each strategy\n  1-2 sub-queries; do not repeat the same query in different words.\n- Queries must be specific, searchable strings. No prose, no fences.",
+     "model": "test-model",
+     "reply": "{\"strategies\": [{\"level\": 1, \"query\": \"harbour cranes history\", \"goal\": \"history\", \"sub_queries\": [{\"level\": 2, \"query\": \"crane construction engineering\", \"goal\": \"mechanism\"}]}, {\"level\": 1, \"query\": \"<key milestone event> Unified or Extracted Concept:\", \"goal\": \"junk\"}, {\"level\": 1, \"query\": \"Port Verdana crane capacity statistics data\", \"goal\": \"evidence\"}]}"
+    },
+    {
+     "kind": "scout",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes - Wikipedia: The harbour cranes of Port Verdana and their history\n- [1] Port Verdana Harbour Authority history: History of the Port Verdana Harbour Authority and its cranes\n- [1] Crane statistics for Port Verdana: Statistics for the harbour cranes of Port Verdana\n- [1] Port Verdana harbour cranes archive: The archive of Port Verdana harbour cranes\n- [1] Port Verdana crane report (PDF): Technical report on the Port Verdana harbour cranes",
+     "system": "You are a research agent.\n\n        You are given a concept and the research that has already been gathered for it.\n        Decide whether the existing research is sufficient, or whether more information\n        is needed from the user before continuing.\n\n        If you need input, ask at most 3 questions. Each question must:\n        - cover a DIFFERENT aspect, with no overlap or repetition between questions;\n        - ask ONLY what search cannot answer: which subject you mean, what angle,\n          how deep, what to include or avoid, who it is for;\n        - NEVER ask for a fact research can establish - dates, years, reasons,\n          causes, mechanisms, quantities, builders, locations, or a known name;\n        - be at most 100 characters and end in a question mark;\n        - not restate the concept or mention \"this document\", \"this essay\" or \"the topic\".\n        If the concept is specific enough to research, reply done instead.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"needs_user_input\", \"questionnaire\": [\"<QUESTION>\", \"<QUESTION>\"]}\n\n        If no more information is needed, respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"done\", \"summary\": \"<SUMMARY OF CONCEPT + RESEARCH + CONTEXT>\"}\n        ",
+     "model": "think-model",
+     "reply": "{\"status\": \"done\", \"summary\": \"The Port Verdana cranes are well covered.\"}"
+    }
+   ],
+   "events": [
+    [
+     "search",
+     "Port Verdana the harbour cranes of Port Verdana"
+    ],
+    [
+     "search",
+     "harbour cranes history Port Verdana"
+    ],
+    [
+     "get",
+     "/wiki/verdana-cranes"
+    ],
+    [
+     "get",
+     "/pages/authority"
+    ],
+    [
+     "get",
+     "/pages/stats"
+    ],
+    [
+     "get",
+     "/pages/missing"
+    ],
+    [
+     "search",
+     "crane construction engineering Port Verdana"
+    ],
+    [
+     "search",
+     "Port Verdana crane capacity statistics data"
+    ],
+    [
+     "search",
+     "harbour cranes history Port Verdana filetype:pdf"
+    ],
+    [
+     "get",
+     "/docs/verdana-cranes.pdf"
+    ],
+    [
+     "search",
+     "the harbour cranes of Port Verdana process mechanism method"
+    ],
+    [
+     "search",
+     "the harbour cranes of Port Verdana criticism limitations debate"
+    ]
+   ],
+   "payload": {
+    "concept": "the harbour cranes of Port Verdana",
+    "plan": {
+     "strategies": [
+      {
+       "level": 1,
+       "query": "harbour cranes history Port Verdana",
+       "goal": "history",
+       "sub_queries": [
+        {
+         "level": 2,
+         "query": "crane construction engineering Port Verdana",
+         "goal": "mechanism",
+         "sub_queries": []
+        }
+       ]
+      },
+      {
+       "level": 1,
+       "query": "Port Verdana crane capacity statistics data",
+       "goal": "evidence",
+       "sub_queries": []
+      }
+     ]
+    },
+    "pages": [
+     {
+      "level": 1,
+      "query": "harbour cranes history Port Verdana",
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "url": "http://mock.test/wiki/verdana-cranes",
+      "snippet": "The harbour cranes of Port Verdana and their history",
+      "chars": 277,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "harbour cranes history Port Verdana",
+      "title": "Port Verdana Harbour Authority history",
+      "url": "http://mock.test/pages/authority",
+      "snippet": "History of the Port Verdana Harbour Authority and its cranes",
+      "chars": 220,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "harbour cranes history Port Verdana",
+      "title": "Crane statistics for Port Verdana",
+      "url": "http://mock.test/pages/stats",
+      "snippet": "Statistics for the harbour cranes of Port Verdana",
+      "chars": 230,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "harbour cranes history Port Verdana",
+      "title": "Port Verdana harbour cranes archive",
+      "url": "http://mock.test/pages/missing",
+      "snippet": "The archive of Port Verdana harbour cranes",
+      "chars": 0,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": ""
+     },
+     {
+      "level": 1,
+      "query": "harbour cranes history Port Verdana filetype:pdf",
+      "title": "Port Verdana crane report (PDF)",
+      "url": "http://mock.test/docs/verdana-cranes.pdf",
+      "snippet": "Technical report on the Port Verdana harbour cranes",
+      "chars": 413,
+      "is_pdf": true,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "application/pdf"
+     }
+    ],
+    "summary": "The Port Verdana cranes are well covered.",
+    "coverage": 0.931,
+    "status": "done",
+    "answers": {},
+    "quality": 0.721,
+    "relevant_pages": 5,
+    "breadth": 1.0,
+    "rescue_rounds": 0,
+    "low_research": false,
+    "iterations": 1,
+    "drift": {
+     "drift_detected": false,
+     "signal": null,
+     "summary": "only 3 year mentions in the dominant window",
+     "corpus_chars": 1598,
+     "temporal": {
+      "checked": true,
+      "fired": false,
+      "reason": "only 3 year mentions in the dominant window",
+      "total_year_mentions": 8,
+      "distinct_years": 4,
+      "request_years": [],
+      "window_years": [
+       1952
+      ],
+      "window_start": 1952,
+      "window_end": 1952,
+      "window_mentions": 3,
+      "window_share": 0.375,
+      "thresholds": {
+       "window_years": 2,
+       "min_window_share": 0.33,
+       "min_window_mentions": 30
+      }
+     },
+     "entity": {
+      "checked": true,
+      "fired": false,
+      "reason": "every frequent entity is named by the request",
+      "top_present": [
+       {
+        "entity": "port verdana",
+        "mentions": 14
+       }
+      ],
+      "top_absent": [],
+      "alien_share": 0.0,
+      "head_advantage": null,
+      "thresholds": {
+       "min_entity_mentions": 8,
+       "top_entities": 5,
+       "min_alien_share": 0.6
+      }
+     }
+    },
+    "corpus": "[Port Verdana harbour cranes - Wikipedia] The harbour cranes of Port Verdana and their history\nPort Verdana harbour cranes Port Verdana harbour cranes The harbour cranes of Port Verdana lifted cargo onto ships from the 1950s. Port Verdana is a harbour town & the cranes stood on its quay. History of the cranes: built in 1952 and extended in 1961 by the harbour authority.\n\n[Port Verdana Harbour Authority history] History of the Port Verdana Harbour Authority and its cranes\nPort Verdana Harbour Authority history Port Verdana Harbour Authority history The Port Verdana Harbour Authority ordered six cranes. The history of the harbour cranes shows steady growth in cargo handled at Port Verdana.\n\n[Crane statistics for Port Verdana] Statistics for the harbour cranes of Port Verdana\nCrane statistics for Port Verdana Crane statistics for Port Verdana Statistics and data on the harbour cranes of Port Verdana: capacity, throughput and annual lifts. The study of crane capacity at Port Verdana covers 1952 to 2004.\n\n[Port Verdana harbour cranes archive] The archive of Port Verdana harbour cranes\n\n\n[Port Verdana crane report (PDF)] Technical report on the Port Verdana harbour cranes\nPort Verdana crane report The harbour cranes of Port Verdana were installed between 1952 and 1961. Each crane lifted 40 tonnes and the quay carried six cranes in total. The Port Verdana Harbour Authority reported annual throughput figures for the cranes. Maintenance records show the cranes were refurbished in 1988 and again in 2004. The report compares crane capacity at Port Verdana with neighbouring harbours.",
+    "sources": [
+     {
+      "id": "src_e8495e0c5abcc02c",
+      "url": "http://mock.test/wiki/verdana-cranes",
+      "doi": "",
+      "title": "Port Verdana harbour cranes - Wikipedia",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_e6c6aa19554b179e",
+      "url": "http://mock.test/pages/authority",
+      "doi": "",
+      "title": "Port Verdana Harbour Authority history",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_66d53c922dbdbc7e",
+      "url": "http://mock.test/pages/stats",
+      "doi": "",
+      "title": "Crane statistics for Port Verdana",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_5c9b4fa158a73596",
+      "url": "http://mock.test/pages/missing",
+      "doi": "",
+      "title": "Port Verdana harbour cranes archive",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_44247f6edd17bff4",
+      "url": "http://mock.test/docs/verdana-cranes.pdf",
+      "doi": "",
+      "title": "Port Verdana crane report (PDF)",
+      "kind": "pdf",
+      "is_pdf": true,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     }
+    ],
+    "passages": [
+     {
+      "id": "src_e8495e0c5abcc02c:p000",
+      "source_id": "src_e8495e0c5abcc02c",
+      "ordinal": 0,
+      "text": "Port Verdana harbour cranes Port Verdana harbour cranes The harbour cranes of Port Verdana lifted cargo onto ships from the 1950s. Port Verdana is a harbour town & the cranes stood on its quay. History of the cranes: built in 1952 and extended in 1961 by the harbour authority.",
+      "chars": 277,
+      "start": 0,
+      "end": 277
+     },
+     {
+      "id": "src_e6c6aa19554b179e:p000",
+      "source_id": "src_e6c6aa19554b179e",
+      "ordinal": 0,
+      "text": "Port Verdana Harbour Authority history Port Verdana Harbour Authority history The Port Verdana Harbour Authority ordered six cranes. The history of the harbour cranes shows steady growth in cargo handled at Port Verdana.",
+      "chars": 220,
+      "start": 0,
+      "end": 220
+     },
+     {
+      "id": "src_66d53c922dbdbc7e:p000",
+      "source_id": "src_66d53c922dbdbc7e",
+      "ordinal": 0,
+      "text": "Crane statistics for Port Verdana Crane statistics for Port Verdana Statistics and data on the harbour cranes of Port Verdana: capacity, throughput and annual lifts. The study of crane capacity at Port Verdana covers 1952 to 2004.",
+      "chars": 230,
+      "start": 0,
+      "end": 230
+     },
+     {
+      "id": "src_44247f6edd17bff4:p000",
+      "source_id": "src_44247f6edd17bff4",
+      "ordinal": 0,
+      "text": "Port Verdana crane report The harbour cranes of Port Verdana were installed between 1952 and 1961. Each crane lifted 40 tonnes and the quay carried six cranes in total. The Port Verdana Harbour Authority reported annual throughput figures for the cranes. Maintenance records show the cranes were refurbished in 1988 and again in 2004. The report compares crane capacity at Port Verdana with neighbouring harbours.",
+      "chars": 413,
+      "start": 0,
+      "end": 413
+     }
+    ],
+    "evidence": {
+     "pdf_sources": 1,
+     "pdf_pages": 1,
+     "source_count": 5,
+     "passage_count": 4,
+     "min_pdf_sources": 1
+    }
+   },
+   "stored": true,
+   "last_pages": [
+    {
+     "level": 1,
+     "query": "harbour cranes history Port Verdana",
+     "title": "Port Verdana harbour cranes - Wikipedia",
+     "url": "http://mock.test/wiki/verdana-cranes",
+     "snippet": "The harbour cranes of Port Verdana and their history",
+     "text": "Port Verdana harbour cranes Port Verdana harbour cranes The harbour cranes of Port Verdana lifted cargo onto ships from the 1950s. Port Verdana is a harbour town & the cranes stood on its quay. History of the cranes: built in 1952 and extended in 1961 by the harbour authority.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "harbour cranes history Port Verdana",
+     "title": "Port Verdana Harbour Authority history",
+     "url": "http://mock.test/pages/authority",
+     "snippet": "History of the Port Verdana Harbour Authority and its cranes",
+     "text": "Port Verdana Harbour Authority history Port Verdana Harbour Authority history The Port Verdana Harbour Authority ordered six cranes. The history of the harbour cranes shows steady growth in cargo handled at Port Verdana.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "harbour cranes history Port Verdana",
+     "title": "Crane statistics for Port Verdana",
+     "url": "http://mock.test/pages/stats",
+     "snippet": "Statistics for the harbour cranes of Port Verdana",
+     "text": "Crane statistics for Port Verdana Crane statistics for Port Verdana Statistics and data on the harbour cranes of Port Verdana: capacity, throughput and annual lifts. The study of crane capacity at Port Verdana covers 1952 to 2004.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "harbour cranes history Port Verdana",
+     "title": "Port Verdana harbour cranes archive",
+     "url": "http://mock.test/pages/missing",
+     "snippet": "The archive of Port Verdana harbour cranes",
+     "text": "",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": ""
+    },
+    {
+     "level": 1,
+     "query": "harbour cranes history Port Verdana filetype:pdf",
+     "title": "Port Verdana crane report (PDF)",
+     "url": "http://mock.test/docs/verdana-cranes.pdf",
+     "snippet": "Technical report on the Port Verdana harbour cranes",
+     "text": "Port Verdana crane report The harbour cranes of Port Verdana were installed between 1952 and 1961. Each crane lifted 40 tonnes and the quay carried six cranes in total. The Port Verdana Harbour Authority reported annual throughput figures for the cranes. Maintenance records show the cranes were refurbished in 1988 and again in 2004. The report compares crane capacity at Port Verdana with neighbouring harbours.",
+     "is_pdf": true,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "application/pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "marlow",
+  "concept": "the lighthouse of Cape Marlow",
+  "prompt": "",
+  "options": {
+   "max_iterations": 2,
+   "pages_per_query": 3,
+   "max_pages_total": 6,
+   "dork": true,
+   "dork_queries": 2,
+   "min_pdf_sources": 2
+  },
+  "site": {
+   "search": {
+    "Cape Marlow the lighthouse of Cape Marlow": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ],
+    "lighthouse history Cape Marlow": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ],
+    "lighthouse history Cape Marlow filetype:pdf": [],
+    "the lighthouse of Cape Marlow filetype:pdf": [],
+    "the lighthouse of Cape Marlow history background context": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ],
+    "the lighthouse of Cape Marlow process mechanism method": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ],
+    "the lighthouse of Cape Marlow evidence data studies analysis": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ],
+    "lighthouse history Cape Marlow review filetype:pdf": [],
+    "Cape Marlow review filetype:pdf": [],
+    "lighthouse history Cape Marlow study filetype:pdf": [],
+    "Cape Marlow study filetype:pdf": [],
+    "lighthouse history Cape Marlow report filetype:pdf": [],
+    "Cape Marlow report filetype:pdf": [],
+    "lighthouse history Cape Marlow assessment filetype:pdf": [],
+    "Cape Marlow assessment filetype:pdf": [],
+    "Cape Marlow lighthouse keepers log": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ],
+    "Cape Marlow beacon light history": [
+     {
+      "title": "Cape Marlow lighthouse",
+      "path": "/p/one",
+      "snippet": "Cape Marlow lighthouse overview"
+     },
+     {
+      "title": "Cape Marlow lighthouse keepers",
+      "path": "/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather"
+     },
+     {
+      "title": "Cape Marlow lighthouse tours",
+      "path": "/p/three",
+      "snippet": "Cape Marlow lighthouse tours"
+     }
+    ]
+   },
+   "pages": {
+    "/p/one": {
+     "html": "<html><head><title>Cape Marlow lighthouse</title><style>p { margin: 0 }</style></head><body><h1>Cape Marlow lighthouse</h1><p>A short note on Cape Marlow.</p></body></html>"
+    },
+    "/p/two": {
+     "html": "<html><head><title>Cape Marlow lighthouse keepers</title><style>p { margin: 0 }</style></head><body><h1>Cape Marlow lighthouse keepers</h1><p>Weather and tides near the cape.</p></body></html>"
+    },
+    "/p/three": {
+     "html": "<html><head><title>Cape Marlow lighthouse tours</title><style>p { margin: 0 }</style></head><body><h1>Cape Marlow lighthouse tours</h1><p>Opening hours and tickets.</p></body></html>"
+    }
+   }
+  },
+  "python": {
+   "llm": [
+    {
+     "kind": "entity",
+     "prompt": "the lighthouse of Cape Marlow",
+     "system": "You are an entity resolver. Name the one entity a researcher should search for.\n\nRules:\n- If the text NAMES a specific place, structure, work, person or thing, give its\n  standard proper name only. No qualifiers.\n- If the text DESCRIBES a class or role, or several distinct entities plausibly\n  fit, do NOT invent a proper name: return the class phrase from the text with\n  ambiguous=true. That is correct and safe - never guess.\n\nRespond with JSON only:\n{\"entity\": \"<NAME OR CLASS PHRASE>\", \"ambiguous\": <true|false>}\n",
+     "model": "test-model",
+     "reply": "{\"entity\": \"Cape Marlow\", \"ambiguous\": false}"
+    },
+    {
+     "kind": "plan",
+     "prompt": "the lighthouse of Cape Marlow\n\nThe subject is: Cape Marlow",
+     "system": "You are a research planner. Build a nested search-query plan for researching a concept.\nReturn ONLY valid JSON in this exact shape:\n{\n  \"strategies\": [\n    {\n      \"level\": 1,\n      \"query\": \"<main search query>\",\n      \"goal\": \"<what this query should establish>\",\n      \"sub_queries\": [\n        {\n          \"level\": 2,\n          \"query\": \"<first sub-search query>\",\n          \"goal\": \"<what to go deeper on>\",\n          \"sub_queries\": [\n            {\"level\": 3, \"query\": \"<second sub-search query>\", \"goal\": \"<deepest detail>\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\nRules:\n- 4-6 strategies. Together they MUST cover: definition/overview, historical or\n  contextual background, mechanism/how it works, evidence or quantitative data,\n  applications/impact, limitations/criticism, and recent developments. Skip a\n  facet only when it is genuinely irrelevant to the subject.\n- Each level drills one level deeper toward concrete facts. Give each strategy\n  1-2 sub-queries; do not repeat the same query in different words.\n- Queries must be specific, searchable strings. No prose, no fences.",
+     "model": "test-model",
+     "reply": "{\"strategies\": [{\"level\": 1, \"query\": \"lighthouse history\", \"goal\": \"history\"}]}"
+    },
+    {
+     "kind": "scout",
+     "prompt": "CONCEPT:\nthe lighthouse of Cape Marlow\n\nRESEARCH PROVIDED:\n- [1] Cape Marlow lighthouse: Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers: Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours: Cape Marlow lighthouse tours",
+     "system": "You are a research agent.\n\n        You are given a concept and the research that has already been gathered for it.\n        Decide whether the existing research is sufficient, or whether more information\n        is needed from the user before continuing.\n\n        If you need input, ask at most 3 questions. Each question must:\n        - cover a DIFFERENT aspect, with no overlap or repetition between questions;\n        - ask ONLY what search cannot answer: which subject you mean, what angle,\n          how deep, what to include or avoid, who it is for;\n        - NEVER ask for a fact research can establish - dates, years, reasons,\n          causes, mechanisms, quantities, builders, locations, or a known name;\n        - be at most 100 characters and end in a question mark;\n        - not restate the concept or mention \"this document\", \"this essay\" or \"the topic\".\n        If the concept is specific enough to research, reply done instead.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"needs_user_input\", \"questionnaire\": [\"<QUESTION>\", \"<QUESTION>\"]}\n\n        If no more information is needed, respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"done\", \"summary\": \"<SUMMARY OF CONCEPT + RESEARCH + CONTEXT>\"}\n        ",
+     "model": "think-model",
+     "reply": "{\"status\": \"needs_user_input\", \"questionnaire\": [\"When was the lighthouse built in Cape Marlow?\", \"Which lighthouse do you mean, the old one or the new one?\", \"How much detail do you want on the keepers?\"]}"
+    },
+    {
+     "kind": "oracle",
+     "prompt": "CONCEPT:\nthe lighthouse of Cape Marlow\n\nRESEARCH GATHERED SO FAR (3 pages):\n- [1] Cape Marlow lighthouse (http://mock.test/p/one): Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers (http://mock.test/p/two): Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours (http://mock.test/p/three): Cape Marlow lighthouse tours\n\nDecide whether research is complete or what to search next.",
+     "system": "You are a reasoning agent (Oracle) that reflects on an ongoing research process.\n\n        Given the current research state: the overall concept being researched, what\n        has already been gathered, and its assessed coverage, think carefully about\n        what is still missing and decide the best next action.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\n            \"thoughts\": \"<your reasoning about what is known, missing, and why>\",\n            \"decision\": \"<one of: continue_research, ask_user, done>\",\n            \"next_queries\": [\"<search query>\", \"<search query>\", ...],\n            \"confidence\": <float between 0 and 1>\n        }\n\n        RULES:\n        - \"next_queries\" must be empty when decision is \"done\" or \"ask_user\".\n        - Do not repeat queries that have already been run.\n        - Keep queries concrete and searchable.\n        ",
+     "model": "think-model",
+     "reply": "{\"thoughts\": \"need keepers\", \"decision\": \"continue_research\", \"next_queries\": [\"Cape Marlow lighthouse keepers log\"]}"
+    },
+    {
+     "kind": "scout",
+     "prompt": "CONCEPT:\nthe lighthouse of Cape Marlow\n\nRESEARCH PROVIDED:\n- [1] Cape Marlow lighthouse: Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers: Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours: Cape Marlow lighthouse tours\n- [1] Cape Marlow lighthouse: Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers: Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours: Cape Marlow lighthouse tours",
+     "system": "You are a research agent.\n\n        You are given a concept and the research that has already been gathered for it.\n        Decide whether the existing research is sufficient, or whether more information\n        is needed from the user before continuing.\n\n        If you need input, ask at most 3 questions. Each question must:\n        - cover a DIFFERENT aspect, with no overlap or repetition between questions;\n        - ask ONLY what search cannot answer: which subject you mean, what angle,\n          how deep, what to include or avoid, who it is for;\n        - NEVER ask for a fact research can establish - dates, years, reasons,\n          causes, mechanisms, quantities, builders, locations, or a known name;\n        - be at most 100 characters and end in a question mark;\n        - not restate the concept or mention \"this document\", \"this essay\" or \"the topic\".\n        If the concept is specific enough to research, reply done instead.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"needs_user_input\", \"questionnaire\": [\"<QUESTION>\", \"<QUESTION>\"]}\n\n        If no more information is needed, respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"done\", \"summary\": \"<SUMMARY OF CONCEPT + RESEARCH + CONTEXT>\"}\n        ",
+     "model": "think-model",
+     "reply": "{\"status\": \"needs_user_input\", \"questionnaire\": [\"Which lighthouse do you mean exactly, the old one or the new one?\"]}"
+    },
+    {
+     "kind": "oracle",
+     "prompt": "CONCEPT:\nthe lighthouse of Cape Marlow\n\nRESEARCH GATHERED SO FAR (6 pages):\n- [1] Cape Marlow lighthouse (http://mock.test/p/one): Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers (http://mock.test/p/two): Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours (http://mock.test/p/three): Cape Marlow lighthouse tours\n- [1] Cape Marlow lighthouse (http://mock.test/p/one): Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers (http://mock.test/p/two): Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours (http://mock.test/p/three): Cape Marlow lighthouse tours\n\nDecide whether research is complete or what to search next.",
+     "system": "You are a reasoning agent (Oracle) that reflects on an ongoing research process.\n\n        Given the current research state: the overall concept being researched, what\n        has already been gathered, and its assessed coverage, think carefully about\n        what is still missing and decide the best next action.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\n            \"thoughts\": \"<your reasoning about what is known, missing, and why>\",\n            \"decision\": \"<one of: continue_research, ask_user, done>\",\n            \"next_queries\": [\"<search query>\", \"<search query>\", ...],\n            \"confidence\": <float between 0 and 1>\n        }\n\n        RULES:\n        - \"next_queries\" must be empty when decision is \"done\" or \"ask_user\".\n        - Do not repeat queries that have already been run.\n        - Keep queries concrete and searchable.\n        ",
+     "model": "think-model",
+     "reply": "{\"thoughts\": \"try phrasing\", \"decision\": \"continue_research\", \"next_queries\": [\"\", \"Cape Marlow beacon light history\"]}"
+    }
+   ],
+   "events": [
+    [
+     "search",
+     "Cape Marlow the lighthouse of Cape Marlow"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow"
+    ],
+    [
+     "get",
+     "/p/one"
+    ],
+    [
+     "get",
+     "/p/two"
+    ],
+    [
+     "get",
+     "/p/three"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow filetype:pdf"
+    ],
+    [
+     "search",
+     "the lighthouse of Cape Marlow filetype:pdf"
+    ],
+    [
+     "search",
+     "the lighthouse of Cape Marlow history background context"
+    ],
+    [
+     "search",
+     "the lighthouse of Cape Marlow process mechanism method"
+    ],
+    [
+     "search",
+     "the lighthouse of Cape Marlow evidence data studies analysis"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow review filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow review filetype:pdf"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow study filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow study filetype:pdf"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow report filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow report filetype:pdf"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow assessment filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow assessment filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow lighthouse keepers log"
+    ],
+    [
+     "get",
+     "/p/one"
+    ],
+    [
+     "get",
+     "/p/two"
+    ],
+    [
+     "get",
+     "/p/three"
+    ],
+    [
+     "search",
+     "Cape Marlow beacon light history"
+    ],
+    [
+     "get",
+     "/p/one"
+    ],
+    [
+     "get",
+     "/p/two"
+    ],
+    [
+     "get",
+     "/p/three"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow review filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow review filetype:pdf"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow study filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow study filetype:pdf"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow report filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow report filetype:pdf"
+    ],
+    [
+     "search",
+     "lighthouse history Cape Marlow assessment filetype:pdf"
+    ],
+    [
+     "search",
+     "Cape Marlow assessment filetype:pdf"
+    ]
+   ],
+   "payload": {
+    "concept": "the lighthouse of Cape Marlow",
+    "plan": {
+     "strategies": [
+      {
+       "level": 1,
+       "query": "lighthouse history Cape Marlow",
+       "goal": "history",
+       "sub_queries": []
+      }
+     ]
+    },
+    "pages": [
+     {
+      "level": 1,
+      "query": "lighthouse history Cape Marlow",
+      "title": "Cape Marlow lighthouse",
+      "url": "http://mock.test/p/one",
+      "snippet": "Cape Marlow lighthouse overview",
+      "chars": 74,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "lighthouse history Cape Marlow",
+      "title": "Cape Marlow lighthouse keepers",
+      "url": "http://mock.test/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather",
+      "chars": 94,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "lighthouse history Cape Marlow",
+      "title": "Cape Marlow lighthouse tours",
+      "url": "http://mock.test/p/three",
+      "snippet": "Cape Marlow lighthouse tours",
+      "chars": 84,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "Cape Marlow lighthouse keepers log",
+      "title": "Cape Marlow lighthouse",
+      "url": "http://mock.test/p/one",
+      "snippet": "Cape Marlow lighthouse overview",
+      "chars": 74,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "Cape Marlow lighthouse keepers log",
+      "title": "Cape Marlow lighthouse keepers",
+      "url": "http://mock.test/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather",
+      "chars": 94,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "Cape Marlow lighthouse keepers log",
+      "title": "Cape Marlow lighthouse tours",
+      "url": "http://mock.test/p/three",
+      "snippet": "Cape Marlow lighthouse tours",
+      "chars": 84,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "Cape Marlow beacon light history",
+      "title": "Cape Marlow lighthouse",
+      "url": "http://mock.test/p/one",
+      "snippet": "Cape Marlow lighthouse overview",
+      "chars": 74,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "Cape Marlow beacon light history",
+      "title": "Cape Marlow lighthouse keepers",
+      "url": "http://mock.test/p/two",
+      "snippet": "Cape Marlow lighthouse keepers and weather",
+      "chars": 94,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "Cape Marlow beacon light history",
+      "title": "Cape Marlow lighthouse tours",
+      "url": "http://mock.test/p/three",
+      "snippet": "Cape Marlow lighthouse tours",
+      "chars": 84,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     }
+    ],
+    "summary": "Research summary for 'the lighthouse of Cape Marlow' (coverage 0.875).\nScout did not return a done-state summary; listing retrieved sources.\n\n- [1] Cape Marlow lighthouse\n  http://mock.test/p/one\n  Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers\n  http://mock.test/p/two\n  Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours\n  http://mock.test/p/three\n  Cape Marlow lighthouse tours\n- [1] Cape Marlow lighthouse\n  http://mock.test/p/one\n  Cape Marlow lighthouse overview\n- [1] Cape Marlow lighthouse keepers\n  http://mock.test/p/two\n  Cape Marlow lighthouse keepers and weather\n- [1] Cape Marlow lighthouse tours\n  http://mock.test/p/three\n  Cape Marlow lighthouse tours",
+    "coverage": 0.875,
+    "status": "needs_user_input",
+    "answers": {},
+    "quality": 0.696,
+    "relevant_pages": 9,
+    "breadth": 1.0,
+    "rescue_rounds": 0,
+    "low_research": false,
+    "iterations": 2,
+    "drift": {
+     "drift_detected": false,
+     "signal": null,
+     "summary": "no year mentions in corpus",
+     "corpus_chars": 1351,
+     "temporal": {
+      "checked": false,
+      "fired": false,
+      "reason": "no year mentions in corpus",
+      "total_year_mentions": 0,
+      "distinct_years": 0,
+      "request_years": [],
+      "window_years": [],
+      "window_start": 0,
+      "window_end": 0,
+      "window_mentions": 0,
+      "window_share": 0.0,
+      "thresholds": {
+       "window_years": 2,
+       "min_window_share": 0.33,
+       "min_window_mentions": 30
+      }
+     },
+     "entity": {
+      "checked": true,
+      "fired": false,
+      "reason": "every frequent entity is named by the request",
+      "top_present": [
+       {
+        "entity": "cape marlow",
+        "mentions": 21
+       },
+       {
+        "entity": "marlow",
+        "mentions": 18
+       }
+      ],
+      "top_absent": [],
+      "alien_share": 0.0,
+      "head_advantage": null,
+      "thresholds": {
+       "min_entity_mentions": 8,
+       "top_entities": 5,
+       "min_alien_share": 0.6
+      }
+     }
+    },
+    "corpus": "[Cape Marlow lighthouse] Cape Marlow lighthouse overview\nCape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.\n\n[Cape Marlow lighthouse keepers] Cape Marlow lighthouse keepers and weather\nCape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.\n\n[Cape Marlow lighthouse tours] Cape Marlow lighthouse tours\nCape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.\n\n[Cape Marlow lighthouse] Cape Marlow lighthouse overview\nCape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.\n\n[Cape Marlow lighthouse keepers] Cape Marlow lighthouse keepers and weather\nCape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.\n\n[Cape Marlow lighthouse tours] Cape Marlow lighthouse tours\nCape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.\n\n[Cape Marlow lighthouse] Cape Marlow lighthouse overview\nCape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.\n\n[Cape Marlow lighthouse keepers] Cape Marlow lighthouse keepers and weather\nCape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.\n\n[Cape Marlow lighthouse tours] Cape Marlow lighthouse tours\nCape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.",
+    "sources": [
+     {
+      "id": "src_51cd4bbf748e6d91",
+      "url": "http://mock.test/p/one",
+      "doi": "",
+      "title": "Cape Marlow lighthouse",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_d6d4af78e7ca27c1",
+      "url": "http://mock.test/p/two",
+      "doi": "",
+      "title": "Cape Marlow lighthouse keepers",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_0a03531990fdd0dd",
+      "url": "http://mock.test/p/three",
+      "doi": "",
+      "title": "Cape Marlow lighthouse tours",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     }
+    ],
+    "passages": [
+     {
+      "id": "src_51cd4bbf748e6d91:p000",
+      "source_id": "src_51cd4bbf748e6d91",
+      "ordinal": 0,
+      "text": "Cape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.",
+      "chars": 74,
+      "start": 0,
+      "end": 74
+     },
+     {
+      "id": "src_d6d4af78e7ca27c1:p000",
+      "source_id": "src_d6d4af78e7ca27c1",
+      "ordinal": 0,
+      "text": "Cape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.",
+      "chars": 94,
+      "start": 0,
+      "end": 94
+     },
+     {
+      "id": "src_0a03531990fdd0dd:p000",
+      "source_id": "src_0a03531990fdd0dd",
+      "ordinal": 0,
+      "text": "Cape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.",
+      "chars": 84,
+      "start": 0,
+      "end": 84
+     }
+    ],
+    "evidence": {
+     "pdf_sources": 0,
+     "pdf_pages": 0,
+     "source_count": 3,
+     "passage_count": 3,
+     "min_pdf_sources": 2
+    }
+   },
+   "stored": true,
+   "last_pages": [
+    {
+     "level": 1,
+     "query": "lighthouse history Cape Marlow",
+     "title": "Cape Marlow lighthouse",
+     "url": "http://mock.test/p/one",
+     "snippet": "Cape Marlow lighthouse overview",
+     "text": "Cape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "lighthouse history Cape Marlow",
+     "title": "Cape Marlow lighthouse keepers",
+     "url": "http://mock.test/p/two",
+     "snippet": "Cape Marlow lighthouse keepers and weather",
+     "text": "Cape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "lighthouse history Cape Marlow",
+     "title": "Cape Marlow lighthouse tours",
+     "url": "http://mock.test/p/three",
+     "snippet": "Cape Marlow lighthouse tours",
+     "text": "Cape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "Cape Marlow lighthouse keepers log",
+     "title": "Cape Marlow lighthouse",
+     "url": "http://mock.test/p/one",
+     "snippet": "Cape Marlow lighthouse overview",
+     "text": "Cape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "Cape Marlow lighthouse keepers log",
+     "title": "Cape Marlow lighthouse keepers",
+     "url": "http://mock.test/p/two",
+     "snippet": "Cape Marlow lighthouse keepers and weather",
+     "text": "Cape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "Cape Marlow lighthouse keepers log",
+     "title": "Cape Marlow lighthouse tours",
+     "url": "http://mock.test/p/three",
+     "snippet": "Cape Marlow lighthouse tours",
+     "text": "Cape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "Cape Marlow beacon light history",
+     "title": "Cape Marlow lighthouse",
+     "url": "http://mock.test/p/one",
+     "snippet": "Cape Marlow lighthouse overview",
+     "text": "Cape Marlow lighthouse Cape Marlow lighthouse A short note on Cape Marlow.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "Cape Marlow beacon light history",
+     "title": "Cape Marlow lighthouse keepers",
+     "url": "http://mock.test/p/two",
+     "snippet": "Cape Marlow lighthouse keepers and weather",
+     "text": "Cape Marlow lighthouse keepers Cape Marlow lighthouse keepers Weather and tides near the cape.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "Cape Marlow beacon light history",
+     "title": "Cape Marlow lighthouse tours",
+     "url": "http://mock.test/p/three",
+     "snippet": "Cape Marlow lighthouse tours",
+     "text": "Cape Marlow lighthouse tours Cape Marlow lighthouse tours Opening hours and tickets.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "drifting",
+  "concept": "the demolition of the old stadium",
+  "prompt": "Write about the demolition of the old stadium",
+  "options": {
+   "max_iterations": 2,
+   "pages_per_query": 3,
+   "max_pages_total": 5,
+   "dork": false,
+   "dork_queries": 0,
+   "min_pdf_sources": 0
+  },
+  "site": {
+   "search": {
+    "Stadio Vecchio the demolition of the old stadium": [],
+    "the demolition of the old stadium": [
+     {
+      "title": "Stadium news 1",
+      "path": "/news/1",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 2",
+      "path": "/news/2",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 3",
+      "path": "/news/3",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     }
+    ],
+    "the demolition of the old stadium history background context": [
+     {
+      "title": "Stadium news 1",
+      "path": "/news/1",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 2",
+      "path": "/news/2",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 3",
+      "path": "/news/3",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     }
+    ],
+    "the demolition of the old stadium process mechanism method": [
+     {
+      "title": "Stadium news 1",
+      "path": "/news/1",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 2",
+      "path": "/news/2",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 3",
+      "path": "/news/3",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     }
+    ],
+    "the demolition of the old stadium evidence data studies analysis": [
+     {
+      "title": "Stadium news 1",
+      "path": "/news/1",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 2",
+      "path": "/news/2",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 3",
+      "path": "/news/3",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     }
+    ],
+    "old stadium demolition history 1968": [
+     {
+      "title": "Stadium news 1",
+      "path": "/news/1",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 2",
+      "path": "/news/2",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     },
+     {
+      "title": "Stadium news 3",
+      "path": "/news/3",
+      "snippet": "Latest stadium news about the old stadium demolition"
+     }
+    ]
+   },
+   "pages": {
+    "/news/1": {
+     "html": "<html><head><title>Stadium news 1</title><style>p { margin: 0 }</style></head><body><h1>Stadium news 1</h1><p>In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 1.</p></body></html>"
+    },
+    "/news/2": {
+     "html": "<html><head><title>Stadium news 2</title><style>p { margin: 0 }</style></head><body><h1>Stadium news 2</h1><p>In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 2.</p></body></html>"
+    },
+    "/news/3": {
+     "html": "<html><head><title>Stadium news 3</title><style>p { margin: 0 }</style></head><body><h1>Stadium news 3</h1><p>In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 3.</p></body></html>"
+    }
+   }
+  },
+  "python": {
+   "llm": [
+    {
+     "kind": "entity",
+     "prompt": "the demolition of the old stadium",
+     "system": "You are an entity resolver. Name the one entity a researcher should search for.\n\nRules:\n- If the text NAMES a specific place, structure, work, person or thing, give its\n  standard proper name only. No qualifiers.\n- If the text DESCRIBES a class or role, or several distinct entities plausibly\n  fit, do NOT invent a proper name: return the class phrase from the text with\n  ambiguous=true. That is correct and safe - never guess.\n\nRespond with JSON only:\n{\"entity\": \"<NAME OR CLASS PHRASE>\", \"ambiguous\": <true|false>}\n",
+     "model": "test-model",
+     "reply": "{\"entity\": \"Stadio Vecchio\", \"ambiguous\": false}"
+    },
+    {
+     "kind": "plan",
+     "prompt": "the demolition of the old stadium\n\nThe subject is: the demolition of the old stadium\n\nOriginal request:\nWrite about the demolition of the old stadium",
+     "system": "You are a research planner. Build a nested search-query plan for researching a concept.\nReturn ONLY valid JSON in this exact shape:\n{\n  \"strategies\": [\n    {\n      \"level\": 1,\n      \"query\": \"<main search query>\",\n      \"goal\": \"<what this query should establish>\",\n      \"sub_queries\": [\n        {\n          \"level\": 2,\n          \"query\": \"<first sub-search query>\",\n          \"goal\": \"<what to go deeper on>\",\n          \"sub_queries\": [\n            {\"level\": 3, \"query\": \"<second sub-search query>\", \"goal\": \"<deepest detail>\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\nRules:\n- 4-6 strategies. Together they MUST cover: definition/overview, historical or\n  contextual background, mechanism/how it works, evidence or quantitative data,\n  applications/impact, limitations/criticism, and recent developments. Skip a\n  facet only when it is genuinely irrelevant to the subject.\n- Each level drills one level deeper toward concrete facts. Give each strategy\n  1-2 sub-queries; do not repeat the same query in different words.\n- Queries must be specific, searchable strings. No prose, no fences.",
+     "model": "test-model",
+     "reply": "not even json"
+    },
+    {
+     "kind": "scout",
+     "prompt": "CONCEPT:\nthe demolition of the old stadium\n\nRESEARCH PROVIDED:\n- [1] Stadium news 1: Latest stadium news about the old stadium demolition\n- [1] Stadium news 2: Latest stadium news about the old stadium demolition\n- [1] Stadium news 3: Latest stadium news about the old stadium demolition",
+     "system": "You are a research agent.\n\n        You are given a concept and the research that has already been gathered for it.\n        Decide whether the existing research is sufficient, or whether more information\n        is needed from the user before continuing.\n\n        If you need input, ask at most 3 questions. Each question must:\n        - cover a DIFFERENT aspect, with no overlap or repetition between questions;\n        - ask ONLY what search cannot answer: which subject you mean, what angle,\n          how deep, what to include or avoid, who it is for;\n        - NEVER ask for a fact research can establish - dates, years, reasons,\n          causes, mechanisms, quantities, builders, locations, or a known name;\n        - be at most 100 characters and end in a question mark;\n        - not restate the concept or mention \"this document\", \"this essay\" or \"the topic\".\n        If the concept is specific enough to research, reply done instead.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"needs_user_input\", \"questionnaire\": [\"<QUESTION>\", \"<QUESTION>\"]}\n\n        If no more information is needed, respond with valid JSON only, no other text, in this exact shape:\n        {\"status\": \"done\", \"summary\": \"<SUMMARY OF CONCEPT + RESEARCH + CONTEXT>\"}\n        ",
+     "model": "think-model",
+     "reply": "{\"status\": \"done\", \"summary\": \"Looks fine.\"}"
+    },
+    {
+     "kind": "oracle",
+     "prompt": "CONCEPT:\nthe demolition of the old stadium\n\nRESEARCH GATHERED SO FAR (3 pages):\n- [1] Stadium news 1 (http://mock.test/news/1): Latest stadium news about the old stadium demolition\n- [1] Stadium news 2 (http://mock.test/news/2): Latest stadium news about the old stadium demolition\n- [1] Stadium news 3 (http://mock.test/news/3): Latest stadium news about the old stadium demolition\n\nDecide whether research is complete or what to search next.\n\nThe research gathered so far is off-topic or too thin. Propose different search phrasings, using the subject's own terminology rather than words from the original request. The current corpus drifts: 100.0% of 72 year mentions fall in 2024-2026 (72 mentions), and the request named no year in that period. Re-anchor every query on the requested subject and period; do not search for the alien entities or the recent-news window.",
+     "system": "You are a reasoning agent (Oracle) that reflects on an ongoing research process.\n\n        Given the current research state: the overall concept being researched, what\n        has already been gathered, and its assessed coverage, think carefully about\n        what is still missing and decide the best next action.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\n            \"thoughts\": \"<your reasoning about what is known, missing, and why>\",\n            \"decision\": \"<one of: continue_research, ask_user, done>\",\n            \"next_queries\": [\"<search query>\", \"<search query>\", ...],\n            \"confidence\": <float between 0 and 1>\n        }\n\n        RULES:\n        - \"next_queries\" must be empty when decision is \"done\" or \"ask_user\".\n        - Do not repeat queries that have already been run.\n        - Keep queries concrete and searchable.\n        ",
+     "model": "think-model",
+     "reply": "{\"thoughts\": \"rephrase\", \"decision\": \"continue_research\", \"next_queries\": [\"old stadium demolition history 1968\", \"   \"]}"
+    }
+   ],
+   "events": [
+    [
+     "search",
+     "Stadio Vecchio the demolition of the old stadium"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium"
+    ],
+    [
+     "get",
+     "/news/1"
+    ],
+    [
+     "get",
+     "/news/2"
+    ],
+    [
+     "get",
+     "/news/3"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium history background context"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium process mechanism method"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium evidence data studies analysis"
+    ],
+    [
+     "search",
+     "old stadium demolition history 1968"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium history background context"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium process mechanism method"
+    ],
+    [
+     "search",
+     "the demolition of the old stadium evidence data studies analysis"
+    ]
+   ],
+   "payload": {
+    "concept": "the demolition of the old stadium",
+    "plan": {
+     "strategies": [
+      {
+       "level": 1,
+       "query": "the demolition of the old stadium",
+       "goal": "Main search",
+       "sub_queries": []
+      }
+     ]
+    },
+    "pages": [
+     {
+      "level": 1,
+      "query": "the demolition of the old stadium",
+      "title": "Stadium news 1",
+      "url": "http://mock.test/news/1",
+      "snippet": "Latest stadium news about the old stadium demolition",
+      "chars": 1912,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "the demolition of the old stadium",
+      "title": "Stadium news 2",
+      "url": "http://mock.test/news/2",
+      "snippet": "Latest stadium news about the old stadium demolition",
+      "chars": 1912,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     },
+     {
+      "level": 1,
+      "query": "the demolition of the old stadium",
+      "title": "Stadium news 3",
+      "url": "http://mock.test/news/3",
+      "snippet": "Latest stadium news about the old stadium demolition",
+      "chars": 1912,
+      "is_pdf": false,
+      "ocr": false,
+      "ocr_error": "",
+      "content_type": "text/html"
+     }
+    ],
+    "summary": "Looks fine.",
+    "coverage": 0.594,
+    "status": "done",
+    "answers": {},
+    "quality": 0.051,
+    "relevant_pages": 0,
+    "breadth": 0.0,
+    "rescue_rounds": 2,
+    "low_research": true,
+    "iterations": 1,
+    "drift": {
+     "drift_detected": true,
+     "signal": "temporal",
+     "summary": "100.0% of 72 year mentions fall in 2024-2026 (72 mentions), and the request named no year in that period",
+     "corpus_chars": 5950,
+     "temporal": {
+      "checked": true,
+      "fired": true,
+      "reason": "100.0% of 72 year mentions fall in 2024-2026 (72 mentions), and the request named no year in that period",
+      "total_year_mentions": 72,
+      "distinct_years": 3,
+      "request_years": [],
+      "window_years": [
+       2024,
+       2025,
+       2026
+      ],
+      "window_start": 2024,
+      "window_end": 2026,
+      "window_mentions": 72,
+      "window_share": 1.0,
+      "thresholds": {
+       "window_years": 2,
+       "min_window_share": 0.33,
+       "min_window_mentions": 30
+      }
+     },
+     "entity": {
+      "checked": false,
+      "fired": false,
+      "reason": "no named entity repeated often enough to judge",
+      "top_present": [],
+      "top_absent": [],
+      "alien_share": 0.0,
+      "head_advantage": null,
+      "thresholds": {
+       "min_entity_mentions": 8,
+       "top_entities": 5,
+       "min_alien_share": 0.6
+      }
+     }
+    },
+    "corpus": "[Stadium news 1] Latest stadium news about the old stadium demolition\nStadium news 1 Stadium news 1 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 1.\n\n[Stadium news 2] Latest stadium news about the old stadium demolition\nStadium news 2 Stadium news 2 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 2.\n\n[Stadium news 3] Latest stadium news about the old stadium demolition\nStadium news 3 Stadium news 3 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 3.",
+    "sources": [
+     {
+      "id": "src_26f02873421c3917",
+      "url": "http://mock.test/news/1",
+      "doi": "",
+      "title": "Stadium news 1",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_8cfd877a6e0b4a72",
+      "url": "http://mock.test/news/2",
+      "doi": "",
+      "title": "Stadium news 2",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     },
+     {
+      "id": "src_746aafcfc5986799",
+      "url": "http://mock.test/news/3",
+      "doi": "",
+      "title": "Stadium news 3",
+      "kind": "web",
+      "is_pdf": false,
+      "ocr": false,
+      "venue": "",
+      "year": null
+     }
+    ],
+    "passages": [
+     {
+      "id": "src_26f02873421c3917:p000",
+      "source_id": "src_26f02873421c3917",
+      "ordinal": 0,
+      "text": "Stadium news 1 Stadium news 1 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch.",
+      "chars": 1199,
+      "start": 0,
+      "end": 1199
+     },
+     {
+      "id": "src_26f02873421c3917:p001",
+      "source_id": "src_26f02873421c3917",
+      "ordinal": 1,
+      "text": "In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 1.",
+      "chars": 712,
+      "start": 1200,
+      "end": 1912
+     },
+     {
+      "id": "src_8cfd877a6e0b4a72:p000",
+      "source_id": "src_8cfd877a6e0b4a72",
+      "ordinal": 0,
+      "text": "Stadium news 2 Stadium news 2 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch.",
+      "chars": 1199,
+      "start": 0,
+      "end": 1199
+     },
+     {
+      "id": "src_8cfd877a6e0b4a72:p001",
+      "source_id": "src_8cfd877a6e0b4a72",
+      "ordinal": 1,
+      "text": "In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 2.",
+      "chars": 712,
+      "start": 1200,
+      "end": 1912
+     },
+     {
+      "id": "src_746aafcfc5986799:p000",
+      "source_id": "src_746aafcfc5986799",
+      "ordinal": 0,
+      "text": "Stadium news 3 Stadium news 3 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch.",
+      "chars": 1199,
+      "start": 0,
+      "end": 1199
+     },
+     {
+      "id": "src_746aafcfc5986799:p001",
+      "source_id": "src_746aafcfc5986799",
+      "ordinal": 1,
+      "text": "In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 3.",
+      "chars": 712,
+      "start": 1200,
+      "end": 1912
+     }
+    ],
+    "evidence": {
+     "pdf_sources": 0,
+     "pdf_pages": 0,
+     "source_count": 3,
+     "passage_count": 6,
+     "min_pdf_sources": 0
+    }
+   },
+   "stored": true,
+   "last_pages": [
+    {
+     "level": 1,
+     "query": "the demolition of the old stadium",
+     "title": "Stadium news 1",
+     "url": "http://mock.test/news/1",
+     "snippet": "Latest stadium news about the old stadium demolition",
+     "text": "Stadium news 1 Stadium news 1 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 1.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "the demolition of the old stadium",
+     "title": "Stadium news 2",
+     "url": "http://mock.test/news/2",
+     "snippet": "Latest stadium news about the old stadium demolition",
+     "text": "Stadium news 2 Stadium news 2 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 2.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    },
+    {
+     "level": 1,
+     "query": "the demolition of the old stadium",
+     "title": "Stadium news 3",
+     "url": "http://mock.test/news/3",
+     "snippet": "Latest stadium news about the old stadium demolition",
+     "text": "Stadium news 3 Stadium news 3 In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2024 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2025 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. In 2026 the club announced a new sponsorship, ticket prices and a kit launch. Edition 3.",
+     "is_pdf": false,
+     "ocr": false,
+     "ocr_error": "",
+     "content_type": "text/html"
+    }
+   ]
+  }
+ }
+]

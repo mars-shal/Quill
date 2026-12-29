@@ -133,7 +133,7 @@ pub struct Decision {
 
 /// The review's progress, kept on the message so switching chats or reopening the
 /// app does not lose decisions.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Review {
     /// The edit the keyboard arrows and Accept/Reject act on.
     pub active: usize,
@@ -141,12 +141,6 @@ pub struct Review {
     /// Set once this review's text has been applied to the document.
     #[serde(default)]
     pub applied: bool,
-}
-
-impl Default for Review {
-    fn default() -> Self {
-        Review { active: 0, history: Vec::new(), applied: false }
-    }
 }
 
 impl Review {
@@ -237,7 +231,8 @@ mod tests {
 
     #[test]
     fn compare_matches_the_rewrite_diff_example() {
-        let comp = compare("We can meet on Friday to review the design.", "We can meet on Thursday to finalize the design.");
+        let comp =
+            compare("We can meet on Friday to review the design.", "We can meet on Thursday to finalize the design.");
         assert_eq!(comp.count, 2, "{:?}", comp.parts);
         let rebuilt: String = comp.parts.iter().map(|p| p.before.as_str()).collect();
         assert_eq!(rebuilt, "We can meet on Friday to review the design.");

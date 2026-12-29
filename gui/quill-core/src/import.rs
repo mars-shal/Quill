@@ -115,7 +115,7 @@ fn extract_pdf(file_path: &Path, display: &str) -> AppResult<String> {
 
 /// Collapses the ragged line endings PDF extractors produce, while keeping the
 /// blank lines that separate paragraphs and pages.
-fn normalise_text(value: &str) -> String {
+pub(crate) fn normalise_text(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     let mut blank_run = 0usize;
     for line in value
@@ -254,7 +254,10 @@ fn image_target(target: &str) -> Option<(&'static str, String)> {
     Some((mime, parts.join("/")))
 }
 
-fn docx_xml_to_html(xml: &str, media: &HashMap<String, String>) -> Result<String, String> {
+pub(crate) fn docx_xml_to_html(
+    xml: &str,
+    media: &HashMap<String, String>,
+) -> Result<String, String> {
     let document = roxmltree::Document::parse(xml).map_err(|error| error.to_string())?;
     let body = document
         .descendants()

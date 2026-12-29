@@ -1,0 +1,277 @@
+{
+ "duckduckgo": [
+  {
+   "fixture": "ddg.html",
+   "hits": [
+    {
+     "title": "Rust Programming Language",
+     "url": "https://www.rust-lang.org/",
+     "snippet": "A language empowering everyone to buildreliableandefficientsoftware."
+    },
+    {
+     "title": "Rust (programming language) - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+     "snippet": "Rust is a general-purpose programming language emphasizing performance, type safety, and concurrency."
+    },
+    {
+     "title": "Rust & Go: a comparison '2024'",
+     "url": "https://blog.example.org/rust-vs-go?ref=ddg&utm_source=search",
+     "snippet": "Two systems languages compared on speed, safety — and ergonomics."
+    },
+    {
+     "title": "The Rust Programming Language - The Rust Book",
+     "url": "https://doc.rust-lang.org/book/",
+     "snippet": ""
+    },
+    {
+     "title": "Relative redirect",
+     "url": "/l/?uddg=https%3A%2F%2Frelative.example.net%2F",
+     "snippet": "Not rewritten because it has no host."
+    },
+    {
+     "title": "A very long snippet",
+     "url": "https://www.example.com/long",
+     "snippet": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillu"
+    },
+    {
+     "title": "Über Rust – Einführung",
+     "url": "https://de.example.org/über-rust",
+     "snippet": "Eine Einführung in die Sprache für Systemprogrammierung."
+    },
+    {
+     "title": "LearnRustfast",
+     "url": "https://www.example.net/learn",
+     "snippet": "Shortcoursefor busydevelopers."
+    }
+   ]
+  },
+  {
+   "fixture": "ddg_empty.html",
+   "hits": []
+  }
+ ],
+ "bing": [
+  {
+   "fixture": "bing.rss",
+   "hits": [
+    {
+     "title": "Rust Programming Language",
+     "url": "https://www.rust-lang.org/",
+     "snippet": "A language empowering everyone to build reliable and efficient software."
+    },
+    {
+     "title": "Learn Rust - Rust Programming Language",
+     "url": "http://rust-lang.org/learn/#top",
+     "snippet": "Affectionately nicknamed \"the book,\" The Rust Programming Language will give you an overview of the language from first principles."
+    },
+    {
+     "title": "Padded & escaped title",
+     "url": "https://padded.example.org/page?a=1&b=2",
+     "snippet": "Snippet in a CDATA block with <b>markup</b> kept as text."
+    },
+    {
+     "title": "Item with no description",
+     "url": "https://nodesc.example.org/",
+     "snippet": ""
+    },
+    {
+     "title": "Long description",
+     "url": "https://long.example.org/",
+     "snippet": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillu"
+    },
+    {
+     "title": "Über Rust – Einführung",
+     "url": "https://de.example.org/über-rust",
+     "snippet": "Eine Einführung in die Sprache."
+    },
+    {
+     "title": "Ninth result",
+     "url": "https://ninth.example.org/",
+     "snippet": "Past the cap of eight."
+    }
+   ]
+  },
+  {
+   "fixture": "bing_bad.xml",
+   "hits": []
+  }
+ ],
+ "openalex": [
+  {
+   "fixture": "openalex.json",
+   "hits": [
+    {
+     "title": "Fearless Concurrency in Rust",
+     "url": "https://dl.acm.org/doi/pdf/10.1145/3386321",
+     "snippet": "Proceedings of the ACM on Programming Languages 2020",
+     "is_pdf": true,
+     "doi": "10.1145/3386321",
+     "year": 2020,
+     "venue": "Proceedings of the ACM on Programming Languages"
+    },
+    {
+     "title": "Memory safety in practice",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0164121221000000",
+     "snippet": "Journal of Systems and Software 2021",
+     "is_pdf": false,
+     "doi": "10.1016/j.jss.2021.110000",
+     "year": 2021,
+     "venue": "Journal of Systems and Software"
+    },
+    {
+     "title": "A preprint with a direct PDF",
+     "url": "https://arxiv.org/pdf/1901.00001",
+     "snippet": "2019",
+     "is_pdf": true,
+     "doi": "",
+     "year": 2019,
+     "venue": ""
+    }
+   ]
+  }
+ ],
+ "resolve_ddg": [
+  {
+   "href": "",
+   "url": ""
+  },
+  {
+   "href": "//duckduckgo.com/l/?uddg=https%3A%2F%2Fa.example%2Fx%3Fq%3D1%2B2&rut=z",
+   "url": "https://a.example/x?q=1+2"
+  },
+  {
+   "href": "https://duckduckgo.com/l/?uddg=",
+   "url": "https://duckduckgo.com/l/?uddg="
+  },
+  {
+   "href": "https://duckduckgo.com/l/?rut=only",
+   "url": "https://duckduckgo.com/l/?rut=only"
+  },
+  {
+   "href": "https://duckduckgo.com/y.js?ad_provider=bingv7aa",
+   "url": "https://duckduckgo.com/y.js?ad_provider=bingv7aa"
+  },
+  {
+   "href": "/l/?uddg=https%3A%2F%2Fx.example%2F",
+   "url": "/l/?uddg=https%3A%2F%2Fx.example%2F"
+  },
+  {
+   "href": "https://example.com/plain",
+   "url": "https://example.com/plain"
+  },
+  {
+   "href": "//example.org/proto-relative",
+   "url": "https://example.org/proto-relative"
+  },
+  {
+   "href": "https://html.duckduckgo.com/l/?uddg=https%3A%2F%2Fsub.example%2F",
+   "url": "https://sub.example/"
+  },
+  {
+   "href": "https://duckduckgo.com.evil.example/l/?uddg=https%3A%2F%2Fevil.example%2F",
+   "url": "https://evil.example/"
+  },
+  {
+   "href": "https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffirst.example%2F&uddg=https%3A%2F%2Fsecond.example%2F",
+   "url": "https://first.example/"
+  },
+  {
+   "href": "https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcafe.example%2F%E2%82%AC+menu",
+   "url": "https://cafe.example/€ menu"
+  },
+  {
+   "href": "https://duckduckgo.com/lite/?uddg=https%3A%2F%2Fnot-l.example%2F",
+   "url": "https://duckduckgo.com/lite/?uddg=https%3A%2F%2Fnot-l.example%2F"
+  }
+ ],
+ "blocked": [
+  {
+   "url": "",
+   "blocked": true
+  },
+  {
+   "url": "   ",
+   "blocked": true
+  },
+  {
+   "url": "https://example.com/pornhub-news",
+   "blocked": false
+  },
+  {
+   "url": "https://es.pornhub.com/pornstars",
+   "blocked": true
+  },
+  {
+   "url": "https://notpornhub.com/",
+   "blocked": false
+  },
+  {
+   "url": "HTTP://BIT.LY/abc",
+   "blocked": true
+  },
+  {
+   "url": "https://user@bit.ly:8080/abc",
+   "blocked": true
+  },
+  {
+   "url": "https://t.co./x",
+   "blocked": true
+  },
+  {
+   "url": "https://xxx.example.com/",
+   "blocked": true
+  },
+  {
+   "url": "https://example.xxx/",
+   "blocked": true
+  },
+  {
+   "url": "https://www.example.com/",
+   "blocked": false
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "blocked": false
+  },
+  {
+   "url": "ftp://files.example.org/a",
+   "blocked": true
+  },
+  {
+   "url": "javascript:alert(1)",
+   "blocked": true
+  },
+  {
+   "url": "data:text/html,hi",
+   "blocked": true
+  },
+  {
+   "url": "/relative/path",
+   "blocked": true
+  },
+  {
+   "url": "http:///go/v1/token",
+   "blocked": true
+  },
+  {
+   "url": "http:example.com",
+   "blocked": true
+  },
+  {
+   "url": "https://",
+   "blocked": true
+  },
+  {
+   "url": "http://127.0.0.1:8080/search?q=x",
+   "blocked": false
+  },
+  {
+   "url": "https://stake.com/casino",
+   "blocked": true
+  },
+  {
+   "url": "https://sub.stake.com.example.org/",
+   "blocked": false
+  }
+ ]
+}

@@ -23,7 +23,7 @@ Parity and real-window QA for the native app: JS generators that run the web app
 - Replay scripts tap widgets by key (`new-doc`, `seg-0`, `back-to-library`); `key` events use `cmd:true`; `mark` names a screenshot point.
 
 ## ANTI-PATTERNS
-- Never start the repository's Python sidecar from QA: export `QUILL_SIDECAR_BIN=/bin/false` and `QUILL_API_URL=http://127.0.0.1:9` as the existing scripts do.
+- The native app has no sidecar, but keep the window scripts' `QUILL_SIDECAR_BIN=/bin/false` and `QUILL_API_URL=http://127.0.0.1:9` exports: they keep QA from reaching a real provider or the repository's Python sidecar by accident.
 - Never point QA at a real library; always a temp `QUILL_DATA_DIR`.
 - Never fix a parity failure by editing the generated JSON; fix native code or regenerate from the web.
 

@@ -7,13 +7,13 @@ use rune::{Cx, El, FileDialogOptions, Key, KeyEvent, TextEdit, Tx, col, el, row,
 use rune_kit::{Kit, TextArea, TextInput};
 use serde_json::Value;
 
-use crate::diff::{self, Comparison, Review};
-use crate::ghost;
 use crate::app::App;
 use crate::attachments::{self, Attachment, MAX_ATTACHMENTS};
 use crate::backend::Ctx;
 use crate::concept::{self, Concept};
+use crate::diff::{self, Comparison, Review};
 use crate::editor;
+use crate::ghost;
 use crate::interview;
 use crate::theme::Theme;
 use crate::ui;
@@ -170,21 +170,29 @@ fn choose_attachment(_: &mut App, tx: &mut Tx) {
     });
 }
 
-/// `pickDocument`: each file through the sidecar's `/convert`, in the order picked;
+/// `pickDocument`: each file converted in Rust, in the order picked;
 /// a failure is a chip saying why, and a toast. The chips are added together and the
 /// list kept to `MAX_ATTACHMENTS`.
 pub fn attach_paths(app: &mut App, paths: Vec<std::path::PathBuf>, tx: &mut Tx) {
     app.assistant.attaching = true;
     tx.instant();
-    app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
+    app.run(move |_| {
         let converted: Vec<_> = paths
             .iter()
             .map(|path| {
                 let name = path
                     .file_name()
                     .map_or_else(|| path.to_string_lossy().into_owned(), |n| n.to_string_lossy().into_owned());
-                (name, ctx.block(chat::convert_document(&path.to_string_lossy())))
+                // Text, HTML, DOCX, PDF, CSV and JSON convert here, scanned PDFs with the
+                // bundled OCR model. Slides, spreadsheets and e-books are not read.
+                let result = match quill_core::convert::to_markdown_with_ocr(path, &crate::ocr::pdf_engine()) {
+                    Ok(quill_core::convert::Converted::Markdown(markdown)) => Ok(markdown),
+                    Ok(quill_core::convert::Converted::Unsupported) => Err(format!(
+                        "{name} is a format this app can't read yet. Save it as PDF, DOCX, HTML, CSV or text first."
+                    )),
+                    Err(reason) => Err(reason),
+                };
+                (name, result)
             })
             .collect();
         Box::new(move |app: &mut App| {
@@ -565,11 +573,7 @@ fn accept_chat_ghost(app: &mut App, one: bool) {
     let after = app.assistant.composer.text.clone();
     let rest = ghost.suffix.get(part.len()..).unwrap_or_default().to_string();
     let a = &mut app.assistant;
-    a.ghost = if one && !rest.is_empty() {
-        Some(ChatGhost { query: after.clone(), suffix: rest })
-    } else {
-        None
-    };
+    a.ghost = if one && !rest.is_empty() { Some(ChatGhost { query: after.clone(), suffix: rest }) } else { None };
     a.ghost_undo = Some(ChatUndo { before, after: after.clone(), suffix: full_suffix });
     a.ghost_skip = Some(after);
     a.ghost_dismissed = None;
@@ -587,8 +591,7 @@ fn revert_chat_ghost(app: &mut App) {
     composer.insert(&undo.before);
     composer.set_caret(undo.before.len());
     let a = &mut app.assistant;
-    a.ghost = (!undo.suffix.is_empty())
-        .then(|| ChatGhost { query: undo.before.clone(), suffix: undo.suffix.clone() });
+    a.ghost = (!undo.suffix.is_empty()).then(|| ChatGhost { query: undo.before.clone(), suffix: undo.suffix.clone() });
     a.ghost_skip = Some(undo.before.clone());
     a.ghost_dismissed = None;
     a.ghost_wanted = false;
@@ -599,7 +602,6 @@ fn revert_chat_ghost(app: &mut App) {
 
 fn request_chat_completion(app: &mut App, query: String, seq: u64) {
     app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
         let got = ctx.block(chat::complete_text(&ctx.pool, &query, "")).unwrap_or_default();
         Box::new(move |app: &mut App| {
             if app.assistant.ghost_seq != seq {
@@ -986,8 +988,8 @@ fn dispatch_task(app: &mut App, shown: String, prompt: String, task: Option<Stri
     let Some((turn, draft, history)) = begin_turn(app, shown, prompt, tx) else { return };
     let original = draft.clone();
     app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
         let (pool, outbox) = (ctx.pool.clone(), ctx.outbox.clone());
+        let embed = ctx.embed;
         // Alongside the turn, never before it: the write does not wait on a card,
         // and a failed readout is simply absent.
         if let Some(prompt) = readout {
@@ -1005,19 +1007,44 @@ fn dispatch_task(app: &mut App, shown: String, prompt: String, task: Option<Stri
             let answered = async {
                 let provider = chat::resolve_provider(&pool).await?;
                 let profile = quill_core::workspace::guidance(&pool, document.as_deref(), &query, &profile).await;
-                let options =
-                    ChatOptions { draft: Some(draft), writing_profile: Some(profile), task, ..Default::default() };
-                let payload = chat::chat_payload(provider, &history, options);
+                let options = ChatOptions {
+                    draft: Some(draft.clone()),
+                    writing_profile: Some(profile),
+                    task,
+                    ..Default::default()
+                };
                 let events = outbox.clone();
                 let mut emit = |channel: &str, event: Value| {
                     let channel = channel.to_string();
                     events.post(Box::new(move |app: &mut App| on_event(app, &channel, &event)));
                 };
-                match chat::stream_chat(&mut emit, &turn, &payload).await {
-                    Ok(Some(reply)) => Ok(reply),
-                    Ok(None) => chat::chat_via_sidecar_or_direct(&payload).await,
-                    Err(e) => Err(e),
-                }
+                // Rust routes the turn and runs its task: small talk, explaining or searching the
+                // draft and formatting are one model call; writing, rewriting, critiquing and
+                // research are composed from the engines. The turn is registered under its id so
+                // the pause, play and stop buttons reach it.
+                let events = outbox.clone();
+                let live = quill_core::pipeline::begin_turn(&turn, move |channel, event| {
+                    let channel = channel.to_string();
+                    events.post(Box::new(move |app: &mut App| on_event(app, &channel, &event)));
+                });
+                let mut services = quill_core::pipeline::Services {
+                    embed,
+                    control: live.control(),
+                    pool: Some(&pool),
+                    answerer: None,
+                    search_base: None,
+                    ocr: Some(crate::ocr::pdf_engine()),
+                };
+                quill_core::pipeline::answer_turn(
+                    &turn,
+                    &provider,
+                    &history,
+                    &draft,
+                    &options,
+                    &mut services,
+                    &mut emit,
+                )
+                .await
             }
             .await
             .map_err(|e| e.to_string());
@@ -1047,7 +1074,6 @@ fn open_inspector(app: &mut App) {
     let document = app.editor.as_ref().map(|e| e.id.clone());
     app.dialog = crate::dialogs::Dialog::Prompt(Box::new(Inspect { prompt: prompt.clone(), state: Ok(None) }));
     app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
         let profile = ctx.block(quill_core::workspace::guidance(&ctx.pool, document.as_deref(), &prompt, &profile));
         let got = ctx.block(chat::prompt_info(&prompt, "auto", "", &profile)).map_err(|e| e.to_string());
         Box::new(move |app: &mut App| {
@@ -1129,7 +1155,6 @@ pub fn inspector_view(t: &Theme, inspect: &Inspect) -> El {
 fn ask_questions(app: &mut App, shown: String, prompt: String, tx: &mut Tx) {
     let Some((turn, draft, history)) = begin_turn(app, shown, prompt, tx) else { return };
     app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
         let asked = ctx
             .block(chat::questionnaire(&ctx.pool, &history, &draft, false))
             .map_err(|e| e.to_string())
@@ -1395,6 +1420,8 @@ fn finish_reply(app: &mut App, turn: &str, answered: Result<ChatReply, String>, 
                 message.review = Some(Review::new());
             }
         }
+        // The stop button has already said so.
+        Err(e) if e == quill_core::pipeline::CANCELLED => {}
         Err(e) => {
             message.text = e;
             message.error = true;
@@ -1403,22 +1430,17 @@ fn finish_reply(app: &mut App, turn: &str, answered: Result<ChatReply, String>, 
 }
 
 fn control(app: &mut App, turn: String, action: &'static str) {
-    app.run(move |ctx| {
-        let done = ctx.block(chat::post_chat_control(&turn, action)).map_err(|e| e.to_string());
-        Box::new(move |app: &mut App| {
-            let now = app.now;
-            if let Err(e) = done {
-                app.toast(format!("Could not {action} the assistant: {e}"), true);
-            } else if action == "cancel"
-                && let Some(m) = find_turn(app, &turn)
-            {
-                settle(m, now);
-                m.error = true;
-                m.text = "Stopped.".into();
-                save_chats(app, Some(&turn));
-            }
-        })
-    });
+    // A turn that just ended is no longer registered; the button then has nothing to do.
+    quill_core::pipeline::control_turn(&turn, action);
+    if action == "cancel" {
+        let now = app.now;
+        if let Some(m) = find_turn(app, &turn) {
+            settle(m, now);
+            m.error = true;
+            m.text = "Stopped.".into();
+            save_chats(app, Some(&turn));
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -1447,6 +1469,7 @@ fn js_string(v: &Value) -> String {
 }
 
 /// `Number(x) || 0`, printed as JavaScript prints it.
+#[cfg(test)]
 fn count(v: &Value) -> String {
     let n = match v {
         Value::Number(n) => n.as_f64().unwrap_or(0.0),
@@ -1487,7 +1510,9 @@ pub fn stage_entry(payload: &Value) -> Option<Step> {
     Some(Step { step: label, took, event, data })
 }
 
-/// `evidenceText` in ChatPanel.jsx: the numbers behind an evidence row.
+/// `evidenceText` in ChatPanel.jsx: the numbers behind an evidence row. The trace no longer
+/// prints them beside each row, so only the tests read them, to check the events' data.
+#[cfg(test)]
 pub fn evidence_text(entry: &Step) -> String {
     let Some(data) = &entry.data else { return String::new() };
     let present = |key: &str| !data[key].is_null();
@@ -1664,13 +1689,8 @@ fn live_view(t: &Theme, m: &Message, now: f64, still: bool) -> El {
     if !latest.is_empty() {
         info = info.child(text(latest).key("assistant-step").font(ui::SMALL).color(t.text3).wrap());
     }
-    let top = row()
-        .w_full()
-        .gap(10.0)
-        .center_y()
-        .child(orb(orb_state(&m.steps), now, still || !running))
-        .child(info)
-        .child(
+    let top =
+        row().w_full().gap(10.0).center_y().child(orb(orb_state(&m.steps), now, still || !running)).child(info).child(
             text(elapsed)
                 .key("assistant-timer")
                 .font(ui::SMALL)
@@ -1746,17 +1766,31 @@ enum DiffAtom {
     Change { id: usize, before: String, after: String, decided: Option<bool>, active: bool },
 }
 
+/// How loud a review pill is: the accent-filled action, a plain outlined one, or bare text.
+#[derive(Clone, Copy, PartialEq)]
+enum PillTone {
+    Primary,
+    Plain,
+    Quiet,
+}
+
 fn review_pill(
     t: &Theme,
     key: &str,
     label: &str,
     icon: Option<&'static rune::Icon>,
-    primary: bool,
-    quiet: bool,
+    tone: PillTone,
     enabled: bool,
     on: impl Fn(&mut App, &mut Tx) + 'static,
 ) -> El {
-    let ink = if quiet { t.text3 } else if primary { t.on_accent } else { t.text1 };
+    let (primary, quiet) = (tone == PillTone::Primary, tone == PillTone::Quiet);
+    let ink = if quiet {
+        t.text3
+    } else if primary {
+        t.on_accent
+    } else {
+        t.text1
+    };
     let mut button = row()
         .key(key.to_string())
         .role("button")
@@ -1815,8 +1849,7 @@ fn review_icon_pill(
 }
 
 fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Comparison) -> El {
-    let decisions: HashMap<usize, bool> =
-        review.history.iter().map(|d| (d.id, d.accept)).collect();
+    let decisions: HashMap<usize, bool> = review.history.iter().map(|d| (d.id, d.accept)).collect();
     let complete = review.complete(comp.count);
     let active = review.active_edit(comp.count);
     let (position, pending_len) = review.position(comp.count);
@@ -1871,13 +1904,7 @@ fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Compariso
                         let chosen = if accept { &after } else { &before };
                         if let Some(shown) = diff_display(chosen) {
                             line_row = line_row.child(
-                                text(shown)
-                                    .font(body_style)
-                                    .color(t.text1)
-                                    .wrap()
-                                    .min_w(0.0)
-                                    .max_w_full()
-                                    .shrink(),
+                                text(shown).font(body_style).color(t.text1).wrap().min_w(0.0).max_w_full().shrink(),
                             );
                         }
                     } else {
@@ -1909,16 +1936,12 @@ fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Compariso
                         if display.is_empty() {
                             display.push_str(ghost::SPACE);
                         }
-                        let mut content = if spans.is_empty() {
-                            text(display)
-                        } else {
-                            rune::rich(display, spans)
-                        }
-                        .font(body_style)
-                        .color(t.text1)
-                        .wrap()
-                        .max_w_full()
-                        .min_w(0.0);
+                        let mut content = if spans.is_empty() { text(display) } else { rune::rich(display, spans) }
+                            .font(body_style)
+                            .color(t.text1)
+                            .wrap()
+                            .max_w_full()
+                            .min_w(0.0);
                         if strike_end > 0 {
                             content = content.strike(0, strike_end, Some(t.danger));
                         }
@@ -1994,8 +2017,7 @@ fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Compariso
             &format!("rewrite-undo-{i}"),
             "Undo",
             Some(&crate::icons::UNDO),
-            false,
-            true,
+            PillTone::Quiet,
             can_undo,
             move |app, tx| undo_review(app, &undo_turn, tx),
         ));
@@ -2030,8 +2052,7 @@ fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Compariso
                     &format!("rewrite-undo-action-{i}"),
                     "Undo",
                     Some(&crate::icons::UNDO),
-                    false,
-                    true,
+                    PillTone::Quiet,
                     can_undo,
                     move |app, tx| undo_review(app, &undo_turn, tx),
                 ))
@@ -2041,8 +2062,7 @@ fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Compariso
                     &format!("rewrite-reject-{i}"),
                     "Reject",
                     Some(&crate::icons::X),
-                    false,
-                    false,
+                    PillTone::Plain,
                     true,
                     move |app, tx| decide_review(app, &reject_turn, false, tx),
                 ))
@@ -2051,8 +2071,7 @@ fn diff_card(t: &Theme, i: usize, m: &Message, review: &Review, comp: &Compariso
                     &format!("rewrite-accept-{i}"),
                     "Accept",
                     Some(&crate::icons::CHECK),
-                    true,
-                    false,
+                    PillTone::Primary,
                     true,
                     move |app, tx| decide_review(app, &accept_turn, true, tx),
                 )),
@@ -2165,18 +2184,12 @@ fn source_stack(t: &Theme, i: usize, m: &Message) -> El {
             let initial = source_initial(&publisher_n);
             let chosen = n == index;
             let mark_turn = turn.clone();
-            let circle = row()
-                .size(size, size)
-                .center()
-                .radius(size / 2.0)
-                .fill(color)
-                .border(2.5, surface)
-                .child(
-                    text(initial)
-                        .font(rune::TextStyle { size: 13.0, weight: 620.0, ..ui::SMALL })
-                        .color(rune::Color::WHITE)
-                        .a11y_hidden(),
-                );
+            let circle = row().size(size, size).center().radius(size / 2.0).fill(color).border(2.5, surface).child(
+                text(initial)
+                    .font(rune::TextStyle { size: 13.0, weight: 620.0, ..ui::SMALL })
+                    .color(rune::Color::WHITE)
+                    .a11y_hidden(),
+            );
             marks = marks.child(
                 col()
                     .key(format!("source-mark-{i}-{n}"))
@@ -2206,12 +2219,20 @@ fn source_stack(t: &Theme, i: usize, m: &Message) -> El {
         if count > 1 {
             let (prev, next) = (turn.clone(), turn.clone());
             nav = nav
-                .child(source_arrow(t, &format!("source-prev-{i}"), "Previous source", &crate::icons::CARET_LEFT, move |app, _| {
-                    source_step(app, &prev, -1)
-                }))
-                .child(source_arrow(t, &format!("source-next-{i}"), "Next source", &crate::icons::CARET_RIGHT, move |app, _| {
-                    source_step(app, &next, 1)
-                }));
+                .child(source_arrow(
+                    t,
+                    &format!("source-prev-{i}"),
+                    "Previous source",
+                    &crate::icons::CARET_LEFT,
+                    move |app, _| source_step(app, &prev, -1),
+                ))
+                .child(source_arrow(
+                    t,
+                    &format!("source-next-{i}"),
+                    "Next source",
+                    &crate::icons::CARET_RIGHT,
+                    move |app, _| source_step(app, &next, 1),
+                ));
         }
         let toggle_turn = turn.clone();
         let toggle = row()
@@ -2228,33 +2249,19 @@ fn source_stack(t: &Theme, i: usize, m: &Message) -> El {
             .focus_ring(2.0, 1.0, t.focus)
             .pressable_app(move |app: &mut App| source_toggle(app, &toggle_turn))
             .child(rune::icon(&crate::icons::CARET_UP, 17.0).color(t.text3).a11y_hidden());
-        row()
-            .w_full()
-            .h(size + 10.0)
-            .gap(6.0)
-            .center_y()
-            .child(marks)
-            .child(el().grow(1.0))
-            .child(nav)
-            .child(toggle)
+        row().w_full().h(size + 10.0).gap(6.0).center_y().child(marks).child(el().grow(1.0)).child(nav).child(toggle)
     } else {
         let mut marks = row().key(format!("source-marks-{i}")).w(closed_width).h(size);
         for local in (0..limit).rev() {
             let (_, url) = &m.sources[first + local];
             let color = source_color(url);
             let initial = source_initial(&source_publisher(url));
-            let circle = row()
-                .size(size, size)
-                .center()
-                .radius(size / 2.0)
-                .fill(color)
-                .border(2.5, surface)
-                .child(
-                    text(initial)
-                        .font(rune::TextStyle { size: 13.0, weight: 620.0, ..ui::SMALL })
-                        .color(rune::Color::WHITE)
-                        .a11y_hidden(),
-                );
+            let circle = row().size(size, size).center().radius(size / 2.0).fill(color).border(2.5, surface).child(
+                text(initial)
+                    .font(rune::TextStyle { size: 13.0, weight: 620.0, ..ui::SMALL })
+                    .color(rune::Color::WHITE)
+                    .a11y_hidden(),
+            );
             marks = marks.child(col().absolute(local as f32 * step, 0.0).w(size).h(size).child(circle));
         }
         let toggle_turn = turn.clone();
@@ -2274,7 +2281,14 @@ fn source_stack(t: &Theme, i: usize, m: &Message) -> El {
             .focus_ring(2.0, 1.0, t.focus)
             .pressable_app(move |app: &mut App| source_toggle(app, &toggle_turn))
             .child(marks)
-            .child(text(label).font(rune::TextStyle { size: 14.0, weight: 540.0, ..ui::BODY }).color(t.text1).truncate().grow(1.0).min_w(0.0))
+            .child(
+                text(label)
+                    .font(rune::TextStyle { size: 14.0, weight: 540.0, ..ui::BODY })
+                    .color(t.text1)
+                    .truncate()
+                    .grow(1.0)
+                    .min_w(0.0),
+            )
             .child(
                 row()
                     .size(32.0, 32.0)
@@ -2473,20 +2487,20 @@ fn bubble(
         c = c.child(source_stack(t, i, m));
     }
     if let (true, Some(draft)) = (m.wrote_document, m.draft.clone()) {
-        c = c.child(row().child(
-            ui::button(t, &format!("insert-{i}"), "Smart insert", move |app, tx| {
-                editor::smart_insert_markdown(app, &draft, tx);
-            })
-            .label("Smart insert: compare with the document and insert only what is missing"),
-        ));
+        c = c.child(
+            row().child(
+                ui::button(t, &format!("insert-{i}"), "Smart insert", move |app, tx| {
+                    editor::smart_insert_markdown(app, &draft, tx);
+                })
+                .label("Smart insert: compare with the document and insert only what is missing"),
+            ),
+        );
     }
     r.child(c)
 }
 
 fn stop_active_turn(app: &mut App, _: &mut Tx) {
-    if let Some(turn) =
-        messages(&app.assistant).iter().rev().find(|m| m.live != Live::Done).map(|m| m.turn.clone())
-    {
+    if let Some(turn) = messages(&app.assistant).iter().rev().find(|m| m.live != Live::Done).map(|m| m.turn.clone()) {
         control(app, turn, "cancel");
     }
 }
@@ -2505,9 +2519,7 @@ fn composer_ghost_overlay(app: &App, cx: &mut Cx<App>, a: &Assistant) -> Vec<El>
     let [cx0, cy, cw, ch] = caret;
     let left_w = cx0 + cw.max(1.0);
     let panel_right_w = panel[0] + panel[2] - 28.0;
-    let right_w = field
-        .map_or(panel_right_w, |f| (f[0] + f[2] - 10.0).min(panel_right_w))
-        .max(left_w + 40.0);
+    let right_w = field.map_or(panel_right_w, |f| (f[0] + f[2] - 10.0).min(panel_right_w)).max(left_w + 40.0);
     let available = (right_w - left_w).max(48.0);
     let left = left_w - panel[0];
     let top = cy - panel[1];
@@ -2575,9 +2587,13 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
         .border_sides([0.0, 0.0, 1.0, 0.0], t.border)
         .child(trigger.shrink())
         .child(el().grow(1.0))
-        .child(ui::icon_button(t, "assistant-sessions", &crate::icons::LIST, "Conversations in this document", |app, _| {
-            app.assistant.sessions_open = !app.assistant.sessions_open
-        }))
+        .child(ui::icon_button(
+            t,
+            "assistant-sessions",
+            &crate::icons::LIST,
+            "Conversations in this document",
+            |app, _| app.assistant.sessions_open = !app.assistant.sessions_open,
+        ))
         .child(
             ui::quiet(t, "assistant-new-chat", "New", |app, _| manage_sessions(app, |s, now| s.start(now)))
                 .label("New chat")
@@ -2624,9 +2640,7 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
         .build(&k)
         .key("assistant-input");
 
-    let undo_strip = if a.ghost.is_none()
-        && a.ghost_undo.as_ref().is_some_and(|u| u.after == a.composer.text)
-    {
+    let undo_strip = if a.ghost.is_none() && a.ghost_undo.as_ref().is_some_and(|u| u.after == a.composer.text) {
         ghost::accepted(t, "assistant-ghost-undo", |app, _| revert_chat_ghost(app))
     } else {
         el()
@@ -2860,12 +2874,12 @@ mod tests {
         assert_eq!(doc["content"][0]["type"], "heading");
         assert_eq!(doc["content"][0]["attrs"]["level"], 1);
         let paragraph = &doc["content"][1]["content"];
-        assert!(paragraph.as_array().is_some_and(|nodes| nodes.iter().any(|n| {
-            n["marks"].as_array().is_some_and(|marks| marks.iter().any(|m| m["type"] == "bold"))
-        })));
-        assert!(paragraph.as_array().is_some_and(|nodes| nodes.iter().any(|n| {
-            n["marks"].as_array().is_some_and(|marks| marks.iter().any(|m| m["type"] == "code"))
-        })));
+        assert!(paragraph.as_array().is_some_and(|nodes| {
+            nodes.iter().any(|n| n["marks"].as_array().is_some_and(|marks| marks.iter().any(|m| m["type"] == "bold")))
+        }));
+        assert!(paragraph.as_array().is_some_and(|nodes| {
+            nodes.iter().any(|n| n["marks"].as_array().is_some_and(|marks| marks.iter().any(|m| m["type"] == "code")))
+        }));
         assert_eq!(doc["content"][2]["type"], "bulletList");
         let deep = super::markdown_display("#### A deep heading");
         assert_eq!(deep["content"][0]["type"], "heading", "h4 demotes to h3 instead of failing");

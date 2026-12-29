@@ -1,0 +1,1078 @@
+{
+ "extract_claims": [
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_e5cf2d0905d4",
+     "numbers": [
+      "5"
+     ],
+     "section": "Cooling",
+     "text": "Green roofs reduce rooftop temperature by 5 C in summer."
+    },
+    {
+     "citations": [],
+     "id": "claim_bc6424dd3627",
+     "numbers": [],
+     "section": "Cooling",
+     "text": "The annual cost of maintaining an intensive roof is high."
+    },
+    {
+     "citations": [],
+     "id": "claim_116fad21f9f0",
+     "numbers": [],
+     "section": "Policy",
+     "text": "Toronto requires green roofs on new commercial buildings, and the bylaw applies to large roofs."
+    }
+   ],
+   "markdown": "# Cooling\n\nGreen roofs reduce rooftop temperature by 5 C in summer. The annual cost of maintaining an intensive roof is high.\n\n# Policy\n\nToronto requires green roofs on new commercial buildings, and the bylaw applies to large roofs.\n"
+  },
+  {
+   "expect": [],
+   "markdown": ""
+  },
+  {
+   "expect": [],
+   "markdown": "   \n\n  \n"
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_7619f0f48878",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Preamble sentence that has plenty of words in it."
+    },
+    {
+     "citations": [],
+     "id": "claim_f0bb1e1fdae5",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Another sentence with enough words to count here."
+    }
+   ],
+   "markdown": "Preamble sentence that has plenty of words in it. Another sentence with enough words to count here."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_51e64550c1e1",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "numbered four is not skipped because only the first three numbers are listed."
+    }
+   ],
+   "markdown": "> A quoted block that should be skipped entirely because it starts with a marker.\n\n- A list item that should also be skipped even though it has many words in it.\n\n* Another bullet that is skipped for the very same reason as the dash one above.\n\n| a | table | row | that | is | skipped | for | sure |\n\n```\ncode fence that is skipped completely even with lots of words in the block\n```\n\n1. numbered one is skipped because of its prefix and not its length at all.\n\n2. numbered two is skipped as well because of its prefix and not its length.\n\n3. numbered three is skipped as well because of its prefix and not its length.\n\n4. numbered four is not skipped because only the first three numbers are listed."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_d41bd3486b22",
+     "numbers": [],
+     "section": "Title ##",
+     "text": "A sentence under a heading with trailing hashes that has enough words."
+    },
+    {
+     "citations": [],
+     "id": "claim_48e34a16aa12",
+     "numbers": [],
+     "section": "Title ##",
+     "text": "#NoSpace is not a heading but a paragraph that has more than eight words in it."
+    },
+    {
+     "citations": [],
+     "id": "claim_79511fb6333e",
+     "numbers": [],
+     "section": "Title ##",
+     "text": "####### seven hashes is not a heading either but a paragraph with enough words."
+    },
+    {
+     "citations": [],
+     "id": "claim_648df5b5bc8c",
+     "numbers": [],
+     "section": "Deep heading",
+     "text": "Sentence under the deepest heading level with enough words to be a claim."
+    }
+   ],
+   "markdown": "## Title ##\n\nA sentence under a heading with trailing hashes that has enough words.\n\n#NoSpace is not a heading but a paragraph that has more than eight words in it.\n\n####### seven hashes is not a heading either but a paragraph with enough words.\n\n#\n\n# \n\n###### Deep heading   \n\nSentence under the deepest heading level with enough words to be a claim."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_e9d966c4747b",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "# Head body sentence on the next line of the same block with enough words to count."
+    },
+    {
+     "citations": [],
+     "id": "claim_184b4dc29880",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Second block under no new heading with plenty of words to be counted as one."
+    }
+   ],
+   "markdown": "# Head\nbody sentence on the next line of the same block with enough words to count.\n\nSecond block under no new heading with plenty of words to be counted as one."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_4b637c13c1d0",
+     "numbers": [
+      "1200",
+      "3.5",
+      "12.5",
+      "3",
+      "2019",
+      "12",
+      "3"
+     ],
+     "section": "(preamble)",
+     "text": "Sentence one has the number 1,200 in it and also 3.5 and 12.5.3 and 2019 and a1b2 and 1,2,3 for good measure."
+    }
+   ],
+   "markdown": "Sentence one has the number 1,200 in it and also 3.5 and 12.5.3 and 2019 and a1b2 and 1,2,3 for good measure."
+  },
+  {
+   "expect": [
+    {
+     "citations": [
+      "(Smith et al., 2019)",
+      "[12]",
+      "(doi: 10.1234/abc.5)",
+      "(smith 2019)",
+      "(Jones 1999a)",
+      "[7]"
+     ],
+     "id": "claim_0ef130c20c1a",
+     "numbers": [
+      "2019",
+      "12",
+      "10.1234",
+      "5",
+      "2019",
+      "1234",
+      "7"
+     ],
+     "section": "(preamble)",
+     "text": "The study (Smith et al., 2019) found that roofs cool cities [12] and later work (doi: 10.1234/abc.5) agreed (smith 2019) plus (Jones 1999a) and [1234] and [7]."
+    }
+   ],
+   "markdown": "The study (Smith et al., 2019) found that roofs cool cities [12] and later work (doi: 10.1234/abc.5) agreed (smith 2019) plus (Jones 1999a) and [1234] and [7]."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_f4a62ab1f3c3",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "A real claim with enough words to count as one in this test."
+    }
+   ],
+   "markdown": "Is this a question that has enough words in it to be a claim? This report covers the topic in plenty of detail for readers. In this section we describe it at length for you. We will now describe the method in some detail. This Document lists every step of the process in order. THIS PAPER argues that roofs matter a great deal for cities. A real claim with enough words to count as one in this test."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_3b1f2c15694e",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Smith went home after the long meeting ended."
+    },
+    {
+     "citations": [],
+     "id": "claim_47110bf083ef",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Spaces and newlines between words are collapsed into one single space."
+    }
+   ],
+   "markdown": "Dr. Smith went home after the long meeting ended. He slept well! Did he really sleep that well?! Nobody knew for sure afterwards.  Spaces   and\nnewlines\nbetween words are collapsed into one single space."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_e61d5ba445e4",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Non breaking space sentence has enough words to count."
+    },
+    {
+     "citations": [],
+     "id": "claim_38d2d50badd9",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Second em space sentence has enough words to count."
+    },
+    {
+     "citations": [],
+     "id": "claim_bdfdf9409582",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Line separator sentence has enough words to be counted here."
+    },
+    {
+     "citations": [],
+     "id": "claim_ace09c839558",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "After a blank line with a no-break space there is another sentence with enough words."
+    },
+    {
+     "citations": [],
+     "id": "claim_867df2eed42a",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "After a file separator line there is yet another sentence with enough words in it."
+    },
+    {
+     "citations": [],
+     "id": "claim_f334622d9b72",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Ideographic space sentence with enough words to be counted here."
+    }
+   ],
+   "markdown": "Non breaking space sentence has enough words to count. Second em space sentence has enough words to count. Line separator sentence has enough words to be counted here.\n \nAfter a blank line with a no-break space there is another sentence with enough words.\n\u001c\nAfter a file separator line there is yet another sentence with enough words in it.\n　\nIdeographic　space　sentence　with　enough　words　to　be　counted　here."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_495e2ead2894",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Mixed-case l’apostrophe words don’t split and neither do hyphen-ated or dotted.words in this sentence."
+    }
+   ],
+   "markdown": "Mixed-case l’apostrophe words don’t split and neither do hyphen-ated or dotted.words in this sentence."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_b450448bfc2b",
+     "numbers": [],
+     "section": "Section A",
+     "text": "First claim sentence has enough words to be counted."
+    },
+    {
+     "citations": [],
+     "id": "claim_5e54d386efdc",
+     "numbers": [],
+     "section": "Section A",
+     "text": "Second claim sentence has enough words to be counted."
+    }
+   ],
+   "markdown": "# Section A\n\nFirst claim sentence has enough words to be counted. Second claim sentence has enough words to be counted. Third claim sentence has enough words to be counted.\n\n# Section B\n\nFourth claim sentence has enough words to be counted.",
+   "max_claims": 2
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_5dee8bcc8c75",
+     "numbers": [],
+     "section": "Section A",
+     "text": "This sentence has exactly eight words in it."
+    }
+   ],
+   "markdown": "# Section A\n\nShort one. Another short. This sentence has exactly eight words in it.",
+   "min_words": 8
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_422282fdc45c",
+     "numbers": [],
+     "section": "Section A",
+     "text": "Short one."
+    },
+    {
+     "citations": [],
+     "id": "claim_5c58c828f17b",
+     "numbers": [],
+     "section": "Section A",
+     "text": "Another short."
+    },
+    {
+     "citations": [],
+     "id": "claim_5dee8bcc8c75",
+     "numbers": [],
+     "section": "Section A",
+     "text": "This sentence has exactly eight words in it."
+    }
+   ],
+   "markdown": "# Section A\n\nShort one. Another short. This sentence has exactly eight words in it.",
+   "min_words": 2
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_422282fdc45c",
+     "numbers": [],
+     "section": "Section A",
+     "text": "Short one."
+    },
+    {
+     "citations": [],
+     "id": "claim_5c58c828f17b",
+     "numbers": [],
+     "section": "Section A",
+     "text": "Another short."
+    },
+    {
+     "citations": [],
+     "id": "claim_5dee8bcc8c75",
+     "numbers": [],
+     "section": "Section A",
+     "text": "This sentence has exactly eight words in it."
+    }
+   ],
+   "markdown": "# Section A\n\nShort one. Another short. This sentence has exactly eight words in it.",
+   "min_words": 0
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_ae065993e789",
+     "numbers": [],
+     "section": "Repeated",
+     "text": "The same sentence appears twice with enough words."
+    },
+    {
+     "citations": [],
+     "id": "claim_ae065993e789",
+     "numbers": [],
+     "section": "Repeated",
+     "text": "The same sentence appears twice with enough words."
+    }
+   ],
+   "markdown": "# Repeated\n\nThe same sentence appears twice with enough words. The same sentence appears twice with enough words."
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_65c83808396c",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Text without any terminal punctuation but with enough words to count as a claim"
+    }
+   ],
+   "markdown": "Text without any terminal punctuation but with enough words to count as a claim"
+  },
+  {
+   "expect": [
+    {
+     "citations": [],
+     "id": "claim_9424263fa16c",
+     "numbers": [],
+     "section": "(preamble)",
+     "text": "Indented block that has enough words to count as a claim ."
+    }
+   ],
+   "markdown": "Ellipsis... and trailing space .  Another one!  \n\n  Indented block that has enough words to count as a claim  ."
+  }
+ ],
+ "judge_prompt": [
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": []
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": []
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": []
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": []
+  },
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n[1] A study (s1) https://example.org/a\nRoofs cool buildings.\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "  Roofs cool buildings.  ",
+     "title": "A study",
+     "url": "https://example.org/a"
+    }
+   ]
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n[1] A study (s1) https://example.org/a\nRoofs cool buildings.\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "  Roofs cool buildings.  ",
+     "title": "A study",
+     "url": "https://example.org/a"
+    }
+   ]
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "  Roofs cool buildings.  ",
+     "title": "A study",
+     "url": "https://example.org/a"
+    }
+   ]
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n[1] A study (s1) https://example.org/a\nRoofs cool buildings.\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "  Roofs cool buildings.  ",
+     "title": "A study",
+     "url": "https://example.org/a"
+    }
+   ]
+  },
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n[1] (p1)\nOnly text\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "",
+     "text": "Only text",
+     "title": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n[1] (p1)\nOnly text\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "",
+     "text": "Only text",
+     "title": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "",
+     "text": "Only text",
+     "title": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n[1] (p1)\nOnly text\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "",
+     "text": "Only text",
+     "title": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n[1] Fallback id (p9)\nFalls back to the passage id\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": [
+    {
+     "passage_id": "p9",
+     "source_id": "",
+     "text": "Falls back to the passage id",
+     "title": "Fallback id",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n[1] Fallback id (p9)\nFalls back to the passage id\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": [
+    {
+     "passage_id": "p9",
+     "source_id": "",
+     "text": "Falls back to the passage id",
+     "title": "Fallback id",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": [
+    {
+     "passage_id": "p9",
+     "source_id": "",
+     "text": "Falls back to the passage id",
+     "title": "Fallback id",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n[1] Fallback id (p9)\nFalls back to the passage id\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": [
+    {
+     "passage_id": "p9",
+     "source_id": "",
+     "text": "Falls back to the passage id",
+     "title": "Fallback id",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n[1] No ids\nNeither id is there\n[2] (s2) https://example.org/b\nSource and url only\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": [
+    {
+     "text": "Neither id is there",
+     "title": "No ids"
+    },
+    {
+     "source_id": "s2",
+     "text": "Source and url only",
+     "url": "https://example.org/b"
+    }
+   ]
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n[1] No ids\nNeither id is there\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": [
+    {
+     "text": "Neither id is there",
+     "title": "No ids"
+    },
+    {
+     "source_id": "s2",
+     "text": "Source and url only",
+     "url": "https://example.org/b"
+    }
+   ]
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": [
+    {
+     "text": "Neither id is there",
+     "title": "No ids"
+    },
+    {
+     "source_id": "s2",
+     "text": "Source and url only",
+     "url": "https://example.org/b"
+    }
+   ]
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n[1] No ids\nNeither id is there\n[2] (s2) https://example.org/b\nSource and url only\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": [
+    {
+     "text": "Neither id is there",
+     "title": "No ids"
+    },
+    {
+     "source_id": "s2",
+     "text": "Source and url only",
+     "url": "https://example.org/b"
+    }
+   ]
+  },
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n[1] Title 1 (s1) https://example.org/1\nText number 1.\n[2] Title 2 (s2) https://example.org/2\nText number 2.\n[3] Title 3 (s3) https://example.org/3\nText number 3.\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "Text number 1.",
+     "title": "Title 1",
+     "url": "https://example.org/1"
+    },
+    {
+     "passage_id": "p2",
+     "source_id": "s2",
+     "text": "Text number 2.",
+     "title": "Title 2",
+     "url": "https://example.org/2"
+    },
+    {
+     "passage_id": "p3",
+     "source_id": "s3",
+     "text": "Text number 3.",
+     "title": "Title 3",
+     "url": "https://example.org/3"
+    },
+    {
+     "passage_id": "p4",
+     "source_id": "s4",
+     "text": "Text number 4.",
+     "title": "Title 4",
+     "url": "https://example.org/4"
+    },
+    {
+     "passage_id": "p5",
+     "source_id": "s5",
+     "text": "Text number 5.",
+     "title": "Title 5",
+     "url": "https://example.org/5"
+    }
+   ]
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n[1] Title 1 (s1) https://example.org/1\nText number 1.\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "Text number 1.",
+     "title": "Title 1",
+     "url": "https://example.org/1"
+    },
+    {
+     "passage_id": "p2",
+     "source_id": "s2",
+     "text": "Text number 2.",
+     "title": "Title 2",
+     "url": "https://example.org/2"
+    },
+    {
+     "passage_id": "p3",
+     "source_id": "s3",
+     "text": "Text number 3.",
+     "title": "Title 3",
+     "url": "https://example.org/3"
+    },
+    {
+     "passage_id": "p4",
+     "source_id": "s4",
+     "text": "Text number 4.",
+     "title": "Title 4",
+     "url": "https://example.org/4"
+    },
+    {
+     "passage_id": "p5",
+     "source_id": "s5",
+     "text": "Text number 5.",
+     "title": "Title 5",
+     "url": "https://example.org/5"
+    }
+   ]
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "Text number 1.",
+     "title": "Title 1",
+     "url": "https://example.org/1"
+    },
+    {
+     "passage_id": "p2",
+     "source_id": "s2",
+     "text": "Text number 2.",
+     "title": "Title 2",
+     "url": "https://example.org/2"
+    },
+    {
+     "passage_id": "p3",
+     "source_id": "s3",
+     "text": "Text number 3.",
+     "title": "Title 3",
+     "url": "https://example.org/3"
+    },
+    {
+     "passage_id": "p4",
+     "source_id": "s4",
+     "text": "Text number 4.",
+     "title": "Title 4",
+     "url": "https://example.org/4"
+    },
+    {
+     "passage_id": "p5",
+     "source_id": "s5",
+     "text": "Text number 5.",
+     "title": "Title 5",
+     "url": "https://example.org/5"
+    }
+   ]
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n[1] Title 1 (s1) https://example.org/1\nText number 1.\n[2] Title 2 (s2) https://example.org/2\nText number 2.\n[3] Title 3 (s3) https://example.org/3\nText number 3.\n[4] Title 4 (s4) https://example.org/4\nText number 4.\n[5] Title 5 (s5) https://example.org/5\nText number 5.\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": "Text number 1.",
+     "title": "Title 1",
+     "url": "https://example.org/1"
+    },
+    {
+     "passage_id": "p2",
+     "source_id": "s2",
+     "text": "Text number 2.",
+     "title": "Title 2",
+     "url": "https://example.org/2"
+    },
+    {
+     "passage_id": "p3",
+     "source_id": "s3",
+     "text": "Text number 3.",
+     "title": "Title 3",
+     "url": "https://example.org/3"
+    },
+    {
+     "passage_id": "p4",
+     "source_id": "s4",
+     "text": "Text number 4.",
+     "title": "Title 4",
+     "url": "https://example.org/4"
+    },
+    {
+     "passage_id": "p5",
+     "source_id": "s5",
+     "text": "Text number 5.",
+     "title": "Title 5",
+     "url": "https://example.org/5"
+    }
+   ]
+  },
+  {
+   "claim": "  A claim with padding.  ",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: A claim with padding.\n\nPassages:\n[1] T (s1)\n\n[2] T2 (7) u\n12\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 3,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": null,
+     "title": "T",
+     "url": ""
+    },
+    {
+     "passage_id": "p2",
+     "source_id": 7,
+     "text": 12,
+     "title": "T2",
+     "url": "u"
+    }
+   ]
+  },
+  {
+   "claim": "Second claim",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Second claim\n\nPassages:\n[1] T (s1)\n\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 1,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": null,
+     "title": "T",
+     "url": ""
+    },
+    {
+     "passage_id": "p2",
+     "source_id": 7,
+     "text": 12,
+     "title": "T2",
+     "url": "u"
+    }
+   ]
+  },
+  {
+   "claim": "Third",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Third\n\nPassages:\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 0,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": null,
+     "title": "T",
+     "url": ""
+    },
+    {
+     "passage_id": "p2",
+     "source_id": 7,
+     "text": 12,
+     "title": "T2",
+     "url": "u"
+    }
+   ]
+  },
+  {
+   "claim": "Fourth",
+   "expect": "Decide whether the passages below agree with the claim.\nReturn JSON only, with this shape:\n{\"verdict\": \"supported\" | \"partial\" | \"contradicted\" | \"not_found\", \"reason\": \"...\"}\n\nClaim: Fourth\n\nPassages:\n[1] T (s1)\n\n[2] T2 (7) u\n12\n\nUse 'contradicted' only when a passage states the opposite of the claim.\nUse 'not_found' when the passages do not address the claim.\nJSON:",
+   "max_passages": 10,
+   "support": [
+    {
+     "passage_id": "p1",
+     "source_id": "s1",
+     "text": null,
+     "title": "T",
+     "url": ""
+    },
+    {
+     "passage_id": "p2",
+     "source_id": 7,
+     "text": 12,
+     "title": "T2",
+     "url": "u"
+    }
+   ]
+  }
+ ],
+ "parse_verdict": [
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\": \"supported\", \"reason\": \"x\"}"
+  },
+  {
+   "expect": "contradicted",
+   "reply": "{\"verdict\": \"Contradicted\"}"
+  },
+  {
+   "expect": "partial",
+   "reply": "{\"verdict\": \" partial \"}"
+  },
+  {
+   "expect": "not_found",
+   "reply": "{\"verdict\": \"not_found\"}"
+  },
+  {
+   "expect": null,
+   "reply": "{\"verdict\": \"maybe\"}"
+  },
+  {
+   "expect": "contradicted",
+   "reply": "```json\n{\"verdict\": \"contradicted\", \"reason\": \"The passage says costs are high.\"}\n```"
+  },
+  {
+   "expect": "supported",
+   "reply": "verdict: supported"
+  },
+  {
+   "expect": "partial",
+   "reply": "Verdict = \"partial\""
+  },
+  {
+   "expect": null,
+   "reply": "The verdict is contradicted"
+  },
+  {
+   "expect": "not_found",
+   "reply": "'verdict': 'not_found'"
+  },
+  {
+   "expect": null,
+   "reply": "{\"verdict\": null}\nverdict: supported"
+  },
+  {
+   "expect": null,
+   "reply": "{\"verdict\": 5}"
+  },
+  {
+   "expect": null,
+   "reply": ""
+  },
+  {
+   "expect": null,
+   "reply": "   "
+  },
+  {
+   "expect": null,
+   "reply": "no json here at all"
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\": \"supported\",}"
+  },
+  {
+   "expect": "supported",
+   "reply": "{'verdict': 'supported'}"
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\": \"supported\" \"reason\": \"x\"}"
+  },
+  {
+   "expect": "partial",
+   "reply": "Sure! {\"verdict\": \"partial\", \"reason\": \"ok\"} hope that helps"
+  },
+  {
+   "expect": "supported",
+   "reply": "[{\"verdict\": \"supported\"}]"
+  },
+  {
+   "expect": "supported",
+   "reply": "\"verdict\": \"supported\""
+  },
+  {
+   "expect": "contradicted",
+   "reply": "VERDICT:contradicted."
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"Verdict\": \"supported\"}"
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\":\"supported\""
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\": \"supported\", \"reason\": \"has {braces} inside\"}"
+  },
+  {
+   "expect": null,
+   "reply": "verdict: supported_"
+  },
+  {
+   "expect": "not_found",
+   "reply": "verdict: Not_Found"
+  },
+  {
+   "expect": "partial",
+   "reply": "verdict : partial extra words"
+  },
+  {
+   "expect": null,
+   "reply": "{\"verdict\": [\"supported\"]}"
+  },
+  {
+   "expect": "contradicted",
+   "reply": "{\"reason\": \"x\", \"verdict\": \"contradicted\"} {\"verdict\":\"supported\"}"
+  },
+  {
+   "expect": "supported",
+   "reply": "{verdict: supported}"
+  },
+  {
+   "expect": "partial",
+   "reply": "{verdict: 'partial'}"
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\": \"supported\"} trailing words"
+  },
+  {
+   "expect": "supported",
+   "reply": "prefix {\"verdict\": \"supported\""
+  },
+  {
+   "expect": "supported",
+   "reply": "{\"verdict\": \"SUPPORTED\"}"
+  },
+  {
+   "expect": "partial",
+   "reply": "{\"verdict\": \"supported\", \"verdict\": \"partial\"}"
+  },
+  {
+   "expect": "partial",
+   "reply": "The claim is partly right. verdict: \"partial\" because of the date."
+  },
+  {
+   "expect": "contradicted",
+   "reply": "verdict=contradicted"
+  },
+  {
+   "expect": null,
+   "reply": "verdictsupported"
+  },
+  {
+   "expect": null,
+   "reply": "my verdict: unknown"
+  },
+  {
+   "expect": null,
+   "reply": "{}"
+  },
+  {
+   "expect": null,
+   "reply": "null"
+  },
+  {
+   "expect": null,
+   "reply": "42"
+  },
+  {
+   "expect": "contradicted",
+   "reply": "{\"verdict\": \"contradicted\"\n\"reason\": \"no comma between the pairs\"}"
+  }
+ ]
+}

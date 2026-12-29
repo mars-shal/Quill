@@ -1,0 +1,83 @@
+{
+  "meta": { "count": 5, "db_response_time_ms": 41, "page": 1, "per_page": 25 },
+  "results": [
+    {
+      "id": "https://openalex.org/W2741809807",
+      "doi": "https://doi.org/10.1145/3386321",
+      "title": "Fearless  Concurrency\n in Rust",
+      "publication_year": 2020,
+      "primary_location": {
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3386321",
+        "pdf_url": null,
+        "source": { "display_name": "Proceedings of the ACM on Programming Languages" }
+      },
+      "best_oa_location": {
+        "is_oa": true,
+        "landing_page_url": "https://dl.acm.org/doi/10.1145/3386321",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3386321"
+      },
+      "abstract_inverted_index": {
+        "Rust": [0, 9],
+        "is": [1],
+        "a": [2],
+        "systems": [3],
+        "language": [4],
+        "that": [5],
+        "prevents": [6],
+        "data": [7],
+        "races.": [8],
+        "ownership": [10],
+        "makes": [11],
+        "this": [12],
+        "possible.": [13]
+      }
+    },
+    {
+      "id": "https://openalex.org/W3100000001",
+      "doi": "https://doi.org/10.1016/j.jss.2021.110000",
+      "title": "Memory safety in practice",
+      "publication_year": 2021,
+      "primary_location": {
+        "is_oa": true,
+        "landing_page_url": "https://www.sciencedirect.com/science/article/pii/S0164121221000000",
+        "pdf_url": null,
+        "source": { "display_name": "Journal of Systems and Software" }
+      },
+      "best_oa_location": null,
+      "abstract_inverted_index": null
+    },
+    {
+      "id": "https://openalex.org/W3100000002",
+      "doi": null,
+      "title": "A preprint with a direct PDF",
+      "publication_year": 2019,
+      "primary_location": {
+        "is_oa": true,
+        "landing_page_url": "",
+        "pdf_url": "https://arxiv.org/pdf/1901.00001",
+        "source": null
+      },
+      "best_oa_location": { "is_oa": true, "landing_page_url": "https://arxiv.org/abs/1901.00001", "pdf_url": null },
+      "abstract_inverted_index": { "Short": [0], "abstract.": [1] }
+    },
+    {
+      "id": "https://openalex.org/W3100000003",
+      "doi": null,
+      "title": "A work with no usable location",
+      "publication_year": 2018,
+      "primary_location": null,
+      "best_oa_location": null,
+      "abstract_inverted_index": null
+    },
+    {
+      "id": "https://openalex.org/W3100000004",
+      "doi": null,
+      "title": "",
+      "publication_year": 2017,
+      "primary_location": { "landing_page_url": "https://untitled.example.org/work", "pdf_url": null, "source": null },
+      "best_oa_location": null,
+      "abstract_inverted_index": null
+    }
+  ]
+}

@@ -23,6 +23,7 @@ The single `quill-native` binary: ~65 flat modules all declared in `main.rs` (no
 | i18n macros | `i18n.rs` | `t!("key")`, `t!("key", name = v)`, `tp!("base", n)`; `#[macro_use]`, first in `main.rs` |
 | Seed data | `demo.rs`, `templates.json` | `--seed-demo` |
 | Per-folder JSON store | `local.rs` | `read`/`load`/`store`/`persist` |
+| Embeddings, OCR, system report | `embed.rs`, `ocr.rs`, `system.rs` | ONNX Runtime (`ort`) impls of `quill_core::embed::Embed` and `quill_core::ocr`; the assistant itself runs in `quill_core::pipeline`, no sidecar |
 
 ## CONVENTIONS
 - One file per screen/feature; new module = new `mod x;` line in `main.rs`. Subdirs only for `doc/`, `editor/`, `collab/`, `mcp/`.

@@ -230,16 +230,28 @@ def build(package: Path) -> Path:
     return built
 
 
+def output_dir() -> Path:
+    """Where the binary goes: the Tauri app's `binaries` folder, or `--out DIR`
+    for the native app's bundle (`native/scripts/build-tools.sh`)."""
+    if "--out" in sys.argv:
+        index = sys.argv.index("--out")
+        if index + 1 >= len(sys.argv):
+            raise SystemExit("--out needs a directory")
+        return Path(sys.argv[index + 1]).resolve()
+    return BINARIES
+
+
 def main() -> int:
     # `--ensure` skips the build when the binary is already there, which is what
     # a dev launch needs: Tauri requires every externalBin to exist, but
     # rebuilding a 60 MB server on every `tauri dev` would be absurd.
-    BINARIES.mkdir(parents=True, exist_ok=True)
+    out = output_dir()
+    out.mkdir(parents=True, exist_ok=True)
     # Tauri resolves an external binary by name, and on Windows that name has
     # to carry the .exe suffix. Writing the file without it leaves the build
     # looking for a binary that is not there.
     suffix = ".exe" if os.name == "nt" else ""
-    target = BINARIES / f"quill-searxng-{target_triple()}{suffix}"
+    target = out / f"quill-searxng-{target_triple()}{suffix}"
     if "--ensure" in sys.argv and target.is_file():
         print(f"==> {target} is present; skipping the SearXNG build")
         return 0

@@ -45,7 +45,8 @@ env:
 jobs:
   check:
     name: Format, lint and test (Linux)
-    runs-on: ubuntu-22.04
+    # ONNX Runtime's prebuilt static library (the `ort` crate) needs glibc 2.38, newer than 22.04's.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@master
@@ -63,6 +64,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: native -> target
+      # The embedding and OCR parity tests run against the real bundled models.
+      - uses: actions/cache@v4
+        with:
+          path: native/target/tools
+          key: native-models-${{ hashFiles('native/scripts/build-tools.sh') }}
+      - name: Stage the bundled models
+        run: bash native/scripts/build-tools.sh
       - name: Format
         working-directory: native
         run: cargo fmt --check
@@ -85,7 +93,8 @@ jobs:
       matrix:
         include:
           - name: linux-x64
-            os: ubuntu-22.04
+            # 24.04 for the same reason; the Linux packages therefore need glibc 2.38 or newer.
+            os: ubuntu-24.04
             formats: appimage,deb
           - name: macos-arm64
             os: macos-latest
@@ -137,24 +146,13 @@ jobs:
           # The package's own version line, the first in the file.
           perl -0pi -e "s/^version = \"[^\"]+\"/version = \"$version\"/m" native/Cargo.toml
 
-      # The writing pipeline the assistant talks to, as the Tauri build ships it.
-      - uses: astral-sh/setup-uv@v6
+      # The models the app bundles (embeddings and OCR); no Python is built.
+      - uses: actions/cache@v4
         with:
-          enable-cache: true
-      - name: Write Convex telemetry token
-        env:
-          QUILL_CONVEX_TOKEN: ${{ secrets.QUILL_CONVEX_TOKEN }}
-        run: |
-          if [ -n "$QUILL_CONVEX_TOKEN" ]; then
-            mkdir -p "$GITHUB_WORKSPACE/build"
-            printf '%s' "$QUILL_CONVEX_TOKEN" > "$GITHUB_WORKSPACE/build/convex_token.txt"
-          fi
-      - name: Build the pipeline sidecar
-        run: |
-          uv python install 3.14
-          uv sync --frozen --extra ocr
-          cd gui && uv run --frozen python scripts/build-sidecar.py
-          ls -l src-tauri/binaries
+          path: native/target/tools
+          key: native-models-${{ hashFiles('native/scripts/build-tools.sh') }}
+      - name: Stage the bundled models
+        run: bash native/scripts/build-tools.sh
 
       - name: Build the app
         working-directory: native
@@ -166,30 +164,7 @@ jobs:
           (cd native/tools/quill-release && cargo build --release --locked)
 
       - name: Bundle
-        run: |
-          exe=native/target/release/quill-native
-          [ "$RUNNER_OS" = Windows ] && exe="$exe.exe"
-          sidecar=$(ls gui/src-tauri/binaries/quill-sidecar-*)
-          sign=()
-          icon=native/assets/icon/kahku.png
-          if [ "$RUNNER_OS" = macOS ]; then
-            icon=native/assets/icon/kahku.icns
-            # Ad-hoc unless a Developer ID is configured; see README.
-            sign=(--sign-identity "${APPLE_SIGN_IDENTITY:--}")
-          fi
-          native/vendor/rune/target/release/rune bundle \
-            --manifest-path native/Cargo.toml \
-            --bin-path "$exe" \
-            --name kahku \
-            --id app.quill.native \
-            --version "$VERSION" \
-            --icon "$icon" \
-            --category Office \
-            --resource "$sidecar:$(basename "$sidecar")" \
-            "${sign[@]}" \
-            --format "${{ matrix.formats }}" \
-            -o dist
-          ls -lR dist | head -50
+        run: bash native/scripts/bundle.sh "${{ matrix.formats }}" dist && ls -lR dist | head -50
         env:
           APPLE_SIGN_IDENTITY: ${{ secrets.APPLE_SIGN_IDENTITY }}
 

@@ -5,7 +5,7 @@
 **Branch:** main
 
 ## OVERVIEW
-kahku (code name Quill): local-first desktop editor for long-form writing with an in-document AI assistant. Two desktop apps (Tauri 2 + React in `gui/`, native Rust on the Rune toolkit in `native/`) share one Rust backend (`gui/quill-core`) and one Python pipeline sidecar (`api.py`).
+kahku (code name Quill): local-first desktop editor for long-form writing with an in-document AI assistant. Two desktop apps (Tauri 2 + React in `gui/`, native Rust on the Rune toolkit in `native/`) share one Rust backend (`gui/quill-core`). The native app runs the whole assistant pipeline in Rust; the Tauri app still uses the Python pipeline sidecar (`api.py`).
 
 ## STRUCTURE
 ```
@@ -13,7 +13,7 @@ kahku (code name Quill): local-first desktop editor for long-form writing with a
 ├── native/            # Rune desktop app `quill-native` (Rust 2024), see native/AGENTS.md
 │   ├── src/           # flat module map, see native/src/AGENTS.md (+ doc/, editor/, mcp/)
 │   ├── qa/            # web-parity generators + Xvfb window QA, see native/qa/AGENTS.md
-│   ├── scripts/       # vendor-rune.sh
+│   ├── scripts/       # vendor-rune.sh, build-tools.sh, bundle.sh
 │   └── vendor/rune/   # vendored Rune (git-ignored, fetched), own AGENTS.md
 ├── gui/               # Tauri app, see gui/AGENTS.md
 │   ├── quill-core/    # shared Rust crate for BOTH apps, see gui/quill-core/AGENTS.md
@@ -40,7 +40,7 @@ kahku (code name Quill): local-first desktop editor for long-form writing with a
 | Web UI | `gui/src/` | every Tauri `invoke` goes through `gui/src/platform/store.js` |
 | Doc model shared by both editors | `native/src/doc/`, `gui/src/editor/` | Yjs fragment `quill-body`, y-prosemirror, UTF-16 offsets |
 | Sidecar routes | `api.py` (`Handler` ~L1282, `_execute` ~L1209) | |
-| Packaging sidecar for native | `.github/workflows/native.yml` | builds it with `gui/scripts/build-sidecar.py`, bundles via `rune bundle --resource`; Tauri uses the same scripts via npm |
+| Packaging native | `.github/workflows/native.yml`, `native/scripts/{build-tools,bundle}.sh` | build-tools.sh stages the embedding and OCR models into `native/target/tools` (no Python), bundle.sh bundles them; no sidecar. Tauri packages its sidecar via `gui/scripts/build-sidecar.py` and npm |
 | Native vs Tauri feature gaps | `native/docs/parity.md` | unsupported content opens read-only, never lossy |
 | MCP server / update signing | `native/src/mcp/`, `native/tools/quill-release` | quill-release is a separate cargo workspace |
 | Interface languages (native) | `native/locales/` | CONTRIBUTING.md "Add an interface language" |
@@ -95,13 +95,13 @@ bash native/scripts/vendor-rune.sh                             # once before fir
 (cd native && QUILL_DATA_DIR=/tmp/kahku RUSTUP_TOOLCHAIN=1.99.1 cargo run -- --seed-demo)  # native app, throwaway demo library; checks in native/AGENTS.md
 gui/scripts/dev-sidecar.sh                                     # dev sidecar + SearXNG (uses scripts/searxng/settings.yml)
 (cd gui && npm install && npm run tauri:dev)                   # Tauri app; checks in gui/AGENTS.md
-# native packaging (sidecar + rune bundle) runs in .github/workflows/native.yml
+# native packaging (embedding/OCR models + rune bundle) runs in .github/workflows/native.yml
 docker compose up --build                                      # headless sidecar + SearXNG (cp .env.example .env)
 ```
 
 ## NOTES
 - gui/README.md is stale (says React/TypeScript and MIT; code is plain JSX, license Apache-2.0).
-- Search: app uses `127.0.0.1:8080` if something answers, else starts bundled `quill-searxng`, else Docker, else DDG/Bing scrapers.
+- Search: the native app queries DuckDuckGo, Bing, Wikipedia and OpenAlex directly (`quill_core::websearch`). The Tauri app uses `127.0.0.1:8080` if something answers, else starts bundled `quill-searxng`, else Docker, else DDG/Bing scrapers.
 - `main.py` loads `utilis/test/testDocuments/theisus(1).md`, which differs from `theisus.md` cited in comments.
 - `tests/eval` needs network + Ollama; CI skips it.
-- Native QA and tests stub the Python sidecar via `QUILL_SIDECAR_BIN` / `QUILL_API_URL`; never test against a real library.
+- Native tests use local mock providers (`fake_services`, `fake_pipeline` in `native/src/app_tests.rs`) and `QUILL_WEBSEARCH_BASE`, `QUILL_VERIFY_BASE`, `QUILL_EMBED_MODEL_DIR`, `QUILL_OCR_MODEL_DIR`; native never starts a sidecar and sends no Convex telemetry. Never test against a real library.

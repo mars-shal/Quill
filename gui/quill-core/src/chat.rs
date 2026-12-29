@@ -13,29 +13,10 @@ use crate::{providers, secrets};
 
 const DEFAULT_BASE: &str = "http://127.0.0.1:8000";
 
-/// The sidecar's `/profile`: a local writing profile built from the reader's own
-/// documents, `{ profile, prompt }`.
+/// A local writing profile built from the reader's own documents, `{ profile, prompt }`,
+/// computed in Rust (`style::profile_response`) with the statistics the sidecar used.
 pub async fn profile(texts: &[String]) -> AppResult<serde_json::Value> {
-    let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(120))
-        .build()
-        .map_err(map_transport)?;
-    let response = client
-        .post(format!("{}/profile", base_url()))
-        .json(&serde_json::json!({ "texts": texts }))
-        .send()
-        .await
-        .map_err(|_| AppError::Offline)?;
-    let status = response.status();
-    let payload: serde_json::Value = response.json().await.map_err(map_transport)?;
-    if !status.is_success() {
-        let message = payload
-            .get("error")
-            .and_then(|value| value.as_str())
-            .unwrap_or("the writing profile could not be built");
-        return Err(AppError::Validation(message.into()));
-    }
-    Ok(payload)
+    crate::style::profile_response(texts)
 }
 
 /// The environment checks the Settings page shows.
@@ -87,8 +68,8 @@ pub async fn usage_stats() -> AppResult<serde_json::Value> {
         .map_err(|error| AppError::Other(format!("{url} did not return JSON: {error}")))
 }
 
-/// The sidecar's `/questionnaire`: a few clarifying questions about the turn, as
-/// JSON for the panel's card. Not a chat turn: nothing is written or researched.
+/// A few clarifying questions about the turn, as JSON for the panel's card, answered
+/// in Rust (`assist::questionnaire`). Not a chat turn: nothing is written or researched.
 pub async fn questionnaire(
     pool: &sqlx::SqlitePool,
     messages: &[ChatTurn],
@@ -101,36 +82,23 @@ pub async fn questionnaire(
         ));
     }
     let provider = resolve_provider(pool).await?;
-    let client = reqwest::Client::builder()
-        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
-        .timeout(std::time::Duration::from_secs(90))
-        .build()
-        .map_err(map_transport)?;
-    let response = client
-        .post(format!("{}/questionnaire", base_url()))
-        .json(&serde_json::json!({
-            "provider": provider,
-            "messages": messages,
-            "draft": draft,
-            "token_saving": token_saving,
-        }))
-        .send()
+    crate::assist::questionnaire(&provider, messages, draft, token_saving)
         .await
-        .map_err(|_| AppError::Offline)?;
-    let status = response.status();
-    let payload: serde_json::Value = response.json().await.map_err(map_transport)?;
-    if !status.is_success() {
-        let message = payload
-            .get("error")
-            .and_then(|value| value.as_str())
-            .unwrap_or("the questionnaire could not be prepared");
-        return Err(AppError::Validation(message.into()));
-    }
-    Ok(payload)
+        .map_err(as_reason)
 }
 
-/// The sidecar's `/concept`: what the request is about, how clearly it says so,
-/// and the terms it uses. One model call; it adds no facts.
+/// A helper that failed in the model call reaches the panel as the sidecar's refusals
+/// did: a validation error carrying the provider's reason.
+fn as_reason(error: AppError) -> AppError {
+    match error {
+        AppError::Other(reason) => AppError::Validation(reason),
+        other => other,
+    }
+}
+
+/// What the request is about, how clearly it says so, and the terms it uses, answered in
+/// Rust (`assist::concept`). One model call; it adds no facts, and a failed call falls
+/// back to the request's own words rather than an error.
 pub async fn concept(
     pool: &sqlx::SqlitePool,
     prompt: &str,
@@ -140,27 +108,7 @@ pub async fn concept(
         return Err(AppError::Validation("no prompt to map".into()));
     }
     let provider = resolve_provider(pool).await?;
-    let client = reqwest::Client::builder()
-        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
-        .timeout(std::time::Duration::from_secs(90))
-        .build()
-        .map_err(map_transport)?;
-    let response = client
-        .post(format!("{}/concept", base_url()))
-        .json(&serde_json::json!({ "provider": provider, "prompt": prompt, "draft": draft }))
-        .send()
-        .await
-        .map_err(|_| AppError::Offline)?;
-    let status = response.status();
-    let payload: serde_json::Value = response.json().await.map_err(map_transport)?;
-    if !status.is_success() {
-        let message = payload
-            .get("error")
-            .and_then(|value| value.as_str())
-            .unwrap_or("the request could not be read");
-        return Err(AppError::Validation(message.into()));
-    }
-    Ok(payload)
+    Ok(crate::assist::concept(&provider, prompt, draft).await)
 }
 
 /// Verification and the claim audit refuse a draft shorter than this many bytes.
@@ -199,8 +147,9 @@ async fn sidecar_json(
     Ok(payload)
 }
 
-/// The sidecar's `/transcribe`: one short voice recording (base64) as text, through
-/// the active provider. The errors are the ones the reader sees.
+/// One short voice recording (base64) as `{ text, model }`, through the active
+/// provider's speech-to-text, sent from Rust (`assist::transcribe`). The errors are
+/// the ones the reader sees.
 pub async fn transcribe(
     pool: &sqlx::SqlitePool,
     audio: &str,
@@ -211,77 +160,34 @@ pub async fn transcribe(
         return Err(AppError::Validation("no audio to transcribe".into()));
     }
     let provider = resolve_provider(pool).await?;
-    let client = reqwest::Client::builder()
-        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
-        .timeout(std::time::Duration::from_secs(120))
-        .build()
-        .map_err(map_transport)?;
-    let response = client
-        .post(format!("{}/transcribe", base_url()))
-        .json(&serde_json::json!({ "provider": provider, "audio": audio, "mime": mime, "filename": filename }))
-        .send()
-        .await
-        .map_err(|err| {
-            if err.is_connect() {
-                AppError::Other("The local writing service is not running, so the voice note could not be transcribed.".into())
-            } else if err.is_timeout() {
-                AppError::Other("The recording took too long to transcribe. Try a shorter clip.".into())
-            } else {
-                AppError::Other(format!("transcription request failed: {err}"))
-            }
-        })?;
-    let status = response.status();
-    let payload: serde_json::Value = response.json().await.map_err(|err| {
-        AppError::Other(format!("the transcription response was unreadable: {err}"))
-    })?;
-    if !status.is_success() {
-        let message = payload
-            .get("error")
-            .and_then(|value| value.as_str())
-            .unwrap_or("the recording could not be transcribed");
-        return Err(AppError::Validation(message.into()));
-    }
-    Ok(payload)
+    crate::assist::transcribe(&provider, audio, mime, filename).await
 }
 
-/// The sidecar's `/prompt`: the document type a request resolves to, its type rule
-/// and the writing profile, for the prompt inspector. Never the rendered system
-/// prompt or a provider key.
+/// The document type a request resolves to, its type rule and the writing profile, for
+/// the prompt inspector, worked out in Rust (`doctype::prompt_strings`). Never the
+/// rendered system prompt or a provider key.
 pub async fn prompt_info(
     prompt: &str,
     document_type: &str,
     kind: &str,
     writing_profile: &str,
 ) -> AppResult<serde_json::Value> {
-    let body = serde_json::json!({
-        "prompt": prompt,
-        "document_type": document_type,
-        "kind": kind,
-        "writing_profile": writing_profile,
-    });
-    sidecar_json(
-        "/prompt",
-        std::time::Duration::from_secs(30),
-        body,
-        "the prompt could not be assembled",
-    )
-    .await
+    Ok(crate::doctype::prompt_strings(
+        prompt,
+        document_type,
+        kind,
+        writing_profile,
+    ))
 }
 
-/// The sidecar's `/verify`: citations resolved against open indexes and
-/// distinctive sentences searched for copies. Reports only; never edits.
+/// Citations resolved against open indexes (Crossref, OpenAlex, ORCID, Wikidata) and
+/// distinctive sentences searched for copies, checked from Rust (`verify::verify_response`).
+/// Reports only; never edits.
 pub async fn verify(text: &str) -> AppResult<serde_json::Value> {
     if !long_enough_to_check(text) {
         return Err(AppError::Validation("text is too short to verify".into()));
     }
-    let body = serde_json::json!({ "text": text });
-    sidecar_json(
-        "/verify",
-        std::time::Duration::from_secs(180),
-        body,
-        "verification could not be completed",
-    )
-    .await
+    crate::verify::verify_response(text).await
 }
 
 /// The sidecar's `/audit`: each claim checked against the document's stored passages.
@@ -302,9 +208,22 @@ pub async fn audit(text: &str, document_id: &str) -> AppResult<serde_json::Value
 /// A document conversion is CPU work in the sidecar, not a model call.
 const SIDECAR_CONVERT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(180);
 
-/// One chosen file as Markdown, through MarkItDown in the sidecar's `/convert`
-/// (chat attachments). The error is the reader-facing reason.
+/// A picked file as Markdown for the assistant. Text, Markdown, HTML, DOCX, PDF, CSV and
+/// JSON convert in Rust (`convert::to_markdown`); other formats (slides, spreadsheets,
+/// e-books) still go to the sidecar's MarkItDown when it is running.
 pub async fn convert_document(path: &str) -> Result<String, String> {
+    let file = std::path::PathBuf::from(path);
+    let native = tokio::task::spawn_blocking(move || crate::convert::to_markdown(&file))
+        .await
+        .map_err(|error| format!("conversion failed: {error}"))?;
+    match native? {
+        crate::convert::Converted::Markdown(markdown) => Ok(markdown),
+        crate::convert::Converted::Unsupported => convert_with_sidecar(path).await,
+    }
+}
+
+/// MarkItDown, for the formats Rust does not convert.
+async fn convert_with_sidecar(path: &str) -> Result<String, String> {
     let client = reqwest::Client::builder()
         .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
         .timeout(SIDECAR_CONVERT_TIMEOUT)
@@ -338,9 +257,9 @@ pub fn completion_worth_asking(before: &str) -> bool {
     before.trim().len() >= 8
 }
 
-/// One short inline continuation from the sidecar's `/complete`. Failure is an
+/// One short inline continuation, answered in Rust (`assist::complete`). Failure is an
 /// empty string, not an error: ghost text is an optional assist and must never
-/// interrupt typing. An unreachable sidecar is `AppError::Offline`.
+/// interrupt typing. Only a provider that is not set up is an error.
 pub async fn complete_text(
     pool: &sqlx::SqlitePool,
     before: &str,
@@ -350,33 +269,9 @@ pub async fn complete_text(
         return Ok(String::new());
     }
     let provider = resolve_provider(pool).await?;
-    let client = reqwest::Client::builder()
-        .connect_timeout(SIDECAR_CONNECT_TIMEOUT)
-        .timeout(std::time::Duration::from_secs(30))
-        .build()
-        .map_err(map_transport)?;
-    let response = client
-        .post(format!("{}/complete", base_url()))
-        .json(&serde_json::json!({
-            "provider": provider,
-            "before": before,
-            "after": after,
-        }))
-        .send()
+    Ok(crate::assist::complete(&provider, before, after)
         .await
-        .map_err(|_| AppError::Offline)?;
-    if !response.status().is_success() {
-        return Ok(String::new());
-    }
-    let payload: serde_json::Value = match response.json().await {
-        Ok(value) => value,
-        Err(_) => return Ok(String::new()),
-    };
-    Ok(payload
-        .get("completion")
-        .and_then(|value| value.as_str())
-        .unwrap_or("")
-        .to_string())
+        .unwrap_or_default())
 }
 
 pub fn map_transport(err: reqwest::Error) -> AppError {

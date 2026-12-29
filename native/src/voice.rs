@@ -1,7 +1,7 @@
 //! Voice notes in the composer (`startVoice`, `stopVoice` and `transcribeBlob`
 //! in ChatPanel.jsx). The web records in the WebView; native records with the
 //! desktop's own recorder as a child process, to 16 kHz mono WAV, which is the
-//! web's fallback format too, and sends it to the sidecar's `/transcribe`. The
+//! web's fallback format too, and sends it to the provider's speech-to-text. The
 //! transcript joins whatever is already in the composer.
 
 use std::path::PathBuf;
@@ -96,10 +96,6 @@ pub fn stop(app: &mut App) {
         let _ = std::fs::remove_file(&path);
         let heard = if bytes.len() <= 44 {
             Err("No audio was captured.".to_string())
-        } else if let Err(reason) = ctx.ensure_sidecar() {
-            Err(format!(
-                "Could not transcribe the voice note because the local writing service did not start: {reason}"
-            ))
         } else {
             ctx.block(chat::transcribe(&ctx.pool, &BASE64.encode(&bytes), "audio/wav", "quill-voice.wav"))
                 .map(|v| v["text"].as_str().unwrap_or_default().trim().to_string())

@@ -1,0 +1,657 @@
+{
+ "document": "# Sample draft\n\nIntro: the effect reported by Smith is real (10.1000/xyz123) and replicated [1], while a second claim cites [3] and [4]. Another DOI, 10.9999/missing404, does not resolve.\n\nThe mitochondrion is a double membrane bound organelle found in most eukaryotic organisms and it generates most of the chemical energy needed to power the cell's biochemical reactions. Our own original argument proposes an unusual synthesis of medieval trade routes and modern logistics networks that nobody has written down before this draft.\n\nLarge language models trained on web scale corpora often reproduce memorised passages verbatim when prompted with the opening words of a well known text.\n\nSee {{BASE}}/page for the demo, {{BASE}}/old which redirects, and {{BASE}}/missing which is gone.\n\n## References\n\n1. Smith, J. (2020). A study of mock scholarship. Journal of Tests. doi:10.1000/xyz123\n2. Doe, A. (2019). Deep learning for citation checks. Journal of Mock Studies.\n4. Roe, B. (2018). An obscure unindexed pamphlet about nothing. Private press.\n5. Poe, E. (2017). Totally unknown manuscript of the lost archive. Attic Press.\n",
+ "routes": [
+  {
+   "path": "/works/10.1000/xyz123",
+   "query": [],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"message\": {\"DOI\": \"10.1000/xyz123\", \"title\": [\"A study of mock scholarship\"], \"author\": [{\"given\": \"Jane\", \"family\": \"Smith\"}, {\"family\": \"Solo\"}, {\"given\": \"Only\"}], \"published-print\": {\"date-parts\": [[2020, 5]]}, \"container-title\": [\"Journal of Tests\"], \"publisher\": \"Mock Press\", \"URL\": \"https://doi.org/10.1000/xyz123\"}}"
+  },
+  {
+   "path": "/works/https://doi.org/10.1000/xyz123",
+   "query": [
+    "mailto=eval@example.com"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"id\": \"https://openalex.org/W-xyz123\", \"doi\": \"https://doi.org/10.1000/xyz123\", \"title\": \"A study of mock scholarship\", \"publication_year\": 2020, \"cited_by_count\": 12, \"is_retracted\": false, \"type\": \"article\", \"authorships\": [{\"author\": {\"display_name\": \"Jane Smith\", \"orcid\": \"https://orcid.org/0000-0002-1825-0097\"}, \"institutions\": [{\"display_name\": \"University of Mock\", \"country_code\": \"GB\"}, {\"display_name\": \"Mock Institute\", \"country_code\": \"GB\"}]}, {\"author\": {\"display_name\": \"Solo\", \"orcid\": null}, \"institutions\": [{\"display_name\": \"University of Mock\", \"country_code\": \"GB\"}]}], \"primary_location\": {\"source\": {\"id\": \"https://openalex.org/S123\", \"display_name\": \"Journal of Tests\", \"issn_l\": \"1234-5678\"}}, \"open_access\": {\"is_oa\": true}}"
+  },
+  {
+   "path": "/works/https://doi.org/10.1000/deep2019",
+   "query": [],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"id\": \"https://openalex.org/W-deep2019\", \"doi\": \"https://doi.org/10.1000/deep2019\", \"title\": \"Deep Learning for Citation Checks\", \"publication_year\": 2020, \"cited_by_count\": 7, \"is_retracted\": true, \"type\": \"article\", \"authorships\": [], \"primary_location\": {\"source\": {\"id\": \"https://openalex.org/S456\", \"display_name\": \"Journal of Mock Studies\", \"issn_l\": \"8765-4321\"}}, \"open_access\": {\"is_oa\": false}}"
+  },
+  {
+   "path": "/sources/S123",
+   "query": [
+    "mailto=eval@example.com"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"id\": \"https://openalex.org/S123\", \"display_name\": \"Journal of Tests\", \"issn_l\": \"1234-5678\", \"works_count\": 1000, \"cited_by_count\": 50000, \"summary_stats\": {\"2yr_mean_citedness\": 3.5, \"h_index\": 80}}"
+  },
+  {
+   "path": "/sources/S456",
+   "query": [],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"id\": \"https://openalex.org/S456\", \"display_name\": \"\", \"summary_stats\": {\"2yr_mean_citedness\": 1.2, \"works_count\": 40}}"
+  },
+  {
+   "path": "/w/api.php",
+   "query": [
+    "action=wbsearchentities",
+    "search=A study of mock scholarship",
+    "limit=1"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"search\": [{\"id\": \"Q42\", \"label\": \"A study of mock scholarship\", \"description\": \"a mock paper\"}]}"
+  },
+  {
+   "path": "/v3.0/0000-0002-1825-0097/employments",
+   "query": [],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"affiliation-group\": [{\"summaries\": [{\"employment-summary\": {\"organization\": {\"name\": \"University of Mock\"}}}]}, {\"summaries\": [{\"employment-summary\": {\"organization\": {\"name\": \"University of Mock\"}}}, {\"employment-summary\": {\"organization\": {\"name\": \"Mock Lab\"}}}, {\"employment-summary\": {}}]}]}"
+  },
+  {
+   "path": "/works",
+   "query": [
+    "query.bibliographic=",
+    "Deep learning for citation checks",
+    "rows=3",
+    "mailto=eval@example.com"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"message\": {\"items\": [{\"DOI\": \"10.1000/other\", \"title\": [\"Unrelated work\"], \"issued\": {\"date-parts\": [[null]]}, \"container-title\": []}, {\"DOI\": \"10.1000/deep2019\", \"title\": [\"Deep Learning for Citation Checks\"], \"issued\": {\"date-parts\": [[2019, 3]]}, \"container-title\": [\"Journal of Mock Studies\"]}]}}"
+  },
+  {
+   "path": "/works",
+   "query": [
+    "query.bibliographic=",
+    "obscure unindexed pamphlet"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"message\": {\"items\": [{\"DOI\": \"10.1000/nope\", \"title\": [\"Completely different subject matter\"], \"issued\": {\"date-parts\": [[2001]]}, \"container-title\": [\"Other\"]}]}}"
+  },
+  {
+   "path": "/page",
+   "query": [],
+   "status": 200,
+   "headers": {},
+   "content_type": "text/html; charset=utf-8",
+   "body": "<html><head><title> Mock &amp; Page </title></head><body>hi</body></html>"
+  },
+  {
+   "path": "/old",
+   "query": [],
+   "status": 301,
+   "headers": {
+    "Location": "/page"
+   },
+   "content_type": "text/html",
+   "body": ""
+  },
+  {
+   "path": "/works",
+   "query": [
+    "filter=fulltext.search:",
+    "mitochondrion is a double"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"results\": []}"
+  },
+  {
+   "path": "/works",
+   "query": [
+    "search=The mitochondrion is a double",
+    "per-page=3"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"results\": [{\"id\": \"https://openalex.org/W-mito\", \"doi\": \"https://doi.org/10.1000/mito\", \"title\": \"Mitochondria and cellular energy\", \"abstract_inverted_index\": {\"The\": [0], \"mitochondrion\": [1], \"is\": [2], \"a\": [3], \"double\": [4], \"membrane\": [5], \"bound\": [6], \"organelle\": [7], \"found\": [8], \"in\": [9], \"most\": [10, 16], \"eukaryotic\": [11], \"organisms\": [12], \"and\": [13], \"it\": [14], \"generates\": [15], \"of\": [17], \"the\": [18, 24], \"chemical\": [19], \"energy\": [20], \"needed\": [21], \"to\": [22], \"power\": [23], \"cell's\": [25], \"biochemical\": [26], \"reactions.\": [27]}}]}"
+  },
+  {
+   "path": "/works",
+   "query": [
+    "filter=fulltext.search:",
+    "Large language models trained"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"results\": [{\"id\": \"https://openalex.org/W-llm\", \"doi\": null, \"title\": \"Memorisation in language models\", \"abstract_inverted_index\": {\"large\": [0], \"language\": [1], \"models\": [2], \"trained\": [3], \"on\": [4], \"web\": [5], \"scale\": [6], \"corpora\": [7]}}, {\"id\": \"https://openalex.org/W-bare\", \"doi\": \"\", \"title\": null, \"abstract_inverted_index\": null}]}"
+  },
+  {
+   "path": "/w/api.php",
+   "query": [
+    "action=query",
+    "mitochondrion is a double membrane",
+    "srlimit=3"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"query\": {\"search\": [{\"title\": \"Mitochondrion\", \"snippet\": \"The <span class=\\\"searchmatch\\\">mitochondrion is a double membrane bound organelle found in most eukaryotic organisms and</span> it generates most of the chemical &quot;energy&quot;\"}]}}"
+  },
+  {
+   "path": "/w/api.php",
+   "query": [
+    "action=query",
+    "Large language models trained"
+   ],
+   "status": 200,
+   "headers": {},
+   "content_type": "application/json",
+   "body": "{\"query\": {\"search\": [{\"title\": \"Language model\", \"snippet\": \"A <span class=\\\"searchmatch\\\">language</span> model is a &#039;probabilistic&#039; model of text\"}, {\"title\": \"Large language model\", \"snippet\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]}}"
+  }
+ ],
+ "analyse": {
+  "dois": [
+   "10.1000/xyz123",
+   "10.9999/missing404"
+  ],
+  "urls": [
+   "{{BASE}}/page",
+   "{{BASE}}/old",
+   "{{BASE}}/missing"
+  ],
+  "url_checks": [
+   {
+    "url": "{{BASE}}/page",
+    "status": "reachable",
+    "title": "Mock & Page"
+   },
+   {
+    "url": "{{BASE}}/old",
+    "status": "reachable",
+    "title": "Mock & Page"
+   },
+   {
+    "url": "{{BASE}}/missing",
+    "status": "unreachable",
+    "title": ""
+   }
+  ],
+  "citations": [
+   {
+    "input": "10.1000/xyz123",
+    "status": "verified",
+    "crossref": {
+     "source": "crossref",
+     "doi": "10.1000/xyz123",
+     "title": "A study of mock scholarship",
+     "authors": [
+      "Jane Smith",
+      "Solo",
+      "Only"
+     ],
+     "year": 2020,
+     "venue": "Journal of Tests",
+     "publisher": "Mock Press",
+     "url": "https://doi.org/10.1000/xyz123"
+    },
+    "openalex": {
+     "source": "openalex",
+     "id": "https://openalex.org/W-xyz123",
+     "doi": "10.1000/xyz123",
+     "title": "A study of mock scholarship",
+     "authors": [
+      "Jane Smith",
+      "Solo"
+     ],
+     "year": 2020,
+     "venue": "Journal of Tests",
+     "cited_by": 12,
+     "is_retracted": false,
+     "type": "article",
+     "institutions": [
+      "University of Mock",
+      "Mock Institute"
+     ],
+     "countries": [
+      "GB"
+     ],
+     "orcids": [
+      "0000-0002-1825-0097"
+     ],
+     "source_id": "https://openalex.org/S123",
+     "issn_l": "1234-5678",
+     "is_oa": true,
+     "host_venue": "Journal of Tests"
+    },
+    "osint": {
+     "institutions": [
+      "University of Mock",
+      "Mock Institute"
+     ],
+     "countries": [
+      "GB"
+     ],
+     "cited_by": 12,
+     "is_retracted": false,
+     "wikidata": {
+      "qid": "Q42",
+      "label": "A study of mock scholarship",
+      "description": "a mock paper"
+     },
+     "orcid_employment": [
+      {
+       "orcid": "0000-0002-1825-0097",
+       "employment": [
+        "University of Mock",
+        "Mock Lab"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "input": "10.9999/missing404",
+    "status": "not_found",
+    "reason": "DOI did not resolve at Crossref or OpenAlex"
+   }
+  ],
+  "reference_lines": [
+   {
+    "input": "2. Doe, A. (2019). Deep learning for citation checks. Journal of Mock Studies.",
+    "status": "probable",
+    "similarity": 1.0,
+    "best_match": {
+     "doi": "10.1000/deep2019",
+     "title": "Deep Learning for Citation Checks",
+     "year": 2019,
+     "venue": "Journal of Mock Studies"
+    },
+    "candidates": [
+     {
+      "doi": "10.1000/other",
+      "title": "Unrelated work",
+      "year": null,
+      "venue": ""
+     },
+     {
+      "doi": "10.1000/deep2019",
+      "title": "Deep Learning for Citation Checks",
+      "year": 2019,
+      "venue": "Journal of Mock Studies"
+     }
+    ]
+   },
+   {
+    "input": "4. Roe, B. (2018). An obscure unindexed pamphlet about nothing. Private press.",
+    "status": "unverified",
+    "similarity": 0.265,
+    "best_match": {
+     "doi": "10.1000/nope",
+     "title": "Completely different subject matter",
+     "year": 2001,
+     "venue": "Other"
+    },
+    "candidates": [
+     {
+      "doi": "10.1000/nope",
+      "title": "Completely different subject matter",
+      "year": 2001,
+      "venue": "Other"
+     }
+    ]
+   },
+   {
+    "input": "5. Poe, E. (2017). Totally unknown manuscript of the lost archive. Attic Press.",
+    "status": "not_found",
+    "reason": "no Crossref match"
+   }
+  ],
+  "verified_dois": 1,
+  "dangling_citations": [
+   3
+  ],
+  "plagiarism": {
+   "checked_sentences": 4,
+   "flagged_sentences": 1,
+   "matches": [
+    {
+     "sentence": "The mitochondrion is a double membrane bound organelle found in most eukaryotic organisms and it generates most of the chemical energy needed to power the cell's biochemical reactions.",
+     "query": "The mitochondrion is a double membrane bound organelle found in most eukaryotic organisms and",
+     "scholarly": [
+      {
+       "title": "Mitochondria and cellular energy",
+       "doi": "10.1000/mito",
+       "url": "https://openalex.org/W-mito",
+       "abstract": "The mitochondrion is a double membrane bound organelle found in most eukaryotic organisms and it generates most of the chemical energy needed to power the cell's biochemical reactions."
+      }
+     ],
+     "web": [
+      {
+       "title": "Mitochondrion",
+       "url": "https://en.wikipedia.org/wiki/Mitochondrion",
+       "snippet": "The mitochondrion is a double membrane bound organelle found in most eukaryotic organisms and it generates most of the chemical \"energy\"",
+       "phrase_found": true
+      }
+     ],
+     "best_similarity": 1.0,
+     "best_title": "Mitochondria and cellular energy",
+     "web_phrase_found": true,
+     "flagged": true
+    },
+    {
+     "sentence": "Our own original argument proposes an unusual synthesis of medieval trade routes and modern logistics networks that nobody has written down before this draft.",
+     "query": "Our own original argument proposes an unusual synthesis of medieval trade routes and modern",
+     "scholarly": [],
+     "web": [],
+     "best_similarity": 0.0,
+     "best_title": "",
+     "web_phrase_found": false,
+     "flagged": false
+    },
+    {
+     "sentence": "Large language models trained on web scale corpora often reproduce memorised passages verbatim when prompted with the opening words of a well known text.",
+     "query": "Large language models trained on web scale corpora often reproduce memorised passages verbatim when",
+     "scholarly": [
+      {
+       "title": "Memorisation in language models",
+       "doi": "",
+       "url": "https://openalex.org/W-llm",
+       "abstract": "large language models trained on web scale corpora"
+      },
+      {
+       "title": null,
+       "doi": "",
+       "url": "https://openalex.org/W-bare",
+       "abstract": ""
+      }
+     ],
+     "web": [
+      {
+       "title": "Language model",
+       "url": "https://en.wikipedia.org/wiki/Language_model",
+       "snippet": "A language model is a 'probabilistic' model of text",
+       "phrase_found": false
+      },
+      {
+       "title": "Large language model",
+       "url": "https://en.wikipedia.org/wiki/Large_language_model",
+       "snippet": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "phrase_found": false
+      }
+     ],
+     "best_similarity": 0.238,
+     "best_title": "Memorisation in language models",
+     "web_phrase_found": false,
+     "flagged": false
+    },
+    {
+     "sentence": "See {{BASE}}/page for the demo, {{BASE}}/old which redirects, and {{BASE}}/missing which is gone.",
+     "query": "See {{BASE}}/page for the demo, {{BASE}}/old which redirects, and {{BASE}}/missing which is gone.",
+     "scholarly": [],
+     "web": [],
+     "best_similarity": 0.0,
+     "best_title": "",
+     "web_phrase_found": false,
+     "flagged": false
+    }
+   ]
+  }
+ },
+ "annotate": {
+  "dois": [
+   "10.1000/xyz123",
+   "10.9999/missing404"
+  ],
+  "references": [
+   {
+    "input": "10.1000/xyz123",
+    "kind": "doi",
+    "status": "verified",
+    "doi": "10.1000/xyz123",
+    "title": "A study of mock scholarship",
+    "quality": {
+     "venue": "Journal of Tests",
+     "year": 2020,
+     "cited_by": 12,
+     "2yr_mean_citedness": 3.5,
+     "is_oa": true,
+     "is_retracted": false
+    },
+    "high_impact": true,
+    "journal_metrics": {
+     "journal": "Journal of Tests",
+     "issn_l": "1234-5678",
+     "2yr_mean_citedness": 3.5,
+     "works_count": 1000,
+     "cited_by_count": 50000
+    },
+    "verification": {
+     "input": "10.1000/xyz123",
+     "status": "verified",
+     "crossref": {
+      "source": "crossref",
+      "doi": "10.1000/xyz123",
+      "title": "A study of mock scholarship",
+      "authors": [
+       "Jane Smith",
+       "Solo",
+       "Only"
+      ],
+      "year": 2020,
+      "venue": "Journal of Tests",
+      "publisher": "Mock Press",
+      "url": "https://doi.org/10.1000/xyz123"
+     },
+     "openalex": {
+      "source": "openalex",
+      "id": "https://openalex.org/W-xyz123",
+      "doi": "10.1000/xyz123",
+      "title": "A study of mock scholarship",
+      "authors": [
+       "Jane Smith",
+       "Solo"
+      ],
+      "year": 2020,
+      "venue": "Journal of Tests",
+      "cited_by": 12,
+      "is_retracted": false,
+      "type": "article",
+      "institutions": [
+       "University of Mock",
+       "Mock Institute"
+      ],
+      "countries": [
+       "GB"
+      ],
+      "orcids": [
+       "0000-0002-1825-0097"
+      ],
+      "source_id": "https://openalex.org/S123",
+      "issn_l": "1234-5678",
+      "is_oa": true,
+      "host_venue": "Journal of Tests"
+     },
+     "osint": {
+      "institutions": [
+       "University of Mock",
+       "Mock Institute"
+      ],
+      "countries": [
+       "GB"
+      ],
+      "cited_by": 12,
+      "is_retracted": false,
+      "wikidata": {
+       "qid": "Q42",
+       "label": "A study of mock scholarship",
+       "description": "a mock paper"
+      },
+      "orcid_employment": [
+       {
+        "orcid": "0000-0002-1825-0097",
+        "employment": [
+         "University of Mock",
+         "Mock Lab"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "10.9999/missing404",
+    "kind": "doi",
+    "status": "not_found",
+    "doi": "10.9999/missing404",
+    "title": "",
+    "quality": {
+     "venue": "",
+     "year": null,
+     "cited_by": null,
+     "2yr_mean_citedness": null,
+     "is_oa": null,
+     "is_retracted": null
+    },
+    "high_impact": false,
+    "journal_metrics": null,
+    "verification": {
+     "input": "10.9999/missing404",
+     "status": "not_found",
+     "reason": "DOI did not resolve at Crossref or OpenAlex"
+    }
+   },
+   {
+    "input": "2. Doe, A. (2019). Deep learning for citation checks. Journal of Mock Studies.",
+    "kind": "reference",
+    "status": "probable",
+    "doi": "10.1000/deep2019",
+    "title": "Deep Learning for Citation Checks",
+    "quality": {
+     "venue": "Journal of Mock Studies",
+     "year": 2020,
+     "cited_by": 7,
+     "2yr_mean_citedness": 1.2,
+     "is_oa": false,
+     "is_retracted": true
+    },
+    "high_impact": false,
+    "journal_metrics": {
+     "journal": "Journal of Mock Studies",
+     "issn_l": "8765-4321",
+     "2yr_mean_citedness": 1.2,
+     "works_count": 40,
+     "cited_by_count": null
+    },
+    "verification": {
+     "input": "2. Doe, A. (2019). Deep learning for citation checks. Journal of Mock Studies.",
+     "status": "probable",
+     "similarity": 1.0,
+     "best_match": {
+      "doi": "10.1000/deep2019",
+      "title": "Deep Learning for Citation Checks",
+      "year": 2019,
+      "venue": "Journal of Mock Studies"
+     },
+     "candidates": [
+      {
+       "doi": "10.1000/other",
+       "title": "Unrelated work",
+       "year": null,
+       "venue": ""
+      },
+      {
+       "doi": "10.1000/deep2019",
+       "title": "Deep Learning for Citation Checks",
+       "year": 2019,
+       "venue": "Journal of Mock Studies"
+      }
+     ]
+    }
+   },
+   {
+    "input": "4. Roe, B. (2018). An obscure unindexed pamphlet about nothing. Private press.",
+    "kind": "reference",
+    "status": "unverified",
+    "doi": "10.1000/nope",
+    "title": "Completely different subject matter",
+    "quality": {
+     "venue": "Other",
+     "year": 2001,
+     "cited_by": null,
+     "2yr_mean_citedness": null,
+     "is_oa": null,
+     "is_retracted": null
+    },
+    "high_impact": false,
+    "journal_metrics": null,
+    "verification": {
+     "input": "4. Roe, B. (2018). An obscure unindexed pamphlet about nothing. Private press.",
+     "status": "unverified",
+     "similarity": 0.265,
+     "best_match": {
+      "doi": "10.1000/nope",
+      "title": "Completely different subject matter",
+      "year": 2001,
+      "venue": "Other"
+     },
+     "candidates": [
+      {
+       "doi": "10.1000/nope",
+       "title": "Completely different subject matter",
+       "year": 2001,
+       "venue": "Other"
+      }
+     ]
+    }
+   },
+   {
+    "input": "5. Poe, E. (2017). Totally unknown manuscript of the lost archive. Attic Press.",
+    "kind": "reference",
+    "status": "not_found",
+    "doi": "",
+    "title": "",
+    "quality": {
+     "venue": "",
+     "year": null,
+     "cited_by": null,
+     "2yr_mean_citedness": null,
+     "is_oa": null,
+     "is_retracted": null
+    },
+    "high_impact": false,
+    "journal_metrics": null,
+    "verification": {
+     "input": "5. Poe, E. (2017). Totally unknown manuscript of the lost archive. Attic Press.",
+     "status": "not_found",
+     "reason": "no Crossref match"
+    }
+   }
+  ],
+  "summary": {
+   "total": 5,
+   "verified": 1,
+   "probable": 1,
+   "not_found": 2,
+   "retracted": 1,
+   "high_impact": 1,
+   "dangling_citations": [
+    3
+   ]
+  }
+ }
+}

@@ -103,7 +103,8 @@ fn inline_into(t: &Theme, node: &Value, out: &mut String, spans: &mut Vec<rune::
                         styled = true;
                     }
                     "highlight" => {
-                        let color = mark["attrs"]["color"].as_str().and_then(crate::theme::css).unwrap_or(t.highlight_bg);
+                        let color =
+                            mark["attrs"]["color"].as_str().and_then(crate::theme::css).unwrap_or(t.highlight_bg);
                         span.bg = Some(color);
                         span.bg_pad = ui::MARK_PAD;
                         styled = true;
@@ -220,11 +221,7 @@ fn block(t: &Theme, node: &Value, reading: rune::TextStyle, scale: f32) -> El {
                             .py(6.0 * scale)
                             .border_sides([if r == 0 { 0.0 } else { 1.0 }, 0.0, 0.0, 0.0], t.border)
                             .fill(if head { t.hover } else { rune::Color::TRANSPARENT })
-                            .child(line(
-                                cell,
-                                sized(reading, 14.0 * scale, if head { 600.0 } else { 400.0 }),
-                                t.text1,
-                            )),
+                            .child(line(cell, sized(reading, 14.0 * scale, if head { 600.0 } else { 400.0 }), t.text1)),
                     );
                 }
                 grid = grid.child(cells);

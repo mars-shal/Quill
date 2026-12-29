@@ -1,0 +1,3278 @@
+[
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nExtracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith (+4)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith (+4)",
+   "concept_source": "folded-document",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-mars"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "mars",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-mars"
+  },
+  "stored": [
+   "concept:doc-mars"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nExtracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith (+4)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith (+4)",
+   "concept_source": "folded-document",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-survey"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "mars survey",
+  "options": {
+   "concept_mode": "survey"
+  },
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-survey"
+  },
+  "stored": [
+   "concept:doc-survey"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith",
+   "concept_source": "seed",
+   "confidence": 0.7,
+   "covered_sections": 6,
+   "merge_calls": 0,
+   "merged_concepts": 1,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Heating methods",
+     "confidence": 0.85,
+     "covered": true,
+     "extracted": false,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Ice mining",
+     "confidence": 0.85,
+     "covered": true,
+     "extracted": false,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Storage",
+     "confidence": 0.85,
+     "covered": true,
+     "extracted": false,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview"
+   ],
+   "unique_id": "doc-top1"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "top n of one",
+  "options": {
+   "concept_top_n": 1
+  },
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-top1"
+  },
+  "stored": [
+   "concept:doc-top1"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nExtracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith (+2)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith (+2)",
+   "concept_source": "folded-document",
+   "confidence": 0.7667,
+   "covered_sections": 5,
+   "merge_calls": 1,
+   "merged_concepts": 2,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Heating methods",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Ice mining",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage"
+   ],
+   "unique_id": "doc-cap2"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "rank cap of two",
+  "options": {
+   "rank_top_k": 2
+  },
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-cap2"
+  },
+  "stored": [
+   "concept:doc-cap2"
+  ]
+ },
+ {
+  "calls": [],
+  "expect": {
+   "concept": "Mars Resource Notes",
+   "concept_source": "seed",
+   "confidence": 0.0,
+   "covered_sections": 7,
+   "merge_calls": 0,
+   "merged_concepts": 0,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Overview",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": null,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Heating methods",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": null,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": null,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": null,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": null,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Ice mining",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": null,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Storage",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": null,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [],
+   "unique_id": "doc-noprompt"
+  },
+  "hint": "   ",
+  "kind": "run",
+  "name": "no prompt",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-noprompt"
+  },
+  "stored": [
+   "concept:doc-noprompt"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nExtracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith (+4)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith (+4)",
+   "concept_source": "folded-document",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": ""
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "no unique id",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": ""
+  },
+  "stored": []
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nWrite about extracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Write about extracting water ice from Martian regolith (+4)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Write about extracting water ice from Martian regolith (+4)",
+   "concept_source": "folded-document",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9145,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7211,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5252,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4935,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.5247,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8056,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8175,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Extracting water ice from Martian regolith",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-title"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "seed equals title",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Extracting water ice from Martian regolith",
+   "unique_id": "doc-title"
+  },
+  "stored": [
+   "concept:doc-title"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": 0.5}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nWrite about extracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Write about extracting water ice from Martian regolith (+4)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Write about extracting water ice from Martian regolith (+4)",
+   "concept_source": "folded-document",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9145,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7211,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5252,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4935,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.5247,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8056,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8175,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-echo"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "seed is a schema echo",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-echo"
+  },
+  "stored": [
+   "concept:doc-echo"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "Water ice extraction on Mars",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nWater ice extraction on Mars\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Water ice extraction on Mars (+4)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Water ice extraction on Mars (+4)",
+   "concept_source": "folded-document",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.8743,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.6623,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5104,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4917,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4985,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8281,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8542,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-plain"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "seed is plain text",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-plain"
+  },
+  "stored": [
+   "concept:doc-plain"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nOverview\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Overview\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "error": "merge call failed",
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nExtracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Overview\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nMars Resource Notes\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: Concept of Overview\nNEW CONCEPT: Concept of Storage\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "{\"concept\": \"Folded: Concept of Storage\", \"confidence\": 0.6}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nMars Resource Notes\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: Folded: Concept of Storage\nNEW CONCEPT: Concept of Ice mining\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "{\"concept\": \"Folded: Concept of Ice mining\", \"confidence\": 0.6}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nMars Resource Notes\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: Folded: Concept of Ice mining\nNEW CONCEPT: Concept of Heating methods\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "{\"concept\": \"Folded: Concept of Heating methods\", \"confidence\": 0.6}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith",
+   "concept_source": "seed",
+   "confidence": 0.56,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Overview",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Overview"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Overview",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-mergefail"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "merge call fails",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Overview"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-mergefail"
+  },
+  "stored": [
+   "concept:doc-mergefail"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nExtracting water ice from regolith\n\nPROMPT 2:\nWater ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+    "reply": "{\"concept\": \"Concept of Extracting water ice from regolith\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nHeating methods\n\nPROMPT 2:\nMicrowave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+    "reply": "{\"concept\": \"Concept of Heating methods\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nIce mining\n\nPROMPT 2:\nIce mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+    "reply": "{\"concept\": \"Concept of Ice mining\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nStorage\n\nPROMPT 2:\nExtracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+    "reply": "{\"concept\": \"Concept of Storage\", \"confidence\": 0.7}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nExtracting water ice from Martian regolith\n\nSUPPORTING CONCEPTS:\n- Concept of Extracting water ice from regolith\n- Concept of Storage\n- Concept of Ice mining\n- Concept of Heating methods",
+    "reply": "{\"concept\": \"Extracting water ice from regolith\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith",
+   "concept_source": "seed",
+   "confidence": 0.74,
+   "covered_sections": 3,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Concept of Extracting water ice from regolith",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1",
+     "path": "1",
+     "seed_similarity": 0.9361,
+     "text_chars": 154,
+     "title": "Extracting water ice from regolith"
+    },
+    {
+     "concept": "Concept of Heating methods",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "1.1",
+     "path": "1.1",
+     "seed_similarity": 0.7249,
+     "text_chars": 136,
+     "title": "Heating methods"
+    },
+    {
+     "concept": "Cooking",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "2",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Cooking"
+    },
+    {
+     "concept": "Empty section",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "3",
+     "path": "3",
+     "seed_similarity": 0.4721,
+     "text_chars": 0,
+     "title": "Empty section"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "4",
+     "path": "4",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    },
+    {
+     "concept": "Concept of Ice mining",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "5",
+     "path": "5",
+     "seed_similarity": 0.8124,
+     "text_chars": 132,
+     "title": "Ice mining"
+    },
+    {
+     "concept": "Concept of Storage",
+     "confidence": 0.7,
+     "covered": false,
+     "extracted": true,
+     "no": "6",
+     "path": "6",
+     "seed_similarity": 0.8417,
+     "text_chars": 105,
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "total_sections": 7,
+   "unique_concepts": [
+    "Concept of Extracting water ice from regolith",
+    "Concept of Storage",
+    "Concept of Ice mining",
+    "Concept of Heating methods"
+   ],
+   "unique_id": "doc-heading"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "master is a source heading",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Water ice mixed into Martian regolith can be extracted by heating the soil and capturing the vapour, giving settlers drinking water and rocket propellant.",
+       "type": "paragraph"
+      }
+     ],
+     "children": [
+      {
+       "blocks": [
+        {
+         "content": "Microwave and resistive heating drive water out of frozen regolith at moderate temperatures, and the vapour is condensed in a cold trap.",
+         "type": "paragraph"
+        }
+       ],
+       "no": "1.1",
+       "path": "1.1",
+       "title": "Heating methods"
+      }
+     ],
+     "no": 1,
+     "path": "1",
+     "title": "Extracting water ice from regolith"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "path": "2",
+     "title": "Cooking"
+    },
+    {
+     "blocks": [],
+     "no": 3,
+     "path": "3",
+     "title": "Empty section"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 4,
+     "path": "4",
+     "title": "Poetry"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Ice mining on Mars relies on drilling into subsurface ice deposits near the poles and melting the ice into liquid water for storage.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 5,
+     "path": "5",
+     "title": "Ice mining"
+    },
+    {
+     "blocks": [
+      {
+       "content": "Extracted water must be stored in insulated tanks to prevent it freezing again in the cold Martian night.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 6,
+     "path": "6",
+     "title": "Storage"
+    }
+   ],
+   "title": "Mars Resource Notes",
+   "unique_id": "doc-heading"
+  },
+  "stored": [
+   "concept:doc-heading"
+  ]
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nWrite about extracting water ice from Martian regolith\n\nPROMPT 2:\nWrite about extracting water ice from Martian regolith",
+    "reply": "{\"concept\": \"Extracting water ice from Martian regolith\", \"confidence\": 0.95}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   }
+  ],
+  "expect": {
+   "concept": "Extracting water ice from Martian regolith",
+   "concept_source": "folded-document",
+   "confidence": 0.0,
+   "covered_sections": 2,
+   "merge_calls": 0,
+   "merged_concepts": 0,
+   "off_topic_sections": 0,
+   "sections": [
+    {
+     "concept": "Pasta",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "1",
+     "path": "",
+     "seed_similarity": 0.5307,
+     "text_chars": 101,
+     "title": "Pasta"
+    },
+    {
+     "concept": "Poetry",
+     "confidence": 0.0,
+     "covered": true,
+     "extracted": false,
+     "no": "2",
+     "path": "",
+     "seed_similarity": 0.4998,
+     "text_chars": 108,
+     "title": "Poetry"
+    }
+   ],
+   "title": "Cooking",
+   "total_sections": 2,
+   "unique_concepts": [],
+   "unique_id": "doc-none"
+  },
+  "hint": "Write about extracting water ice from Martian regolith",
+  "kind": "run",
+  "name": "nothing relevant",
+  "options": {},
+  "parsed": {
+   "sections": [
+    {
+     "blocks": [
+      {
+       "content": "Boil the pasta for nine minutes in salted water, then toss it with olive oil, garlic and fresh basil.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 1,
+     "title": "Pasta"
+    },
+    {
+     "blocks": [
+      {
+       "content": "The medieval poet wrote ballads about knights, dragons and unrequited love in the courts of southern France.",
+       "type": "paragraph"
+      }
+     ],
+     "no": 2,
+     "title": "Poetry"
+    }
+   ],
+   "title": "Cooking",
+   "unique_id": "doc-none"
+  },
+  "stored": [
+   "concept:doc-none"
+  ]
+ },
+ {
+  "calls": [],
+  "concepts": [],
+  "expect": {
+   "confidences": [],
+   "master": "the seed"
+  },
+  "kind": "merge_tree",
+  "name": "merge: nothing",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [],
+  "concepts": [
+   "",
+   ""
+  ],
+  "expect": {
+   "confidences": [],
+   "master": ""
+  },
+  "kind": "merge_tree",
+  "name": "merge: nothing, no seed",
+  "seed": "",
+  "title": ""
+ },
+ {
+  "calls": [],
+  "concepts": [
+   "only one"
+  ],
+  "expect": {
+   "confidences": [],
+   "master": "only one"
+  },
+  "kind": "merge_tree",
+  "name": "merge: one concept wins over the seed",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- a one\n- b two\n- c three",
+    "reply": "{\"concept\": \"the seed (+3)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "a one",
+   "b two",
+   "c three"
+  ],
+  "expect": {
+   "confidences": [
+    0.9
+   ],
+   "master": "the seed (+3)"
+  },
+  "kind": "merge_tree",
+  "name": "merge: three",
+  "seed": "the seed",
+  "title": "Doc title"
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- x\n- y",
+    "reply": "{\"concept\": \"the seed (+2)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "x",
+   "",
+   "x",
+   "y"
+  ],
+  "expect": {
+   "confidences": [
+    0.9
+   ],
+   "master": "the seed (+2)"
+  },
+  "kind": "merge_tree",
+  "name": "merge: duplicates and blanks",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nfirst one\n\nSUPPORTING CONCEPTS:\n- first one\n- second one",
+    "reply": "{\"concept\": \"first one (+2)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "first one",
+   "second one"
+  ],
+  "expect": {
+   "confidences": [
+    0.9
+   ],
+   "master": "first one (+2)"
+  },
+  "kind": "merge_tree",
+  "name": "merge: no seed anchors on the first",
+  "seed": "",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- Concept 0: alpha\n- Concept 1: bravo\n- Concept 2: charlie\n- Concept 3: delta\n- Concept 4: echo\n- Concept 5: foxtrot\n- Concept 6: golf\n- Concept 7: hotel",
+    "reply": "{\"concept\": \"the seed (+8)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- Concept 8: india\n- Concept 9: juliet\n- Concept 10: kilo\n- Concept 11: lima\n- Concept 12: mike\n- Concept 13: november\n- Concept 14: oscar\n- Concept 15: papa",
+    "reply": "{\"concept\": \"the seed (+8)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- the seed (+8)\n- the seed (+8)\n- Concept 16: quebec",
+    "reply": "{\"concept\": \"the seed (+3)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "Concept 0: alpha",
+   "Concept 1: bravo",
+   "Concept 2: charlie",
+   "Concept 3: delta",
+   "Concept 4: echo",
+   "Concept 5: foxtrot",
+   "Concept 6: golf",
+   "Concept 7: hotel",
+   "Concept 8: india",
+   "Concept 9: juliet",
+   "Concept 10: kilo",
+   "Concept 11: lima",
+   "Concept 12: mike",
+   "Concept 13: november",
+   "Concept 14: oscar",
+   "Concept 15: papa",
+   "Concept 16: quebec"
+  ],
+  "expect": {
+   "confidences": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "master": "the seed (+3)"
+  },
+  "kind": "merge_tree",
+  "name": "merge: seventeen fold in three levels",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- Concept 0: alpha\n- Concept 1: bravo\n- Concept 2: charlie\n- Concept 3: delta\n- Concept 4: echo\n- Concept 5: foxtrot\n- Concept 6: golf\n- Concept 7: hotel",
+    "reply": "{\"concept\": \"the seed (+8)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- the seed (+8)\n- Concept 8: india",
+    "reply": "{\"concept\": \"the seed (+2)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "Concept 0: alpha",
+   "Concept 1: bravo",
+   "Concept 2: charlie",
+   "Concept 3: delta",
+   "Concept 4: echo",
+   "Concept 5: foxtrot",
+   "Concept 6: golf",
+   "Concept 7: hotel",
+   "Concept 8: india"
+  ],
+  "expect": {
+   "confidences": [
+    0.9,
+    0.9
+   ],
+   "master": "the seed (+2)"
+  },
+  "kind": "merge_tree",
+  "name": "merge: nine leave a single left over",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "error": "merge call failed",
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- p\n- q\n- r",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nDoc title\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: p\nNEW CONCEPT: q\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "{\"concept\": \"Folded: q\", \"confidence\": 0.6}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nDoc title\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: Folded: q\nNEW CONCEPT: r\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "{\"concept\": \"Folded: r\", \"confidence\": 0.6}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   }
+  ],
+  "concepts": [
+   "p",
+   "q",
+   "r"
+  ],
+  "expect": {
+   "confidences": [
+    0.0
+   ],
+   "master": "Folded: r"
+  },
+  "kind": "merge_tree",
+  "name": "merge: failing batch folds pairwise",
+  "seed": "the seed",
+  "title": "Doc title"
+ },
+ {
+  "calls": [
+   {
+    "error": "merge call failed",
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- p\n- q",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nmaster concept\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: p\nNEW CONCEPT: q\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "{\"concept\": \"Folded: q\", \"confidence\": 0.6}",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   }
+  ],
+  "concepts": [
+   "p",
+   "q"
+  ],
+  "expect": {
+   "confidences": [
+    0.0
+   ],
+   "master": "Folded: q"
+  },
+  "kind": "merge_tree",
+  "name": "merge: failing batch folds pairwise, no title",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nthe seed\n\nSUPPORTING CONCEPTS:\n- p\n- q",
+    "reply": "{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": 0.3}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "p",
+   "q"
+  ],
+  "expect": {
+   "confidences": [
+    1.0
+   ],
+   "master": "the seed"
+  },
+  "kind": "merge_tree",
+  "name": "merge: a schema echo restates the master",
+  "seed": "the seed",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\np\n\nSUPPORTING CONCEPTS:\n- p\n- q\n- r",
+    "reply": "{\"concept\": \"\", \"confidence\": 0.3}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "concepts": [
+   "p",
+   "q",
+   "r"
+  ],
+  "expect": {
+   "confidences": [
+    1.0
+   ],
+   "master": "p"
+  },
+  "kind": "merge_tree",
+  "name": "merge: an empty master falls back to pairwise",
+  "seed": "",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "error": "no",
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\np\n\nSUPPORTING CONCEPTS:\n- p\n- q\n- r",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nmaster concept\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: p\nNEW CONCEPT: q\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "<MERGED CONCEPT>",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   },
+   {
+    "model": "think-model",
+    "prompt": "PROMPT 1:\nmaster concept\n\nPROMPT 2:\nFold the new concept into the existing master concept.\nMASTER CONCEPT: p\nNEW CONCEPT: r\n\nThe master concept is the topic the user actually asked for and is the anchor. Keep the master topic as the result. Use the new concept only for supporting detail that is relevant to it; if the new concept is about a different subject, ignore it and restate the master concept.",
+    "reply": "<MERGED CONCEPT>",
+    "system": "You are a concept-understanding agent.\n\n        You are given a primary prompt, and optionally a second prompt to compare it against.\n        If only one prompt is given, extract and explain its core concept clearly.\n        If a second prompt is given, find the conceptual connection between the two prompts\n        and merge them into a single unified concept that bridges both.\n\n        Respond with valid JSON only, no other text, in this exact shape:\n        {\"concept\": \"<UNIFIED OR EXTRACTED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n        "
+   }
+  ],
+  "concepts": [
+   "p",
+   "q",
+   "r"
+  ],
+  "expect": {
+   "confidences": [
+    0.0
+   ],
+   "master": "p"
+  },
+  "kind": "merge_tree",
+  "name": "merge: a blank pairwise answer keeps the master",
+  "seed": "",
+  "title": ""
+ },
+ {
+  "calls": [
+   {
+    "model": "think-model",
+    "prompt": "MASTER CONCEPT:\nseed concept\n\nSUPPORTING CONCEPTS:\n- alpha concept\n- beta concept\n- gamma concept",
+    "reply": "{\"concept\": \"seed concept (+3)\", \"confidence\": 0.9}",
+    "system": "You are a concept-merging agent.\n\nThe master concept is the topic the user actually asked for and is the anchor.\nFold the supporting concepts below into the master. Keep the master topic as\nthe result. Use a supporting concept only for detail that is relevant to the\nmaster; if a concept is about a different subject, ignore it.\n\nRespond with valid JSON only, no other text, in this exact shape:\n{\"concept\": \"<MERGED CONCEPT>\", \"confidence\": <float between 0 and 1>}\n"
+   }
+  ],
+  "expect": {
+   "concept": "seed concept (+3)",
+   "confidence": 0.74,
+   "covered_sections": 1,
+   "merge_calls": 1,
+   "merged_concepts": 4,
+   "off_topic_sections": 2,
+   "unique_concepts": [
+    "alpha concept",
+    "beta concept",
+    "gamma concept",
+    "alpha concept"
+   ]
+  },
+  "kind": "synthesize",
+  "name": "synthesize: floor and covered",
+  "options": {},
+  "sections": [
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.9,
+    "text_chars": 10,
+    "title": "A"
+   },
+   {
+    "concept": "beta concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.8,
+    "text_chars": 10,
+    "title": "B"
+   },
+   {
+    "concept": "gamma concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.7,
+    "text_chars": 10,
+    "title": "C"
+   },
+   {
+    "concept": "off topic",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.4,
+    "text_chars": 10,
+    "title": "D"
+   },
+   {
+    "concept": "covered one",
+    "confidence": 0.7,
+    "covered": true,
+    "extracted": false,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.95,
+    "text_chars": 10,
+    "title": "E"
+   },
+   {
+    "concept": "  ",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.85,
+    "text_chars": 10,
+    "title": "F"
+   },
+   {
+    "concept": "no score",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": null,
+    "text_chars": 10,
+    "title": "G"
+   },
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.65,
+    "text_chars": 10,
+    "title": "H"
+   }
+  ],
+  "seed": "seed concept",
+  "title": "Doc"
+ },
+ {
+  "calls": [],
+  "expect": {
+   "concept": "alpha concept",
+   "confidence": 0.7,
+   "covered_sections": 1,
+   "merge_calls": 0,
+   "merged_concepts": 1,
+   "off_topic_sections": 0,
+   "unique_concepts": [
+    "alpha concept"
+   ]
+  },
+  "kind": "synthesize",
+  "name": "synthesize: rank cap",
+  "options": {
+   "rank_top_k": 2
+  },
+  "sections": [
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.9,
+    "text_chars": 10,
+    "title": "A"
+   },
+   {
+    "concept": "beta concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.8,
+    "text_chars": 10,
+    "title": "B"
+   },
+   {
+    "concept": "gamma concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.7,
+    "text_chars": 10,
+    "title": "C"
+   },
+   {
+    "concept": "off topic",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.4,
+    "text_chars": 10,
+    "title": "D"
+   },
+   {
+    "concept": "covered one",
+    "confidence": 0.7,
+    "covered": true,
+    "extracted": false,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.95,
+    "text_chars": 10,
+    "title": "E"
+   },
+   {
+    "concept": "  ",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.85,
+    "text_chars": 10,
+    "title": "F"
+   },
+   {
+    "concept": "no score",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": null,
+    "text_chars": 10,
+    "title": "G"
+   },
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.65,
+    "text_chars": 10,
+    "title": "H"
+   }
+  ],
+  "seed": "seed concept",
+  "title": "Doc"
+ },
+ {
+  "calls": [],
+  "expect": {
+   "concept": "alpha concept",
+   "confidence": 0.7,
+   "covered_sections": 1,
+   "merge_calls": 0,
+   "merged_concepts": 1,
+   "off_topic_sections": 6,
+   "unique_concepts": [
+    "alpha concept"
+   ]
+  },
+  "kind": "synthesize",
+  "name": "synthesize: floor raised",
+  "options": {
+   "relevance_floor": 0.86
+  },
+  "sections": [
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.9,
+    "text_chars": 10,
+    "title": "A"
+   },
+   {
+    "concept": "beta concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.8,
+    "text_chars": 10,
+    "title": "B"
+   },
+   {
+    "concept": "gamma concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.7,
+    "text_chars": 10,
+    "title": "C"
+   },
+   {
+    "concept": "off topic",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.4,
+    "text_chars": 10,
+    "title": "D"
+   },
+   {
+    "concept": "covered one",
+    "confidence": 0.7,
+    "covered": true,
+    "extracted": false,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.95,
+    "text_chars": 10,
+    "title": "E"
+   },
+   {
+    "concept": "  ",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.85,
+    "text_chars": 10,
+    "title": "F"
+   },
+   {
+    "concept": "no score",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": null,
+    "text_chars": 10,
+    "title": "G"
+   },
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.65,
+    "text_chars": 10,
+    "title": "H"
+   }
+  ],
+  "seed": "",
+  "title": "Doc"
+ },
+ {
+  "calls": [],
+  "expect": {
+   "concept": "alpha concept",
+   "confidence": 0.7,
+   "covered_sections": 0,
+   "merge_calls": 0,
+   "merged_concepts": 1,
+   "off_topic_sections": 0,
+   "unique_concepts": [
+    "alpha concept"
+   ]
+  },
+  "kind": "synthesize",
+  "name": "synthesize: one concept, no merge call",
+  "options": {},
+  "sections": [
+   {
+    "concept": "alpha concept",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.9,
+    "text_chars": 10,
+    "title": "A"
+   }
+  ],
+  "seed": "seed concept",
+  "title": "Doc"
+ },
+ {
+  "calls": [],
+  "expect": {
+   "concept": "Unspecified concept.",
+   "confidence": 0.0,
+   "covered_sections": 0,
+   "merge_calls": 0,
+   "merged_concepts": 0,
+   "off_topic_sections": 1,
+   "unique_concepts": []
+  },
+  "kind": "synthesize",
+  "name": "synthesize: nothing selected, no title",
+  "options": {},
+  "sections": [
+   {
+    "concept": "alpha",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.1,
+    "text_chars": 10,
+    "title": "A"
+   }
+  ],
+  "seed": "",
+  "title": ""
+ },
+ {
+  "calls": [],
+  "expect": {
+   "concept": "Doc title",
+   "confidence": 0.0,
+   "covered_sections": 0,
+   "merge_calls": 0,
+   "merged_concepts": 0,
+   "off_topic_sections": 1,
+   "unique_concepts": []
+  },
+  "kind": "synthesize",
+  "name": "synthesize: nothing selected falls back to the title",
+  "options": {},
+  "sections": [
+   {
+    "concept": "alpha",
+    "confidence": 0.7,
+    "covered": false,
+    "extracted": true,
+    "no": "",
+    "path": "",
+    "seed_similarity": 0.1,
+    "text_chars": 10,
+    "title": "A"
+   }
+  ],
+  "seed": "",
+  "title": "Doc title"
+ }
+]

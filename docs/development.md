@@ -80,10 +80,22 @@ flags, headless screenshots, light mode, languages and the release and update
 flow. [`native/docs/parity.md`](../native/docs/parity.md) tracks what the
 native app has and what it lacks compared with the Tauri app.
 
-## The Python sidecar
+## The native app's pipeline
 
-The assistant and the long-form pipeline run behind `api.py`. Packaged builds
-carry it as a PyInstaller sidecar (`quill-sidecar-<target-triple>`) through
+The native app (`native/`) needs no Python, no sidecar and no SearXNG. The
+assistant, research, long-form writing, the claim audit and attachment conversion
+run in Rust in `gui/quill-core` (`pipeline`, `research`, `writing`, `concepts`,
+`audit`, `assist`, `convert`, `websearch`), ported from the Python modules below
+and checked against fixtures generated from them (`gui/quill-core/tests/fixtures`).
+It calls the provider directly, searches DuckDuckGo, Bing, Wikipedia and OpenAlex,
+and runs the same all-MiniLM-L6-v2 embedding model and PaddleOCR models through
+ONNX Runtime. `native/scripts/build-tools.sh` stages those models into
+`native/target/tools`, and `native/scripts/bundle.sh` bundles them.
+
+## The Python sidecar (Tauri app)
+
+In the Tauri app, the assistant and the long-form pipeline run behind `api.py`.
+Packaged builds carry it as a PyInstaller sidecar (`quill-sidecar-<target-triple>`) through
 Tauri's `externalBin`. The Rust supervisor starts it with the app's data
 directory as its workspace, and chat starts it on first use if it isn't already
 answering. Embeddings run locally through `fastembed` and ONNX with the
@@ -111,6 +123,9 @@ for f in tests/test_*.py; do uv run --frozen python "$f"; done
 `tests/eval` needs network access and models, so that folder is left out.
 
 ## Running on another machine
+
+This section is about the Tauri app. The native app's bundle carries only the app
+and its two model folders, and needs nothing else on the machine.
 
 Only the app, the sidecar and the SearXNG server travel inside the AppImage.
 Documents, settings and keys live in the per-user app-data directory.

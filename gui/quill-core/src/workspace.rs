@@ -78,6 +78,29 @@ CREATE TABLE IF NOT EXISTS workspace_presence (
     near TEXT NOT NULL DEFAULT '',
     updated_at INTEGER NOT NULL,
     PRIMARY KEY (document_id, agent)
+);
+CREATE TABLE IF NOT EXISTS workspace_research (
+    document_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    data_json TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (document_id, kind)
+);
+CREATE TABLE IF NOT EXISTS workspace_research_entities (
+    version TEXT NOT NULL,
+    concept TEXT NOT NULL,
+    entity TEXT NOT NULL,
+    PRIMARY KEY (version, concept)
+);
+CREATE TABLE IF NOT EXISTS usage_daily (
+    day TEXT NOT NULL,
+    model TEXT NOT NULL,
+    prompt INTEGER NOT NULL DEFAULT 0,
+    completion INTEGER NOT NULL DEFAULT 0,
+    total INTEGER NOT NULL DEFAULT 0,
+    calls INTEGER NOT NULL DEFAULT 0,
+    estimated_calls INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, model)
 )";
 
 /// Creates the workspace tables when they are missing. Safe to call on every open.
@@ -532,6 +555,99 @@ pub async fn save_board(pool: &SqlitePool, document_id: &str, board: &Board) -> 
     )
     .bind(document_id)
     .bind(json_of(board))
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+// Research records
+
+/// What the research engine keeps per document, mirroring the Python store's
+/// `research:{id}` and `written:{id}` keys: the research payload (pages, corpus,
+/// sources and passages with stable ids) the later claim audit reads, and the
+/// writer's result.
+pub(crate) async fn save_record(
+    pool: &SqlitePool,
+    document_id: &str,
+    kind: &str,
+    data: &Value,
+) -> AppResult<()> {
+    let document_id = required(document_id, "The document id")?;
+    sqlx::query(
+        "INSERT INTO workspace_research (document_id, kind, data_json) VALUES (?1, ?2, ?3)
+         ON CONFLICT(document_id, kind) DO UPDATE SET data_json = excluded.data_json, updated_at = datetime('now')",
+    )
+    .bind(document_id)
+    .bind(kind)
+    .bind(json_of(data))
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+pub(crate) async fn load_record(
+    pool: &SqlitePool,
+    document_id: &str,
+    kind: &str,
+) -> AppResult<Option<Value>> {
+    let json: Option<String> = sqlx::query_scalar(
+        "SELECT data_json FROM workspace_research WHERE document_id = ?1 AND kind = ?2",
+    )
+    .bind(document_id)
+    .bind(kind)
+    .fetch_optional(pool)
+    .await?;
+    Ok(json.and_then(|json| serde_json::from_str(&json).ok()))
+}
+
+/// Keeps a document's research payload (`research:{id}`), replacing the last one.
+pub async fn save_research(pool: &SqlitePool, document_id: &str, payload: &Value) -> AppResult<()> {
+    save_record(pool, document_id, "research", payload).await
+}
+
+/// The research payload last saved for a document, if any.
+pub async fn load_research(pool: &SqlitePool, document_id: &str) -> AppResult<Option<Value>> {
+    load_record(pool, document_id, "research").await
+}
+
+/// Keeps a document's written result (`written:{id}`), replacing the last one.
+pub async fn save_written(pool: &SqlitePool, document_id: &str, payload: &Value) -> AppResult<()> {
+    save_record(pool, document_id, "written", payload).await
+}
+
+/// The written result last saved for a document, if any.
+pub async fn load_written(pool: &SqlitePool, document_id: &str) -> AppResult<Option<Value>> {
+    load_record(pool, document_id, "written").await
+}
+
+/// The entity the research engine resolved for a concept (`entity:{version}:{concept}`).
+pub async fn research_entity(
+    pool: &SqlitePool,
+    version: &str,
+    concept: &str,
+) -> AppResult<Option<String>> {
+    Ok(sqlx::query_scalar(
+        "SELECT entity FROM workspace_research_entities WHERE version = ?1 AND concept = ?2",
+    )
+    .bind(version)
+    .bind(concept)
+    .fetch_optional(pool)
+    .await?)
+}
+
+pub async fn save_research_entity(
+    pool: &SqlitePool,
+    version: &str,
+    concept: &str,
+    entity: &str,
+) -> AppResult<()> {
+    sqlx::query(
+        "INSERT INTO workspace_research_entities (version, concept, entity) VALUES (?1, ?2, ?3)
+         ON CONFLICT(version, concept) DO UPDATE SET entity = excluded.entity",
+    )
+    .bind(version)
+    .bind(concept)
+    .bind(entity)
     .execute(pool)
     .await?;
     Ok(())

@@ -1,0 +1,1983 @@
+{
+ "profiles": [
+  {
+   "name": "contractions_first_person",
+   "texts": [
+    "I think we're ready, but I can't say it's perfect. We'd rather wait; you'll see why (my team agrees). Let's go — it's our call.\n\nI don't know what they'll say, yet we've decided. My plan is simple: ship it, then listen."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 41,
+    "sentences": 5,
+    "paragraphs": 1,
+    "mean_sentence_words": 8.2,
+    "sentence_length_cv": 0.21,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 243.9,
+    "first_person_per_1000_words": 219.51,
+    "semicolons_per_1000_words": 24.39,
+    "dashes_per_1000_words": 24.39,
+    "parentheses_per_1000_words": 24.39,
+    "favourite_openings": [
+     {
+      "word": "we'd",
+      "count": 1
+     },
+     {
+      "word": "let's",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "think",
+      "count": 1
+     },
+     {
+      "word": "we're",
+      "count": 1
+     },
+     {
+      "word": "ready",
+      "count": 1
+     },
+     {
+      "word": "can't",
+      "count": 1
+     },
+     {
+      "word": "perfect",
+      "count": 1
+     },
+     {
+      "word": "rather",
+      "count": 1
+     },
+     {
+      "word": "you'll",
+      "count": 1
+     },
+     {
+      "word": "agrees",
+      "count": 1
+     },
+     {
+      "word": "let's",
+      "count": 1
+     },
+     {
+      "word": "don't",
+      "count": 1
+     },
+     {
+      "word": "they'll",
+      "count": 1
+     },
+     {
+      "word": "we've",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 8 words; 100% short sentences; 0% long sentences. Contractions 243.9 per 1,000 words; first person 219.5 per 1,000 words. They often open with: we'd, let's. Words they use often: think, we're, ready, can't, perfect, rather. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "second_third_person",
+   "texts": [
+    "You should check your numbers before you submit them. She said they were fine, but he wasn't sure. Their results came in late, and your reviewer noticed."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 27,
+    "sentences": 3,
+    "paragraphs": 1,
+    "mean_sentence_words": 9.0,
+    "sentence_length_cv": 0.0,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 37.04,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [],
+    "frequent_words": [
+     {
+      "word": "should",
+      "count": 1
+     },
+     {
+      "word": "check",
+      "count": 1
+     },
+     {
+      "word": "numbers",
+      "count": 1
+     },
+     {
+      "word": "before",
+      "count": 1
+     },
+     {
+      "word": "submit",
+      "count": 1
+     },
+     {
+      "word": "wasn't",
+      "count": 1
+     },
+     {
+      "word": "results",
+      "count": 1
+     },
+     {
+      "word": "reviewer",
+      "count": 1
+     },
+     {
+      "word": "noticed",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 9 words; 100% short sentences; 0% long sentences. Contractions 37.0 per 1,000 words; first person 0.0 per 1,000 words. Words they use often: should, check, numbers, before, submit, wasn't. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "passive_voice",
+   "texts": [
+    "The report was written by the committee. Mistakes were made, and the results were reviewed. The decision has been taken; nothing is gained by delay. It was quickly done and carefully checked."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 32,
+    "sentences": 4,
+    "paragraphs": 1,
+    "mean_sentence_words": 8.0,
+    "sentence_length_cv": 0.153,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 31.25,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "mistakes",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "report",
+      "count": 1
+     },
+     {
+      "word": "written",
+      "count": 1
+     },
+     {
+      "word": "committee",
+      "count": 1
+     },
+     {
+      "word": "mistakes",
+      "count": 1
+     },
+     {
+      "word": "results",
+      "count": 1
+     },
+     {
+      "word": "reviewed",
+      "count": 1
+     },
+     {
+      "word": "decision",
+      "count": 1
+     },
+     {
+      "word": "taken",
+      "count": 1
+     },
+     {
+      "word": "nothing",
+      "count": 1
+     },
+     {
+      "word": "gained",
+      "count": 1
+     },
+     {
+      "word": "delay",
+      "count": 1
+     },
+     {
+      "word": "quickly",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 8 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: mistakes. Words they use often: report, written, committee, mistakes, results, reviewed. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "dashes_lists_headings",
+   "texts": [
+    "# A heading line that is dropped\n\nIntro paragraph with an aside — quite long – and a list:\n\n- first item here today.\n- second item goes there now.\n- third item stays right here.\n\n## Another heading\n\nClosing words for the reader to remember today. Then a question? And an exclamation!"
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 46,
+    "sentences": 0,
+    "paragraphs": 0,
+    "mean_sentence_words": 0,
+    "sentence_length_cv": 0.0,
+    "short_sentence_share": 0.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 43.48,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [],
+    "frequent_words": [
+     {
+      "word": "heading",
+      "count": 2
+     },
+     {
+      "word": "today",
+      "count": 2
+     },
+     {
+      "word": "dropped",
+      "count": 1
+     },
+     {
+      "word": "intro",
+      "count": 1
+     },
+     {
+      "word": "paragraph",
+      "count": 1
+     },
+     {
+      "word": "aside",
+      "count": 1
+     },
+     {
+      "word": "quite",
+      "count": 1
+     },
+     {
+      "word": "first",
+      "count": 1
+     },
+     {
+      "word": "second",
+      "count": 1
+     },
+     {
+      "word": "there",
+      "count": 1
+     },
+     {
+      "word": "third",
+      "count": 1
+     },
+     {
+      "word": "stays",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 0 words; 0% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. Words they use often: heading, today, dropped, intro, paragraph, aside. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "single_sentence",
+   "texts": [
+    "Just one single sentence here."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 5,
+    "sentences": 1,
+    "paragraphs": 1,
+    "mean_sentence_words": 5.0,
+    "sentence_length_cv": 0.0,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "just",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "single",
+      "count": 1
+     },
+     {
+      "word": "sentence",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 5 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: just. Words they use often: single, sentence. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "no_terminated_sentence",
+   "texts": [
+    "no terminal punctuation at all in this text"
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 8,
+    "sentences": 0,
+    "paragraphs": 1,
+    "mean_sentence_words": 0,
+    "sentence_length_cv": 0.0,
+    "short_sentence_share": 0.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [],
+    "frequent_words": [
+     {
+      "word": "terminal",
+      "count": 1
+     },
+     {
+      "word": "punctuation",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 0 words; 0% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. Words they use often: terminal, punctuation. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "non_ascii",
+   "texts": [
+    "Café society — naïve résumés and über-long sentences are common. 文章を書く。 Emoji 😀 appear too. I’m sure we’ll cope, won’t we? “Quoted words stay together,” she said."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 31,
+    "sentences": 4,
+    "paragraphs": 1,
+    "mean_sentence_words": 7.8,
+    "sentence_length_cv": 0.477,
+    "short_sentence_share": 0.75,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 96.77,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 32.26,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "caf",
+      "count": 1
+     },
+     {
+      "word": "emoji",
+      "count": 1
+     },
+     {
+      "word": "quoted",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "society",
+      "count": 1
+     },
+     {
+      "word": "sentences",
+      "count": 1
+     },
+     {
+      "word": "common",
+      "count": 1
+     },
+     {
+      "word": "emoji",
+      "count": 1
+     },
+     {
+      "word": "appear",
+      "count": 1
+     },
+     {
+      "word": "quoted",
+      "count": 1
+     },
+     {
+      "word": "words",
+      "count": 1
+     },
+     {
+      "word": "together",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 8 words; 75% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 96.8 per 1,000 words. They often open with: caf, emoji, quoted. Words they use often: society, sentences, common, emoji, appear, quoted. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "empty_mixed_with_real",
+   "texts": [
+    "   \n\t ",
+    "Real text arrives here and stays. Another sentence follows it closely.",
+    "",
+    "\n\n",
+    "A second real document with several plain words. It ends here."
+   ],
+   "profile": {
+    "documents": 2,
+    "words": 22,
+    "sentences": 4,
+    "paragraphs": 2,
+    "mean_sentence_words": 5.5,
+    "sentence_length_cv": 0.328,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "real",
+      "count": 1
+     },
+     {
+      "word": "another",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "arrives",
+      "count": 1
+     },
+     {
+      "word": "stays",
+      "count": 1
+     },
+     {
+      "word": "another",
+      "count": 1
+     },
+     {
+      "word": "sentence",
+      "count": 1
+     },
+     {
+      "word": "follows",
+      "count": 1
+     },
+     {
+      "word": "closely",
+      "count": 1
+     },
+     {
+      "word": "second",
+      "count": 1
+     },
+     {
+      "word": "document",
+      "count": 1
+     },
+     {
+      "word": "several",
+      "count": 1
+     },
+     {
+      "word": "plain",
+      "count": 1
+     },
+     {
+      "word": "words",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 6 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: real, another. Words they use often: arrives, stays, another, sentence, follows, closely. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "uniform_rhythm_and_paragraphs",
+   "texts": [
+    "The report covers item alpha in the plan today. The report covers item bravo in the plan today. The report covers item charlie in the plan today. The report covers item delta in the plan today. The report covers item echo in the plan today. The report covers item foxtrot in the plan today. The report covers item golf in the plan today. The report covers item hotel in the plan today.",
+    "Short but similar sentence number one here now. Another very similar sentence two here now. And third one for good measure today.",
+    "Short but similar sentence number one here now. Another very similar sentence two here now. And third one for good measure today.",
+    "Short but similar sentence number one here now. Another very similar sentence two here now. And third one for good measure today.",
+    "Short but similar sentence number one here now. Another very similar sentence two here now. And third one for good measure today."
+   ],
+   "profile": {
+    "documents": 5,
+    "words": 160,
+    "sentences": 20,
+    "paragraphs": 5,
+    "mean_sentence_words": 8.0,
+    "sentence_length_cv": 0.112,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "short",
+      "count": 4
+     },
+     {
+      "word": "another",
+      "count": 4
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "today",
+      "count": 12
+     },
+     {
+      "word": "report",
+      "count": 8
+     },
+     {
+      "word": "covers",
+      "count": 8
+     },
+     {
+      "word": "similar",
+      "count": 8
+     },
+     {
+      "word": "sentence",
+      "count": 8
+     },
+     {
+      "word": "short",
+      "count": 4
+     },
+     {
+      "word": "number",
+      "count": 4
+     },
+     {
+      "word": "another",
+      "count": 4
+     },
+     {
+      "word": "third",
+      "count": 4
+     },
+     {
+      "word": "measure",
+      "count": 4
+     },
+     {
+      "word": "alpha",
+      "count": 1
+     },
+     {
+      "word": "bravo",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 60,
+    "natural_voice_verdict": "mixed"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 8 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: short, another. Words they use often: today, report, covers, similar, sentence, short. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "stock_phrases",
+   "texts": [
+    "Furthermore, the team plays a crucial role in the realm of delivery. Moreover, it is important to note that the landscape of tooling is multifaceted. Additionally, in today's world a robust framework is a testament to focus. In conclusion, we delve into the pivotal role of seamless integration."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 48,
+    "sentences": 4,
+    "paragraphs": 1,
+    "mean_sentence_words": 12.0,
+    "sentence_length_cv": 0.059,
+    "short_sentence_share": 0.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 20.83,
+    "first_person_per_1000_words": 20.83,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "furthermore",
+      "count": 1
+     },
+     {
+      "word": "moreover",
+      "count": 1
+     },
+     {
+      "word": "additionally",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "furthermore",
+      "count": 1
+     },
+     {
+      "word": "plays",
+      "count": 1
+     },
+     {
+      "word": "crucial",
+      "count": 1
+     },
+     {
+      "word": "realm",
+      "count": 1
+     },
+     {
+      "word": "delivery",
+      "count": 1
+     },
+     {
+      "word": "moreover",
+      "count": 1
+     },
+     {
+      "word": "important",
+      "count": 1
+     },
+     {
+      "word": "landscape",
+      "count": 1
+     },
+     {
+      "word": "tooling",
+      "count": 1
+     },
+     {
+      "word": "multifaceted",
+      "count": 1
+     },
+     {
+      "word": "additionally",
+      "count": 1
+     },
+     {
+      "word": "today's",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [
+     "furthermore",
+     "moreover",
+     "additionally",
+     "in conclusion",
+     "it is important to note",
+     "plays a crucial role",
+     "in today's world",
+     "in the realm of",
+     "the landscape of",
+     "a testament to",
+     "delve into",
+     "multifaceted",
+     "seamless integration",
+     "robust framework",
+     "pivotal role"
+    ],
+    "natural_voice_score": 55,
+    "natural_voice_verdict": "robotic"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 12 words; 0% short sentences; 0% long sentences. Contractions 20.8 per 1,000 words; first person 20.8 per 1,000 words. They often open with: furthermore, moreover, additionally. Words they use often: furthermore, plays, crucial, realm, delivery, moreover. They avoid stock transitions: furthermore, moreover, additionally, in conclusion, it is important to note. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "repeated_openings",
+   "texts": [
+    "The cat sat on the mat. The dog barked at the moon. The bird sang in the tree. The fish swam past the reef. A fox ran home. The owl watched the field. Rain fell on the roof.The cat sat on the mat. The dog barked at the moon. The bird sang in the tree. The fish swam past the reef. A fox ran home. The owl watched the field. Rain fell on the roof."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 76,
+    "sentences": 14,
+    "paragraphs": 1,
+    "mean_sentence_words": 5.4,
+    "sentence_length_cv": 0.134,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "rain",
+      "count": 2
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "barked",
+      "count": 2
+     },
+     {
+      "word": "watched",
+      "count": 2
+     },
+     {
+      "word": "field",
+      "count": 2
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 60,
+    "natural_voice_verdict": "mixed"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 5 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: rain. Words they use often: barked, watched, field. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "html_and_code",
+   "texts": [
+    "<p>Plain <b>bold</b> text in a paragraph. It has three clear sentences here. And a closing one too.</p><script>var x = 1; alert('no');</script><style>p { color: red }</style>\n\n```py\nprint('code is removed. really')\n```\n\nAfter the fence the prose continues with `inline code` removed. Final sentence here for good measure."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 33,
+    "sentences": 5,
+    "paragraphs": 1,
+    "mean_sentence_words": 6.2,
+    "sentence_length_cv": 0.158,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "plain",
+      "count": 1
+     },
+     {
+      "word": "after",
+      "count": 1
+     },
+     {
+      "word": "final",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "plain",
+      "count": 1
+     },
+     {
+      "word": "paragraph",
+      "count": 1
+     },
+     {
+      "word": "three",
+      "count": 1
+     },
+     {
+      "word": "clear",
+      "count": 1
+     },
+     {
+      "word": "sentences",
+      "count": 1
+     },
+     {
+      "word": "closing",
+      "count": 1
+     },
+     {
+      "word": "after",
+      "count": 1
+     },
+     {
+      "word": "fence",
+      "count": 1
+     },
+     {
+      "word": "prose",
+      "count": 1
+     },
+     {
+      "word": "continues",
+      "count": 1
+     },
+     {
+      "word": "inline",
+      "count": 1
+     },
+     {
+      "word": "removed",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 6 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: plain, after, final. Words they use often: plain, paragraph, three, clear, sentences, closing. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "case_folding",
+   "texts": [
+    "WE ARE sure. İ think ſo, and we’re not. Iı mean it. Our team’S view: DON'T panic. Kelvin K stays."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 22,
+    "sentences": 4,
+    "paragraphs": 1,
+    "mean_sentence_words": 4.8,
+    "sentence_length_cv": 0.376,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 45.45,
+    "first_person_per_1000_words": 181.82,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [],
+    "frequent_words": [
+     {
+      "word": "think",
+      "count": 1
+     },
+     {
+      "word": "don't",
+      "count": 1
+     },
+     {
+      "word": "panic",
+      "count": 1
+     },
+     {
+      "word": "kelvin",
+      "count": 1
+     },
+     {
+      "word": "stays",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 5 words; 100% short sentences; 0% long sentences. Contractions 45.5 per 1,000 words; first person 181.8 per 1,000 words. Words they use often: think, don't, panic, kelvin, stays. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "vocabulary_frequency",
+   "texts": [
+    "Writing writing writing matters because stories stories need structure. Structure builds stories, and stories build readers. Readers return when writing feels honest. Honest writing earns readers slowly."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 27,
+    "sentences": 4,
+    "paragraphs": 1,
+    "mean_sentence_words": 6.8,
+    "sentence_length_cv": 0.219,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "writing",
+      "count": 1
+     },
+     {
+      "word": "structure",
+      "count": 1
+     },
+     {
+      "word": "readers",
+      "count": 1
+     },
+     {
+      "word": "honest",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "writing",
+      "count": 5
+     },
+     {
+      "word": "stories",
+      "count": 4
+     },
+     {
+      "word": "readers",
+      "count": 3
+     },
+     {
+      "word": "structure",
+      "count": 2
+     },
+     {
+      "word": "honest",
+      "count": 2
+     },
+     {
+      "word": "matters",
+      "count": 1
+     },
+     {
+      "word": "because",
+      "count": 1
+     },
+     {
+      "word": "builds",
+      "count": 1
+     },
+     {
+      "word": "build",
+      "count": 1
+     },
+     {
+      "word": "return",
+      "count": 1
+     },
+     {
+      "word": "feels",
+      "count": 1
+     },
+     {
+      "word": "earns",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 7 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: writing, structure, readers, honest. Words they use often: writing, stories, readers, structure, honest, matters. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "quotes_and_parens",
+   "texts": [
+    "He said \"stop.\" She replied (quietly). They left... Was it over? Yes! The end (finally)."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 15,
+    "sentences": 4,
+    "paragraphs": 1,
+    "mean_sentence_words": 3.0,
+    "sentence_length_cv": 0.0,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 133.33,
+    "favourite_openings": [],
+    "frequent_words": [
+     {
+      "word": "replied",
+      "count": 1
+     },
+     {
+      "word": "quietly",
+      "count": 1
+     },
+     {
+      "word": "finally",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 3 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. Words they use often: replied, quietly, finally. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "heading_hash_edge",
+   "texts": [
+    "#\n\nSecond doc starts after a lone hash marker.",
+    "####### seven hashes stay as text here. Another sentence follows it directly."
+   ],
+   "profile": {
+    "documents": 2,
+    "words": 19,
+    "sentences": 2,
+    "paragraphs": 1,
+    "mean_sentence_words": 5.5,
+    "sentence_length_cv": 0.091,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "seven",
+      "count": 1
+     },
+     {
+      "word": "another",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "second",
+      "count": 1
+     },
+     {
+      "word": "starts",
+      "count": 1
+     },
+     {
+      "word": "after",
+      "count": 1
+     },
+     {
+      "word": "marker",
+      "count": 1
+     },
+     {
+      "word": "seven",
+      "count": 1
+     },
+     {
+      "word": "hashes",
+      "count": 1
+     },
+     {
+      "word": "another",
+      "count": 1
+     },
+     {
+      "word": "sentence",
+      "count": 1
+     },
+     {
+      "word": "follows",
+      "count": 1
+     },
+     {
+      "word": "directly",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 6 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: seven, another. Words they use often: second, starts, after, marker, seven, hashes. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "unclosed_fence_and_tag",
+   "texts": [
+    "Text before ``` an unclosed fence. Still plain prose follows here. And more words arrive.",
+    "Second doc closes ``` the fence maybe. Then continues with words here. A < b and c > d too."
+   ],
+   "profile": {
+    "documents": 2,
+    "words": 28,
+    "sentences": 3,
+    "paragraphs": 2,
+    "mean_sentence_words": 4.3,
+    "sentence_length_cv": 0.218,
+    "short_sentence_share": 1.0,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "text",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "fence",
+      "count": 2
+     },
+     {
+      "word": "words",
+      "count": 2
+     },
+     {
+      "word": "before",
+      "count": 1
+     },
+     {
+      "word": "unclosed",
+      "count": 1
+     },
+     {
+      "word": "still",
+      "count": 1
+     },
+     {
+      "word": "plain",
+      "count": 1
+     },
+     {
+      "word": "prose",
+      "count": 1
+     },
+     {
+      "word": "follows",
+      "count": 1
+     },
+     {
+      "word": "arrive",
+      "count": 1
+     },
+     {
+      "word": "second",
+      "count": 1
+     },
+     {
+      "word": "closes",
+      "count": 1
+     },
+     {
+      "word": "maybe",
+      "count": 1
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 100,
+    "natural_voice_verdict": "natural"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 4 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: text. Words they use often: fence, words, before, unclosed, still, plain. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "name": "long_text",
+   "texts": [
+    "Sentence number 1 has a handful of ordinary words in it, and it ends cleanly. Sentence number 2 has a handful of ordinary words in it, and it ends cleanly. Short 3 one. Sentence number 4 has a handful of ordinary words in it, and it ends cleanly. Sentence number 5 has a handful of ordinary words in it, and it ends cleanly. Short 6 one. Sentence number 7 has a handful of ordinary words in it, and it ends cleanly. Sentence number 8 has a handful of ordinary words in it, and it ends cleanly. Short 9 one. Sentence number 10 has a handful of ordinary words in it, and it ends cleanly. Sentence number 11 has a handful of ordinary words in it, and it ends cleanly. Short 12 one. Sentence number 13 has a handful of ordinary words in it, and it ends cleanly. Sentence number 14 has a handful of ordinary words in it, and it ends cleanly. Short 15 one. Sentence number 16 has a handful of ordinary words in it, and it ends cleanly. Sentence number 17 has a handful of ordinary words in it, and it ends cleanly. Short 18 one. Sentence number 19 has a handful of ordinary words in it, and it ends cleanly. Sentence number 20 has a handful of ordinary words in it, and it ends cleanly. Short 21 one. Sentence number 22 has a handful of ordinary words in it, and it ends cleanly. Sentence number 23 has a handful of ordinary words in it, and it ends cleanly. Short 24 one. Sentence number 25 has a handful of ordinary words in it, and it ends cleanly. Sentence number 26 has a handful of ordinary words in it, and it ends cleanly. Short 27 one. Sentence number 28 has a handful of ordinary words in it, and it ends cleanly. Sentence number 29 has a handful of ordinary words in it, and it ends cleanly. Short 30 one. Sentence number 31 has a handful of ordinary words in it, and it ends cleanly. Sentence number 32 has a handful of ordinary words in it, and it ends cleanly. Short 33 one. Sentence number 34 has a handful of ordinary words in it, and it ends cleanly. Sentence number 35 has a handful of ordinary words in it, and it ends cleanly. Short 36 one. Sentence number 37 has a handful of ordinary words in it, and it ends cleanly. Sentence number 38 has a handful of ordinary words in it, and it ends cleanly. Short 39 one. Sentence number 40 has a handful of ordinary words in it, and it ends cleanly. Sentence number 41 has a handful of ordinary words in it, and it ends cleanly. Short 42 one. Sentence number 43 has a handful of ordinary words in it, and it ends cleanly. Sentence number 44 has a handful of ordinary words in it, and it ends cleanly. Short 45 one. Sentence number 46 has a handful of ordinary words in it, and it ends cleanly. Sentence number 47 has a handful of ordinary words in it, and it ends cleanly. Short 48 one. Sentence number 49 has a handful of ordinary words in it, and it ends cleanly. Sentence number 50 has a handful of ordinary words in it, and it ends cleanly. Short 51 one. Sentence number 52 has a handful of ordinary words in it, and it ends cleanly. Sentence number 53 has a handful of ordinary words in it, and it ends cleanly. Short 54 one. Sentence number 55 has a handful of ordinary words in it, and it ends cleanly. Sentence number 56 has a handful of ordinary words in it, and it ends cleanly. Short 57 one. Sentence number 58 has a handful of ordinary words in it, and it ends cleanly. Sentence number 59 has a handful of ordinary words in it, and it ends cleanly. Short 60 one. Sentence number 61 has a handful of ordinary words in it, and it ends cleanly. Sentence number 62 has a handful of ordinary words in it, and it ends cleanly. Short 63 one. Sentence number 64 has a handful of ordinary words in it, and it ends cleanly. Sentence number 65 has a handful of ordinary words in it, and it ends cleanly. Short 66 one. Sentence number 67 has a handful of ordinary words in it, and it ends cleanly. Sentence number 68 has a handful of ordinary words in it, and it ends cleanly. Short 69 one. Sentence number 70 has a handful of ordinary words in it, and it ends cleanly. Sentence number 71 has a handful of ordinary words in it, and it ends cleanly. Short 72 one. Sentence number 73 has a handful of ordinary words in it, and it ends cleanly. Sentence number 74 has a handful of ordinary words in it, and it ends cleanly. Short 75 one. Sentence number 76 has a handful of ordinary words in it, and it ends cleanly. Sentence number 77 has a handful of ordinary words in it, and it ends cleanly. Short 78 one. Sentence number 79 has a handful of ordinary words in it, and it ends cleanly. Sentence number 80 has a handful of ordinary words in it, and it ends cleanly. Short 81 one. Sentence number 82 has a handful of ordinary words in it, and it ends cleanly. Sentence number 83 has a handful of ordinary words in it, and it ends cleanly. Short 84 one. Sentence number 85 has a handful of ordinary words in it, and it ends cleanly. Sentence number 86 has a handful of ordinary words in it, and it ends cleanly. Short 87 one. Sentence number 88 has a handful of ordinary words in it, and it ends cleanly. Sentence number 89 has a handful of ordinary words in it, and it ends cleanly."
+   ],
+   "profile": {
+    "documents": 1,
+    "words": 987,
+    "sentences": 89,
+    "paragraphs": 1,
+    "mean_sentence_words": 11.1,
+    "sentence_length_cv": 0.507,
+    "short_sentence_share": 0.326,
+    "long_sentence_share": 0.0,
+    "contractions_per_1000_words": 0.0,
+    "first_person_per_1000_words": 0.0,
+    "semicolons_per_1000_words": 0.0,
+    "dashes_per_1000_words": 0.0,
+    "parentheses_per_1000_words": 0.0,
+    "favourite_openings": [
+     {
+      "word": "sentence",
+      "count": 60
+     },
+     {
+      "word": "short",
+      "count": 29
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "sentence",
+      "count": 60
+     },
+     {
+      "word": "number",
+      "count": 60
+     },
+     {
+      "word": "handful",
+      "count": 60
+     },
+     {
+      "word": "ordinary",
+      "count": 60
+     },
+     {
+      "word": "words",
+      "count": 60
+     },
+     {
+      "word": "cleanly",
+      "count": 60
+     },
+     {
+      "word": "short",
+      "count": 29
+     }
+    ],
+    "stock_phrases": [],
+    "natural_voice_score": 70,
+    "natural_voice_verdict": "mixed"
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 11 words; 33% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: sentence, short. Words they use often: sentence, number, handful, ordinary, words, cleanly. Do not invent facts or citations to imitate the style."
+  }
+ ],
+ "prompts": [
+  {
+   "data": {},
+   "prompt": ""
+  },
+  {
+   "data": {
+    "words": 0
+   },
+   "prompt": ""
+  },
+  {
+   "data": {
+    "words": 10
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 0 words; 0% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "data": {
+    "words": 5,
+    "mean_sentence_words": 14.5,
+    "short_sentence_share": 0.125,
+    "long_sentence_share": 0.285
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 14 words; 12% short sentences; 28% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "data": {
+    "words": 5,
+    "mean_sentence_words": 12.5,
+    "short_sentence_share": 0.005,
+    "long_sentence_share": 0.995,
+    "contractions_per_1000_words": 2.25,
+    "first_person_per_1000_words": 0.05
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 12 words; 0% short sentences; 100% long sentences. Contractions 2.2 per 1,000 words; first person 0.1 per 1,000 words. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "data": {
+    "words": 50,
+    "mean_sentence_words": 0.5,
+    "favourite_openings": [
+     {
+      "word": "one",
+      "count": 1
+     },
+     {
+      "word": "two",
+      "count": 1
+     },
+     {
+      "word": "three",
+      "count": 1
+     },
+     {
+      "word": "four",
+      "count": 1
+     },
+     {
+      "word": "five",
+      "count": 1
+     },
+     {
+      "word": "six",
+      "count": 1
+     }
+    ],
+    "frequent_words": [
+     {
+      "word": "w0",
+      "count": 2
+     },
+     {
+      "word": "w1",
+      "count": 2
+     },
+     {
+      "word": "w2",
+      "count": 2
+     },
+     {
+      "word": "w3",
+      "count": 2
+     },
+     {
+      "word": "w4",
+      "count": 2
+     },
+     {
+      "word": "w5",
+      "count": 2
+     },
+     {
+      "word": "w6",
+      "count": 2
+     },
+     {
+      "word": "w7",
+      "count": 2
+     },
+     {
+      "word": "w8",
+      "count": 2
+     }
+    ],
+    "stock_phrases": [
+     "p0",
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p5",
+     "p6",
+     "p7"
+    ]
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 0 words; 0% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: one, two, three, four. Words they use often: w0, w1, w2, w3, w4, w5. They avoid stock transitions: p0, p1, p2, p3, p4. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "data": {
+    "words": 7,
+    "favourite_openings": [],
+    "frequent_words": [],
+    "stock_phrases": []
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 0 words; 0% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. Do not invent facts or citations to imitate the style."
+  },
+  {
+   "data": {
+    "words": 7,
+    "favourite_openings": [
+     {
+      "count": 3
+     },
+     {
+      "word": "a",
+      "count": 1
+     }
+    ],
+    "mean_sentence_words": 7
+   },
+   "prompt": "Match the writer's own style profile: average sentence length about 7 words; 0% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: , a. Do not invent facts or citations to imitate the style."
+  }
+ ],
+ "responses": [
+  {
+   "name": "handler_basic",
+   "texts": [
+    "I think we're ready, but I can't say it's perfect. We'd rather wait; you'll see why (my team agrees). Let's go — it's our call.\n\nI don't know what they'll say, yet we've decided. My plan is simple: ship it, then listen."
+   ],
+   "response": {
+    "profile": {
+     "documents": 1,
+     "words": 41,
+     "sentences": 5,
+     "paragraphs": 1,
+     "mean_sentence_words": 8.2,
+     "sentence_length_cv": 0.21,
+     "short_sentence_share": 1.0,
+     "long_sentence_share": 0.0,
+     "contractions_per_1000_words": 243.9,
+     "first_person_per_1000_words": 219.51,
+     "semicolons_per_1000_words": 24.39,
+     "dashes_per_1000_words": 24.39,
+     "parentheses_per_1000_words": 24.39,
+     "favourite_openings": [
+      {
+       "word": "we'd",
+       "count": 1
+      },
+      {
+       "word": "let's",
+       "count": 1
+      }
+     ],
+     "frequent_words": [
+      {
+       "word": "think",
+       "count": 1
+      },
+      {
+       "word": "we're",
+       "count": 1
+      },
+      {
+       "word": "ready",
+       "count": 1
+      },
+      {
+       "word": "can't",
+       "count": 1
+      },
+      {
+       "word": "perfect",
+       "count": 1
+      },
+      {
+       "word": "rather",
+       "count": 1
+      },
+      {
+       "word": "you'll",
+       "count": 1
+      },
+      {
+       "word": "agrees",
+       "count": 1
+      },
+      {
+       "word": "let's",
+       "count": 1
+      },
+      {
+       "word": "don't",
+       "count": 1
+      },
+      {
+       "word": "they'll",
+       "count": 1
+      },
+      {
+       "word": "we've",
+       "count": 1
+      }
+     ],
+     "stock_phrases": [],
+     "natural_voice_score": 100,
+     "natural_voice_verdict": "natural"
+    },
+    "prompt": "Match the writer's own style profile: average sentence length about 8 words; 100% short sentences; 0% long sentences. Contractions 243.9 per 1,000 words; first person 219.5 per 1,000 words. They often open with: we'd, let's. Words they use often: think, we're, ready, can't, perfect, rather. Do not invent facts or citations to imitate the style."
+   }
+  },
+  {
+   "name": "handler_blank_mixed",
+   "texts": [
+    "   \n\t ",
+    "Real text arrives here and stays. Another sentence follows it closely.",
+    "",
+    "\n\n",
+    "A second real document with several plain words. It ends here."
+   ],
+   "response": {
+    "profile": {
+     "documents": 2,
+     "words": 22,
+     "sentences": 4,
+     "paragraphs": 2,
+     "mean_sentence_words": 5.5,
+     "sentence_length_cv": 0.328,
+     "short_sentence_share": 1.0,
+     "long_sentence_share": 0.0,
+     "contractions_per_1000_words": 0.0,
+     "first_person_per_1000_words": 0.0,
+     "semicolons_per_1000_words": 0.0,
+     "dashes_per_1000_words": 0.0,
+     "parentheses_per_1000_words": 0.0,
+     "favourite_openings": [
+      {
+       "word": "real",
+       "count": 1
+      },
+      {
+       "word": "another",
+       "count": 1
+      }
+     ],
+     "frequent_words": [
+      {
+       "word": "arrives",
+       "count": 1
+      },
+      {
+       "word": "stays",
+       "count": 1
+      },
+      {
+       "word": "another",
+       "count": 1
+      },
+      {
+       "word": "sentence",
+       "count": 1
+      },
+      {
+       "word": "follows",
+       "count": 1
+      },
+      {
+       "word": "closely",
+       "count": 1
+      },
+      {
+       "word": "second",
+       "count": 1
+      },
+      {
+       "word": "document",
+       "count": 1
+      },
+      {
+       "word": "several",
+       "count": 1
+      },
+      {
+       "word": "plain",
+       "count": 1
+      },
+      {
+       "word": "words",
+       "count": 1
+      }
+     ],
+     "stock_phrases": [],
+     "natural_voice_score": 100,
+     "natural_voice_verdict": "natural"
+    },
+    "prompt": "Match the writer's own style profile: average sentence length about 6 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: real, another. Words they use often: arrives, stays, another, sentence, follows, closely. Do not invent facts or citations to imitate the style."
+   }
+  },
+  {
+   "name": "handler_sample_truncates_at_20000",
+   "texts": [
+    "Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé Ünïcödé tail marker words stay out of the sample. ",
+    "Second doc has a few plain words. It also ends."
+   ],
+   "response": {
+    "profile": {
+     "documents": 2,
+     "words": 7510,
+     "sentences": 2,
+     "paragraphs": 2,
+     "mean_sentence_words": 3755.0,
+     "sentence_length_cv": 0.999,
+     "short_sentence_share": 0.5,
+     "long_sentence_share": 0.5,
+     "contractions_per_1000_words": 0.0,
+     "first_person_per_1000_words": 0.0,
+     "semicolons_per_1000_words": 0.0,
+     "dashes_per_1000_words": 0.0,
+     "parentheses_per_1000_words": 0.0,
+     "favourite_openings": [
+      {
+       "word": "n",
+       "count": 1
+      }
+     ],
+     "frequent_words": [
+      {
+       "word": "second",
+       "count": 1
+      },
+      {
+       "word": "plain",
+       "count": 1
+      },
+      {
+       "word": "words",
+       "count": 1
+      }
+     ],
+     "stock_phrases": [],
+     "natural_voice_score": 100,
+     "natural_voice_verdict": "natural"
+    },
+    "prompt": "Match the writer's own style profile: average sentence length about 3755 words; 50% short sentences; 50% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: n. Words they use often: second, plain, words. Do not invent facts or citations to imitate the style."
+   }
+  },
+  {
+   "name": "handler_caps_at_50_texts",
+   "texts": [
+    "Document number 0 says something plain and short today. It adds a second sentence for 0.",
+    "Document number 1 says something plain and short today. It adds a second sentence for 1.",
+    "Document number 2 says something plain and short today. It adds a second sentence for 2.",
+    "Document number 3 says something plain and short today. It adds a second sentence for 3.",
+    "Document number 4 says something plain and short today. It adds a second sentence for 4.",
+    "Document number 5 says something plain and short today. It adds a second sentence for 5.",
+    "Document number 6 says something plain and short today. It adds a second sentence for 6.",
+    "Document number 7 says something plain and short today. It adds a second sentence for 7.",
+    "Document number 8 says something plain and short today. It adds a second sentence for 8.",
+    "Document number 9 says something plain and short today. It adds a second sentence for 9.",
+    "Document number 10 says something plain and short today. It adds a second sentence for 10.",
+    "Document number 11 says something plain and short today. It adds a second sentence for 11.",
+    "Document number 12 says something plain and short today. It adds a second sentence for 12.",
+    "Document number 13 says something plain and short today. It adds a second sentence for 13.",
+    "Document number 14 says something plain and short today. It adds a second sentence for 14.",
+    "Document number 15 says something plain and short today. It adds a second sentence for 15.",
+    "Document number 16 says something plain and short today. It adds a second sentence for 16.",
+    "Document number 17 says something plain and short today. It adds a second sentence for 17.",
+    "Document number 18 says something plain and short today. It adds a second sentence for 18.",
+    "Document number 19 says something plain and short today. It adds a second sentence for 19.",
+    "Document number 20 says something plain and short today. It adds a second sentence for 20.",
+    "Document number 21 says something plain and short today. It adds a second sentence for 21.",
+    "Document number 22 says something plain and short today. It adds a second sentence for 22.",
+    "Document number 23 says something plain and short today. It adds a second sentence for 23.",
+    "Document number 24 says something plain and short today. It adds a second sentence for 24.",
+    "Document number 25 says something plain and short today. It adds a second sentence for 25.",
+    "Document number 26 says something plain and short today. It adds a second sentence for 26.",
+    "Document number 27 says something plain and short today. It adds a second sentence for 27.",
+    "Document number 28 says something plain and short today. It adds a second sentence for 28.",
+    "Document number 29 says something plain and short today. It adds a second sentence for 29.",
+    "Document number 30 says something plain and short today. It adds a second sentence for 30.",
+    "Document number 31 says something plain and short today. It adds a second sentence for 31.",
+    "Document number 32 says something plain and short today. It adds a second sentence for 32.",
+    "Document number 33 says something plain and short today. It adds a second sentence for 33.",
+    "Document number 34 says something plain and short today. It adds a second sentence for 34.",
+    "Document number 35 says something plain and short today. It adds a second sentence for 35.",
+    "Document number 36 says something plain and short today. It adds a second sentence for 36.",
+    "Document number 37 says something plain and short today. It adds a second sentence for 37.",
+    "Document number 38 says something plain and short today. It adds a second sentence for 38.",
+    "Document number 39 says something plain and short today. It adds a second sentence for 39.",
+    "Document number 40 says something plain and short today. It adds a second sentence for 40.",
+    "Document number 41 says something plain and short today. It adds a second sentence for 41.",
+    "Document number 42 says something plain and short today. It adds a second sentence for 42.",
+    "Document number 43 says something plain and short today. It adds a second sentence for 43.",
+    "Document number 44 says something plain and short today. It adds a second sentence for 44.",
+    "Document number 45 says something plain and short today. It adds a second sentence for 45.",
+    "Document number 46 says something plain and short today. It adds a second sentence for 46.",
+    "Document number 47 says something plain and short today. It adds a second sentence for 47.",
+    "Document number 48 says something plain and short today. It adds a second sentence for 48.",
+    "Document number 49 says something plain and short today. It adds a second sentence for 49.",
+    "Document number 50 says something plain and short today. It adds a second sentence for 50.",
+    "Document number 51 says something plain and short today. It adds a second sentence for 51.",
+    "Document number 52 says something plain and short today. It adds a second sentence for 52.",
+    "Document number 53 says something plain and short today. It adds a second sentence for 53.",
+    "Document number 54 says something plain and short today. It adds a second sentence for 54.",
+    "Document number 55 says something plain and short today. It adds a second sentence for 55.",
+    "Document number 56 says something plain and short today. It adds a second sentence for 56.",
+    "Document number 57 says something plain and short today. It adds a second sentence for 57.",
+    "Document number 58 says something plain and short today. It adds a second sentence for 58.",
+    "Document number 59 says something plain and short today. It adds a second sentence for 59."
+   ],
+   "response": {
+    "profile": {
+     "documents": 50,
+     "words": 800,
+     "sentences": 100,
+     "paragraphs": 50,
+     "mean_sentence_words": 8.0,
+     "sentence_length_cv": 0.125,
+     "short_sentence_share": 1.0,
+     "long_sentence_share": 0.0,
+     "contractions_per_1000_words": 0.0,
+     "first_person_per_1000_words": 0.0,
+     "semicolons_per_1000_words": 0.0,
+     "dashes_per_1000_words": 0.0,
+     "parentheses_per_1000_words": 0.0,
+     "favourite_openings": [
+      {
+       "word": "document",
+       "count": 50
+      }
+     ],
+     "frequent_words": [
+      {
+       "word": "document",
+       "count": 50
+      },
+      {
+       "word": "number",
+       "count": 50
+      },
+      {
+       "word": "something",
+       "count": 50
+      },
+      {
+       "word": "plain",
+       "count": 50
+      },
+      {
+       "word": "short",
+       "count": 50
+      },
+      {
+       "word": "today",
+       "count": 50
+      },
+      {
+       "word": "second",
+       "count": 50
+      },
+      {
+       "word": "sentence",
+       "count": 50
+      }
+     ],
+     "stock_phrases": [],
+     "natural_voice_score": 50,
+     "natural_voice_verdict": "robotic"
+    },
+    "prompt": "Match the writer's own style profile: average sentence length about 8 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: document. Words they use often: document, number, something, plain, short, today. Do not invent facts or citations to imitate the style."
+   }
+  },
+  {
+   "name": "handler_non_ascii",
+   "texts": [
+    "Café society — naïve résumés and über-long sentences are common. 文章を書く。 Emoji 😀 appear too. I’m sure we’ll cope, won’t we? “Quoted words stay together,” she said."
+   ],
+   "response": {
+    "profile": {
+     "documents": 1,
+     "words": 31,
+     "sentences": 4,
+     "paragraphs": 1,
+     "mean_sentence_words": 7.8,
+     "sentence_length_cv": 0.477,
+     "short_sentence_share": 0.75,
+     "long_sentence_share": 0.0,
+     "contractions_per_1000_words": 0.0,
+     "first_person_per_1000_words": 96.77,
+     "semicolons_per_1000_words": 0.0,
+     "dashes_per_1000_words": 32.26,
+     "parentheses_per_1000_words": 0.0,
+     "favourite_openings": [
+      {
+       "word": "caf",
+       "count": 1
+      },
+      {
+       "word": "emoji",
+       "count": 1
+      },
+      {
+       "word": "quoted",
+       "count": 1
+      }
+     ],
+     "frequent_words": [
+      {
+       "word": "society",
+       "count": 1
+      },
+      {
+       "word": "sentences",
+       "count": 1
+      },
+      {
+       "word": "common",
+       "count": 1
+      },
+      {
+       "word": "emoji",
+       "count": 1
+      },
+      {
+       "word": "appear",
+       "count": 1
+      },
+      {
+       "word": "quoted",
+       "count": 1
+      },
+      {
+       "word": "words",
+       "count": 1
+      },
+      {
+       "word": "together",
+       "count": 1
+      }
+     ],
+     "stock_phrases": [],
+     "natural_voice_score": 100,
+     "natural_voice_verdict": "natural"
+    },
+    "prompt": "Match the writer's own style profile: average sentence length about 8 words; 75% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 96.8 per 1,000 words. They often open with: caf, emoji, quoted. Words they use often: society, sentences, common, emoji, appear, quoted. Do not invent facts or citations to imitate the style."
+   }
+  },
+  {
+   "name": "handler_blanks_before_real_do_not_count",
+   "texts": [
+    "  ",
+    "  ",
+    "  ",
+    "Document number 0 says something plain and short today. It adds a second sentence for 0.",
+    "Document number 1 says something plain and short today. It adds a second sentence for 1.",
+    "Document number 2 says something plain and short today. It adds a second sentence for 2.",
+    "Document number 3 says something plain and short today. It adds a second sentence for 3.",
+    "Document number 4 says something plain and short today. It adds a second sentence for 4.",
+    "Document number 5 says something plain and short today. It adds a second sentence for 5.",
+    "Document number 6 says something plain and short today. It adds a second sentence for 6.",
+    "Document number 7 says something plain and short today. It adds a second sentence for 7.",
+    "Document number 8 says something plain and short today. It adds a second sentence for 8.",
+    "Document number 9 says something plain and short today. It adds a second sentence for 9.",
+    "Document number 10 says something plain and short today. It adds a second sentence for 10.",
+    "Document number 11 says something plain and short today. It adds a second sentence for 11.",
+    "Document number 12 says something plain and short today. It adds a second sentence for 12.",
+    "Document number 13 says something plain and short today. It adds a second sentence for 13.",
+    "Document number 14 says something plain and short today. It adds a second sentence for 14.",
+    "Document number 15 says something plain and short today. It adds a second sentence for 15.",
+    "Document number 16 says something plain and short today. It adds a second sentence for 16.",
+    "Document number 17 says something plain and short today. It adds a second sentence for 17.",
+    "Document number 18 says something plain and short today. It adds a second sentence for 18.",
+    "Document number 19 says something plain and short today. It adds a second sentence for 19.",
+    "Document number 20 says something plain and short today. It adds a second sentence for 20.",
+    "Document number 21 says something plain and short today. It adds a second sentence for 21.",
+    "Document number 22 says something plain and short today. It adds a second sentence for 22.",
+    "Document number 23 says something plain and short today. It adds a second sentence for 23.",
+    "Document number 24 says something plain and short today. It adds a second sentence for 24.",
+    "Document number 25 says something plain and short today. It adds a second sentence for 25.",
+    "Document number 26 says something plain and short today. It adds a second sentence for 26.",
+    "Document number 27 says something plain and short today. It adds a second sentence for 27.",
+    "Document number 28 says something plain and short today. It adds a second sentence for 28.",
+    "Document number 29 says something plain and short today. It adds a second sentence for 29.",
+    "Document number 30 says something plain and short today. It adds a second sentence for 30.",
+    "Document number 31 says something plain and short today. It adds a second sentence for 31.",
+    "Document number 32 says something plain and short today. It adds a second sentence for 32.",
+    "Document number 33 says something plain and short today. It adds a second sentence for 33.",
+    "Document number 34 says something plain and short today. It adds a second sentence for 34.",
+    "Document number 35 says something plain and short today. It adds a second sentence for 35.",
+    "Document number 36 says something plain and short today. It adds a second sentence for 36.",
+    "Document number 37 says something plain and short today. It adds a second sentence for 37.",
+    "Document number 38 says something plain and short today. It adds a second sentence for 38.",
+    "Document number 39 says something plain and short today. It adds a second sentence for 39.",
+    "Document number 40 says something plain and short today. It adds a second sentence for 40.",
+    "Document number 41 says something plain and short today. It adds a second sentence for 41.",
+    "Document number 42 says something plain and short today. It adds a second sentence for 42.",
+    "Document number 43 says something plain and short today. It adds a second sentence for 43.",
+    "Document number 44 says something plain and short today. It adds a second sentence for 44.",
+    "Document number 45 says something plain and short today. It adds a second sentence for 45.",
+    "Document number 46 says something plain and short today. It adds a second sentence for 46.",
+    "Document number 47 says something plain and short today. It adds a second sentence for 47.",
+    "Document number 48 says something plain and short today. It adds a second sentence for 48.",
+    "Fifty first real doc is dropped by the cap here."
+   ],
+   "response": {
+    "profile": {
+     "documents": 50,
+     "words": 794,
+     "sentences": 99,
+     "paragraphs": 50,
+     "mean_sentence_words": 8.0,
+     "sentence_length_cv": 0.127,
+     "short_sentence_share": 1.0,
+     "long_sentence_share": 0.0,
+     "contractions_per_1000_words": 0.0,
+     "first_person_per_1000_words": 0.0,
+     "semicolons_per_1000_words": 0.0,
+     "dashes_per_1000_words": 0.0,
+     "parentheses_per_1000_words": 0.0,
+     "favourite_openings": [
+      {
+       "word": "document",
+       "count": 49
+      },
+      {
+       "word": "fifty",
+       "count": 1
+      }
+     ],
+     "frequent_words": [
+      {
+       "word": "document",
+       "count": 49
+      },
+      {
+       "word": "number",
+       "count": 49
+      },
+      {
+       "word": "something",
+       "count": 49
+      },
+      {
+       "word": "plain",
+       "count": 49
+      },
+      {
+       "word": "short",
+       "count": 49
+      },
+      {
+       "word": "today",
+       "count": 49
+      },
+      {
+       "word": "second",
+       "count": 49
+      },
+      {
+       "word": "sentence",
+       "count": 49
+      },
+      {
+       "word": "fifty",
+       "count": 1
+      },
+      {
+       "word": "first",
+       "count": 1
+      },
+      {
+       "word": "dropped",
+       "count": 1
+      }
+     ],
+     "stock_phrases": [],
+     "natural_voice_score": 50,
+     "natural_voice_verdict": "robotic"
+    },
+    "prompt": "Match the writer's own style profile: average sentence length about 8 words; 100% short sentences; 0% long sentences. Contractions 0.0 per 1,000 words; first person 0.0 per 1,000 words. They often open with: document, fifty. Words they use often: document, number, something, plain, short, today. Do not invent facts or citations to imitate the style."
+   }
+  }
+ ]
+}

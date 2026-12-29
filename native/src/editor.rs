@@ -2918,11 +2918,8 @@ fn accept_editor_ghost(app: &mut App, index: usize, tx: &mut Tx, one: bool) {
         return;
     }
     let before = edit.text.clone();
-    let prior_before = ed
-        .ghost_undo
-        .take()
-        .filter(|u| u.index == index && u.after == before)
-        .map_or(before, |u| u.before);
+    let prior_before =
+        ed.ghost_undo.take().filter(|u| u.index == index && u.after == before).map_or(before, |u| u.before);
     edit.insert(&part);
     let expected = edit.text.clone();
     let caret = edit.range().0;
@@ -2969,7 +2966,6 @@ fn request_completion(app: &mut App, now: f64, manual: bool) {
     ed.completion_seq += 1;
     let seq = ed.completion_seq;
     app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
         let got = ctx.block(chat::complete_text(&ctx.pool, &before, &after)).unwrap_or_default();
         Box::new(move |app: &mut App| {
             let Some(ed) = app.editor.as_mut().filter(|ed| ed.completion_seq == seq) else { return };
@@ -3159,11 +3155,7 @@ pub fn smart_insert_markdown(app: &mut App, source: &str, tx: &mut Tx) -> bool {
     let cur_norm = current.replace("\r\n", "\n").replace('\r', "\n");
     let src_norm = source.replace("\r\n", "\n").replace('\r', "\n");
     let cur_flat = normalized(&cur_norm);
-    let mut seen: HashSet<String> = cur_norm
-        .split("\n\n")
-        .map(normalized)
-        .filter(|block| !block.is_empty())
-        .collect();
+    let mut seen: HashSet<String> = cur_norm.split("\n\n").map(normalized).filter(|block| !block.is_empty()).collect();
     let mut missing: Vec<String> = Vec::new();
     for block in src_norm.split("\n\n") {
         let clean = block.trim();

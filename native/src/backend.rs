@@ -8,7 +8,6 @@ use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 
 use quill_core::db;
-use quill_core::sidecar::{self, Supervisor};
 use rune::Waker;
 use sqlx::SqlitePool;
 
@@ -21,10 +20,10 @@ pub struct Ctx {
     pub pool: SqlitePool,
     pub rt: tokio::runtime::Runtime,
     pub outbox: Outbox,
-    /// The pipeline sidecar this app starts when a call needs it, as the Tauri app
-    /// does; `None` in tests, which talk to mock sidecars and must never launch one.
-    sidecar: Option<Supervisor>,
-    data_dir: PathBuf,
+    /// The folder holding `quill.db`, where the System panel says the generation ledger is.
+    pub data_dir: PathBuf,
+    /// What turns embed with: the bundled MiniLM.
+    pub embed: &'static dyn quill_core::embed::Embed,
 }
 
 /// Where work that outlives a job (a streaming assistant turn on the runtime)
@@ -46,8 +45,23 @@ impl Outbox {
     }
 }
 
+/// What a test's turns embed with: fixed vectors, since no model is installed where the tests run.
+#[cfg(test)]
+pub(crate) static TEST_EMBED: std::sync::OnceLock<&'static dyn quill_core::embed::Embed> = std::sync::OnceLock::new();
+
+/// What turns embed with: the bundled MiniLM.
+fn embedder() -> &'static dyn quill_core::embed::Embed {
+    #[cfg(test)]
+    if let Some(embed) = TEST_EMBED.get() {
+        return *embed;
+    }
+    crate::embed::local()
+}
+
 impl Ctx {
-    pub fn open(data_dir: &Path, sidecar: bool) -> Result<Ctx, String> {
+    /// `live` is the app itself rather than a test: it records each provider call's tokens
+    /// for the Usage panel (`quill_core::usage`).
+    pub fn open(data_dir: &Path, live: bool) -> Result<Ctx, String> {
         std::fs::create_dir_all(data_dir).map_err(|e| format!("could not create {}: {e}", data_dir.display()))?;
         let rt = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
@@ -56,34 +70,10 @@ impl Ctx {
             .map_err(|e| format!("could not start the background runtime: {e}"))?;
         let pool = rt.block_on(db::init_pool_at(&data_dir.join("quill.db"))).map_err(|e| e.to_string())?;
         rt.block_on(quill_core::workspace::ensure_schema(&pool)).map_err(|e| e.to_string())?;
-        let sidecar = sidecar.then(Supervisor::default);
-        Ok(Ctx { pool, rt, outbox: Outbox::default(), sidecar, data_dir: data_dir.to_path_buf() })
-    }
-
-    /// Starts the sidecar unless something already answers, as the Tauri app's
-    /// `ensure_started` does before each call that needs it. A call goes ahead either
-    /// way, to its own fallback or error; only a voice note reports the reason.
-    /// `pipeline_status`: what this app's sidecar is doing now; stopped when it started none.
-    pub fn sidecar_status(&self) -> sidecar::PipelineStatus {
-        match &self.sidecar {
-            Some(supervisor) => self.block(sidecar::status(supervisor)),
-            None => sidecar::stopped(),
+        if live {
+            quill_core::usage::install(pool.clone());
         }
-    }
-
-    /// `pipeline_start`: configures a packaged run, then starts the sidecar (or keeps the
-    /// live child) and waits for it to answer.
-    pub fn restart_sidecar(&self) -> Result<(), String> {
-        let Some(supervisor) = &self.sidecar else { return Err("the pipeline is not managed by this window".into()) };
-        sidecar::configure_bundled(&self.data_dir).map_err(|e| e.to_string())?;
-        self.block(supervisor.start(&quill_core::chat::base_url()))
-    }
-
-    pub fn ensure_sidecar(&self) -> Result<(), String> {
-        match &self.sidecar {
-            Some(supervisor) => self.block(sidecar::ensure_started(supervisor, &self.data_dir)),
-            None => Ok(()),
-        }
+        Ok(Ctx { pool, rt, outbox: Outbox::default(), data_dir: data_dir.to_path_buf(), embed: embedder() })
     }
 
     pub fn block<F: std::future::Future>(&self, f: F) -> F::Output {
@@ -125,27 +115,13 @@ impl Backend {
         }
     }
 
-    /// Work that needs no database or sidecar and would hold up the queue (drawing
+    /// Work that needs no database and would hold up the queue (drawing
     /// textures), on a thread of its own; its result is applied like a job's.
     pub fn spawn(&self, name: &str, work: impl FnOnce() -> Apply + Send + 'static) {
         let outbox = self.outbox.clone();
         if let Err(e) = std::thread::Builder::new().name(name.into()).spawn(move || outbox.post(work())) {
             eprintln!("quill-native: could not start {name}: {e}");
         }
-    }
-
-    /// Stops the sidecar this app started, as the Tauri app does on exit: waits for
-    /// the worker to kill and reap it, for at most a few seconds.
-    pub fn stop_sidecar(&self) {
-        let (done, stopped) = mpsc::channel();
-        self.run(move |ctx| {
-            if let Some(supervisor) = &ctx.sidecar {
-                ctx.block(supervisor.shutdown());
-            }
-            let _ = done.send(());
-            Box::new(|_: &mut App| {})
-        });
-        let _ = stopped.recv_timeout(std::time::Duration::from_secs(5));
     }
 
     pub fn finished(&self) -> Vec<Apply> {

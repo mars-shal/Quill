@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rust programming language at DuckDuckGo</title>
+<style>.result{margin:0}</style>
+<script>var legacy = "<div class=\"result\"><a class=\"result__a\" href=\"https://script.invalid/\">not a hit</a></div>";</script>
+</head>
+<body class="body--html">
+<div class="serp__results">
+<div id="links" class="results">
+
+<!-- 1: the usual redirect link, bold runs inside the snippet -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.rust-lang.org%2F&amp;rut=1f2e3d4c5b6a">Rust Programming Language</a></h2>
+<div class="result__extras"><div class="result__extras__url"><a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.rust-lang.org%2F&amp;rut=1f2e3d4c5b6a">www.rust-lang.org</a></div></div>
+<a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.rust-lang.org%2F&amp;rut=1f2e3d4c5b6a">A language empowering everyone to build <b>reliable</b> and <b>efficient</b> software.</a>
+<div class="clear"></div>
+</div>
+</div>
+
+<!-- 2: percent-encoded parentheses in the target -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FRust_%28programming_language%29&amp;rut=aa11bb22">Rust (programming language) - Wikipedia</a></h2>
+<a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FRust_%28programming_language%29&amp;rut=aa11bb22">Rust is a general-purpose programming language emphasizing performance, type safety, and concurrency.</a>
+</div>
+</div>
+
+<!-- 3: entities in the title, a direct (non-redirect) https link -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="https://blog.example.org/rust-vs-go?ref=ddg&amp;utm_source=search">Rust &amp; Go: a comparison &#x27;2024&#x27;</a></h2>
+<a class="result__snippet" href="https://blog.example.org/rust-vs-go">Two systems languages compared on speed, safety &mdash; and ergonomics.</a>
+</div>
+</div>
+
+<!-- 4: no snippet element at all -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust-lang.org%2Fbook%2F&amp;rut=cc33dd44">The Rust Programming Language - The Rust Book</a></h2>
+</div>
+</div>
+
+<!-- 5: empty href, skipped -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="">Broken result without a link</a></h2>
+<a class="result__snippet">This one has no href.</a>
+</div>
+</div>
+
+<!-- 6: a div.result with no a.result__a, skipped -->
+<div class="result result--more">
+<a class="result--more__btn" href="/html/?q=rust&amp;s=30">More results</a>
+</div>
+
+<!-- 7: a relative redirect link; kept as written by the Python parser -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="/l/?uddg=https%3A%2F%2Frelative.example.net%2F">Relative redirect</a></h2>
+<a class="result__snippet" href="/l/?uddg=https%3A%2F%2Frelative.example.net%2F">Not rewritten because it has no host.</a>
+</div>
+</div>
+
+<!-- 8: a snippet longer than 300 characters -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.example.com%2Flong&amp;rut=ee55ff66">A very long snippet</a></h2>
+<a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.example.com%2Flong&amp;rut=ee55ff66">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</a>
+</div>
+</div>
+
+<!-- 9: non-ASCII text and a non-breaking space entity -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fde.example.org%2F%C3%BCber-rust&amp;rut=0a0b0c0d">Über Rust – Einführung</a></h2>
+<a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fde.example.org%2F%C3%BCber-rust&amp;rut=0a0b0c0d">Eine Einführung&nbsp;in die Sprache für Systemprogrammierung.</a>
+</div>
+</div>
+
+<!-- 10: bold runs inside the title -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.example.net%2Flearn&amp;rut=1111aaaa">Learn <b>Rust</b> fast</a></h2>
+<a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.example.net%2Flearn&amp;rut=1111aaaa">Short <b>course</b> for busy <b>developers</b>.</a>
+</div>
+</div>
+
+<!-- 11 to 13: plain results, only here to pass the cap of eight -->
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="https://tutorial-one.example.com/">Tutorial one</a></h2>
+<a class="result__snippet" href="https://tutorial-one.example.com/">First tutorial.</a>
+</div>
+</div>
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="https://tutorial-two.example.com/">Tutorial two</a></h2>
+<a class="result__snippet" href="https://tutorial-two.example.com/">Second tutorial.</a>
+</div>
+</div>
+<div class="result results_links results_links_deep web-result ">
+<div class="links_main links_deep result__body">
+<h2 class="result__title"><a rel="nofollow" class="result__a" href="https://tutorial-three.example.com/">Tutorial three</a></h2>
+<a class="result__snippet" href="https://tutorial-three.example.com/">Third tutorial.</a>
+</div>
+</div>
+
+</div>
+</div>
+<div class="footer"><a href="/html/about">About</a></div>
+</body>
+</html>

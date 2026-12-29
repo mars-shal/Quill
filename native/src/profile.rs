@@ -1,6 +1,7 @@
 //! The local writing profile: Settings' `studyWriting` and `useWritingProfile.js`, which
-//! keeps it current without a button. Built by the sidecar's `/profile` from the
-//! library's own documents and stored in settings as the JSON the web stores.
+//! keeps it current without a button. Built in Rust (`quill_core::style`, the statistics the
+//! web's pipeline computed) from the library's own documents and stored in settings as
+//! the JSON the web stores.
 
 use chrono::{DateTime, SecondsFormat, Utc};
 use quill_core::chat;
@@ -65,7 +66,6 @@ pub fn study(app: &mut App) {
     }
     app.settings.study = Study::Studying;
     app.run(move |ctx| {
-        let _ = ctx.ensure_sidecar();
         let built = ctx.block(chat::profile(&texts)).map(|r| payload(&r, Utc::now())).map_err(|e| e.to_string());
         Box::new(move |app: &mut App| match built {
             Ok(value) => {
@@ -81,7 +81,7 @@ pub fn study(app: &mut App) {
 }
 
 /// `useAutomaticWritingProfile`, run at launch and when the number of documents changes,
-/// only in the app itself (tests talk to mock sidecars that expect no extra request).
+/// only in the app itself (tests expect no extra work in the background).
 pub fn automatic(app: &mut App) {
     if !app.automatic || app.settings.study_running {
         return;
@@ -95,12 +95,7 @@ pub fn automatic(app: &mut App) {
     app.run(move |ctx| {
         let stored = ctx.block(quill_core::settings::load(&ctx.pool)).map(|s| s.writing_profile);
         let due = stored.is_ok_and(|s| needs_refresh(&s, count, Utc::now().timestamp_millis()));
-        let built = due
-            .then(|| {
-                let _ = ctx.ensure_sidecar();
-                ctx.block(chat::profile(&texts)).ok().map(|r| payload(&r, Utc::now()))
-            })
-            .flatten();
+        let built = due.then(|| ctx.block(chat::profile(&texts)).ok().map(|r| payload(&r, Utc::now()))).flatten();
         Box::new(move |app: &mut App| {
             app.settings.study_running = false;
             if let Some(value) = built {

@@ -1,0 +1,597 @@
+[
+ {
+  "name": "original prose",
+  "document": "# Cranes\n\nA steam winch drove the luffing jib of each crane, and the driver watched the hook from a small cab at the foot of the jib. The signaller on the quay called every swing of the load.\n\n## Decline\n\nContainer ships arrived in the seventies and the old cranes could not keep a berth profitable, so the Authority sold the iron.",
+  "sources": [
+   "The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report."
+  ],
+  "served": [
+   "{\"thoughts\": \"Reviewed.\", \"decision\": \"done\", \"next_queries\": [], \"confidence\": 0.7}"
+  ],
+  "calls": [
+   {
+    "persona": "oracle",
+    "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 72/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.0 semantic=0.873 :: A steam winch drove the luffing jib of each crane, and the driver watched the hook from a small cab at the foot of the jib. The signaller on the quay called eve\n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+   }
+  ],
+  "report": {
+   "score": 72,
+   "verdict": "moderate",
+   "decision": "done",
+   "judgment": "Reviewed.",
+   "flagged": [
+    {
+     "passage": "A steam winch drove the luffing jib of each crane, and the driver watched the hook from a small cab at the foot of the jib. The signaller on the quay called every swing of the load.",
+     "direct": 0.0,
+     "semantic": 0.873,
+     "risk": 0.365
+    }
+   ],
+   "flagged_count": 1,
+   "corrected_text": "# Cranes\n\nA steam winch drove the luffing jib of each crane, and the driver watched the hook from a small cab at the foot of the jib. The signaller on the quay called every swing of the load.\n\n## Decline\n\nContainer ships arrived in the seventies and the old cranes could not keep a berth profitable, so the Authority sold the iron.",
+   "document_check": {
+    "word_count": 61,
+    "paragraph_count": 2,
+    "heading_count": 2,
+    "duplicate_headings": [],
+    "near_duplicates": [
+     {
+      "paragraphs": [
+       0,
+       1
+      ],
+      "similarity": 0.853,
+      "preview": "Container ships arrived in the seventies and the old cranes could not keep a berth profitable, so the Authority sold the"
+     }
+    ],
+    "doubled_words": [],
+    "meta_phrases": [],
+    "meta_count": 0,
+    "filler_phrases": [],
+    "numbering_schemes": [],
+    "coherence": "coherent",
+    "coherence_score": 1.0,
+    "incoherent_sections": [],
+    "refusals": [],
+    "coherence_detail": [
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 37,
+      "reasons": [],
+      "ttr": 0.703,
+      "top_share": 0.216,
+      "top_word": "the",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 22,
+      "reasons": [],
+      "ttr": 0.864,
+      "top_share": 0.182,
+      "top_word": "the",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     }
+    ],
+    "natural_voice": {
+     "score": 100,
+     "verdict": "natural",
+     "metrics": {
+      "words": 61,
+      "sentences": 3,
+      "paragraphs": 2,
+      "mean_sentence_words": 19.7,
+      "sentence_length_cv": 0.322,
+      "short_sentence_share": 0.0,
+      "long_sentence_share": 0.0,
+      "paragraph_length_cv": 0.254,
+      "stock_phrase_count": 0,
+      "stock_phrase_share_per_100_words": 0.0
+     },
+     "repeated_openings": [],
+     "stock_phrases": [],
+     "findings": [],
+     "issues": [],
+     "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+    },
+    "issues": [
+     "1 near-duplicate paragraph pair(s)."
+    ]
+   },
+   "natural_voice": {
+    "score": 100,
+    "verdict": "natural",
+    "metrics": {
+     "words": 61,
+     "sentences": 3,
+     "paragraphs": 2,
+     "mean_sentence_words": 19.7,
+     "sentence_length_cv": 0.322,
+     "short_sentence_share": 0.0,
+     "long_sentence_share": 0.0,
+     "paragraph_length_cv": 0.254,
+     "stock_phrase_count": 0,
+     "stock_phrase_share_per_100_words": 0.0
+    },
+    "repeated_openings": [],
+    "stock_phrases": [],
+    "findings": [],
+    "issues": [],
+    "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+   }
+  }
+ },
+ {
+  "name": "mechanical problems",
+  "document": "# Chapter 1 Origins\n\nThe cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.\n\n# Chapter 1 Origins\n\nThe cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.\n\n## 1.1 Mechanism\n\nIn this section we will discuss how the winch worked, and it is important to note that furthermore the jib moved.\n\n## Part Two\n\nI'm sorry, but I cannot help with that request as an AI language model.\n\nShort block.",
+  "sources": [
+   "Zebra herds crossed the plain each spring while the lions waited in the long grass beside the river, and the vultures circled above the water holes until the herds had passed."
+  ],
+  "served": [
+   "{\"thoughts\": \"Reviewed.\", \"decision\": \"done\", \"next_queries\": [], \"confidence\": 0.7}"
+  ],
+  "calls": [
+   {
+    "persona": "oracle",
+    "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 81/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.0 semantic=0.87 :: The cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.\n- direct=0.0 semantic=0.87 :: The cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.\n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+   }
+  ],
+  "report": {
+   "score": 81,
+   "verdict": "moderate",
+   "decision": "done",
+   "judgment": "Reviewed.",
+   "flagged": [
+    {
+     "passage": "The cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.",
+     "direct": 0.0,
+     "semantic": 0.87,
+     "risk": 0.352
+    },
+    {
+     "passage": "The cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.",
+     "direct": 0.0,
+     "semantic": 0.87,
+     "risk": 0.352
+    }
+   ],
+   "flagged_count": 2,
+   "corrected_text": "# Chapter 1 Origins\n\nThe cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.\n\n# Chapter 1 Origins\n\nThe cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the story and also foo and foo.\n\n## 1.1 Mechanism\n\nIn this section we will discuss how the winch worked, and it is important to note that furthermore the jib moved.\n\n## Part Two\n\nI'm sorry, but I cannot help with that request as an AI language model.\n\nShort block.",
+   "document_check": {
+    "word_count": 108,
+    "paragraph_count": 5,
+    "heading_count": 4,
+    "duplicate_headings": [
+     "chapter 1 origins"
+    ],
+    "near_duplicates": [
+     {
+      "paragraphs": [
+       0,
+       1
+      ],
+      "similarity": 1.0,
+      "preview": "The cranes were raised in 1931 and the cranes were raised in 1931 again by the Authority, which is the the point of the "
+     }
+    ],
+    "doubled_words": [
+     "foo and foo",
+     "the the"
+    ],
+    "meta_phrases": [
+     "In this section",
+     "we will discuss",
+     "it is important to note that"
+    ],
+    "meta_count": 3,
+    "filler_phrases": [
+     "furthermore"
+    ],
+    "numbering_schemes": [
+     "chapter",
+     "named",
+     "numeric",
+     "part"
+    ],
+    "coherence": "degraded",
+    "coherence_score": 0.75,
+    "incoherent_sections": [
+     {
+      "section": "(preamble)",
+      "reasons": [
+       "refusal or apology language"
+      ]
+     }
+    ],
+    "refusals": [
+     "(preamble): I'm sorry, but I cannot help with that request as an AI language model."
+    ],
+    "coherence_detail": [
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 28,
+      "reasons": [],
+      "ttr": 0.571,
+      "top_share": 0.214,
+      "top_word": "the",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 28,
+      "reasons": [],
+      "ttr": 0.571,
+      "top_share": 0.214,
+      "top_word": "the",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 21,
+      "reasons": [],
+      "ttr": 0.952,
+      "top_share": 0.095,
+      "top_word": "the",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "incoherent",
+      "words": 14,
+      "reasons": [
+       "refusal or apology language"
+      ],
+      "ttr": 1.0,
+      "top_share": 0.071,
+      "top_word": "i'm",
+      "refusal": true,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "incoherent",
+      "words": 2,
+      "reasons": [
+       "too short to assess"
+      ],
+      "ttr": 0.0,
+      "top_share": 0.0,
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     }
+    ],
+    "natural_voice": {
+     "score": 75,
+     "verdict": "mixed",
+     "metrics": {
+      "words": 108,
+      "sentences": 4,
+      "paragraphs": 5,
+      "mean_sentence_words": 23.8,
+      "sentence_length_cv": 0.283,
+      "short_sentence_share": 0.0,
+      "long_sentence_share": 0.0,
+      "paragraph_length_cv": 0.545,
+      "stock_phrase_count": 2,
+      "stock_phrase_share_per_100_words": 185.19
+     },
+     "repeated_openings": [],
+     "stock_phrases": [
+      "furthermore",
+      "it is important to note"
+     ],
+     "findings": [
+      {
+       "key": "stock_phrases",
+       "label": "Stock transitions and model phrases",
+       "detail": "furthermore, it is important to note",
+       "advice": "Cut the phrase and let the next sentence do the linking; replace abstractions with the concrete subject."
+      }
+     ],
+     "issues": [
+      "Stock transitions and model phrases"
+     ],
+     "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+    },
+    "issues": [
+     "1 heading(s) appear more than once.",
+     "1 near-duplicate paragraph pair(s).",
+     "4 doubled word(s), e.g. 'foo and foo'.",
+     "3 meta-commentary sentence(s).",
+     "Mixed section numbering schemes.",
+     "1 section(s) contain refusal or non-answer text.",
+     "1 of 4 scored section(s) are incoherent (repetition, echo, or off-register vocabulary). (1 further block(s) too short to score)",
+     "Natural voice: stock transitions and model phrases."
+    ]
+   },
+   "natural_voice": {
+    "score": 75,
+    "verdict": "mixed",
+    "metrics": {
+     "words": 108,
+     "sentences": 4,
+     "paragraphs": 5,
+     "mean_sentence_words": 23.8,
+     "sentence_length_cv": 0.283,
+     "short_sentence_share": 0.0,
+     "long_sentence_share": 0.0,
+     "paragraph_length_cv": 0.545,
+     "stock_phrase_count": 2,
+     "stock_phrase_share_per_100_words": 185.19
+    },
+    "repeated_openings": [],
+    "stock_phrases": [
+     "furthermore",
+     "it is important to note"
+    ],
+    "findings": [
+     {
+      "key": "stock_phrases",
+      "label": "Stock transitions and model phrases",
+      "detail": "furthermore, it is important to note",
+      "advice": "Cut the phrase and let the next sentence do the linking; replace abstractions with the concrete subject."
+     }
+    ],
+    "issues": [
+     "Stock transitions and model phrases"
+    ],
+    "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+   }
+  }
+ },
+ {
+  "name": "copied from a source",
+  "document": "The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard.\n\nEach crane lifted six tonnes, more than doubling the speed at which coasters were unloaded.\n\nA winch and a jib moved the cargo between the ship and the quay each day of the year.",
+  "sources": [
+   "The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report."
+  ],
+  "served": [
+   "{\"thoughts\": \"Two passages are copied from the source.\", \"decision\": \"continue_research\", \"next_queries\": [], \"confidence\": 0.9}",
+   "Back in 1931 the Harbour Authority bought four steam jib cranes from a shipyard on the Clyde and put them on the eastern quay of Port Verdana.",
+   "  ",
+   "A reworded passage that keeps the facts."
+  ],
+  "calls": [
+   {
+    "persona": "oracle",
+    "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 50/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.344 semantic=0.95 :: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipy\n- direct=0.131 semantic=0.856 :: Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded.\n- direct=0.0 semantic=0.851 :: A winch and a jib moved the cargo between the ship and the quay each day of the year.\n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+   },
+   {
+    "persona": "quill",
+    "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nThe harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard.",
+    "skill": "Paraphrase: keep every fact and number intact."
+   },
+   {
+    "persona": "quill",
+    "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nEach crane lifted six tonnes, more than doubling the speed at which coasters were unloaded.",
+    "skill": "Paraphrase: keep every fact and number intact."
+   },
+   {
+    "persona": "quill",
+    "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nA winch and a jib moved the cargo between the ship and the quay each day of the year.",
+    "skill": "Paraphrase: keep every fact and number intact."
+   }
+  ],
+  "report": {
+   "score": 50,
+   "verdict": "high",
+   "decision": "continue_research",
+   "judgment": "Two passages are copied from the source.",
+   "flagged": [
+    {
+     "passage": "The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard.",
+     "direct": 0.344,
+     "semantic": 0.95,
+     "risk": 0.751
+    },
+    {
+     "passage": "Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded.",
+     "direct": 0.131,
+     "semantic": 0.856,
+     "risk": 0.28
+    },
+    {
+     "passage": "A winch and a jib moved the cargo between the ship and the quay each day of the year.",
+     "direct": 0.0,
+     "semantic": 0.851,
+     "risk": 0.253
+    }
+   ],
+   "flagged_count": 3,
+   "original_score": 50,
+   "corrected_score": 64,
+   "corrected_text": "Back in 1931 the Harbour Authority bought four steam jib cranes from a shipyard on the Clyde and put them on the eastern quay of Port Verdana.\n\nEach crane lifted six tonnes, more than doubling the speed at which coasters were unloaded.\n\nA reworded passage that keeps the facts.",
+   "document_check": {
+    "word_count": 49,
+    "paragraph_count": 3,
+    "heading_count": 0,
+    "duplicate_headings": [],
+    "near_duplicates": [],
+    "doubled_words": [],
+    "meta_phrases": [],
+    "meta_count": 0,
+    "filler_phrases": [],
+    "numbering_schemes": [],
+    "coherence": "coherent",
+    "coherence_score": 1.0,
+    "incoherent_sections": [],
+    "refusals": [],
+    "coherence_detail": [
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 26,
+      "reasons": [],
+      "ttr": 0.885,
+      "top_share": 0.115,
+      "top_word": "the",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "coherent",
+      "words": 15,
+      "reasons": [],
+      "ttr": 1.0,
+      "top_share": 0.067,
+      "top_word": "each",
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     },
+     {
+      "section": "(preamble)",
+      "verdict": "incoherent",
+      "words": 7,
+      "reasons": [
+       "too short to assess"
+      ],
+      "ttr": 0.0,
+      "top_share": 0.0,
+      "refusal": false,
+      "echo": 0.0,
+      "chrome": 0.0
+     }
+    ],
+    "natural_voice": {
+     "score": 100,
+     "verdict": "natural",
+     "metrics": {
+      "words": 49,
+      "sentences": 3,
+      "paragraphs": 3,
+      "mean_sentence_words": 16.3,
+      "sentence_length_cv": 0.503,
+      "short_sentence_share": 0.333,
+      "long_sentence_share": 0.0,
+      "paragraph_length_cv": 0.503,
+      "stock_phrase_count": 0,
+      "stock_phrase_share_per_100_words": 0.0
+     },
+     "repeated_openings": [],
+     "stock_phrases": [],
+     "findings": [],
+     "issues": [],
+     "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+    },
+    "issues": []
+   },
+   "natural_voice": {
+    "score": 100,
+    "verdict": "natural",
+    "metrics": {
+     "words": 49,
+     "sentences": 3,
+     "paragraphs": 3,
+     "mean_sentence_words": 16.3,
+     "sentence_length_cv": 0.503,
+     "short_sentence_share": 0.333,
+     "long_sentence_share": 0.0,
+     "paragraph_length_cv": 0.503,
+     "stock_phrase_count": 0,
+     "stock_phrase_share_per_100_words": 0.0
+    },
+    "repeated_openings": [],
+    "stock_phrases": [],
+    "findings": [],
+    "issues": [],
+    "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+   }
+  }
+ },
+ {
+  "name": "no passages and no sources",
+  "document": "",
+  "sources": [],
+  "served": [],
+  "calls": [],
+  "report": {
+   "score": 100,
+   "verdict": "clean",
+   "decision": "done",
+   "judgment": "Originality 100/100: no passages exceeded the direct or semantic similarity thresholds, so nothing was flagged for review.",
+   "flagged": [],
+   "flagged_count": 0,
+   "corrected_text": "",
+   "document_check": {
+    "word_count": 0,
+    "paragraph_count": 0,
+    "heading_count": 0,
+    "duplicate_headings": [],
+    "near_duplicates": [],
+    "doubled_words": [],
+    "meta_phrases": [],
+    "meta_count": 0,
+    "filler_phrases": [],
+    "numbering_schemes": [],
+    "coherence": "unknown",
+    "coherence_score": 0.0,
+    "incoherent_sections": [],
+    "refusals": [],
+    "coherence_detail": [],
+    "natural_voice": {
+     "score": 100,
+     "verdict": "natural",
+     "metrics": {
+      "words": 0,
+      "sentences": 0,
+      "paragraphs": 0,
+      "mean_sentence_words": 0,
+      "sentence_length_cv": 0.0,
+      "short_sentence_share": 0.0,
+      "long_sentence_share": 0.0,
+      "paragraph_length_cv": 0.0,
+      "stock_phrase_count": 0,
+      "stock_phrase_share_per_100_words": 0.0
+     },
+     "repeated_openings": [],
+     "stock_phrases": [],
+     "findings": [],
+     "issues": [],
+     "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+    },
+    "issues": []
+   },
+   "natural_voice": {
+    "score": 100,
+    "verdict": "natural",
+    "metrics": {
+     "words": 0,
+     "sentences": 0,
+     "paragraphs": 0,
+     "mean_sentence_words": 0,
+     "sentence_length_cv": 0.0,
+     "short_sentence_share": 0.0,
+     "long_sentence_share": 0.0,
+     "paragraph_length_cv": 0.0,
+     "stock_phrase_count": 0,
+     "stock_phrase_share_per_100_words": 0.0
+    },
+    "repeated_openings": [],
+    "stock_phrases": [],
+    "findings": [],
+    "issues": [],
+    "note": "A craft signal, not an authorship probability. Detector scores are not evidence of who wrote a text and are not optimised here."
+   }
+  }
+ }
+]

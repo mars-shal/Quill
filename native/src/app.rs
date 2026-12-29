@@ -140,7 +140,7 @@ pub struct App {
     pub backgrounds: crate::backgrounds::Backgrounds,
     pub backend: Option<Backend>,
     pub data_dir: Option<std::path::PathBuf>,
-    /// The app itself rather than a test: it starts the sidecar and keeps the writing
+    /// The app itself rather than a test: it records token usage and keeps the writing
     /// profile current in the background.
     pub automatic: bool,
     /// CLIs and local servers found on this machine (`localTools`), for onboarding and
@@ -178,13 +178,9 @@ pub struct App {
     pub scratch: TextEdit,
 }
 
-/// `App::on_close` and `App::on_quit`: the window's place is saved, and the sidecar
-/// this app started is stopped, as the Tauri app stops it on `RunEvent::Exit`.
+/// `App::on_close` and `App::on_quit`: the window's place is saved.
 pub fn exit(app: &mut App, tx: &mut rune::Tx) {
     crate::window_state::save(app, tx);
-    if let Some(backend) = &app.backend {
-        backend.stop_sidecar();
-    }
 }
 
 impl App {
@@ -197,7 +193,7 @@ impl App {
         app
     }
 
-    pub fn open(dir: Result<std::path::PathBuf, String>, seed_demo: bool, sidecar: bool) -> App {
+    pub fn open(dir: Result<std::path::PathBuf, String>, seed_demo: bool, live: bool) -> App {
         let mut app = App {
             now: 0.0,
             connectors: Default::default(),
@@ -247,7 +243,7 @@ impl App {
             next_toast: 0,
             scratch: TextEdit::new(""),
         };
-        match dir.and_then(|dir| Ctx::open(&dir, sidecar)) {
+        match dir.and_then(|dir| Ctx::open(&dir, live)) {
             Ok(ctx) => {
                 if seed_demo && let Err(e) = crate::demo::seed(&ctx) {
                     app.toast(format!("Could not add the sample documents: {e}"), true);
@@ -273,7 +269,7 @@ impl App {
                 app.backend = Some(Backend::start(ctx));
                 crate::backgrounds::load_tiles(&app);
                 crate::backgrounds::sample(&mut app);
-                app.automatic = sidecar;
+                app.automatic = live;
                 crate::profile::automatic(&mut app);
                 if app.onboarding.open {
                     crate::settings::open_quietly(&mut app);

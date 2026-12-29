@@ -1,0 +1,77 @@
+{
+ "routing": {
+  "task": "WRITE",
+  "confidence": 0.9,
+  "links": []
+ },
+ "sage": {
+  "concept": "the harbour cranes of Port Verdana",
+  "confidence": 0.9
+ },
+ "entity": {
+  "entity": "Port Verdana",
+  "ambiguous": false
+ },
+ "plan": {
+  "strategies": [
+   {
+    "level": 1,
+    "query": "Port Verdana harbour cranes history",
+    "goal": "history",
+    "sub_queries": [
+     {
+      "level": 2,
+      "query": "Port Verdana crane mechanism",
+      "goal": "mechanism"
+     }
+    ]
+   },
+   {
+    "level": 1,
+    "query": "Port Verdana harbour authority cranes decline",
+    "goal": "decline",
+    "sub_queries": []
+   }
+  ]
+ },
+ "scout": {
+  "status": "done",
+  "summary": "The Port Verdana cranes are well covered."
+ },
+ "oracle": {
+  "thoughts": "The draft covers the cranes.",
+  "decision": "done",
+  "next_queries": [],
+  "confidence": 0.8
+ },
+ "critique": {
+  "thoughts": "The draft is accurate and well sourced.",
+  "decision": "done",
+  "next_queries": [
+   "verify the 1931 date"
+  ],
+  "confidence": 0.7
+ },
+ "warden": {
+  "status": "clean",
+  "issues": []
+ },
+ "planner": {
+  "sections": [
+   {
+    "title": "Origins of the cranes",
+    "claim": "The harbour cranes of Port Verdana were raised on the eastern quay in 1931."
+   },
+   {
+    "title": "How the cranes worked",
+    "claim": "A luffing jib driven by a steam winch lifted cargo for the Harbour Authority."
+   }
+  ]
+ },
+ "writer": [
+  "The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter.",
+  "Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+ ],
+ "explain": "The cranes went up in 1931.",
+ "fallback": "Understood."
+}

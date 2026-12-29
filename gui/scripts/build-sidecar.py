@@ -132,6 +132,17 @@ def materialise_embedding_cache(cache: Path) -> Path:
     return EMBEDDING_BUNDLE
 
 
+def output_dir() -> Path:
+    """Where the binary goes: the Tauri app's `binaries` folder, or `--out DIR`
+    for the native app's bundle (`native/scripts/build-tools.sh`)."""
+    if "--out" in sys.argv:
+        index = sys.argv.index("--out")
+        if index + 1 >= len(sys.argv):
+            raise SystemExit("--out needs a directory")
+        return Path(sys.argv[index + 1]).resolve()
+    return BINARIES
+
+
 def main() -> int:
     uv = shutil.which("uv") or str(Path.home() / ".local" / "bin" / "uv")
     if not Path(uv).is_file() and shutil.which(uv) is None:
@@ -140,7 +151,8 @@ def main() -> int:
     target = target_triple()
     embedding_cache = prepare_embedding_cache()
     embedding_bundle = materialise_embedding_cache(embedding_cache)
-    BINARIES.mkdir(parents=True, exist_ok=True)
+    out = output_dir()
+    out.mkdir(parents=True, exist_ok=True)
     DIST.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
 
@@ -258,7 +270,7 @@ def main() -> int:
     source = DIST / f"quill-sidecar{suffix}"
     if not source.is_file():
         raise SystemExit(f"PyInstaller did not produce {source}")
-    destination = BINARIES / f"quill-sidecar-{target}{suffix}"
+    destination = out / f"quill-sidecar-{target}{suffix}"
     shutil.copy2(source, destination)
     destination.chmod(destination.stat().st_mode | 0o111)
     size = destination.stat().st_size

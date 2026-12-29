@@ -1,0 +1,953 @@
+{
+ "base": "http://mock.test",
+ "ids": {
+  "/pages/origins": "src_6566d32f863d34f9",
+  "/pages/mechanism": "src_09a80941bcb283f9",
+  "/pages/decline": "src_3cd17c8c5310ebe1"
+ },
+ "turns": [
+  {
+   "name": "write",
+   "task": "WRITE",
+   "question": "Write about the harbour cranes of Port Verdana.",
+   "draft": "",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "# Origins of the cranes\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter.\n\n# How the cranes worked\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.",
+    "task": "WRITE",
+    "sources": [
+     {
+      "title": "Port Verdana harbour cranes origins",
+      "url": "http://mock.test/pages/origins"
+     },
+     {
+      "title": "How the Port Verdana harbour cranes work",
+      "url": "http://mock.test/pages/mechanism"
+     },
+     {
+      "title": "Decline of the Port Verdana harbour cranes",
+      "url": "http://mock.test/pages/decline"
+     }
+    ],
+    "wrote_document": true
+   },
+   "calls": [
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nWrite about the harbour cranes of Port Verdana.\n\nPROMPT 2:\nWrite about the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "the harbour cranes of Port Verdana\n\nThe subject is: Port Verdana\n\nOriginal request:\nWrite about the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    },
+    {
+     "system": "You are a planning agent responsible for breakin",
+     "prompt": "\n        Produce a structured plan for an academic document on the research topic below.\n\n        Every section must advance a DIFFERENT, SPECIFIC claim. A section title is\n        not enough: give each section a distinct claim or question that cannot be\n        answered by restating another section. Prefer narrow, concrete claims with\n        names, dates, mechanisms or numbers over broad themes.\n\n        Bad (all near-synonyms, nothing to say):\n          - Phase 1: Relevance\n          - Exploring the Historic Context\n          - The Impact of Rome's Decline\n\n        Good (each answers a different question):\n          - What physically destroyed the structure: earthquakes, stone-robbing, or neglect?\n          - How was the 18th-20th century restoration funded, and by which authorities?\n          - What evidence exists for the site's use after antiquity?\n\n        Also:\n        - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.\n        - Order sections so each depends on the previous one.\n        - Do not plan a section that only repeats the introduction or conclusion.\n        - If the writing requirements below name top-level headings, each of\n          them MUST be a section of its own, in that order, with the detail\n          carried by its chapters. Never fold two of them into one section, and\n          never rename them.\n\n        Return JSON only, in exactly this shape:\n        {\n            \"sections\": [\n                {\n                    \"title\": \"Section title\",\n                    \"claim\": \"The one specific, non-overlapping claim or question this section establishes.\",\n                    \"chapters\": [\n                        {\"title\": \"Chapter title\", \"claim\": \"Distinct claim for this chapter.\"}\n                    ]\n                }\n            ]\n        }\n        \n\nResearch topic: the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Origins of the cranes\nTHIS SECTION MUST ESTABLISH: The harbour cranes of Port Verdana were raised on the eastern quay in 1931.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nResearch and context to draw on:\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: How the cranes worked\nTHIS SECTION MUST ESTABLISH: A luffing jib driven by a steam winch lifted cargo for the Harbour Authority.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Origins of the cranes — The harbour cranes of Port Verdana were raised on the eastern quay in 1931. — The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters\n\nResearch and context to draw on:\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "You are a line editor. Rewrite each numbered paragraph so it reads\nlike a careful human academic wrote it, not a model.\n\nKeep every fact, number, citation and claim. Add nothing. Do not summarise and\ndo not merge paragraphs.\n\nRules for every paragraph:\n- Vary sentence length between 6 and 18 words, and include at least one short\n  sentence of 4-7 words.\n- Never open a sentence with \"This\", \"These\", \"It is\", \"There is\" or \"We\".\n- Use one contraction where it sounds natural (\"doesn't\", \"isn't\", \"can't\").\n- No stock transitions: Furthermore, Moreover, Additionally, Therefore, Thus.\n- No three-item lists joined by commas.\n- Lead with a concrete subject and an active verb.\n- Keep the meaning and roughly the same length.\n\nReturn only the rewritten paragraphs, each prefixed with the same marker and\nnothing else:\n\n[[1]] rewritten paragraph\n[[2]] rewritten paragraph\n\n[[1]] Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.\n\n[[2]] The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 31/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.01 semantic=0.951 :: The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Cly\n- direct=0.016 semantic=0.936 :: Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small \n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+    }
+   ],
+   "searched": [
+    "Port Verdana the harbour cranes of Port Verdana",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "the harbour cranes of Port Verdana criticism limitations debate",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "done",
+     "sources": 3,
+     "quality": 0.633,
+     "words": 187,
+     "sections": 2,
+     "placeholders": 0
+    }
+   ]
+  },
+  {
+   "name": "write from a draft",
+   "task": "WRITE",
+   "question": "Write about the harbour cranes of Port Verdana.",
+   "draft": "## Origins\n\nThe harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority.\n\n## Mechanism\n\nA steam winch drove a luffing jib on each of the cranes at Port Verdana.",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "# Origins\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter.\n\n# Mechanism\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.",
+    "task": "WRITE",
+    "sources": [
+     {
+      "title": "Port Verdana harbour cranes origins",
+      "url": "http://mock.test/pages/origins"
+     },
+     {
+      "title": "How the Port Verdana harbour cranes work",
+      "url": "http://mock.test/pages/mechanism"
+     },
+     {
+      "title": "Decline of the Port Verdana harbour cranes",
+      "url": "http://mock.test/pages/decline"
+     }
+    ],
+    "wrote_document": true
+   },
+   "calls": [
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nWrite about the harbour cranes of Port Verdana.\n\nPROMPT 2:\nWrite about the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nOrigins\n\nPROMPT 2:\nThe harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority."
+    },
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nMechanism\n\nPROMPT 2:\nA steam winch drove a luffing jib on each of the cranes at Port Verdana."
+    },
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "the harbour cranes of Port Verdana\n\nThe subject is: Port Verdana\n\nOriginal request:\nWrite about the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    },
+    {
+     "system": "You are a planning agent responsible for breakin",
+     "prompt": "\n        Produce a structured plan for an academic document on the research topic below.\n\n        Every section must advance a DIFFERENT, SPECIFIC claim. A section title is\n        not enough: give each section a distinct claim or question that cannot be\n        answered by restating another section. Prefer narrow, concrete claims with\n        names, dates, mechanisms or numbers over broad themes.\n\n        Bad (all near-synonyms, nothing to say):\n          - Phase 1: Relevance\n          - Exploring the Historic Context\n          - The Impact of Rome's Decline\n\n        Good (each answers a different question):\n          - What physically destroyed the structure: earthquakes, stone-robbing, or neglect?\n          - How was the 18th-20th century restoration funded, and by which authorities?\n          - What evidence exists for the site's use after antiquity?\n\n        Also:\n        - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.\n        - Order sections so each depends on the previous one.\n        - Do not plan a section that only repeats the introduction or conclusion.\n        - If the writing requirements below name top-level headings, each of\n          them MUST be a section of its own, in that order, with the detail\n          carried by its chapters. Never fold two of them into one section, and\n          never rename them.\n\n        Return JSON only, in exactly this shape:\n        {\n            \"sections\": [\n                {\n                    \"title\": \"Section title\",\n                    \"claim\": \"The one specific, non-overlapping claim or question this section establishes.\",\n                    \"chapters\": [\n                        {\"title\": \"Chapter title\", \"claim\": \"Distinct claim for this chapter.\"}\n                    ]\n                }\n            ]\n        }\n        \n\nResearch topic: the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Origins\nTHIS SECTION MUST ESTABLISH: The harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nResearch and context to draw on:\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Mechanism\nTHIS SECTION MUST ESTABLISH: A steam winch drove a luffing jib on each of the cranes at Port Verdana.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Origins — The harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority. — The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters\n\nResearch and context to draw on:\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "You are a line editor. Rewrite each numbered paragraph so it reads\nlike a careful human academic wrote it, not a model.\n\nKeep every fact, number, citation and claim. Add nothing. Do not summarise and\ndo not merge paragraphs.\n\nRules for every paragraph:\n- Vary sentence length between 6 and 18 words, and include at least one short\n  sentence of 4-7 words.\n- Never open a sentence with \"This\", \"These\", \"It is\", \"There is\" or \"We\".\n- Use one contraction where it sounds natural (\"doesn't\", \"isn't\", \"can't\").\n- No stock transitions: Furthermore, Moreover, Additionally, Therefore, Thus.\n- No three-item lists joined by commas.\n- Lead with a concrete subject and an active verb.\n- Keep the meaning and roughly the same length.\n\nReturn only the rewritten paragraphs, each prefixed with the same marker and\nnothing else:\n\n[[1]] rewritten paragraph\n[[2]] rewritten paragraph\n\n[[1]] Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.\n\n[[2]] The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 30/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.01 semantic=0.951 :: The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Cly\n- direct=0.016 semantic=0.936 :: Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small \n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+    }
+   ],
+   "searched": [
+    "Port Verdana the harbour cranes of Port Verdana",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "the harbour cranes of Port Verdana criticism limitations debate",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "done",
+     "sources": 3,
+     "quality": 0.633,
+     "words": 181,
+     "sections": 2,
+     "placeholders": 0
+    }
+   ]
+  },
+  {
+   "name": "write with no sources",
+   "task": "WRITE",
+   "question": "Write about the harbour cranes of Port Verdana.",
+   "draft": "",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": false,
+   "reply": {
+    "reply": "I couldn't find usable sources for that subject. A few choices will change the result.",
+    "task": "WRITE",
+    "sources": [],
+    "questions": [
+     {
+      "header": "Subject",
+      "question": "I couldn't find usable sources for “the harbour cranes of Port Verdana”. Which subject should I research instead?",
+      "multiSelect": false,
+      "options": [
+       {
+        "label": "Keep the original subject",
+        "description": "Search again under the same name."
+       },
+       {
+        "label": "I'll type the real subject",
+        "description": "Use the box below to name a real subject or an analogue."
+       }
+      ]
+     }
+    ],
+    "needs_input": {
+     "reason": "no_evidence",
+     "topic": "the harbour cranes of Port Verdana",
+     "evidence": {
+      "corpus_chars": 0,
+      "relevant_pages": 0,
+      "quality": 0.0,
+      "page_titles": [],
+      "pdf_sources": 0,
+      "source_count": 0,
+      "passage_count": 0
+     },
+     "questions": [
+      {
+       "header": "Subject",
+       "question": "I couldn't find usable sources for “the harbour cranes of Port Verdana”. Which subject should I research instead?",
+       "multiSelect": false,
+       "options": [
+        {
+         "label": "Keep the original subject",
+         "description": "Search again under the same name."
+        },
+        {
+         "label": "I'll type the real subject",
+         "description": "Use the box below to name a real subject or an analogue."
+        }
+       ]
+      }
+     ]
+    },
+    "wrote_document": false
+   },
+   "calls": [
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nWrite about the harbour cranes of Port Verdana.\n\nPROMPT 2:\nWrite about the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "the harbour cranes of Port Verdana\n\nThe subject is: the harbour cranes of Port Verdana\n\nOriginal request:\nWrite about the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH PROVIDED:\n"
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH GATHERED SO FAR (0 pages):\n\n\nDecide whether research is complete or what to search next."
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH GATHERED SO FAR (0 pages):\n\n\nDecide whether research is complete or what to search next.\n\nThe research gathered so far is off-topic or too thin. Propose different search phrasings, using the subject's own terminology rather than words from the original request."
+    },
+    {
+     "system": "You are a planning agent responsible for breakin",
+     "prompt": "\n        Produce a structured plan for an academic document on the research topic below.\n\n        Every section must advance a DIFFERENT, SPECIFIC claim. A section title is\n        not enough: give each section a distinct claim or question that cannot be\n        answered by restating another section. Prefer narrow, concrete claims with\n        names, dates, mechanisms or numbers over broad themes.\n\n        Bad (all near-synonyms, nothing to say):\n          - Phase 1: Relevance\n          - Exploring the Historic Context\n          - The Impact of Rome's Decline\n\n        Good (each answers a different question):\n          - What physically destroyed the structure: earthquakes, stone-robbing, or neglect?\n          - How was the 18th-20th century restoration funded, and by which authorities?\n          - What evidence exists for the site's use after antiquity?\n\n        Also:\n        - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.\n        - Order sections so each depends on the previous one.\n        - Do not plan a section that only repeats the introduction or conclusion.\n        - If the writing requirements below name top-level headings, each of\n          them MUST be a section of its own, in that order, with the detail\n          carried by its chapters. Never fold two of them into one section, and\n          never rename them.\n\n        Return JSON only, in exactly this shape:\n        {\n            \"sections\": [\n                {\n                    \"title\": \"Section title\",\n                    \"claim\": \"The one specific, non-overlapping claim or question this section establishes.\",\n                    \"chapters\": [\n                        {\"title\": \"Chapter title\", \"claim\": \"Distinct claim for this chapter.\"}\n                    ]\n                }\n            ]\n        }\n        \n\nResearch topic: the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "The topic \"the harbour cranes of Port Verdana\" returned no usable web sources. It may be fictional, misspelled, or too new.\nName three real, widely documented subjects a reader might have meant. One per line as: Name - one short reason. No numbering, no other text."
+    }
+   ],
+   "searched": [
+    "Port Verdana the harbour cranes of Port Verdana",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "the harbour cranes of Port Verdana history background context",
+    "the harbour cranes of Port Verdana process mechanism method",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "the harbour cranes of Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "the harbour cranes of Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "the harbour cranes of Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "the harbour cranes of Port Verdana assessment filetype:pdf",
+    "the harbour cranes of Port Verdana history background context",
+    "the harbour cranes of Port Verdana process mechanism method",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "the harbour cranes of Port Verdana history background context",
+    "the harbour cranes of Port Verdana process mechanism method",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "the harbour cranes of Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "the harbour cranes of Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "the harbour cranes of Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "the harbour cranes of Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "blocked",
+     "sources": 0,
+     "quality": 0.0,
+     "words": 0,
+     "sections": 0,
+     "placeholders": 0
+    }
+   ]
+  },
+  {
+   "name": "critique",
+   "task": "CRITIQUE",
+   "question": "Critique my piece on the harbour cranes of Port Verdana.",
+   "draft": "",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "thoughts='The draft is accurate and well sourced.' decision='done' next_queries=['verify the 1931 date'] confidence=0.7",
+    "task": "CRITIQUE",
+    "sources": []
+   },
+   "calls": [
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nCritique my piece on the harbour cranes of Port Verdana.\n\nPROMPT 2:\nCritique my piece on the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "the harbour cranes of Port Verdana\n\nThe subject is: Port Verdana\n\nOriginal request:\nCritique my piece on the harbour cranes of Port Verdana."
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    },
+    {
+     "system": "You are a planning agent responsible for breakin",
+     "prompt": "\n        Produce a structured plan for an academic document on the research topic below.\n\n        Every section must advance a DIFFERENT, SPECIFIC claim. A section title is\n        not enough: give each section a distinct claim or question that cannot be\n        answered by restating another section. Prefer narrow, concrete claims with\n        names, dates, mechanisms or numbers over broad themes.\n\n        Bad (all near-synonyms, nothing to say):\n          - Phase 1: Relevance\n          - Exploring the Historic Context\n          - The Impact of Rome's Decline\n\n        Good (each answers a different question):\n          - What physically destroyed the structure: earthquakes, stone-robbing, or neglect?\n          - How was the 18th-20th century restoration funded, and by which authorities?\n          - What evidence exists for the site's use after antiquity?\n\n        Also:\n        - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.\n        - Order sections so each depends on the previous one.\n        - Do not plan a section that only repeats the introduction or conclusion.\n        - If the writing requirements below name top-level headings, each of\n          them MUST be a section of its own, in that order, with the detail\n          carried by its chapters. Never fold two of them into one section, and\n          never rename them.\n\n        Return JSON only, in exactly this shape:\n        {\n            \"sections\": [\n                {\n                    \"title\": \"Section title\",\n                    \"claim\": \"The one specific, non-overlapping claim or question this section establishes.\",\n                    \"chapters\": [\n                        {\"title\": \"Chapter title\", \"claim\": \"Distinct claim for this chapter.\"}\n                    ]\n                }\n            ]\n        }\n        \n\nResearch topic: the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Origins of the cranes\nTHIS SECTION MUST ESTABLISH: The harbour cranes of Port Verdana were raised on the eastern quay in 1931.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nResearch and context to draw on:\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: How the cranes worked\nTHIS SECTION MUST ESTABLISH: A luffing jib driven by a steam winch lifted cargo for the Harbour Authority.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Origins of the cranes — The harbour cranes of Port Verdana were raised on the eastern quay in 1931. — The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters\n\nResearch and context to draw on:\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "You are a line editor. Rewrite each numbered paragraph so it reads\nlike a careful human academic wrote it, not a model.\n\nKeep every fact, number, citation and claim. Add nothing. Do not summarise and\ndo not merge paragraphs.\n\nRules for every paragraph:\n- Vary sentence length between 6 and 18 words, and include at least one short\n  sentence of 4-7 words.\n- Never open a sentence with \"This\", \"These\", \"It is\", \"There is\" or \"We\".\n- Use one contraction where it sounds natural (\"doesn't\", \"isn't\", \"can't\").\n- No stock transitions: Furthermore, Moreover, Additionally, Therefore, Thus.\n- No three-item lists joined by commas.\n- Lead with a concrete subject and an active verb.\n- Keep the meaning and roughly the same length.\n\nReturn only the rewritten paragraphs, each prefixed with the same marker and\nnothing else:\n\n[[1]] rewritten paragraph\n[[2]] rewritten paragraph\n\n[[1]] Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.\n\n[[2]] The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 31/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.01 semantic=0.951 :: The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Cly\n- direct=0.016 semantic=0.936 :: Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small \n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+    },
+    {
+     "system": "You are a fact-checking and plagiarism agent.\n\n ",
+     "prompt": "RESEARCH:\n[Port Verdana harbour cranes origins] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\nThe harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[How the Port Verdana harbour cranes work] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\nA Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[Decline of the Port Verdana harbour cranes] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough\nContainer ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour.\n\nDOCUMENT:\n# Origins of the cranes\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter.\n\n# How the cranes worked\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "Critique this document critically against its concept.\n\nCONCEPT:\nthe harbour cranes of Port Verdana\n\nDOCUMENT:\n# Origins of the cranes\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter.\n\n# How the cranes worked\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+    }
+   ],
+   "searched": [
+    "Port Verdana the harbour cranes of Port Verdana",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "the harbour cranes of Port Verdana criticism limitations debate",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "done",
+     "sources": 3,
+     "quality": 0.633,
+     "words": 187,
+     "sections": 2,
+     "placeholders": 0
+    }
+   ]
+  },
+  {
+   "name": "research",
+   "task": "RESEARCH",
+   "question": "What do we know about the harbour cranes of Port Verdana?",
+   "draft": "",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "The Port Verdana cranes are well covered.",
+    "task": "RESEARCH",
+    "sources": [
+     {
+      "title": "Port Verdana harbour cranes origins",
+      "url": "http://mock.test/pages/origins"
+     },
+     {
+      "title": "How the Port Verdana harbour cranes work",
+      "url": "http://mock.test/pages/mechanism"
+     },
+     {
+      "title": "Decline of the Port Verdana harbour cranes",
+      "url": "http://mock.test/pages/decline"
+     }
+    ]
+   },
+   "calls": [
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "What do we know about the harbour cranes of Port Verdana?"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "What do we know about the harbour cranes of Port Verdana?\n\nThe subject is: Port Verdana\n\nOriginal request:\nWhat do we know about the harbour cranes of Port Verdana?"
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nWhat do we know about the harbour cranes of Port Verdana?\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    }
+   ],
+   "searched": [
+    "Port Verdana What do we know about the harbour cranes of Port Verdana?",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "What do we know about the harbour cranes of Port Verdana? evidence data studies analysis",
+    "What do we know about the harbour cranes of Port Verdana? criticism limitations debate",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": []
+  },
+  {
+   "name": "research deep",
+   "task": "RESEARCH",
+   "question": "What do we know about the harbour cranes of Port Verdana?",
+   "draft": "",
+   "variant": "deep",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "The Port Verdana cranes are well covered.",
+    "task": "RESEARCH",
+    "sources": [
+     {
+      "title": "Port Verdana harbour cranes origins",
+      "url": "http://mock.test/pages/origins"
+     },
+     {
+      "title": "How the Port Verdana harbour cranes work",
+      "url": "http://mock.test/pages/mechanism"
+     },
+     {
+      "title": "Decline of the Port Verdana harbour cranes",
+      "url": "http://mock.test/pages/decline"
+     }
+    ]
+   },
+   "calls": [
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "What do we know about the harbour cranes of Port Verdana?\n\nEFFORT: deep. Think the problem through before answering, check the draft for specifics, and write the fuller version where it adds evidence."
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "What do we know about the harbour cranes of Port Verdana?\n\nEFFORT: deep. Think the problem through before answering, check the draft for specifics, and write the fuller version where it adds evidence.\n\nThe subject is: Port Verdana\n\nOriginal request:\nWhat do we know about the harbour cranes of Port Verdana?\n\nEFFORT: deep. Think the problem through before answering, check the draft for specifics, and write the fuller version where it adds evidence."
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nWhat do we know about the harbour cranes of Port Verdana?\n\nEFFORT: deep. Think the problem through before answering, check the draft for specifics, and write the fuller version where it adds evidence.\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    }
+   ],
+   "searched": [
+    "Port Verdana What do we know about the harbour cranes of Port Verdana?\n\nEFFORT: deep. Think the problem through before answering, check the draft for specifics, and write the fuller version where it adds evidence.",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "What do we know about the harbour cranes of Port Verdana?\n\nEFFORT: deep. Think the problem through before answering, check the draft for specifics, and write the fuller version where it adds evidence.",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": []
+  },
+  {
+   "name": "explain with no draft",
+   "task": "EXPLAIN",
+   "question": "Why were the harbour cranes of Port Verdana built?",
+   "draft": "",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "The cranes went up in 1931.",
+    "task": "EXPLAIN",
+    "sources": [
+     {
+      "title": "Port Verdana harbour cranes origins",
+      "url": "http://mock.test/pages/origins"
+     },
+     {
+      "title": "How the Port Verdana harbour cranes work",
+      "url": "http://mock.test/pages/mechanism"
+     },
+     {
+      "title": "Decline of the Port Verdana harbour cranes",
+      "url": "http://mock.test/pages/decline"
+     }
+    ]
+   },
+   "calls": [
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "Why were the harbour cranes of Port Verdana built?"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "Why were the harbour cranes of Port Verdana built?\n\nThe subject is: Port Verdana\n\nOriginal request:\nWhy were the harbour cranes of Port Verdana built?"
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nWhy were the harbour cranes of Port Verdana built?\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    },
+    {
+     "system": "You give concise, well-grounded explanations.",
+     "prompt": "QUESTION: Why were the harbour cranes of Port Verdana built?\n\nExplain using only the research below.\n\nRESEARCH:\n[Port Verdana harbour cranes origins] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\nThe harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[How the Port Verdana harbour cranes work] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\nA Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[Decline of the Port Verdana harbour cranes] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough\nContainer ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    }
+   ],
+   "searched": [
+    "Port Verdana Why were the harbour cranes of Port Verdana built?",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "Why were the harbour cranes of Port Verdana built? evidence data studies analysis",
+    "Why were the harbour cranes of Port Verdana built? criticism limitations debate",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": []
+  },
+  {
+   "name": "template rewrite",
+   "task": "REWRITE",
+   "question": "Use this format for the notes.\n\nAttached file: template.md\n# Meeting notes\n## Attendees\n## Decisions\n## Actions\n--- end of template.md ---",
+   "draft": "The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. ",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "reply": {
+    "reply": "# Meeting notes\n\nThe Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter.\n\n## Attendees\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.\n\n## Decisions\n\n## Actions",
+    "task": "REWRITE",
+    "sources": [],
+    "wrote_document": true
+   },
+   "calls": [
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Meeting notes\nTHIS SECTION MUST ESTABLISH: Establish what the research shows about Meeting notes.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\n\nDOCUMENT FORMAT — USE THE SUPPLIED TEMPLATE OUTLINE:\n- Follow the template's headings in the exact order, nesting and numbering supplied in the plan.\n- Keep every template heading and do not invent a different outline or document type.\n- Rewrite the existing draft into the template's structure: carry its subject, facts, names, numbers and claims into the matching sections. Do not introduce new facts or citations.\n- Where a template heading is front matter or administrative (for example Certification, Dedication, Acknowledgements or Abstract), keep the heading and write concise content appropriate to it from the draft; do not drop the heading.\n- Output each section as prose under its own heading; do not add extra top-level headings outside the template.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nResearch and context to draw on:\nChat draft\n\nUse this format for the notes.\n\nRESEARCH:\nThe Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Attendees\nTHIS SECTION MUST ESTABLISH: Establish what the research shows about Attendees.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\n\nDOCUMENT FORMAT — USE THE SUPPLIED TEMPLATE OUTLINE:\n- Follow the template's headings in the exact order, nesting and numbering supplied in the plan.\n- Keep every template heading and do not invent a different outline or document type.\n- Rewrite the existing draft into the template's structure: carry its subject, facts, names, numbers and claims into the matching sections. Do not introduce new facts or citations.\n- Where a template heading is front matter or administrative (for example Certification, Dedication, Acknowledgements or Abstract), keep the heading and write concise content appropriate to it from the draft; do not drop the heading.\n- Output each section as prose under its own heading; do not add extra top-level headings outside the template.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Meeting notes — Establish what the research shows about Meeting notes. — The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf.\n\nResearch and context to draw on:\nChat draft\n\nUse this format for the notes.\n\nRESEARCH:\nThe Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Decisions\nTHIS SECTION MUST ESTABLISH: Establish what the research shows about Decisions.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\n\nDOCUMENT FORMAT — USE THE SUPPLIED TEMPLATE OUTLINE:\n- Follow the template's headings in the exact order, nesting and numbering supplied in the plan.\n- Keep every template heading and do not invent a different outline or document type.\n- Rewrite the existing draft into the template's structure: carry its subject, facts, names, numbers and claims into the matching sections. Do not introduce new facts or citations.\n- Where a template heading is front matter or administrative (for example Certification, Dedication, Acknowledgements or Abstract), keep the heading and write concise content appropriate to it from the draft; do not drop the heading.\n- Output each section as prose under its own heading; do not add extra top-level headings outside the template.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Meeting notes — Establish what the research shows about Meeting notes. — The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf.\n  - Attendees — Establish what the research shows about Attendees. — Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on\n\nResearch and context to draw on:\nChat draft\n\nUse this format for the notes.\n\nRESEARCH:\nThe Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Actions\nTHIS SECTION MUST ESTABLISH: Establish what the research shows about Actions.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\n\nDOCUMENT FORMAT — USE THE SUPPLIED TEMPLATE OUTLINE:\n- Follow the template's headings in the exact order, nesting and numbering supplied in the plan.\n- Keep every template heading and do not invent a different outline or document type.\n- Rewrite the existing draft into the template's structure: carry its subject, facts, names, numbers and claims into the matching sections. Do not introduce new facts or citations.\n- Where a template heading is front matter or administrative (for example Certification, Dedication, Acknowledgements or Abstract), keep the heading and write concise content appropriate to it from the draft; do not drop the heading.\n- Output each section as prose under its own heading; do not add extra top-level headings outside the template.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Meeting notes — Establish what the research shows about Meeting notes. — The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf.\n  - Attendees — Establish what the research shows about Attendees. — Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on\n  - Decisions — Establish what the research shows about Decisions. — The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf.\n\nResearch and context to draw on:\nChat draft\n\nUse this format for the notes.\n\nRESEARCH:\nThe Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay. The Port Verdana crane meeting was held on the eastern quay."
+    }
+   ],
+   "searched": [],
+   "ledger": []
+  },
+  {
+   "name": "rewrite",
+   "task": "REWRITE",
+   "question": "Rework the harbour cranes piece for schoolchildren.",
+   "draft": "## Origins\n\nThe harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority.\n\n## Mechanism\n\nA steam winch drove a luffing jib on each of the cranes at Port Verdana.",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "error": "UnboundLocalError: cannot access local variable 'humanize' where it is not associated with a value",
+   "error_text": "cannot access local variable 'humanize' where it is not associated with a value",
+   "calls": [
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nRework the harbour cranes piece for schoolchildren.\n\nPROMPT 2:\nRework the harbour cranes piece for schoolchildren."
+    },
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nOrigins\n\nPROMPT 2:\nThe harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority."
+    },
+    {
+     "system": "You are a concept-understanding agent.\n\n        ",
+     "prompt": "PROMPT 1:\nMechanism\n\nPROMPT 2:\nA steam winch drove a luffing jib on each of the cranes at Port Verdana."
+    },
+    {
+     "system": "You are an entity resolver. Name the one entity ",
+     "prompt": "the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a research planner. Build a nested searc",
+     "prompt": "the harbour cranes of Port Verdana\n\nThe subject is: Port Verdana\n\nOriginal request:\nRework the harbour cranes piece for schoolchildren."
+    },
+    {
+     "system": "You are a research agent.\n\n        You are given",
+     "prompt": "CONCEPT:\nthe harbour cranes of Port Verdana\n\nRESEARCH PROVIDED:\n- [1] Port Verdana harbour cranes origins: The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered\n- [1] How the Port Verdana harbour cranes work: A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach ov\n- [1] Decline of the Port Verdana harbour cranes: Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough"
+    },
+    {
+     "system": "You are a planning agent responsible for breakin",
+     "prompt": "\n        Produce a structured plan for an academic document on the research topic below.\n\n        Every section must advance a DIFFERENT, SPECIFIC claim. A section title is\n        not enough: give each section a distinct claim or question that cannot be\n        answered by restating another section. Prefer narrow, concrete claims with\n        names, dates, mechanisms or numbers over broad themes.\n\n        Bad (all near-synonyms, nothing to say):\n          - Phase 1: Relevance\n          - Exploring the Historic Context\n          - The Impact of Rome's Decline\n\n        Good (each answers a different question):\n          - What physically destroyed the structure: earthquakes, stone-robbing, or neglect?\n          - How was the 18th-20th century restoration funded, and by which authorities?\n          - What evidence exists for the site's use after antiquity?\n\n        Also:\n        - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.\n        - Order sections so each depends on the previous one.\n        - Do not plan a section that only repeats the introduction or conclusion.\n        - If the writing requirements below name top-level headings, each of\n          them MUST be a section of its own, in that order, with the detail\n          carried by its chapters. Never fold two of them into one section, and\n          never rename them.\n\n        Return JSON only, in exactly this shape:\n        {\n            \"sections\": [\n                {\n                    \"title\": \"Section title\",\n                    \"claim\": \"The one specific, non-overlapping claim or question this section establishes.\",\n                    \"chapters\": [\n                        {\"title\": \"Chapter title\", \"claim\": \"Distinct claim for this chapter.\"}\n                    ]\n                }\n            ]\n        }\n        \n\nResearch topic: the harbour cranes of Port Verdana"
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Origins\nTHIS SECTION MUST ESTABLISH: The harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nResearch and context to draw on:\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Mechanism\nTHIS SECTION MUST ESTABLISH: A steam winch drove a luffing jib on each of the cranes at Port Verdana.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Origins — The harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority. — The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters\n\nResearch and context to draw on:\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "You are a line editor. Rewrite each numbered paragraph so it reads\nlike a careful human academic wrote it, not a model.\n\nKeep every fact, number, citation and claim. Add nothing. Do not summarise and\ndo not merge paragraphs.\n\nRules for every paragraph:\n- Vary sentence length between 6 and 18 words, and include at least one short\n  sentence of 4-7 words.\n- Never open a sentence with \"This\", \"These\", \"It is\", \"There is\" or \"We\".\n- Use one contraction where it sounds natural (\"doesn't\", \"isn't\", \"can't\").\n- No stock transitions: Furthermore, Moreover, Additionally, Therefore, Thus.\n- No three-item lists joined by commas.\n- Lead with a concrete subject and an active verb.\n- Keep the meaning and roughly the same length.\n\nReturn only the rewritten paragraphs, each prefixed with the same marker and\nnothing else:\n\n[[1]] rewritten paragraph\n[[2]] rewritten paragraph\n\n[[1]] Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work.\n\n[[2]] The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a reasoning agent (Oracle) that reflects",
+     "prompt": "TASK: You are reviewing a generated document for plagiarism and originality. This is an informational review only.\nOriginality score: 30/100 (100 = fully original).\nFlagged passages (direct = verbatim n-gram overlap, semantic = embedding similarity to a source):\n- direct=0.01 semantic=0.951 :: The first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Cly\n- direct=0.016 semantic=0.936 :: Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small \n\nINSTRUCTIONS:\n1. Judge ONLY this document. Do not ask the reader anything, do not suggest talking to the user, and do not discuss unrelated next steps.\n2. State which flagged passages are genuine reuse of a source versus incidental phrase overlap.\n3. Give one concrete corrective action if score < 85, else say the draft is original enough.\n4. Always set decision to 'done'. Set 'ask_user' or 'continue_research' only if work is genuinely blocked.\nAnswer in 2-4 sentences."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nThe first Port Verdana harbour cranes went up along the eastern quay in 1931. The Harbour Authority had ordered four steam jib cranes from a shipyard on the Clyde, and each one could lift six tonnes. That more than doubled the speed at which coasters were unloaded, and by 1932 the berths moved nearly twice the cargo of the year before. Dockers recalled a loud and slow first season, because the crane crews were still learning to swing a load clear of the wharf. The Authority printed its first annual tonnage report that winter."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Rewrite the following passage to express the same meaning with substantially different wording and sentence structure, so it does not read as copied text:\n\nEach crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on the quay called the swing. Cast iron counterweights kept the crane steady under load, and rails let it travel between berths. The winch, the chains and the rails were the heaviest yearly cost of keeping the harbour cranes at work."
+    },
+    {
+     "system": "You are a planning agent responsible for breakin",
+     "prompt": "\n        Produce a structured plan for an academic document on the research topic below.\n\n        Every section must advance a DIFFERENT, SPECIFIC claim. A section title is\n        not enough: give each section a distinct claim or question that cannot be\n        answered by restating another section. Prefer narrow, concrete claims with\n        names, dates, mechanisms or numbers over broad themes.\n\n        Bad (all near-synonyms, nothing to say):\n          - Phase 1: Relevance\n          - Exploring the Historic Context\n          - The Impact of Rome's Decline\n\n        Good (each answers a different question):\n          - What physically destroyed the structure: earthquakes, stone-robbing, or neglect?\n          - How was the 18th-20th century restoration funded, and by which authorities?\n          - What evidence exists for the site's use after antiquity?\n\n        Also:\n        - Use ONE consistent numbering scheme (1, 1.1, 1.2) across the whole plan.\n        - Order sections so each depends on the previous one.\n        - Do not plan a section that only repeats the introduction or conclusion.\n        - If the writing requirements below name top-level headings, each of\n          them MUST be a section of its own, in that order, with the detail\n          carried by its chapters. Never fold two of them into one section, and\n          never rename them.\n\n        Return JSON only, in exactly this shape:\n        {\n            \"sections\": [\n                {\n                    \"title\": \"Section title\",\n                    \"claim\": \"The one specific, non-overlapping claim or question this section establishes.\",\n                    \"chapters\": [\n                        {\"title\": \"Chapter title\", \"claim\": \"Distinct claim for this chapter.\"}\n                    ]\n                }\n            ]\n        }\n        \n\nResearch topic: Origins\n\nRewrite guidance: Rework the harbour cranes piece for schoolchildren."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Origins\nTHIS SECTION MUST ESTABLISH: The harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nResearch and context to draw on:\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    },
+    {
+     "system": "You are a writing agent. Your job is to produce ",
+     "prompt": "Write ONE section of an academic document.\nOutput prose only: no headings, no bullet points, no numbering, no markdown.\n\nSECTION TITLE: Mechanism\nTHIS SECTION MUST ESTABLISH: A steam winch drove a luffing jib on each of the cranes at Port Verdana.\n\nLENGTH: about 220 words. Never exceed 320.\nRULES:\n- Every sentence must state a fact, a claim, or evidence. Never describe what the document will do, is doing, or has done.\n- Be concrete: use names, dates, numbers, quantities, mechanisms.\n- Do not restate the overall thesis, the introduction, or the conclusion.\n- Do not open or close with filler transitions or a call to action.\n\nWhere the writing profile below conflicts with the rules above, follow the writing profile.\n\nVOICE — balanced empirical report (C6 readability profile)\n\nWrite like a careful human researcher explaining evidence to a colleague. The prose must be readable paragraph by paragraph, not merely correct at the sentence level.\n\nPARAGRAPHS\n- Give every major section two to four paragraphs, each 50-110 words. Never one long block per heading.\n- Keep every paragraph's Flesch Reading Ease between roughly 10 and 35. If a paragraph feels dense, split its sentences and replace nominalisations with verbs. If it feels flat, add a qualifying clause or a concrete detail.\n- End on the measured object, the number, or a caveat. Do not end on a benefit, a recommendation, a need or a call for policy.\n- Use the caveat as the bridge: the next paragraph opens by naming it.\n\nSENTENCES\n- Most sentences should be 12-25 words. Include a few 30-40 word sentences built from subordinate clauses, but do not force every sentence long.\n- Include one short verdict of 6-10 words per paragraph. The rest should vary.\n- Every clause needs a subject and a verb. No fragments.\n- No sentence-final participial codas: \", creating...\", \", reinforcing...\", \", highlighting...\", \", prompting...\".\n- Break the triad habit: two items, or four with a detail, or one item promoted into its own sentence.\n- Prefer verbs to nominalisations: \"quantifying remains difficult\" becomes \"is hard to quantify\"; \"the implementation of\" becomes \"installing\".\n\nEVIDENCE\n- Name the source in parentheses: (Smith 2022), (EPA 2024), (Toronto bylaw). If the corpus gives no source, state the finding qualitatively and say the evidence is thin.\n- Put the unit and condition with the number: 2-4 inches, 12 L m-2, 45 days, July-August.\n- Never use \"Researchers\", \"Studies\", \"Analyses\" or \"Experts\" as the subject of a finding. Name the city, programme, agency or author.\n- One sourced number per paragraph is enough. Do not stack figures.\n\nOPENINGS AND TRANSITIONS\n- Open on an actor, a place, a programme or a measurement - not an abstract noun that restates the heading.\n- Some paragraphs may open with \"But\", \"However\", \"In hot-arid regions\", or a back-reference such as \"That moisture dependence...\" when they carry the previous paragraph forward.\n- Do not open every paragraph with \"The\".\n\nSTANCE\n- Use \"we\" or \"our\" once or twice for the report's own synthesis (\"We read these results as...\"), never for measurements the report did not perform.\n- Hedge the inference, not the number.\n\nLANGUAGE\n- Do not use: consequently, nevertheless, stakeholder, landscape, ecosystem (unless literal), robust, delve, crucial, overall, in conclusion.\n- Use parentheses for units, seasons, locations and source years. Semicolons are allowed between closely related findings.\n- At most two em dashes in the whole document.\n\nBEFORE RETURNING A SECTION\n- Re-read the densest paragraph. If it has more than two clauses of 20+ words or three nominalisations, split it and simplify the wording.\n- If the paragraph is shorter than 40 words and is not a deliberate result statement, merge it with the next paragraph.\n\n\nGROUNDING:\n- State a figure, date, measurement, or named source ONLY if it appears in the\n  research context below. Do not round, estimate, or infer numbers.\n- If the context does not supply the specific value, describe the finding\n  qualitatively (\"substantial\", \"in several stages\", \"over many decades\")\n  without inventing a number, name, institution, or grant.\n- Never invent a named person, institution, publication, grant, or budget.\n\nThese points were ALREADY made in earlier sections. Do not repeat or rephrase them; add something new:\n  - Origins — The harbour cranes of Port Verdana were raised on the eastern quay in 1931 by the Harbour Authority. — Each crane lifted cargo with a luffing jib that a steam winch drove, and the angle of the jib set how far the hook reached over a ship. A driver sat in a small cab at the foot of the jib, while a signaller on\n\nResearch and context to draw on:\n[src_09a80941bcb283f9] A Port Verdana harbour crane lifts cargo with a luffing jib driven by a steam winch, and the jib angle sets the reach over the ship. The crane driver watches the hook from a cab at the foot of the jib, while a signaller on the quay calls the swing. Counterweights of cast iron keep the harbour cranes stable during a lift, and rails along the quay let the whole crane travel between berths. Maintenance of the winch, the chains and the rails was the largest cost the Harbour Authority carried for the cranes each year.\n\n[src_6566d32f863d34f9] The harbour cranes of Port Verdana were first raised along the eastern quay in 1931, when the Harbour Authority ordered four steam jib cranes from a Clyde shipyard. Each crane lifted six tonnes, more than doubling the speed at which coasters were unloaded. By 1932 the Port Verdana berths handled almost twice the cargo of the year before, and the Harbour Authority published its first annual tonnage report on the cranes. Dockers remembered the first season as loud and slow, because the crane crews were still learning to swing a load without striking the wharf.\n\n[src_3cd17c8c5310ebe1] Container ships arrived at Port Verdana in the 1970s, and the old harbour cranes could not lift a steel box fast enough to keep a berth profitable. The Harbour Authority retired the steam cranes in 1978 and sold the iron for scrap, although one crane was kept on the quay as a memorial to the dockers. Today the surviving Port Verdana crane is a listed structure, and visitors climb to its cab on open days to see the winch and the jib that once unloaded the whole harbour."
+    }
+   ],
+   "searched": [
+    "Port Verdana the harbour cranes of Port Verdana",
+    "Port Verdana harbour cranes history",
+    "Port Verdana crane mechanism",
+    "Port Verdana harbour authority cranes decline",
+    "Port Verdana harbour cranes history filetype:pdf",
+    "Port Verdana harbour authority cranes decline filetype:pdf",
+    "the harbour cranes of Port Verdana evidence data studies analysis",
+    "the harbour cranes of Port Verdana criticism limitations debate",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf",
+    "Port Verdana harbour cranes history review filetype:pdf",
+    "Port Verdana harbour authority cranes decline review filetype:pdf",
+    "Port Verdana review filetype:pdf",
+    "Port Verdana harbour cranes history study filetype:pdf",
+    "Port Verdana harbour authority cranes decline study filetype:pdf",
+    "Port Verdana study filetype:pdf",
+    "Port Verdana harbour cranes history report filetype:pdf",
+    "Port Verdana harbour authority cranes decline report filetype:pdf",
+    "Port Verdana report filetype:pdf",
+    "Port Verdana harbour cranes history assessment filetype:pdf",
+    "Port Verdana harbour authority cranes decline assessment filetype:pdf",
+    "Port Verdana assessment filetype:pdf"
+   ],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "done",
+     "sources": 3,
+     "quality": 0.633,
+     "words": 181,
+     "sections": 2,
+     "placeholders": 0
+    }
+   ]
+  },
+  {
+   "name": "survey too large",
+   "task": "WRITE",
+   "question": "Survey the document.",
+   "draft": "# Section 1\n\nSome words about section 1.\n\n# Section 2\n\nSome words about section 2.\n\n# Section 3\n\nSome words about section 3.\n\n# Section 4\n\nSome words about section 4.\n\n# Section 5\n\nSome words about section 5.\n\n# Section 6\n\nSome words about section 6.\n\n# Section 7\n\nSome words about section 7.\n\n# Section 8\n\nSome words about section 8.\n\n# Section 9\n\nSome words about section 9.\n\n# Section 10\n\nSome words about section 10.\n\n# Section 11\n\nSome words about section 11.\n\n# Section 12\n\nSome words about section 12.\n\n# Section 13\n\nSome words about section 13.\n\n# Section 14\n\nSome words about section 14.\n\n# Section 15\n\nSome words about section 15.\n\n# Section 16\n\nSome words about section 16.\n\n# Section 17\n\nSome words about section 17.\n\n# Section 18\n\nSome words about section 18.\n\n# Section 19\n\nSome words about section 19.\n\n# Section 20\n\nSome words about section 20.\n\n# Section 21\n\nSome words about section 21.\n\n# Section 22\n\nSome words about section 22.\n\n# Section 23\n\nSome words about section 23.\n\n# Section 24\n\nSome words about section 24.\n\n# Section 25\n\nSome words about section 25.\n\n# Section 26\n\nSome words about section 26.\n\n# Section 27\n\nSome words about section 27.\n\n# Section 28\n\nSome words about section 28.\n\n# Section 29\n\nSome words about section 29.\n\n# Section 30\n\nSome words about section 30.\n\n# Section 31\n\nSome words about section 31.\n\n# Section 32\n\nSome words about section 32.\n\n# Section 33\n\nSome words about section 33.\n\n# Section 34\n\nSome words about section 34.\n\n# Section 35\n\nSome words about section 35.\n\n# Section 36\n\nSome words about section 36.\n\n# Section 37\n\nSome words about section 37.\n\n# Section 38\n\nSome words about section 38.\n\n# Section 39\n\nSome words about section 39.\n\n# Section 40\n\nSome words about section 40.\n\n# Section 41\n\nSome words about section 41.\n\n# Section 42\n\nSome words about section 42.\n\n# Section 43\n\nSome words about section 43.\n\n# Section 44\n\nSome words about section 44.\n\n# Section 45\n\nSome words about section 45.\n\n# Section 46\n\nSome words about section 46.\n\n# Section 47\n\nSome words about section 47.\n\n# Section 48\n\nSome words about section 48.\n\n# Section 49\n\nSome words about section 49.\n\n# Section 50\n\nSome words about section 50.\n\n# Section 51\n\nSome words about section 51.\n\n# Section 52\n\nSome words about section 52.\n\n# Section 53\n\nSome words about section 53.\n\n# Section 54\n\nSome words about section 54.\n\n# Section 55\n\nSome words about section 55.\n\n# Section 56\n\nSome words about section 56.\n\n# Section 57\n\nSome words about section 57.\n\n# Section 58\n\nSome words about section 58.\n\n# Section 59\n\nSome words about section 59.\n\n# Section 60\n\nSome words about section 60.\n\n# Section 61\n\nSome words about section 61.\n\n# Section 62\n\nSome words about section 62.\n\n# Section 63\n\nSome words about section 63.\n\n# Section 64\n\nSome words about section 64.\n\n# Section 65\n\nSome words about section 65.\n\n# Section 66\n\nSome words about section 66.\n\n# Section 67\n\nSome words about section 67.\n\n# Section 68\n\nSome words about section 68.\n\n# Section 69\n\nSome words about section 69.\n\n# Section 70\n\nSome words about section 70.\n\n# Section 71\n\nSome words about section 71.\n\n# Section 72\n\nSome words about section 72.\n\n# Section 73\n\nSome words about section 73.\n\n# Section 74\n\nSome words about section 74.\n\n# Section 75\n\nSome words about section 75.\n\n# Section 76\n\nSome words about section 76.\n\n# Section 77\n\nSome words about section 77.\n\n# Section 78\n\nSome words about section 78.\n\n# Section 79\n\nSome words about section 79.\n\n# Section 80\n\nSome words about section 80.\n\n# Section 81\n\nSome words about section 81.\n\n# Section 82\n\nSome words about section 82.\n\n# Section 83\n\nSome words about section 83.\n\n# Section 84\n\nSome words about section 84.\n\n# Section 85\n\nSome words about section 85.\n\n# Section 86\n\nSome words about section 86.\n\n# Section 87\n\nSome words about section 87.\n\n# Section 88\n\nSome words about section 88.\n\n# Section 89\n\nSome words about section 89.\n\n# Section 90\n\nSome words about section 90.\n\n# Section 91\n\nSome words about section 91.\n\n# Section 92\n\nSome words about section 92.\n\n# Section 93\n\nSome words about section 93.\n\n# Section 94\n\nSome words about section 94.\n\n# Section 95\n\nSome words about section 95.\n\n# Section 96\n\nSome words about section 96.\n\n# Section 97\n\nSome words about section 97.\n\n# Section 98\n\nSome words about section 98.\n\n# Section 99\n\nSome words about section 99.\n\n# Section 100\n\nSome words about section 100.\n\n# Section 101\n\nSome words about section 101.\n\n# Section 102\n\nSome words about section 102.\n\n# Section 103\n\nSome words about section 103.\n\n# Section 104\n\nSome words about section 104.\n\n# Section 105\n\nSome words about section 105.\n\n# Section 106\n\nSome words about section 106.\n\n# Section 107\n\nSome words about section 107.\n\n# Section 108\n\nSome words about section 108.\n\n# Section 109\n\nSome words about section 109.\n\n# Section 110\n\nSome words about section 110.\n\n# Section 111\n\nSome words about section 111.\n\n# Section 112\n\nSome words about section 112.\n\n# Section 113\n\nSome words about section 113.\n\n# Section 114\n\nSome words about section 114.\n\n# Section 115\n\nSome words about section 115.\n\n# Section 116\n\nSome words about section 116.\n\n# Section 117\n\nSome words about section 117.\n\n# Section 118\n\nSome words about section 118.\n\n# Section 119\n\nSome words about section 119.\n\n# Section 120\n\nSome words about section 120.\n\n# Section 121\n\nSome words about section 121.\n\n# Section 122\n\nSome words about section 122.\n\n# Section 123\n\nSome words about section 123.\n\n# Section 124\n\nSome words about section 124.\n\n# Section 125\n\nSome words about section 125.\n\n# Section 126\n\nSome words about section 126.\n\n# Section 127\n\nSome words about section 127.\n\n# Section 128\n\nSome words about section 128.\n\n# Section 129\n\nSome words about section 129.\n\n# Section 130\n\nSome words about section 130.\n\n# Section 131\n\nSome words about section 131.\n\n# Section 132\n\nSome words about section 132.\n\n# Section 133\n\nSome words about section 133.\n\n# Section 134\n\nSome words about section 134.\n\n# Section 135\n\nSome words about section 135.\n\n# Section 136\n\nSome words about section 136.\n\n# Section 137\n\nSome words about section 137.\n\n# Section 138\n\nSome words about section 138.\n\n# Section 139\n\nSome words about section 139.\n\n# Section 140\n\nSome words about section 140.\n\n# Section 141\n\nSome words about section 141.\n\n# Section 142\n\nSome words about section 142.\n\n# Section 143\n\nSome words about section 143.\n\n# Section 144\n\nSome words about section 144.\n\n# Section 145\n\nSome words about section 145.\n\n# Section 146\n\nSome words about section 146.\n\n# Section 147\n\nSome words about section 147.\n\n# Section 148\n\nSome words about section 148.\n\n# Section 149\n\nSome words about section 149.\n\n# Section 150\n\nSome words about section 150.\n\n# Section 151\n\nSome words about section 151.\n\n# Section 152\n\nSome words about section 152.\n\n# Section 153\n\nSome words about section 153.\n\n# Section 154\n\nSome words about section 154.\n\n# Section 155\n\nSome words about section 155.\n\n# Section 156\n\nSome words about section 156.\n\n# Section 157\n\nSome words about section 157.\n\n# Section 158\n\nSome words about section 158.\n\n# Section 159\n\nSome words about section 159.\n\n# Section 160\n\nSome words about section 160.\n\n# Section 161\n\nSome words about section 161.\n\n# Section 162\n\nSome words about section 162.\n\n# Section 163\n\nSome words about section 163.\n\n# Section 164\n\nSome words about section 164.\n\n# Section 165\n\nSome words about section 165.\n\n# Section 166\n\nSome words about section 166.\n\n# Section 167\n\nSome words about section 167.\n\n# Section 168\n\nSome words about section 168.\n\n# Section 169\n\nSome words about section 169.\n\n# Section 170\n\nSome words about section 170.\n\n# Section 171\n\nSome words about section 171.\n\n# Section 172\n\nSome words about section 172.\n\n# Section 173\n\nSome words about section 173.\n\n# Section 174\n\nSome words about section 174.\n\n# Section 175\n\nSome words about section 175.\n\n# Section 176\n\nSome words about section 176.\n\n# Section 177\n\nSome words about section 177.\n\n# Section 178\n\nSome words about section 178.\n\n# Section 179\n\nSome words about section 179.\n\n# Section 180\n\nSome words about section 180.\n\n# Section 181\n\nSome words about section 181.\n\n# Section 182\n\nSome words about section 182.\n\n# Section 183\n\nSome words about section 183.\n\n# Section 184\n\nSome words about section 184.\n\n# Section 185\n\nSome words about section 185.\n\n# Section 186\n\nSome words about section 186.\n\n# Section 187\n\nSome words about section 187.\n\n# Section 188\n\nSome words about section 188.\n\n# Section 189\n\nSome words about section 189.\n\n# Section 190\n\nSome words about section 190.\n\n# Section 191\n\nSome words about section 191.\n\n# Section 192\n\nSome words about section 192.\n\n# Section 193\n\nSome words about section 193.\n\n# Section 194\n\nSome words about section 194.\n\n# Section 195\n\nSome words about section 195.\n\n# Section 196\n\nSome words about section 196.\n\n# Section 197\n\nSome words about section 197.\n\n# Section 198\n\nSome words about section 198.\n\n# Section 199\n\nSome words about section 199.\n\n# Section 200\n\nSome words about section 200.\n\n# Section 201\n\nSome words about section 201.\n\n",
+   "variant": "balanced",
+   "concept_mode": "survey",
+   "results": true,
+   "error": "RuntimeError: Refusing survey mode: 201 sections exceeds the limit of 200. Survey extracts a concept per section (~180k tokens, ~0.4 daily budgets at 500k/day). Re-run with --survey-force if that is intended, or use the default reference mode.",
+   "error_text": "Refusing survey mode: 201 sections exceeds the limit of 200. Survey extracts a concept per section (~180k tokens, ~0.4 daily budgets at 500k/day). Re-run with --survey-force if that is intended, or use the default reference mode.",
+   "calls": [],
+   "searched": [],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "blocked",
+     "sources": 0,
+     "quality": 0.0,
+     "words": 0,
+     "sections": 0,
+     "placeholders": 0
+    }
+   ]
+  },
+  {
+   "name": "unrelated prompt",
+   "task": "WRITE",
+   "question": "Write a thesis about the Stadio dei Marmi in Rome.",
+   "draft": "# Motion detector alarm system\n\nNotes.\n\n# Passive infrared sensor design\n\nNotes.\n\n# Microcontroller signal debouncing logic\n\nNotes.\n\n# Siren relay and battery power\n\nNotes.\n\n# Installation wiring and testing\n\nNotes.",
+   "variant": "balanced",
+   "concept_mode": "reference",
+   "results": true,
+   "error": "RuntimeError: Prompt and source document are unrelated (score -0.076 < 0.21). The document is titled 'Motion detector alarm system', which does not cover the requested subject. Refusing to write a thesis about something the document does not contain. Pass a document on-topic for the prompt, or set QUILL_ALLOW_UNRELATED_PROMPT=1 to use this document as a structure template only.",
+   "error_text": "Prompt and source document are unrelated (score -0.076 < 0.21). The document is titled 'Motion detector alarm system', which does not cover the requested subject. Refusing to write a thesis about something the document does not contain. Pass a document on-topic for the prompt, or set QUILL_ALLOW_UNRELATED_PROMPT=1 to use this document as a structure template only.",
+   "calls": [],
+   "searched": [],
+   "ledger": [
+    {
+     "task": "WRITE",
+     "status": "blocked",
+     "sources": 0,
+     "quality": 0.0,
+     "words": 0,
+     "sections": 0,
+     "placeholders": 0
+    }
+   ]
+  }
+ ]
+}

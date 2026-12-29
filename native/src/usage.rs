@@ -1,4 +1,4 @@
-//! Settings, Usage: a port of `UsagePanel.jsx` over the sidecar's `/usage`.
+//! Settings, Usage: a port of `UsagePanel.jsx` over `quill_core::usage::stats`.
 
 use quill_core::settings::SettingsPatch;
 use rune::{El, col, el, row, text};
@@ -119,7 +119,7 @@ pub fn grouped(n: f64) -> String {
 
 pub fn load(app: &mut App) {
     app.run(|ctx| {
-        let fetched = ctx.block(quill_core::chat::usage_stats());
+        let fetched = ctx.block(quill_core::usage::stats(&ctx.pool));
         Box::new(move |app: &mut App| {
             let empty = json!({"date": "", "limit": 0, "models": {}, "totals": {}, "history": []});
             app.settings.usage = Some(fetched.ok().filter(Value::is_object).unwrap_or(empty));
@@ -385,7 +385,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_sidecar_report_reads_as_the_web_panel_shows_it() {
+    fn the_usage_report_reads_as_the_web_panel_shows_it() {
         let usage = json!({
             "date": "2026-12-19",
             "limit": 200000,

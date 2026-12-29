@@ -1,0 +1,157 @@
+[
+ {
+  "text": "The site is ١٢٣٤ m and 1٢٣ km from the coast in 1998.",
+  "claims": [
+   {
+    "text": "1998",
+    "kind": "year",
+    "value": "1998",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "The site is ١٢٣٤ m and 1٢٣ km from the coast in 1998."
+   },
+   {
+    "text": "١٢٣٤ m",
+    "kind": "numeric",
+    "value": "١٢٣٤",
+    "unit": "m",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "The site is ١٢٣٤ m and 1٢٣ km from the coast in 1998."
+   },
+   {
+    "text": "1٢٣ km",
+    "kind": "numeric",
+    "value": "1٢٣",
+    "unit": "km",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "The site is ١٢٣٤ m and 1٢٣ km from the coast in 1998."
+   },
+   {
+    "text": "1998",
+    "kind": "numeric",
+    "value": "1998",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "The site is ١٢٣٤ m and 1٢٣ km from the coast in 1998."
+   }
+  ]
+ },
+ {
+  "text": "Prices rose 4٥% to £٣٠ by 2021 AD.",
+  "claims": [
+   {
+    "text": "2021 AD",
+    "kind": "year",
+    "value": "2021",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "Prices rose 4٥% to £٣٠ by 2021 AD."
+   },
+   {
+    "text": "4٥%",
+    "kind": "numeric",
+    "value": "4٥",
+    "unit": "%",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "Prices rose 4٥% to £٣٠ by 2021 AD."
+   },
+   {
+    "text": "2021 AD",
+    "kind": "numeric",
+    "value": "2021",
+    "unit": "AD",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "Prices rose 4٥% to £٣٠ by 2021 AD."
+   },
+   {
+    "text": "£٣٠",
+    "kind": "grant",
+    "value": "£٣٠",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "Prices rose 4٥% to £٣٠ by 2021 AD."
+   }
+  ]
+ },
+ {
+  "text": "In ١٩٩٨ the harbour held 1,200 tonnes.",
+  "claims": [
+   {
+    "text": "200",
+    "kind": "year",
+    "value": "200",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "In ١٩٩٨ the harbour held 1,200 tonnes."
+   },
+   {
+    "text": "١٩٩٨",
+    "kind": "numeric",
+    "value": "١٩٩٨",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "In ١٩٩٨ the harbour held 1,200 tonnes."
+   },
+   {
+    "text": "1,200 tonnes",
+    "kind": "numeric",
+    "value": "1200",
+    "unit": "tonnes",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "In ١٩٩٨ the harbour held 1,200 tonnes."
+   }
+  ]
+ },
+ {
+  "text": "A record 12.5 kg in 1850 and २०२० visitors.",
+  "claims": [
+   {
+    "text": "1850",
+    "kind": "year",
+    "value": "1850",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "5 kg in 1850 and २०२० visitors."
+   },
+   {
+    "text": "12.5 kg",
+    "kind": "numeric",
+    "value": "12.5",
+    "unit": "kg",
+    "signal": "absent",
+    "precision_signal": true,
+    "detail": "A record 12.5 kg in 1850 and २०२० visitors."
+   },
+   {
+    "text": "1850",
+    "kind": "numeric",
+    "value": "1850",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "5 kg in 1850 and २०२० visitors."
+   },
+   {
+    "text": "२०२०",
+    "kind": "numeric",
+    "value": "२०२०",
+    "unit": "",
+    "signal": "absent",
+    "precision_signal": false,
+    "detail": "5 kg in 1850 and २०२० visitors."
+   }
+  ]
+ }
+]

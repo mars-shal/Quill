@@ -52,22 +52,10 @@ pub fn suffix(text: &str, candidate: &str) -> String {
 
 /// A small keycap label (`Tab`, `→`, `Esc`) for the completion strip.
 pub fn keycap(t: &Theme, label: &str) -> El {
-    text(label.to_string())
-        .font(ui::SMALL)
-        .color(t.text2)
-        .px(5.0)
-        .py(1.0)
-        .radius(4.0)
-        .fill(t.active)
+    text(label.to_string()).font(ui::SMALL).color(t.text2).px(5.0).py(1.0).radius(4.0).fill(t.active)
 }
 
-fn hint(
-    t: &Theme,
-    key: &str,
-    cap: &str,
-    label: &str,
-    on: impl Fn(&mut crate::app::App, &mut Tx) + 'static,
-) -> El {
+fn hint(t: &Theme, key: &str, cap: &str, label: &str, on: impl Fn(&mut crate::app::App, &mut Tx) + 'static) -> El {
     row()
         .key(key.to_string())
         .role("button")
@@ -140,11 +128,7 @@ pub fn icon_hint(
 }
 
 /// The "suggestion accepted" strip with an Undo action.
-pub fn accepted(
-    t: &Theme,
-    key: &str,
-    on_undo: impl Fn(&mut crate::app::App, &mut Tx) + 'static,
-) -> El {
+pub fn accepted(t: &Theme, key: &str, on_undo: impl Fn(&mut crate::app::App, &mut Tx) + 'static) -> El {
     row()
         .key(key.to_string())
         .role("status")

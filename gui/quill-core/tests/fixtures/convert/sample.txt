@@ -1,0 +1,4 @@
+Plain notes.
+  Indented line stays.
+
+Second paragraph.

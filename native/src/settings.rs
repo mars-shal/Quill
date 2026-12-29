@@ -118,36 +118,21 @@ pub struct SettingsView {
     pub removing: Option<String>,
 }
 
-/// `SystemPanel`: the sidecar's own report (`/diagnostics`) and the pipeline's state.
+/// `SystemPanel`: the report `system::report` builds, once the checks have run.
 #[derive(Default)]
 pub struct SystemCheck {
     pub checking: bool,
-    pub busy: bool,
     pub report: Option<serde_json::Value>,
-    pub pipeline: Option<quill_core::sidecar::PipelineStatus>,
 }
 
-/// `refresh`: asks the running sidecar what it sees, alongside the pipeline's state.
+/// `refresh`: runs the checks (a test search, the bundled models) off the UI thread.
 pub fn load_system(app: &mut App) {
     app.settings.system.checking = true;
     app.run(|ctx| {
-        let report = ctx.block(quill_core::chat::system_status()).ok();
-        let pipeline = ctx.sidecar_status();
+        let report = crate::system::report(ctx);
         Box::new(move |app: &mut App| {
             let check = &mut app.settings.system;
-            (check.checking, check.report, check.pipeline) = (false, report, Some(pipeline));
-        })
-    });
-}
-
-/// `restart`: `pipelineStart`, then the checks again.
-fn restart_system(app: &mut App) {
-    app.settings.system.busy = true;
-    app.run(|ctx| {
-        let _ = ctx.restart_sidecar();
-        Box::new(|app: &mut App| {
-            app.settings.system.busy = false;
-            load_system(app);
+            (check.checking, check.report) = (false, Some(report));
         })
     });
 }
@@ -1365,15 +1350,38 @@ fn updates_row(app: &App) -> El {
     settings_row(t, "kahku", &line, action)
 }
 
+/// One model's row: loaded or not, with the reason when not.
+fn model_row(
+    app: &App,
+    key: &str,
+    title: &str,
+    ready: &str,
+    missing: &str,
+    state: Option<&serde_json::Value>,
+) -> Vec<El> {
+    let t = &app.theme;
+    let ok = state.and_then(|m| m["ready"].as_bool());
+    let (text, chip) = if app.settings.system.checking {
+        (t!("system.models.checking"), t!("system.chip.checking"))
+    } else {
+        match ok {
+            Some(true) => (ready, t!("system.chip.ready")),
+            Some(false) => (missing, t!("system.chip.unavailable")),
+            None => (t!("system.models.checking"), t!("system.chip.unknown")),
+        }
+    };
+    let mut rows = vec![settings_row(t, title, text, ui::pill(t, key, chip, ok))];
+    if let Some(reason) = state.and_then(|m| m["detail"].as_str()).filter(|d| !d.is_empty() && ok == Some(false)) {
+        attach(&mut rows, detail(t, reason.to_string()));
+    }
+    rows
+}
+
 fn system_tab(app: &App) -> El {
     let t = &app.theme;
     let check = &app.settings.system;
     let checking = check.checking;
     let report = check.report.as_ref();
-    let search = report.map(|r| &r["search"]).filter(|s| !s.is_null());
-    let search_ok = search.is_some_and(|s| s["reachable"].as_bool() == Some(true) && s["json"].as_bool() == Some(true));
-    let configured = search.is_some_and(|s| s["configured"].as_bool() == Some(true));
-    let ready = check.pipeline.as_ref().is_some_and(|p| p.state == quill_core::sidecar::READY);
     let note = col()
         .role("note")
         .gap(4.0)
@@ -1382,99 +1390,57 @@ fn system_tab(app: &App) -> El {
         .border(1.0, t.border)
         .child(text(t!("system.note")).font(ui::LABEL).color(t.text1))
         .child(text(t!("system.note.body")).font(ui::SMALL).color(t.text2).wrap());
-    let service = settings_row(
-        t,
-        t!("system.service"),
-        if checking {
-            t!("system.service.checking")
-        } else if ready {
-            t!("system.service.running")
-        } else {
-            t!("system.service.down")
-        },
-        row()
-            .gap(8.0)
-            .center_y()
-            .child(ui::pill(
-                t,
-                "system-service",
-                if checking {
-                    t!("system.chip.checking")
-                } else if ready {
-                    t!("system.chip.running")
-                } else {
-                    t!("system.chip.down")
-                },
-                Some(ready),
-            ))
-            .child(if check.busy {
-                ui::button(t, "system-restart", t!("system.service.starting"), |_, _| {})
-            } else {
-                ui::button(t, "system-restart", t!("system.service.restart"), |app, _| restart_system(app))
-            }),
-    );
-    let search_text = if checking {
-        t!("system.search.checking")
-    } else if report.is_none() {
-        t!("system.search.noreport")
-    } else if search_ok {
-        t!("system.search.ok")
-    } else if configured {
-        t!("system.search.fallback")
-    } else {
-        t!("system.search.off")
+    let search = report.map(|r| &r["search"]).filter(|s| !s.is_null());
+    let search_ok = search.and_then(|s| s["ok"].as_bool());
+    let search_text = match search_ok {
+        _ if checking => t!("system.search.checking"),
+        Some(true) => t!("system.search.ok"),
+        Some(false) => t!("system.search.none"),
+        None => t!("system.search.checking"),
     };
-    let search_chip = if checking {
-        t!("system.chip.checking")
-    } else if report.is_none() {
-        t!("system.chip.unknown")
-    } else if search_ok {
-        "SearXNG"
-    } else if configured {
-        t!("system.chip.scrapers")
-    } else {
-        t!("system.chip.off")
+    let search_chip = match search_ok {
+        _ if checking => t!("system.chip.checking"),
+        Some(true) => t!("system.chip.ready"),
+        Some(false) => t!("system.chip.unavailable"),
+        None => t!("system.chip.unknown"),
     };
-    let search_tone = if search_ok {
-        Some(true)
-    } else if report.is_some() && configured {
-        Some(false)
-    } else {
-        None
-    };
-    let mut services = vec![service];
-    if let Some(p) = check.pipeline.as_ref().filter(|p| !p.detail.is_empty()) {
-        attach(&mut services, detail(t, p.detail.clone()));
-    }
-    services.push(settings_row(
+    let mut services = vec![settings_row(
         t,
         t!("system.search"),
         search_text,
-        row().gap(8.0).center_y().child(ui::pill(t, "system-search", search_chip, search_tone)).child(if checking {
+        row().gap(8.0).center_y().child(ui::pill(t, "system-search", search_chip, search_ok)).child(if checking {
             ui::button(t, "system-check", t!("system.search.again"), |_, _| {})
         } else {
             ui::button(t, "system-check", t!("system.search.again"), |app, _| load_system(app))
         }),
-    ));
-    if let Some(s) = search {
-        let line = if search_ok {
-            let n = s["results"].as_u64().unwrap_or(0);
-            t!(
-                "system.search.results",
-                results = tp!("system.search.count", n),
-                url = s["url"].as_str().unwrap_or_default()
-            )
+    )];
+    if let Some(s) = search.filter(|_| !checking) {
+        let line = if search_ok == Some(true) {
+            t!("system.search.results", results = tp!("system.search.count", s["results"].as_u64().unwrap_or(0)))
         } else {
-            [&s["detail"], &s["url"]]
-                .iter()
-                .filter_map(|v| v.as_str().filter(|v| !v.is_empty()))
-                .next()
-                .unwrap_or(t!("system.search.none"))
-                .to_string()
+            s["detail"].as_str().unwrap_or_default().to_string()
         };
-        attach(&mut services, detail(t, line));
+        if !line.is_empty() {
+            attach(&mut services, detail(t, line));
+        }
     }
-    let convex = report.is_some_and(|r| r["telemetry"]["convexConfigured"].as_bool() == Some(true));
+    let models = report.map(|r| &r["models"]);
+    services.extend(model_row(
+        app,
+        "system-embedding",
+        t!("system.embedding"),
+        t!("system.embedding.ready"),
+        t!("system.embedding.missing"),
+        models.map(|m| &m["embedding"]),
+    ));
+    services.extend(model_row(
+        app,
+        "system-ocr",
+        t!("system.ocr"),
+        t!("system.ocr.ready"),
+        t!("system.ocr.missing"),
+        models.map(|m| &m["ocr"]),
+    ));
     let mut records = vec![settings_row(
         t,
         t!("system.ledger"),
@@ -1482,28 +1448,22 @@ fn system_tab(app: &App) -> El {
         ui::pill(
             t,
             "system-ledger",
-            if report.is_none() {
-                t!("system.chip.unknown")
-            } else if convex {
-                t!("system.chip.convex")
-            } else {
-                t!("system.chip.local")
-            },
-            convex.then_some(true),
+            if report.is_none() { t!("system.chip.unknown") } else { t!("system.chip.local") },
+            None,
         ),
     )];
-    if let Some(ledger) = report.and_then(|r| r["telemetry"]["ledger"].as_str()) {
+    if let Some(ledger) = report.and_then(|r| r["ledger"]["path"].as_str()) {
         attach(&mut records, detail(t, ledger.to_string()));
     }
-    let machine = report.map(|r| &r["pipeline"]).filter(|p| !p.is_null());
+    let machine = report.map(|r| &r["app"]).filter(|p| !p.is_null());
     let described = machine.map_or_else(
         || t!("system.machine.waiting").to_string(),
         |p| {
-            let field = |k: &str| match &p[k] {
-                serde_json::Value::String(s) => s.clone(),
-                v => v.to_string(),
-            };
-            format!("{} · Python {} · app {}", field("platform"), field("python"), field("version"))
+            format!(
+                "{} · app {}",
+                p["platform"].as_str().unwrap_or_default(),
+                p["version"].as_str().unwrap_or_default()
+            )
         },
     );
     records.push(settings_row(

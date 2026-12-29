@@ -10,7 +10,7 @@ native/
 ├── qa/             # web-parity case generators + real-window QA (see qa/AGENTS.md)
 ├── locales/        # rune-i18n catalogs: locales.json + app/{en,fr,es,de,ar}.json
 ├── patches/        # rune-*.patch applied on top of the pinned Rune rev
-├── scripts/        # vendor-rune.sh
+├── scripts/        # vendor-rune.sh, build-tools.sh (stages embedding + OCR models), bundle.sh
 ├── tools/quill-release/  # standalone workspace: keygen, pack, manifest for signed updates
 ├── assets/         # brands/ (third-party SVGs + licences), icon/ (kahku.*)
 ├── docs/           # parity.md, ui-audit.md, ui-inventory.md
@@ -26,7 +26,7 @@ native/
 | Fonts | `build.rs` | reads the web app's own woff2 faces; both apps draw identical files |
 | UI strings | `locales/app/<id>.json` | `en.json` is source of truth; covers Settings only so far |
 | Signed updates | `tools/quill-release/src/main.rs`, `src/updates.rs` | wraps `rune-update` (`packaging` feature) |
-| Packaging | `../.github/workflows/native.yml` Bundle step | `rune bundle --resource` with the sidecar from `gui/scripts/build-sidecar.py`; formats app,dmg / appimage,deb / win-dir,win-zip |
+| Packaging | `../.github/workflows/native.yml` Bundle step | `scripts/build-tools.sh` stages the MiniLM and PaddleOCR ONNX model folders into `target/tools` (no Python), `scripts/bundle.sh` bundles them with `rune bundle`; no sidecar; formats app,dmg / appimage,deb / win-dir,win-zip |
 | Parity notes | `docs/parity.md` | one row per feature: status Done / Partial / Read-only / Not started / N/A, citing test names and `out/native-NN-*.png` |
 | Web UI reference, design audit | `docs/ui-inventory.md`, `docs/ui-audit.md` | inventory of the React app the port copies; hand-run scored audit vs `gui/src/tokens.css` |
 
